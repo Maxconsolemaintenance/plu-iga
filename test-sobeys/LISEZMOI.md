@@ -4,7 +4,7 @@
 Lien de test sur téléphone (après publication GitHub Pages, ~1 min) :
 https://maxconsolemaintenance.github.io/plu-iga/test-sobeys/
 
-- `index.html` : copie de IGA_PLU.html (version du 28/11/2026) + bouton « 📥 Nouvelle base de données », vue 🛒 Commandes, 🗂️ Disparus.
+- `index.html` : copie de IGA_PLU.html (version du 28/11/2026) + bouton « 📥 Nouvelle base de données », fiche produit complète (code caisse MSI + codes unité UPC avec les chiffres scannés), recherche par code scanné (commandes et Pertes), 🗂️ Disparus.
 - `plu_data.json` : base de départ du test (copie de la base publiée, 1168 produits).
 - `sobeys-lib/` : pdf.js 4.10.38 (licence Apache 2.0), lecteur du bottin, import, gabarit.
 

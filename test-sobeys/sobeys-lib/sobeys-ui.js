@@ -211,53 +211,6 @@ async function remplacer() {
   }
 }
 
-// ---------- VUE COMMANDES
-let cmdOuvert = null;
-function renderCommandes() {
-  const L = etat.catalogue;
-  const box = $('sobCmdList');
-  if (!L) { box.innerHTML = '<p class="sob-muted">Aucun bottin chargé. ⚙️ → « 📥 Nouvelle base de données ».</p>'; return; }
-  const sel = $('sobCmdCat');
-  if (sel.options.length <= 1) sel.innerHTML = '<option value="">Toutes catégories</option>' + L.categories.map((c) => `<option value="${esc(c.code)}">${esc(c.nom)}</option>`).join('');
-  const q = (window.norm ? norm($('sobCmdQ').value) : $('sobCmdQ').value.toLowerCase()).trim();
-  const cat = sel.value, spe = $('sobCmdSpe').checked;
-  const catNom = Object.fromEntries(L.categories.map((c) => [c.code, c.nom]));
-  const n = (s) => (window.norm ? norm(s) : String(s).toLowerCase());
-  const lignes = L.lignes.filter((x) => !x.interne && (!cat || x.categorie === cat) && (!spe || x.vendant.special) &&
-    (!q || n(x.nomSobeys + ' ' + x.nom).includes(q) || [x.cmd, x.plu, x.cup, x.cupAlt, x.noVente].some((v) => v && String(v).replace(/-/g, '').includes(q.replace(/\s|-/g, '')))));
-  $('sobCmdInfo').textContent = `${lignes.length} ligne(s) de commande — bottin du ${dateFr(etat.meta && etat.meta.dateEffective)}`;
-  let h = '', last = null;
-  for (const x of lignes.slice(0, 400)) {
-    if (x.categorie !== last) { h += `<div class="sob-cat">${esc(catNom[x.categorie] || x.categorie)}</div>`; last = x.categorie; }
-    const f = x.format, qte = f.qteParCaisse ?? f.qteDeduite;
-    const fmt = f.brut ? `${esc(f.brut)}${qte ? ` · ${qte}${f.qteDeduite ? '*' : ''} par caisse` : ''}` : '—';
-    const reg = x.vendant.regulier, sp = x.vendant.special;
-    h += `<div class="sob-row${cmdOuvert === x.cmd ? ' open' : ''}" data-cmd="${esc(x.cmd)}">
-      <div class="sob-nm">${esc(x.nom)} ${sp ? '<span class="sob-spe">SPÉCIAL</span>' : ''}</div>
-      <div class="sob-mt"># cmd <b>${esc(x.cmd)}</b>${x.plu ? ` · PLU <b class="plu">${esc(x.plu)}</b>` : ''} · ${fmt}</div>
-      <div class="sob-px"><span>Coûtant <b>${argent(x.cout.caisse)}</b>${x.cout.parKg ? ` (${argent(x.cout.parKg)}/kg)` : ''}</span>
-        <span>Vendant <b>${fmtPrix(reg)}</b>${reg && reg.drapeau ? ` <span class="sob-fl">${esc(reg.drapeau)}</span>` : ''}${reg && reg.marge != null ? ` <span class="sob-muted">${String(reg.marge).replace('.', ',')} %</span>` : ''}</span>
-        ${sp ? `<span class="sob-spx">Spécial <b>${fmtPrix(sp)}</b>${sp.marge != null ? ` <span class="sob-muted">${String(sp.marge).replace('.', ',')} %</span>` : ''}</span>` : ''}</div>
-      ${cmdOuvert === x.cmd ? detailCmd(x) : ''}</div>`;
-  }
-  if (lignes.length > 400) h += `<div class="sob-muted">… ${lignes.length - 400} autres : précise la recherche.</div>`;
-  box.innerHTML = h || '<p class="sob-muted">Aucun résultat.</p>';
-  box.querySelectorAll('.sob-row').forEach((el) => { el.onclick = (e) => { if (e.target.closest('button')) return; cmdOuvert = cmdOuvert === el.dataset.cmd ? null : el.dataset.cmd; renderCommandes(); }; });
-  const svg = box.querySelector('svg.sob-bc');
-  if (svg) { try { JsBarcode(svg, svg.dataset.v, { format: 'CODE128', width: 1.8, height: 50, displayValue: true, fontSize: 14, margin: 4 }); } catch (e) { svg.remove(); } }
-  box.querySelectorAll('[data-fiche]').forEach((b) => { b.onclick = () => { const p = P.find((y) => y._id === b.dataset.fiche); if (p) show(p); }; });
-}
-function produitDe(x) { return P.find((p) => p.sobeys && p.sobeys.cmd && p.sobeys.cmd.includes(x.cmd)) || P.find((p) => (x.plu && p.p === x.plu) || (x.cup && p.c === x.cup)); }
-function detailCmd(x) {
-  const p = produitDe(x);
-  return `<div class="sob-ex">
-    <div class="bbox" style="max-width:300px"><div style="font-size:.7em;color:#666">Code-barres de commande</div><svg class="sob-bc" data-v="${esc(x.codeBarreCmd)}"></svg></div>
-    <div class="sob-mt">Nom Sobeys : ${esc(x.nomSobeys)}</div>
-    <div class="sob-mt">CUP : ${esc([x.cupAlt, x.cup].filter(Boolean).join(' · ') || '—')}${x.noVente ? ` · # produit vente ${esc(x.noVente)}` : ''} · page ${x.page}</div>
-    ${x.alertes.length ? `<div class="sob-mt" style="color:#e67e22">🟠 ${esc([...new Set(x.alertes)].join(', '))}</div>` : ''}
-    ${p ? `<button class="btn" data-fiche="${esc(p._id)}">Voir la fiche PLU (pertes/ventes)</button>` : ''}</div>`;
-}
-
 // ---------- DISPARUS / HISTORIQUE
 async function renderHistorique() {
   const box = $('sobHistBody');
@@ -286,13 +239,128 @@ async function renderHistorique() {
   }
 }
 
-// ---------- fiche produit : bloc Sobeys
+// ---------- CODES SCANNÉS → produit (recherche pour passer les commandes)
+// Tout est ramené à des chiffres sans zéros au début. Un code scanné correspond à un code connu
+// s'il est identique, ou s'il est identique + 1 chiffre de contrôle valide (Luhn pour le code-barres
+// de commande <…>, modulo 10 UPC/EAN pour les CUP). Les codes-barres à poids variable 2 PPPPP xxxxx
+// des fruits et légumes renvoient au PLU PPPPP.
+const chiffres = (s) => String(s ?? '').replace(/\D/g, '');
+const sansZeros = (s) => chiffres(s).replace(/^0+/, '');
+function gtinOk(d) { // d = chiffres avec le contrôle à la fin (UPC-A, EAN-8/13, GTIN-14)
+  let t = 0; const n = d.length;
+  for (let i = 0; i < n - 1; i++) t += Number(d[n - 2 - i]) * (i % 2 === 0 ? 3 : 1);
+  return (10 - (t % 10)) % 10 === Number(d[n - 1]);
+}
+function luhn(d) { let t = 0; for (let i = 0; i < d.length; i++) { let v = Number(d[d.length - 1 - i]); if (i % 2 === 1) { v *= 2; if (v > 9) v -= 9; } t += v; } return t % 10 === 0; }
+// Code unité (emballage) : le bottin écrit le CUP sur 12 chiffres SANS le chiffre de contrôle (ex. 07-15756-30009).
+// Le code-barres sur l'emballage = ces chiffres + contrôle : UPC-A (12 chiffres, on enlève le 0 du début) ou EAN-13.
+// Vérifié : 07-15756-30009 → 715756300099 = bleuets bio Driscoll's.
+function gtinControle(corps) { let t = 0; for (let i = 0; i < corps.length; i++) t += Number(corps[corps.length - 1 - i]) * (i % 2 === 0 ? 3 : 1); return String((10 - (t % 10)) % 10); }
+function codeUnite(cup) {
+  const d = chiffres(cup); if (d.length !== 12) return null;
+  if (d[0] === '0') { const u = d.slice(1) + gtinControle(d.slice(1)); return { scan: u, type: 'UPC-A', format: 'UPC' }; }
+  const e = d + gtinControle(d); return { scan: e, type: 'EAN-13', format: 'EAN13' };
+}
+function luhnControle(corps) { let t = 0; for (let i = 0; i < corps.length; i++) { let v = Number(corps[corps.length - 1 - i]); if (i % 2 === 0) { v *= 2; if (v > 9) v -= 9; } t += v; } return String((10 - (t % 10)) % 10); }
+let indexCodes = null, indexCle = null;
+function lignesDe(p) {
+  const L = etat.catalogue ? etat.catalogue.lignes : [];
+  if (!p || !L.length) return [];
+  const cmds = new Set((p.sobeys && p.sobeys.cmd) || []);
+  if (!cmds.size && String(p._id || '').startsWith('p_')) cmds.add(String(p._id).slice(2));
+  return L.filter((x) => !x.interne && cmds.has(x.cmd));
+}
+function construireIndex() {
+  const cle = [etat.catalogue, P, P.length];
+  if (indexCodes && indexCle && cle.every((v, i) => v === indexCle[i])) return indexCodes;
+  const m = new Map(); // code normalisé → { p, sorte }
+  const ajoute = (code, p, sorte) => { const k = sansZeros(code); if (k.length < 3) return; if (!m.has(k)) m.set(k, []); const a = m.get(k); const e = a.find((e) => e.p === p); if (!e) a.push({ p, sorte }); else if (e.sorte !== sorte) e.sorte = 'les deux'; };
+  for (const p of P) {
+    if (p.p) ajoute(p.p, p, 'unite');
+    if (p.c) ajoute(p.c, p, 'unite');
+    for (const c of (p.sobeys && p.sobeys.codes) || []) ajoute(c, p, 'unite');
+    for (const x of lignesDe(p)) {
+      ajoute(x.cmd, p, 'caisse'); ajoute(x.codeBarreCmd, p, 'caisse');
+      for (const c of [x.cup, x.cupAlt]) if (c) { ajoute(c, p, 'unite'); const u = codeUnite(c); if (u) ajoute(u.scan, p, 'unite'); }
+      if (x.plu) ajoute(x.plu, p, 'unite');
+    }
+    for (const c of (p.sobeys && p.sobeys.cmd) || []) ajoute(c, p, 'caisse');
+  }
+  indexCodes = m; indexCle = cle; return m;
+}
+// Retourne [{p, sorte, code}] ou [] si la saisie ne ressemble pas à un code
+function trouverParCode(saisie, priorite) { // priorite : 'caisse' (commandes) ou 'unite' (pertes) — passe en premier, les autres suivent
+  const brut = String(saisie || '').trim();
+  if (!/^[\d\s\-<>*]+$/.test(brut)) return [];
+  const d = chiffres(brut); if (d.length < 4) return [];
+  const m = construireIndex(); const s = d.replace(/^0+/, ''); const out = [];
+  const prend = (k, pourquoi) => { for (const e of m.get(k) || []) if (!out.some((o) => o.p === e.p)) out.push({ p: e.p, sorte: e.sorte, code: pourquoi || k }); };
+  prend(s);
+  if (!out.length && d.length >= 7) { // dernier chiffre = chiffre de contrôle ?
+    const k = s.slice(0, -1);
+    if ((m.get(k) || []).length && (gtinOk(d) || luhn(d))) prend(k);
+  }
+  if (!out.length) { // poids/prix variable : 2 PPPPP xxxxx (c)
+    const v = d.replace(/^0+/, '').match(/^2(\d{5})\d{4,6}$/);
+    if (v) { const plu = v[1].replace(/^0+/, ''); for (const p of P) if (p.p === plu && !out.some((o) => o.p === p)) out.push({ p, sorte: 'PLU (code à poids variable)', code: plu }); }
+  }
+  if (priorite) out.sort((a, b) => (b.sorte === priorite || b.sorte === 'les deux') - (a.sorte === priorite || a.sorte === 'les deux'));
+  return out;
+}
+
+// ---------- fiche produit : TOUT le bottin Sobeys pour ce produit
+const pct = (v) => (v == null ? '' : `${String(v).replace('.', ',')} %`);
+function prixDetail(v, special) {
+  if (!v) return '—';
+  const parts = [];
+  if (v.prix != null) parts.push(`<b>${argent(v.prix)}</b>`);
+  if (v.parKg != null || v.parLb != null) parts.push(`<b>${argent(v.parLb)}/lb · ${argent(v.parKg)}/kg</b>`);
+  const s = parts.join(' · ') || '—';
+  return `${special ? `<span class="sob-spx">${s}</span>` : s}${v.marge != null ? ` <span class="sob-muted">marge ${pct(v.marge)}</span>` : ''}${v.drapeau ? ` <span class="sob-fl">${esc(v.drapeau)}</span>` : ''}`;
+}
 function fiche(p) {
   const el = $('sobFiche'); if (!el) return;
-  const L = etat.catalogue && p.sobeys ? etat.catalogue.lignes.filter((x) => p.sobeys.cmd.includes(x.cmd)) : [];
-  if (!L.length) { el.innerHTML = ''; return; }
-  el.innerHTML = `<div class="sob-fiche"><div class="sob-muted">Bottin Sobeys du ${dateFr(etat.meta && etat.meta.dateEffective)}</div>` + L.map((x) =>
-    `<div class="sob-al"><b>${esc(x.format.brut || '')}</b> · # cmd ${esc(x.cmd)}<br>Coûtant ${argent(x.cout.caisse)} · Vendant ${fmtPrix(x.vendant.regulier)}${x.vendant.special ? ` · <span class="sob-spx">Spécial ${fmtPrix(x.vendant.special)}</span>` : ''}</div>`).join('') + '</div>';
+  const L = lignesDe(p);
+  if (!L.length) { el.innerHTML = etat.catalogue ? '<div class="sob-fiche sob-muted">Pas dans le bottin Sobeys actif.</div>' : ''; return; }
+  const catNom = Object.fromEntries((etat.catalogue.categories || []).map((c) => [c.code, c.nom]));
+  const ligne = (t, v) => (v == null || v === '' ? '' : `<tr><td>${t}</td><td>${v}</td></tr>`);
+  const bloc = (x, i) => {
+    const f = x.format || {}, qte = f.qteParCaisse ?? f.qteDeduite, reg = x.vendant.regulier, sp = x.vendant.special;
+    return `<div class="sob-format">
+      <div class="sob-nm">${L.length > 1 ? `Format ${i + 1}/${L.length} — ` : ''}${esc(f.brut || '—')} ${sp ? '<span class="sob-spe">SPÉCIAL</span>' : ''}</div>
+      <div class="sob-code"><div class="sob-code-t">📦 Code caisse (commande)</div>
+        <svg class="sob-bc" data-v="${esc(x.codeBarreCmd)}" data-f="MSI"></svg>
+        <div class="sob-scan">Le scanneur tape : <b>${esc(x.codeBarreCmd)}</b></div>
+        <div class="sob-muted"># commande ${esc(x.cmd)} + chiffre de contrôle ${esc(String(x.codeBarreCmd).slice(-1))} (code-barres MSI, comme dans le PDF)</div></div>
+      ${[['CUP', x.cup], ['CUP alt', x.cupAlt]].filter(([, c]) => c).map(([t, c]) => { const u = codeUnite(c); const pluEtiq = /^02-/.test(c);
+        return `<div class="sob-code"><div class="sob-code-t">🏷️ Code unité (emballage) — ${t}</div>
+        ${u ? `<svg class="sob-bc" data-v="${esc(u.scan)}" data-f="${u.format}"></svg>
+        <div class="sob-scan">Le scanneur tape : <b>${esc(u.scan)}</b></div>
+        <div class="sob-muted">${t} ${esc(c)} + chiffre de contrôle ${esc(u.scan.slice(-1))} (${u.type})${pluEtiq ? ' — étiquette PLU ; au poids, le code contient aussi le prix et est reconnu par le PLU' : ''}</div>` : `<div class="sob-muted">${esc(c)}</div>`}</div>`; }).join('')}
+      <table class="sob-t">
+        ${ligne('# commande', `<b>${esc(x.cmd)}</b>`)}
+        ${ligne('Nom Sobeys', esc(x.nomSobeys))}
+        ${ligne('Catégorie', esc(catNom[x.categorie] || x.categorie))}
+        ${ligne('Format', esc(f.brut || '—'))}
+        ${ligne('Qté par caisse', qte != null ? `${qte}${f.qteDeduite != null && f.qteParCaisse == null ? ' (déduite de la marge)' : ''}` : '—')}
+        ${ligne('Coûtant (caisse)', `<b>${argent(x.cout.caisse)}</b>`)}
+        ${ligne('Coût / kg', x.cout.parKg != null ? argent(x.cout.parKg) : null)}
+        ${ligne('Vendant régulier', prixDetail(reg, false))}
+        ${ligne('Vendant spécial', sp ? prixDetail(sp, true) : '—')}
+        ${ligne('PLU', x.plu ? `<b>${esc(x.plu)}</b>` : null)}
+        ${ligne('CUP (unité)', x.cup ? `${esc(x.cup)} → <b>${esc((codeUnite(x.cup) || {}).scan || '')}</b>` : '—')}
+        ${ligne('CUP alt (unité)', x.cupAlt ? `${esc(x.cupAlt)} → <b>${esc((codeUnite(x.cupAlt) || {}).scan || '')}</b>` : null)}
+        ${ligne('Code caisse scanné', `<b>${esc(x.codeBarreCmd)}</b>`)}
+        ${ligne('# produit vente', x.noVente ? esc(x.noVente) : null)}
+        ${ligne('Source / vendeur', [x.source, x.vendeur].filter(Boolean).map(esc).join(' · ') || null)}
+        ${ligne('Page du bottin', x.page)}
+        ${x.alertes && x.alertes.length ? ligne('À vérifier', `<span style="color:#e67e22">🟠 ${esc([...new Set(x.alertes)].join(', '))}</span>`) : ''}
+      </table></div>`;
+  };
+  el.innerHTML = `<div class="sob-fiche"><div class="sob-muted">Bottin Sobeys du ${dateFr(etat.meta && etat.meta.dateEffective)} — ${L.length} format(s)</div>
+    ${p.notes ? `<div class="sob-note">📝 ${esc(p.notes)}</div>` : ''}
+    ${L.map(bloc).join('')}</div>`;
+  el.querySelectorAll('svg.sob-bc').forEach((svg) => { const f = svg.dataset.f || 'CODE128'; try { JsBarcode(svg, f === 'MSI' ? svg.dataset.v : svg.dataset.v.slice(0, -1), { format: f, width: f === 'MSI' ? 1.6 : 2, height: 50, displayValue: true, fontSize: 14, margin: 8, background: '#fff', flat: f !== 'MSI' }); } catch (e) { console.warn('code-barres', f, e); svg.remove(); } });
 }
 
 function majInfo() {
@@ -302,21 +370,17 @@ function majInfo() {
 
 function afficher(screen) {
   if (screen === 'sobrap') renderRapport();
-  else if (screen === 'sobcmd') renderCommandes();
   else if (screen === 'sobhist') renderHistorique();
 }
 
 // ---------- branchements
 $('sobImportB').onclick = lancerImport;
 $('sobFile').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) lireFichier(f); }; // vider : permet de choisir le même PDF une 2e fois
-for (const id of ['sobCmdB', 'sobCmdB2']) if ($(id)) $(id).onclick = () => pushNav({ screen: 'sobcmd' });
 $('sobHistB').onclick = () => pushNav({ screen: 'sobhist' });
 $('sobRapB').onclick = () => { etat.enCours = null; pushNav({ screen: 'sobrap' }); };
-$('sobCmdQ').oninput = () => { cmdOuvert = null; renderCommandes(); };
-$('sobCmdCat').onchange = () => { cmdOuvert = null; renderCommandes(); };
-$('sobCmdSpe').onchange = () => { cmdOuvert = null; renderCommandes(); };
-window.SobeysUI = { verifierMeta, pousserNotes, afficher, fiche, etat, lireFichier };
+window.SobeysUI = { verifierMeta, pousserNotes, afficher, fiche, etat, lireFichier, trouverParCode, lignesDe, codeUnite };
 await chargerCache();
 const top = (typeof nav !== 'undefined' && nav[nav.length - 1]) || null;
 if (top && String(top.screen).startsWith('sob')) afficher(top.screen);
 if (typeof cur !== 'undefined' && cur && $('d').classList.contains('active')) fiche(cur);
+if (typeof renderMain === 'function' && typeof q !== 'undefined' && q) renderMain();

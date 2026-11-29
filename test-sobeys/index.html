@@ -83,6 +83,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 .sob-spx{color:#ff6b6b}.sob-fl{background:#555;border-radius:4px;padding:0 4px;font-size:11px}
 .sob-ex{margin-top:8px;text-align:center}.sob-ex .btn{margin-top:6px}
 .sob-chk{font-size:13px;color:#ddd;display:flex;align-items:center;gap:4px}
+.sob-format{border-top:1px solid #333;padding-top:8px;margin-top:8px}.sob-format:first-of-type{border-top:none}
+.sob-bbox{max-width:300px;margin:6px auto}
+.sob-code{background:#fff;color:#111;border-radius:10px;padding:8px;margin:8px auto;max-width:340px;text-align:center}.sob-code svg{max-width:100%;height:auto}
+.sob-code-t{font-weight:800;font-size:14px;margin-bottom:4px}.sob-scan{font-size:15px;margin-top:2px}.sob-code .sob-muted{color:#555;font-size:11px}
+.sob-note{background:#1f2a1f;border-left:3px solid #4caf50;padding:6px 8px;margin:6px 0;font-size:13px;border-radius:4px}
 .sob-fiche{margin:10px auto;max-width:360px;text-align:left;background:#1a1a1a;border-radius:10px;padding:8px}
 .sob-prog{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:10000}
 .sob-prog[hidden]{display:none}.sob-prog-card{background:#222;padding:18px;border-radius:12px;width:80%;max-width:360px;text-align:center}
@@ -230,7 +235,6 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <button class="btn" id="multiB" type="button" aria-pressed="false" title="Sélectionner plusieurs produits">Multi-sélection</button>
 <button class="btn" id="githubLoadB" title="Charger depuis GitHub" style="background:#1565c0">🔄 Charger</button>
 <button class="btn" id="githubSaveB" title="Sauvegarder sur GitHub" style="background:#2e7d32">💾 GitHub</button>
-<button class="btn" id="sobCmdB" title="Vue Commandes (bottin Sobeys)" style="background:#6a1b9a">🛒</button>
 <button class="btn" id="setB" title="Paramètres" style="background:#455a64">⚙️</button>
 <button class="btn p" id="addB">+</button>
 </div>
@@ -331,13 +335,12 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <div id="sobInfo" style="font-size:.85em;color:#aaa;margin-bottom:8px"></div>
 <button class="btn p sob-gros" id="sobImportB" type="button">📥 Nouvelle base de données (PDF Sobeys)</button>
 <input type="file" id="sobFile" accept="application/pdf,.pdf" hidden>
-<button class="btn" id="sobCmdB2" type="button" style="background:#6a1b9a">🛒 Vue Commandes</button>
 <button class="btn" id="sobHistB" type="button" style="background:#455a64">🗂️ Disparus / historique</button>
 <button class="btn" id="sobRapB" type="button" style="background:#455a64">📋 Dernier rapport</button>
 <h3>Inventaire — fruits et légumes</h3>
 <p style="font-size:.85em;color:#aaa;line-height:1.35;margin-bottom:8px">La recherche principale affiche seulement le stock utilisé. L'inventaire complet liste tous les fruits et légumes : cochez pour les ajouter au stock utilisé, décochez pour les en retirer.</p>
 <button class="btn p" id="invOpenB" type="button">Inventaire complet</button>
-<div style="font-size:.75em;color:#666;margin-top:18px">PLU IGA v1.2 — TEST bottin Sobeys (J4)</div>
+<div style="font-size:.75em;color:#666;margin-top:18px">PLU IGA v1.2 — TEST bottin Sobeys (J4c, codes caisse/unité)</div>
 </div>
 </div>
 
@@ -383,16 +386,6 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <div id="sobrap" class="screen">
 <button class="btn back" type="button" onclick="handleAppBack()">Retour</button>
 <div class="setp"><h3>📋 Rapport de lecture du bottin</h3><div id="sobRapBody"></div><div id="sobRapActions" class="sob-actions"></div></div>
-</div>
-<div id="sobcmd" class="screen">
-<div class="header">
-<button class="btn back" type="button" onclick="handleAppBack()" style="margin:0">Retour</button>
-<input type="text" id="sobCmdQ" placeholder="Nom, # commande, PLU, code…" autocomplete="off">
-<select id="sobCmdCat"><option value="">Toutes catégories</option></select>
-<label class="sob-chk"><input type="checkbox" id="sobCmdSpe"> 🔥 Spéciaux</label>
-</div>
-<div id="sobCmdInfo" class="inv-hint"></div>
-<div class="results" id="sobCmdList"></div>
 </div>
 <div id="sobhist" class="screen">
 <button class="btn back" type="button" onclick="handleAppBack()">Retour</button>
@@ -636,6 +629,8 @@ function syncFormStock(){
   row.style.display = isFruitsLegumes({cat:formCatValue()}) ? "flex" : "none";
 }
 function filterList(query){
+  // Bottin Sobeys : un code scanné ou tapé trouve le produit, même s'il n'est pas dans le « stock utilisé »
+  try{ if(window.SobeysUI){ const _t=SobeysUI.trouverParCode(query,'caisse'); if(_t.length) return _t.map(x=>x.p); } }catch(e){ console.warn(e); }
   const nq = norm(query);
   const cat = document.getElementById("catF").value;
   const tag = document.getElementById("tagF").value;
@@ -1073,6 +1068,8 @@ function perteScopeProducts(entry){
 function perteFilter(items, query){
   const raw = (query || "").trim();
   if(!raw) return items;
+  // Bottin Sobeys : code unité (CUP/UPC de l'emballage), PLU ou code caisse scanné
+  try{ if(window.SobeysUI){ const _t=SobeysUI.trouverParCode(raw,'unite').map(x=>x.p); if(_t.length){ const dans=_t.filter(p=>items.includes(p)); return dans.length?dans:_t; } } }catch(e){ console.warn(e); }
   const nq = norm(raw);
   const digits = raw.replace(/\D/g, "");
   const words = nq.split(/\s+/).filter(w => w.length > 1);
@@ -1486,6 +1483,7 @@ function extractPluFromBarcode(code) {
 // Find product by barcode - only trust extracted PLU if it exists in the database
 function findByCode(code) {
   if (!code) return null;
+  try{ if(window.SobeysUI){ const _t=SobeysUI.trouverParCode(code); if(_t.length) return _t[0].p; } }catch(e){}
   const clean = code.replace(/[^0-9]/g, '');
   
   // 1. Exact CUP / barcode match (safest)
@@ -1652,6 +1650,12 @@ function applyBulkCategory(cat){
 
 // Main search
 document.getElementById("q").oninput = e=>{ q = e.target.value; renderMain(); };
+// Scanneur (clavier) : il tape le code puis « Entrée » → si un seul produit correspond, on ouvre sa fiche
+document.getElementById("q").addEventListener("keydown", e=>{
+  if(e.key!=="Enter") return;
+  q = e.target.value; const it = filterList(q);
+  if(it.length===1){ e.preventDefault(); show(it[0]); }
+});
 document.getElementById("catF").onchange = renderMain;
 document.getElementById("tagF").onchange = renderMain;
 

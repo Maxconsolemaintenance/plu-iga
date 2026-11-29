@@ -7,6 +7,35 @@ const r2 = (v) => Math.round(v * 100) / 100;
 const r1 = (v) => Math.round(v * 10) / 10;
 const fx = (v, d) => v.toFixed(d);
 
+// Type de vente d'une ligne : 'vrac' (vendu à l'unité ou au poids avec le PLU) ou 'emballe' (emballage avec son propre CUP/UPC).
+// 'ambigu' = indices contradictoires (🟠) ; 'affiche' = le code montré en 2e sur la fiche.
+const RE_PLU_CUP = /^02-(\d{5})-00000$/;
+const RE_TAILLE = /(?<![\d/.])\d+(?:[.,]\d+)?\s?(?:LBS?|G|KG|OZ|ML|L)\b/i;
+const RE_MOT_EMB = /\b(?:SAC|SACS|CASSEAU|CASSEAUX|BOITE|BTE|BOX|CAISSE|CLAM|CLAMSHELL|FILET|PQT|PAQUET|BARQUETTE|PANIER|POT|COMP|EMBALL\w*|PINTE|CHOP|CHOPINE|BOUQUET)\b/i;
+const GRAMMES = { KG: 1000, G: 1, LB: 453.6, LBS: 453.6, OZ: 28.35, ML: 1, L: 1000 };
+export function classerVente(L) {
+  const codes = [L.cup, L.cupAlt].filter(Boolean);
+  const pluCups = codes.filter((c) => RE_PLU_CUP.test(c)), upcs = codes.filter((c) => !RE_PLU_CUP.test(c));
+  const plu = L.plu || (pluCups.length ? String(Number(RE_PLU_CUP.exec(pluCups[0])[1])) : null);
+  const reg = (L.vendant && L.vendant.regulier) || {};
+  const auPoids = reg.parKg != null || reg.parLb != null;
+  const f = L.format || {}, u = String(f.unite || '').toUpperCase(), q = f.qteParCaisse || 0, t = f.taille;
+  const g = t == null ? null : t * (GRAMMES[u] || 0);
+  const embT = RE_TAILLE.test(L.nom || '') || (q > 1 && g > 0 && g <= 5000) || (u === 'UN' && t > 1);
+  const embM = RE_MOT_EMB.test(L.nom || '');
+  const vracF = (u === 'UN' && !(t > 1)) || (u === 'KG' && q <= 1) || !!f.auKg;
+  let type, raison;
+  if (!plu && !upcs.length) [type, raison] = [null, 'ni PLU ni CUP'];
+  else if (plu && !upcs.length) [type, raison] = (embT || embM) && !auPoids && !vracF ? ['ambigu', "PLU seul mais nom ou format d'emballage"] : ['vrac', 'PLU seul'];
+  else if (!plu) [type, raison] = ['emballe', 'CUP seul'];
+  else if (embT && !auPoids) [type, raison] = ['emballe', "PLU et CUP, taille d'emballage"];
+  else if (embM) [type, raison] = ['ambigu', "PLU et CUP, mot d'emballage mais vendu à l'unité ou au poids"];
+  else if (auPoids || vracF) [type, raison] = ['vrac', "PLU et CUP, vendu à l'unité ou au poids"];
+  else [type, raison] = ['ambigu', 'PLU et CUP sans indice'];
+  const affiche = type === 'ambigu' ? (plu && (auPoids || vracF || !upcs.length) ? 'vrac' : 'emballe') : type;
+  return { type, raison, affiche, plu, pluCup: pluCups[0] || null, upc: upcs[0] || null };
+}
+
 export function luhnOk(digits) {
   let t = 0; const body = digits.slice(0, -1).split('').reverse();
   body.forEach((ch, i) => { let v = +ch; if (i % 2 === 0) { v *= 2; if (v > 9) v -= 9; } t += v; });
@@ -199,6 +228,8 @@ export function parseBottin({ pages, gabarit: G, pdfSha256 = null, lecteur = 'bo
     const reg = L.vendant.regulier, spe = L.vendant.special;
     if (!reg) warn('vendant_absent', 'Vendant régulier absent');
     if (!L.plu && !L.cup && !L.cupAlt) warn('aucun_code_vente', 'Ni PLU ni CUP');
+    L.vente = classerVente(L);
+    if (L.vente.type === 'ambigu' && !L.interne) warn('type_vente_ambigu', `Vrac ou emballé ? ${L.vente.raison} — la fiche montre le code ${L.vente.affiche === 'vrac' ? 'PLU' : 'emballage'}`);
     for (const [lab, p] of [['régulier', reg], ['spécial', spe]]) {
       if (p && p.parKg != null) {
         const exp = p.parKg / G.validation.lbParKg;

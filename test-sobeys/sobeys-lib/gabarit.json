@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-23.2",
+  "version": "2026-11-23.3",
   "description": "Gabarit du BOTTIN DE COMMANDE Sobeys (Microsoft Reporting Services, OrderGuideReportFR), DEP 002 FRUI. Coordonnées en points PDF, y = 0 en haut de la page (comme pdftotext -bbox). Les colonnes sont recalculées sur chaque page à partir des mots d'en-tête.",
   "identification": {
     "titre": "BOTTIN DE COMMANDE",
@@ -210,10 +210,15 @@
     {
       "code": "marge_incoherente",
       "texte": "Prunes noires et prunes pluot : la marge imprimée ne colle pas au coûtant. À vérifier sur le papier."
+    },
+    {
+      "code": "type_vente_ambigu",
+      "texte": "Ces produits sont-ils vendus en vrac (code PLU) ou emballés (code de l'emballage) ? La fiche montre pour l'instant le code PLU."
     }
   ],
   "decisions": {
     "vendant": "1er prix = régulier, 2e prix = spécial (confirmé par Max le 29/11/2026)",
-    "drapeauE": "Gardé tel quel, sens inconnu (Max ne sait pas)"
+    "drapeauE": "Gardé tel quel, sens inconnu (Max ne sait pas)",
+    "typeVente": "Vrac = PLU (code 02-PLU-00000 → UPC 2 PPPPP 00000 c) ; emballé = CUP de l'emballage + contrôle. Règle dans classerVente (bottin-core). Demandé par Max le 29/11."
   }
 }

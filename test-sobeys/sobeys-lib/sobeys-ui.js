@@ -120,7 +120,7 @@ async function lireFichier(file) {
 function blocAlertes(items, niveau, G) {
   const its = items.filter((i) => i.niveau === niveau);
   if (!its.length) return '<p class="sob-muted">Rien.</p>';
-  const LAB = { cup_partage: 'Code-barres partagé par plusieurs produits', cout_absent: 'Coûtant absent', caractere_illisible: 'Accent perdu dans le PDF (réparé)', qte_deduite: 'Quantité par caisse déduite', vendant_absent: 'Vendant absent', aucun_code_vente: 'Ni PLU ni code-barres', special_pas_moins_cher: 'Spécial pas moins cher que le régulier', marge_incoherente: 'Marge qui ne colle pas au coûtant', format_inconnu: 'Format de caisse non reconnu', pas_un_bottin: "Ce n'est pas un bottin Sobeys", entete_absente: 'En-tête de page introuvable', compte_page: 'Compte incohérent sur une page', trop_peu_de_produits: 'Trop peu de produits', aucun_produit: 'Aucun produit', cmd_double: '# commande en double', code_barre_different: 'Code-barres ≠ # commande', chiffre_controle: 'Chiffre de contrôle invalide', plu_double_ventes: 'PLU en double', cup_double_ventes: 'Code-barres en double', mot_non_classe: 'Texte non rangé', champ_multiple: 'Plusieurs valeurs pour un champ' };
+  const LAB = { cup_partage: 'Code-barres partagé par plusieurs produits', type_vente_ambigu: 'Vrac ou emballé ? (à confirmer)', cout_absent: 'Coûtant absent', caractere_illisible: 'Accent perdu dans le PDF (réparé)', qte_deduite: 'Quantité par caisse déduite', vendant_absent: 'Vendant absent', aucun_code_vente: 'Ni PLU ni code-barres', special_pas_moins_cher: 'Spécial pas moins cher que le régulier', marge_incoherente: 'Marge qui ne colle pas au coûtant', format_inconnu: 'Format de caisse non reconnu', pas_un_bottin: "Ce n'est pas un bottin Sobeys", entete_absente: 'En-tête de page introuvable', compte_page: 'Compte incohérent sur une page', trop_peu_de_produits: 'Trop peu de produits', aucun_produit: 'Aucun produit', cmd_double: '# commande en double', code_barre_different: 'Code-barres ≠ # commande', chiffre_controle: 'Chiffre de contrôle invalide', plu_double_ventes: 'PLU en double', cup_double_ventes: 'Code-barres en double', mot_non_classe: 'Texte non rangé', champ_multiple: 'Plusieurs valeurs pour un champ' };
   const par = new Map(); its.forEach((i) => { if (!par.has(i.code)) par.set(i.code, []); par.get(i.code).push(i); });
   return [...par.entries()].sort((a, b) => b[1].length - a[1].length).map(([code, L]) =>
     `<details class="sob-det"><summary>${esc(LAB[code] || code)} <b>(${L.length})</b></summary>` +
@@ -318,6 +318,30 @@ function prixDetail(v, special) {
   const s = parts.join(' · ') || '—';
   return `${special ? `<span class="sob-spx">${s}</span>` : s}${v.marge != null ? ` <span class="sob-muted">marge ${pct(v.marge)}</span>` : ''}${v.drapeau ? ` <span class="sob-fl">${esc(v.drapeau)}</span>` : ''}`;
 }
+// 2e code de la fiche : PLU (vrac) ou code de l'emballage (emballé), selon x.vente (classerVente du lecteur)
+function deuxiemeCode(x) {
+  const v = x.vente || {};
+  const incertain = v.type === 'ambigu' ? `<div class="sob-incertain">🟠 Vrac ou emballé ? À confirmer (${esc(v.raison)}).</div>` : '';
+  if (v.affiche === 'vrac' && v.plu) {
+    const cupPlu = v.pluCup || `02-${String(v.plu).padStart(5, '0')}-00000`; const u = codeUnite(cupPlu);
+    const autre = v.upc ? `<div class="sob-muted">Autre code au bottin : CUP ${esc(v.upc)} → ${esc((codeUnite(v.upc) || {}).scan || '')} (reconnu aussi au scan)</div>` : '';
+    return `<div class="sob-code"><div class="sob-code-t">🍋 Code PLU (vrac)</div>
+      <svg class="sob-bc" data-v="${esc(u.scan)}" data-f="${u.format}"></svg>
+      <div class="sob-scan">Le scanneur tape : <b>${esc(u.scan)}</b></div>
+      <div class="sob-scan">PLU à la caisse : <b>${esc(v.plu)}</b></div>
+      <div class="sob-muted">${esc(cupPlu)} + chiffre de contrôle ${esc(u.scan.slice(-1))} (UPC-A). Sur une étiquette de balance, les derniers chiffres contiennent le prix : reconnue par le PLU.</div>${autre}${incertain}</div>`;
+  }
+  if (v.affiche === 'emballe' && v.upc) {
+    const u = codeUnite(v.upc);
+    const autre = v.plu ? `<div class="sob-muted">PLU ${esc(v.plu)} aussi au bottin (reconnu aussi au scan)</div>` : '';
+    return `<div class="sob-code"><div class="sob-code-t">🏷️ Code emballage</div>
+      ${u ? `<svg class="sob-bc" data-v="${esc(u.scan)}" data-f="${u.format}"></svg>
+      <div class="sob-scan">Le scanneur tape : <b>${esc(u.scan)}</b></div>
+      <div class="sob-muted">CUP ${esc(v.upc)} + chiffre de contrôle ${esc(u.scan.slice(-1))} (${u.type})</div>` : `<div class="sob-muted">${esc(v.upc)}</div>`}${autre}${incertain}</div>`;
+  }
+  return `<div class="sob-code"><div class="sob-code-t">❔ Aucun code de vente dans le bottin</div><div class="sob-muted">Ni PLU ni CUP pour ce format.</div></div>`;
+}
+
 function fiche(p) {
   const el = $('sobFiche'); if (!el) return;
   const L = lignesDe(p);
@@ -332,11 +356,7 @@ function fiche(p) {
         <svg class="sob-bc" data-v="${esc(x.codeBarreCmd)}" data-f="MSI"></svg>
         <div class="sob-scan">Le scanneur tape : <b>${esc(x.codeBarreCmd)}</b></div>
         <div class="sob-muted"># commande ${esc(x.cmd)} + chiffre de contrôle ${esc(String(x.codeBarreCmd).slice(-1))} (code-barres MSI, comme dans le PDF)</div></div>
-      ${[['CUP', x.cup], ['CUP alt', x.cupAlt]].filter(([, c]) => c).map(([t, c]) => { const u = codeUnite(c); const pluEtiq = /^02-/.test(c);
-        return `<div class="sob-code"><div class="sob-code-t">🏷️ Code unité (emballage) — ${t}</div>
-        ${u ? `<svg class="sob-bc" data-v="${esc(u.scan)}" data-f="${u.format}"></svg>
-        <div class="sob-scan">Le scanneur tape : <b>${esc(u.scan)}</b></div>
-        <div class="sob-muted">${t} ${esc(c)} + chiffre de contrôle ${esc(u.scan.slice(-1))} (${u.type})${pluEtiq ? ' — étiquette PLU ; au poids, le code contient aussi le prix et est reconnu par le PLU' : ''}</div>` : `<div class="sob-muted">${esc(c)}</div>`}</div>`; }).join('')}
+      ${deuxiemeCode(x)}
       <table class="sob-t">
         ${ligne('# commande', `<b>${esc(x.cmd)}</b>`)}
         ${ligne('Nom Sobeys', esc(x.nomSobeys))}
@@ -351,6 +371,7 @@ function fiche(p) {
         ${ligne('CUP (unité)', x.cup ? `${esc(x.cup)} → <b>${esc((codeUnite(x.cup) || {}).scan || '')}</b>` : '—')}
         ${ligne('CUP alt (unité)', x.cupAlt ? `${esc(x.cupAlt)} → <b>${esc((codeUnite(x.cupAlt) || {}).scan || '')}</b>` : null)}
         ${ligne('Code caisse scanné', `<b>${esc(x.codeBarreCmd)}</b>`)}
+        ${ligne('Type de vente', x.vente ? (x.vente.type === 'vrac' ? '🍋 Vrac (PLU)' : x.vente.type === 'emballe' ? '🏷️ Emballé' : x.vente.type === 'ambigu' ? `🟠 Incertain — montré comme ${x.vente.affiche === 'vrac' ? 'vrac' : 'emballé'}` : '—') : null)}
         ${ligne('# produit vente', x.noVente ? esc(x.noVente) : null)}
         ${ligne('Source / vendeur', [x.source, x.vendeur].filter(Boolean).map(esc).join(' · ') || null)}
         ${ligne('Page du bottin', x.page)}

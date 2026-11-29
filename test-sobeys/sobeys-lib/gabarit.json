@@ -1,0 +1,219 @@
+{
+  "version": "2026-11-23.2",
+  "description": "Gabarit du BOTTIN DE COMMANDE Sobeys (Microsoft Reporting Services, OrderGuideReportFR), DEP 002 FRUI. Coordonnées en points PDF, y = 0 en haut de la page (comme pdftotext -bbox). Les colonnes sont recalculées sur chaque page à partir des mots d'en-tête.",
+  "identification": {
+    "titre": "BOTTIN DE COMMANDE",
+    "motsPage1": [
+      "MAGASIN:",
+      "DEP:",
+      "DATE EFFECTIVE:"
+    ]
+  },
+  "entete": {
+    "basMaxY": 104,
+    "ancres": {
+      "desc": "DESCRIPTION",
+      "num": "PLU",
+      "cup": "CUP#",
+      "cout": "COUTANT",
+      "vend": "VENDANT",
+      "marge": "MARGE",
+      "fin": "Bulletin"
+    },
+    "colonnes": {
+      "desc": {
+        "de": "desc",
+        "decalDe": -5,
+        "a": "num",
+        "decalA": -4
+      },
+      "num": {
+        "de": "num",
+        "decalDe": -4,
+        "a": "cup",
+        "decalA": -4
+      },
+      "cup": {
+        "de": "cup",
+        "decalDe": -4,
+        "a": "cout",
+        "decalA": -4
+      },
+      "cout": {
+        "de": "cout",
+        "decalDe": -4,
+        "a": "vend",
+        "decalA": -8
+      },
+      "vend": {
+        "de": "vend",
+        "decalDe": -8,
+        "a": "marge",
+        "decalA": -2
+      },
+      "marge": {
+        "de": "marge",
+        "decalDe": -2,
+        "a": "fin",
+        "decalA": -2
+      }
+    },
+    "ignorerADroiteDe": "fin"
+  },
+  "lignes": {
+    "categorie": {
+      "mot": "Categorie:",
+      "codeRegex": "^\\d{6}$"
+    },
+    "descriptionX": [
+      20,
+      30
+    ],
+    "codeBarreCommande": {
+      "x": [
+        30,
+        115
+      ],
+      "regex": "^<(\\d+)>$",
+      "chiffreControle": "luhn"
+    },
+    "toleranceMemeLigne": 1.5
+  },
+  "rangees": {
+    "r0": [
+      -3,
+      5
+    ],
+    "r1": [
+      10,
+      21
+    ],
+    "r2": [
+      23,
+      31.5
+    ],
+    "r3": [
+      31.5,
+      40
+    ]
+  },
+  "champs": {
+    "cout": {
+      "col": "cout",
+      "rangee": "r0",
+      "type": "prix"
+    },
+    "vendReg": {
+      "col": "vend",
+      "rangee": "r0",
+      "type": "prixOuSlash"
+    },
+    "drapeau": {
+      "col": "vend",
+      "rangee": "r0",
+      "type": "lettre"
+    },
+    "marge": {
+      "col": "marge",
+      "rangee": "r0",
+      "type": "pct"
+    },
+    "noVente": {
+      "col": "num",
+      "rangee": "r1",
+      "type": "chiffres"
+    },
+    "cupAlt": {
+      "col": "cup",
+      "rangee": "r1",
+      "type": "cup"
+    },
+    "vendSpecial": {
+      "col": "vend",
+      "rangee": "r1",
+      "type": "prixOuSlash"
+    },
+    "drapeauSpecial": {
+      "col": "vend",
+      "rangee": "r1",
+      "type": "lettre"
+    },
+    "marge2": {
+      "col": "marge",
+      "rangee": "r1",
+      "type": "pct"
+    },
+    "cmd": {
+      "col": "num",
+      "rangee": "r2",
+      "type": "chiffres"
+    },
+    "coutParKg": {
+      "col": "cout",
+      "rangee": "r2",
+      "type": "prix"
+    },
+    "source": {
+      "col": "marge",
+      "rangee": "r2",
+      "type": "lettre"
+    },
+    "plu": {
+      "col": "num",
+      "rangee": "r3",
+      "type": "chiffres"
+    },
+    "cup": {
+      "col": "cup",
+      "rangee": "r3",
+      "type": "cup"
+    },
+    "vendeur": {
+      "col": "marge",
+      "rangee": "r3",
+      "type": "chiffres"
+    }
+  },
+  "types": {
+    "prix": "^\\$\\d{1,3}(,\\d{3})*\\.\\d{2}$",
+    "prixOuSlash": "^\\$\\d{1,3}(,\\d{3})*\\.\\d{2}(/\\d{1,3}(,\\d{3})*\\.\\d{2})?$",
+    "pct": "^-?\\d+\\.\\d{2}%$",
+    "chiffres": "^\\d+$",
+    "cup": "^\\d{2}-\\d{5}-\\d{5}$",
+    "lettre": "^[A-Z]$"
+  },
+  "validation": {
+    "lbParKg": 2.20462,
+    "toleranceKgLbCents": 2,
+    "toleranceMargePts": 1.0,
+    "toleranceCoutKgPct": 3.0,
+    "minProduitsVsAncienPct": 90,
+    "motifsInternes": [
+      "^ADG Catch All",
+      "^INTERNAL "
+    ]
+  },
+  "questionsOuvertes": [
+    {
+      "code": "aucun_code_vente",
+      "texte": "Quel code est tapé à la caisse pour ces produits sans PLU ni code-barres (coriandre, persil italien, grenade 9/11) ?"
+    },
+    {
+      "code": "cup_partage",
+      "contient": "PAL COMP",
+      "texte": "Sacs de patates « MASTER » et palette « PAL » : même code-barres, regroupés en un seul produit dans la vue Pertes/Ventes. Correct ?"
+    },
+    {
+      "code": "special_pas_moins_cher",
+      "texte": "Jus Tradition 2,25 L : le 2e prix (spécial) est égal au régulier. Normal ?"
+    },
+    {
+      "code": "marge_incoherente",
+      "texte": "Prunes noires et prunes pluot : la marge imprimée ne colle pas au coûtant. À vérifier sur le papier."
+    }
+  ],
+  "decisions": {
+    "vendant": "1er prix = régulier, 2e prix = spécial (confirmé par Max le 29/11/2026)",
+    "drapeauE": "Gardé tel quel, sens inconnu (Max ne sait pas)"
+  }
+}

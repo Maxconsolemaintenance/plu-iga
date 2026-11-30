@@ -1,0 +1,327 @@
+{
+ "importId": "2026-11-23T08:31:09-08296",
+ "dateEffective": "2026-11-26",
+ "importeLe": "2026-11-30T18:12:42.571Z",
+ "importePar": "Max",
+ "remplace": null,
+ "disparus": [
+  {
+   "_id": "h_10dpwk2",
+   "nom": "ADG Catch All POS Inbound - GardenCtr",
+   "plu": null,
+   "cup": "00-99000-46429",
+   "cat": "VENTE CENTR. JARDIN",
+   "cles": [
+    "cup:00-99000-46429"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": []
+  },
+  {
+   "_id": "h_1p6l1as",
+   "nom": "ADG Catch All POS Inbound - Floral",
+   "plu": null,
+   "cup": "00-99000-46416",
+   "cat": "VENTE FLEURS",
+   "cles": [
+    "cup:00-99000-46416"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": []
+  },
+  {
+   "_id": "h_1m1g7fo",
+   "nom": "ADG Catch All POS Inbound - Prod",
+   "plu": null,
+   "cup": "00-99000-46411",
+   "cat": "VENTE FR. ET LEG.",
+   "cles": [
+    "cup:00-99000-46411"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": []
+  },
+  {
+   "_id": "p_955002",
+   "nom": "INTERNAL AB ARTICLE FRUITS ET LEG",
+   "plu": null,
+   "cup": "20-50000-14034",
+   "cat": "VENTE FR. ET LEG.",
+   "cles": [
+    "cup:20-50000-14034",
+    "cmd:955002"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": []
+  }
+ ],
+ "fusionnes": [
+  {
+   "ancienId": "p_606298",
+   "ancienNom": "CLEMENTINE 4LBS 7/1.81KG",
+   "dans": "h_ywwfyh",
+   "nom": "CLEMENTINE 4LB 1/1UN",
+   "cles": [
+    "plu:54570",
+    "cup:02-54570-00000",
+    "cmd:606298"
+   ]
+  },
+  {
+   "ancienId": "p_1304294",
+   "ancienNom": "GRENADE 1/4 BIN 30S 210/1UN",
+   "dans": "h_afwvaf",
+   "nom": "GRENADE PETITE 30S 30/1UN",
+   "cles": [
+    "cup:82-41509-10282",
+    "cmd:1304294"
+   ]
+  },
+  {
+   "ancienId": "h_16qpaz6",
+   "ancienNom": "MANGUE ROUGE 8-9 8/1UN",
+   "dans": "p_456336",
+   "nom": "MANGUE ROUGES 8/1UN",
+   "cles": [
+    "plu:4959",
+    "cup:02-03488-00000"
+   ]
+  },
+  {
+   "ancienId": "h_1ovnc1t",
+   "ancienNom": "COMP POMME EMPIRE QUE BIN 81.651/1KG",
+   "dans": "p_7557",
+   "nom": "POMME EMPIRE PETITE 18.14KG/1KG",
+   "cles": [
+    "plu:4124",
+    "cup:02-04124-00000"
+   ]
+  },
+  {
+   "ancienId": "h_12k2kit",
+   "ancienNom": "COMP POMME MCINTOSH QUE BIN 81.651/1KG",
+   "dans": "p_7549",
+   "nom": "POMME MCINTOSH PETITE 18.14KG/1KG",
+   "cles": [
+    "plu:4152",
+    "cup:02-04152-00000"
+   ]
+  },
+  {
+   "ancienId": "h_gjkxeo",
+   "ancienNom": "COMP POMME SPARTAN QUE BIN 81.651/1KG",
+   "dans": "p_9483",
+   "nom": "POMME SPARTAN PETITE 18.14KG/1KG",
+   "cles": [
+    "plu:4177",
+    "cup:02-04177-00000"
+   ]
+  },
+  {
+   "ancienId": "p_73854",
+   "ancienNom": "Pommes Honeycrisp Bin 1X81.65KG",
+   "dans": "h_g295vm",
+   "nom": "POMME HONEYCRISP 18.14KG/1KG",
+   "cles": [
+    "plu:3283",
+    "cup:02-03283-00000",
+    "cmd:73854"
+   ]
+  },
+  {
+   "ancienId": "p_131425",
+   "ancienNom": "PERSIL FRISE 12/1UN",
+   "dans": "h_1ic4ggq",
+   "nom": "PERSIL FRISE 60/1UN",
+   "cles": [
+    "plu:4899",
+    "cup:02-04899-00000",
+    "cmd:131425"
+   ]
+  },
+  {
+   "ancienId": "h_12es918",
+   "ancienNom": "PAL COMP PATATE JAUNES 10LB QUE 60/4.54K",
+   "dans": "h_ijk1fe",
+   "nom": "MASTER COMP PATATES JAUNES 5/4.54kg",
+   "cles": [
+    "cup:00-68820-12677"
+   ]
+  },
+  {
+   "ancienId": "h_1pn6ceg",
+   "ancienNom": "PAL COMP PATATES RGE 10LB QUE 60/4.54KG",
+   "dans": "h_o1whwj",
+   "nom": "MASTER COMP PATATES ROUGES 5/4.54kg",
+   "cles": [
+    "cup:00-61925-85014"
+   ]
+  },
+  {
+   "ancienId": "h_1wqg3k0",
+   "ancienNom": "PAL COMP PATATES BL 10LB QUE 100/4.54KG",
+   "dans": "h_1841xuc",
+   "nom": "MASTER COMP PDT RUSSET/BLANCHE5/4.54KG",
+   "cles": [
+    "cup:00-61925-85002"
+   ]
+  },
+  {
+   "ancienId": "h_ldpxqe",
+   "ancienNom": "Etalage Confiture SC 144X45G",
+   "dans": "h_o3kxmn",
+   "nom": "Freshana Poudre Conf Cong 24X45G",
+   "cles": [
+    "cup:00-60841-01020"
+   ]
+  },
+  {
+   "ancienId": "h_19isrkw",
+   "ancienNom": "WONDER PIST ECAL ROTI SALEES 72/1UN",
+   "dans": "h_1b420v2",
+   "nom": "WOND PISTACHE GRIL ROTI SALE 10/170G",
+   "cles": [
+    "cup:00-14113-73406"
+   ]
+  },
+  {
+   "ancienId": "h_waf28d",
+   "ancienNom": "WONDERFL PISTACHES SALEES PRES340/1UN",
+   "dans": "h_j8eaek",
+   "nom": "Wonderfl Pistachios Rstd Salted 24X225G",
+   "cles": [
+    "cup:01-41139-20650"
+   ]
+  }
+ ],
+ "nouveaux": [],
+ "revenus": [],
+ "changes": [
+  {
+   "_id": "h_othi21",
+   "nom": "Laitue Romaine Coupée 2LB 6X1UN",
+   "ch": {
+    "n": [
+     "Laitue Romaine Coup�e 2LB 6X1UN",
+     "Laitue Romaine Coupée 2LB 6X1UN"
+    ]
+   }
+  },
+  {
+   "_id": "p_1451746",
+   "nom": "GRNSE SHAKE PROTÉINÉ INFUS FROID 6/300ML",
+   "ch": {
+    "n": [
+     "GRNSE SHAKE PROT�IN� INFUS FROID 6/300ML",
+     "GRNSE SHAKE PROTÉINÉ INFUS FROID 6/300ML"
+    ]
+   }
+  },
+  {
+   "_id": "h_rlz1ez",
+   "nom": "H77 THÉ GLACÉ PECHE BLANCHE 6/1.75L",
+   "ch": {
+    "n": [
+     "H77 TH� GLAC� PECHE BLANCHE 6/1.75L",
+     "H77 THÉ GLACÉ PECHE BLANCHE 6/1.75L"
+    ]
+   }
+  },
+  {
+   "_id": "h_6ano32",
+   "nom": "LOOP JUS PRESSÉ À FROID ORANGE 6/300ML",
+   "ch": {
+    "n": [
+     "LOOP JUS PRESS� � FROID ORANGE 6/300ML",
+     "LOOP JUS PRESSÉ À FROID ORANGE 6/300ML"
+    ]
+   }
+  },
+  {
+   "_id": "h_1xhxoo1",
+   "nom": "LOOP JUS PRESSÉ FROID CANNEBERGE 6/300ML",
+   "ch": {
+    "n": [
+     "LOOP JUS PRESS� FROID CANNEBERGE 6/300ML",
+     "LOOP JUS PRESSÉ FROID CANNEBERGE 6/300ML"
+    ]
+   }
+  },
+  {
+   "_id": "h_1fp0w6k",
+   "nom": "LOOP JUS PRESSÉ FROID DEEP GREEN 6/300ML",
+   "ch": {
+    "n": [
+     "LOOP JUS PRESS� FROID DEEP GREEN 6/300ML",
+     "LOOP JUS PRESSÉ FROID DEEP GREEN 6/300ML"
+    ]
+   }
+  },
+  {
+   "_id": "h_boh31x",
+   "nom": "LOOP JUS PRESSÉ FROID GREEN VIBE 6/300ML",
+   "ch": {
+    "n": [
+     "LOOP JUS PRESS� FROID GREEN VIBE 6/300ML",
+     "LOOP JUS PRESSÉ FROID GREEN VIBE 6/300ML"
+    ]
+   }
+  },
+  {
+   "_id": "h_tzrtlz",
+   "nom": "LOOP SMOOTHIPRESSÉ MANGOPARADISE 6/300ML",
+   "ch": {
+    "n": [
+     "LOOP SMOOTHIPRESS� MANGOPARADISE 6/300ML",
+     "LOOP SMOOTHIPRESSÉ MANGOPARADISE 6/300ML"
+    ]
+   }
+  },
+  {
+   "_id": "h_1m5itt1",
+   "nom": "TRADITION SMOOTH DÉLICE VERT 6/950ML",
+   "ch": {
+    "n": [
+     "TRADITION SMOOTH D�LICE VERT 6/950ML",
+     "TRADITION SMOOTH DÉLICE VERT 6/950ML"
+    ]
+   }
+  },
+  {
+   "_id": "h_asw4y",
+   "nom": "ROYLNUTS MÉLANGE DE NOIX N SALÉ 12/908G",
+   "ch": {
+    "n": [
+     "ROYLNUTS M�LANGE DE NOIX N SAL� 12/908G",
+     "ROYLNUTS MÉLANGE DE NOIX N SALÉ 12/908G"
+    ]
+   }
+  }
+ ],
+ "lignesNouvelles": [],
+ "lignesDisparues": [],
+ "lignesChangees": [],
+ "resume": {
+  "produitsAvant": 1168,
+  "produitsApres": 1150,
+  "nouveaux": 0,
+  "disparus": 4,
+  "fusionnes": 14,
+  "revenus": 0,
+  "modifies": 10,
+  "lignesNouvelles": 0,
+  "lignesDisparues": 0,
+  "lignesChangees": 0,
+  "prixChanges": 0,
+  "notesMigrees": 0,
+  "notesActives": 0,
+  "notesOrphelines": 0,
+  "photosGardees": 34,
+  "photosAvant": 34,
+  "comparaisonPrix": false
+ }
+}

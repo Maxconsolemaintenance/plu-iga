@@ -1,0 +1,93 @@
+{
+ "imports": [
+  {
+   "importId": "2026-11-23T08:31:09-08296",
+   "dateEffective": "2026-11-26",
+   "importeLe": "2026-11-30T18:12:42.571Z",
+   "importePar": "Max",
+   "fichier": "2026-11-26-2026-11-23T083109-08296.json",
+   "resume": {
+    "produitsAvant": 1168,
+    "produitsApres": 1150,
+    "nouveaux": 0,
+    "disparus": 4,
+    "fusionnes": 14,
+    "revenus": 0,
+    "modifies": 10,
+    "lignesNouvelles": 0,
+    "lignesDisparues": 0,
+    "lignesChangees": 0,
+    "prixChanges": 0,
+    "notesMigrees": 0,
+    "notesActives": 0,
+    "notesOrphelines": 0,
+    "photosGardees": 34,
+    "photosAvant": 34,
+    "comparaisonPrix": false
+   }
+  }
+ ],
+ "disparusActifs": [
+  {
+   "_id": "h_10dpwk2",
+   "nom": "ADG Catch All POS Inbound - GardenCtr",
+   "plu": null,
+   "cup": "00-99000-46429",
+   "cat": "VENTE CENTR. JARDIN",
+   "cles": [
+    "cup:00-99000-46429"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-11-26",
+   "importId": "2026-11-23T08:31:09-08296"
+  },
+  {
+   "_id": "h_1p6l1as",
+   "nom": "ADG Catch All POS Inbound - Floral",
+   "plu": null,
+   "cup": "00-99000-46416",
+   "cat": "VENTE FLEURS",
+   "cles": [
+    "cup:00-99000-46416"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-11-26",
+   "importId": "2026-11-23T08:31:09-08296"
+  },
+  {
+   "_id": "h_1m1g7fo",
+   "nom": "ADG Catch All POS Inbound - Prod",
+   "plu": null,
+   "cup": "00-99000-46411",
+   "cat": "VENTE FR. ET LEG.",
+   "cles": [
+    "cup:00-99000-46411"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-11-26",
+   "importId": "2026-11-23T08:31:09-08296"
+  },
+  {
+   "_id": "p_955002",
+   "nom": "INTERNAL AB ARTICLE FRUITS ET LEG",
+   "plu": null,
+   "cup": "20-50000-14034",
+   "cat": "VENTE FR. ET LEG.",
+   "cles": [
+    "cup:20-50000-14034",
+    "cmd:955002"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-11-26",
+   "importId": "2026-11-23T08:31:09-08296"
+  }
+ ]
+}

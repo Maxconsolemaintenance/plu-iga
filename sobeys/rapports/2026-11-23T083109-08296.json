@@ -1,0 +1,741 @@
+{
+ "etat": "orange",
+ "meta": {
+  "magasin": "08296",
+  "departement": "002",
+  "imprimeLe": "2026-11-23T08:31:09",
+  "dateEffective": "2026-11-26",
+  "pages": 118,
+  "pdfSha256": "1cd3ccb4860d8b56bd9884802f542726e793ddea959c9973616aad50eaec689c",
+  "gabaritVersion": "2026-11-23.3",
+  "lecteur": "app PLU (pdf.js)",
+  "genereLe": "2026-11-30T13:12:42-05:00",
+  "importId": "2026-11-23T08:31:09-08296",
+  "compte": {
+   "pages": 118,
+   "lignesCommande": 1168,
+   "internes": 4,
+   "categories": 41,
+   "produitsVendables": 1150,
+   "avecPLU": 227,
+   "pluDistincts": 220,
+   "avecSpecial": 129,
+   "prixKgLb": 142,
+   "drapeauE": 115,
+   "avecCoutParKg": 123,
+   "sansCout": 18,
+   "multiFormats": 14
+  },
+  "etat": "orange",
+  "importePar": "Max",
+  "importeLe": "2026-11-30T18:12:42.571Z",
+  "resume": {
+   "produitsAvant": 1168,
+   "produitsApres": 1150,
+   "nouveaux": 0,
+   "disparus": 4,
+   "fusionnes": 14,
+   "revenus": 0,
+   "modifies": 10,
+   "lignesNouvelles": 0,
+   "lignesDisparues": 0,
+   "lignesChangees": 0,
+   "prixChanges": 0,
+   "notesMigrees": 0,
+   "notesActives": 0,
+   "notesOrphelines": 0,
+   "photosGardees": 34,
+   "photosAvant": 34,
+   "comparaisonPrix": false
+  },
+  "retiresIds": [
+   "h_10dpwk2",
+   "h_1p6l1as",
+   "h_1m1g7fo",
+   "p_955002",
+   "p_606298",
+   "p_1304294",
+   "h_16qpaz6",
+   "h_1ovnc1t",
+   "h_12k2kit",
+   "h_gjkxeo",
+   "p_73854",
+   "p_131425",
+   "h_12es918",
+   "h_1pn6ceg",
+   "h_1wqg3k0",
+   "h_ldpxqe",
+   "h_19isrkw",
+   "h_waf28d"
+  ]
+ },
+ "parNiveau": {
+  "orange": 79
+ },
+ "parCode": {
+  "orange:type_vente_ambigu": 10,
+  "orange:cout_absent": 14,
+  "orange:vendant_absent": 8,
+  "orange:marge_incoherente": 2,
+  "orange:aucun_code_vente": 5,
+  "orange:qte_deduite": 9,
+  "orange:caractere_illisible": 10,
+  "orange:special_pas_moins_cher": 3,
+  "orange:format_inconnu": 2,
+  "orange:cup_partage": 16
+ },
+ "items": [
+  {
+   "niveau": "orange",
+   "code": "type_vente_ambigu",
+   "message": "Vrac ou emballé ? PLU seul mais nom ou format d'emballage — la fiche montre le code PLU",
+   "page": 4,
+   "cmd": "115208",
+   "nom": "MURES 12/170G"
+  },
+  {
+   "niveau": "orange",
+   "code": "cout_absent",
+   "message": "Coûtant absent",
+   "page": 4,
+   "cmd": "1286708",
+   "nom": "BACS D'AFFICHAGE FRUIT A NOYAU 1X1EA"
+  },
+  {
+   "niveau": "orange",
+   "code": "vendant_absent",
+   "message": "Vendant régulier absent",
+   "page": 4,
+   "cmd": "1286708",
+   "nom": "BACS D'AFFICHAGE FRUIT A NOYAU 1X1EA"
+  },
+  {
+   "niveau": "orange",
+   "code": "cout_absent",
+   "message": "Coûtant absent",
+   "page": 4,
+   "cmd": "1546882",
+   "nom": "PECHES MURIES ARBRE GROSSE O 8.16KG/1KG"
+  },
+  {
+   "niveau": "orange",
+   "code": "marge_incoherente",
+   "message": "Marge régulier imprimée 35.68% ne colle pas au coûtant (écart 12.9 pts)",
+   "page": 5,
+   "cmd": "335927",
+   "nom": "PRUNES NOIRES 9.07KG/1KG"
+  },
+  {
+   "niveau": "orange",
+   "code": "marge_incoherente",
+   "message": "Marge régulier imprimée 29.92% ne colle pas au coûtant (écart 8.8 pts)",
+   "page": 5,
+   "cmd": "1347526",
+   "nom": "PRUNES PLUOT 12/908G"
+  },
+  {
+   "niveau": "orange",
+   "code": "type_vente_ambigu",
+   "message": "Vrac ou emballé ? PLU et CUP, mot d'emballage mais vendu à l'unité ou au poids — la fiche montre le code PLU",
+   "page": 6,
+   "cmd": "37735",
+   "nom": "POIRE ASIATIQUE JAUNE BOX 1/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "type_vente_ambigu",
+   "message": "Vrac ou emballé ? PLU et CUP, mot d'emballage mais vendu à l'unité ou au poids — la fiche montre le code PLU",
+   "page": 7,
+   "cmd": "578353",
+   "nom": "FIGUES NOIRES CAISSE 1/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "aucun_code_vente",
+   "message": "Ni PLU ni CUP",
+   "page": 7,
+   "cmd": "240395",
+   "nom": "GRENADE 9/11 10/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "type_vente_ambigu",
+   "message": "Vrac ou emballé ? PLU et CUP, mot d'emballage mais vendu à l'unité ou au poids — la fiche montre le code PLU",
+   "page": 8,
+   "cmd": "256812",
+   "nom": "KAKIS CAISSE 1/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "type_vente_ambigu",
+   "message": "Vrac ou emballé ? PLU et CUP, mot d'emballage mais vendu à l'unité ou au poids — la fiche montre le code PLU",
+   "page": 8,
+   "cmd": "945979",
+   "nom": "KAKIS SHARONI/FUYU CAISSE 1/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "cout_absent",
+   "message": "Coûtant absent",
+   "page": 13,
+   "cmd": "43345",
+   "nom": "BACS D'AFFICHAGE POMMES 1X1EA"
+  },
+  {
+   "niveau": "orange",
+   "code": "vendant_absent",
+   "message": "Vendant régulier absent",
+   "page": 13,
+   "cmd": "43345",
+   "nom": "BACS D'AFFICHAGE POMMES 1X1EA"
+  },
+  {
+   "niveau": "orange",
+   "code": "cout_absent",
+   "message": "Coûtant absent",
+   "page": 21,
+   "cmd": "163402",
+   "nom": "ANETH A MARINADE 12/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "aucun_code_vente",
+   "message": "Ni PLU ni CUP",
+   "page": 23,
+   "cmd": "137569",
+   "nom": "CORIANDRE 12/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "aucun_code_vente",
+   "message": "Ni PLU ni CUP",
+   "page": 23,
+   "cmd": "611375",
+   "nom": "CORIANDRE FRAICHE 24/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "cout_absent",
+   "message": "Coûtant absent",
+   "page": 24,
+   "cmd": "523116",
+   "nom": "MELANGE DE VOLAILLE 6/28G"
+  },
+  {
+   "niveau": "orange",
+   "code": "vendant_absent",
+   "message": "Vendant régulier absent",
+   "page": 24,
+   "cmd": "523116",
+   "nom": "MELANGE DE VOLAILLE 6/28G"
+  },
+  {
+   "niveau": "orange",
+   "code": "aucun_code_vente",
+   "message": "Ni PLU ni CUP",
+   "page": 24,
+   "cmd": "611738",
+   "nom": "PERSIL ITALIEN 12/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "aucun_code_vente",
+   "message": "Ni PLU ni CUP",
+   "page": 24,
+   "cmd": "611739",
+   "nom": "PERSIL ITALIEN 30/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "type_vente_ambigu",
+   "message": "Vrac ou emballé ? PLU et CUP, mot d'emballage mais vendu à l'unité ou au poids — la fiche montre le code PLU",
+   "page": 28,
+   "cmd": "315922",
+   "nom": "BROCOLI COURONNES EMBALLES 26-30 28/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "qte_deduite",
+   "message": "Quantité par caisse absente du PDF; déduite du coûtant et de la marge: 10",
+   "page": 35,
+   "cmd": "30837",
+   "nom": "CELERI-RAVE LOCAL 10-13/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "qte_deduite",
+   "message": "Quantité par caisse absente du PDF; déduite du coûtant et de la marge: 30",
+   "page": 37,
+   "cmd": "611051",
+   "nom": "CELERIS BIO (30) 1.00UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "type_vente_ambigu",
+   "message": "Vrac ou emballé ? PLU seul mais nom ou format d'emballage — la fiche montre le code PLU",
+   "page": 44,
+   "cmd": "112769",
+   "nom": "PATATES JAUNES BIO SAC 5LB 10/2.27KG"
+  },
+  {
+   "niveau": "orange",
+   "code": "qte_deduite",
+   "message": "Quantité par caisse absente du PDF; déduite du coûtant et de la marge: 10",
+   "page": 44,
+   "cmd": "755056",
+   "nom": "PATATES RONDES BLANCHES 5LB 2.27KG"
+  },
+  {
+   "niveau": "orange",
+   "code": "type_vente_ambigu",
+   "message": "Vrac ou emballé ? PLU et CUP, mot d'emballage mais vendu à l'unité ou au poids — la fiche montre le code PLU",
+   "page": 47,
+   "cmd": "8135",
+   "nom": "TOMATES CERISES ROUGES PINTE 12/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "type_vente_ambigu",
+   "message": "Vrac ou emballé ? PLU et CUP, mot d'emballage mais vendu à l'unité ou au poids — la fiche montre le code PLU",
+   "page": 48,
+   "cmd": "2173",
+   "nom": "TOMATES RAISINS PINTE 12/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "type_vente_ambigu",
+   "message": "Vrac ou emballé ? PLU seul mais nom ou format d'emballage — la fiche montre le code PLU",
+   "page": 49,
+   "cmd": "85449",
+   "nom": "TOMATES ROUGES DE SERRE 4UN 12/4UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "caractere_illisible",
+   "message": "Accent perdu dans le PDF; nom réparé: « Laitue Romaine Coupée 2LB »",
+   "page": 49,
+   "cmd": "46047",
+   "nom": "Laitue Romaine Coup�e 2LB 6X1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "caractere_illisible",
+   "message": "Accent perdu dans le PDF; nom réparé: « GRNSE SHAKE PROTÉINÉ INFUS FROID »",
+   "page": 61,
+   "cmd": "1451746",
+   "nom": "GRNSE SHAKE PROT�IN� INFUS FROID 6/300ML"
+  },
+  {
+   "niveau": "orange",
+   "code": "caractere_illisible",
+   "message": "Accent perdu dans le PDF; nom réparé: « H77 THÉ GLACÉ PECHE BLANCHE »",
+   "page": 62,
+   "cmd": "1427978",
+   "nom": "H77 TH� GLAC� PECHE BLANCHE 6/1.75L"
+  },
+  {
+   "niveau": "orange",
+   "code": "caractere_illisible",
+   "message": "Accent perdu dans le PDF; nom réparé: « LOOP JUS PRESSÉ À FROID ORANGE »",
+   "page": 68,
+   "cmd": "1396354",
+   "nom": "LOOP JUS PRESS� � FROID ORANGE 6/300ML"
+  },
+  {
+   "niveau": "orange",
+   "code": "caractere_illisible",
+   "message": "Accent perdu dans le PDF; nom réparé: « LOOP JUS PRESSÉ FROID CANNEBERGE »",
+   "page": 68,
+   "cmd": "1397351",
+   "nom": "LOOP JUS PRESS� FROID CANNEBERGE 6/300ML"
+  },
+  {
+   "niveau": "orange",
+   "code": "caractere_illisible",
+   "message": "Accent perdu dans le PDF; nom réparé: « LOOP JUS PRESSÉ FROID DEEP GREEN »",
+   "page": 68,
+   "cmd": "1396353",
+   "nom": "LOOP JUS PRESS� FROID DEEP GREEN 6/300ML"
+  },
+  {
+   "niveau": "orange",
+   "code": "caractere_illisible",
+   "message": "Accent perdu dans le PDF; nom réparé: « LOOP JUS PRESSÉ FROID GREEN VIBE »",
+   "page": 68,
+   "cmd": "1396346",
+   "nom": "LOOP JUS PRESS� FROID GREEN VIBE 6/300ML"
+  },
+  {
+   "niveau": "orange",
+   "code": "caractere_illisible",
+   "message": "Accent perdu dans le PDF; nom réparé: « LOOP SMOOTHIPRESSÉ MANGOPARADISE »",
+   "page": 69,
+   "cmd": "1396344",
+   "nom": "LOOP SMOOTHIPRESS� MANGOPARADISE 6/300ML"
+  },
+  {
+   "niveau": "orange",
+   "code": "special_pas_moins_cher",
+   "message": "Spécial 4.99 ≥ régulier 4.99",
+   "page": 77,
+   "cmd": "14985",
+   "nom": "TRADITION LIMONADE 6/2.25L"
+  },
+  {
+   "niveau": "orange",
+   "code": "special_pas_moins_cher",
+   "message": "Spécial 5.99 ≥ régulier 5.99",
+   "page": 78,
+   "cmd": "15242",
+   "nom": "TRADITION JUS DE POMME 6/2.25L"
+  },
+  {
+   "niveau": "orange",
+   "code": "cout_absent",
+   "message": "Coûtant absent",
+   "page": 79,
+   "cmd": "1594919",
+   "nom": "TRADITION JUS PETILLANT DPAP252/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "vendant_absent",
+   "message": "Vendant régulier absent",
+   "page": 79,
+   "cmd": "1594919",
+   "nom": "TRADITION JUS PETILLANT DPAP252/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "special_pas_moins_cher",
+   "message": "Spécial 4.99 ≥ régulier 4.99",
+   "page": 79,
+   "cmd": "14987",
+   "nom": "TRADITION LIMON FRAMB FRAIS 50C 6/2.25L"
+  },
+  {
+   "niveau": "orange",
+   "code": "caractere_illisible",
+   "message": "Accent perdu dans le PDF; nom réparé: « TRADITION SMOOTH DÉLICE VERT »",
+   "page": 80,
+   "cmd": "1378641",
+   "nom": "TRADITION SMOOTH D�LICE VERT 6/950ML"
+  },
+  {
+   "niveau": "orange",
+   "code": "qte_deduite",
+   "message": "Quantité par caisse absente du PDF; déduite du coûtant et de la marge: 12",
+   "page": 82,
+   "cmd": "611052",
+   "nom": "AIL HACHE 1KG 012 UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "cout_absent",
+   "message": "Coûtant absent",
+   "page": 88,
+   "cmd": "1319622",
+   "nom": "GOODLEAF LAITUE CROQUANTE 6X226G"
+  },
+  {
+   "niveau": "orange",
+   "code": "cout_absent",
+   "message": "Coûtant absent",
+   "page": 88,
+   "cmd": "1447343",
+   "nom": "GOODLEAF POUSSES MEL ARC EN CIEL 8/50G"
+  },
+  {
+   "niveau": "orange",
+   "code": "format_inconnu",
+   "message": "Format / quantité par caisse non reconnu",
+   "page": 91,
+   "cmd": "1517357",
+   "nom": "Taylor Farms Zero au Parmesan VieilleKit"
+  },
+  {
+   "niveau": "orange",
+   "code": "qte_deduite",
+   "message": "Quantité par caisse absente du PDF; déduite du coûtant et de la marge: 6",
+   "page": 91,
+   "cmd": "1517357",
+   "nom": "Taylor Farms Zero au Parmesan VieilleKit"
+  },
+  {
+   "niveau": "orange",
+   "code": "qte_deduite",
+   "message": "Quantité par caisse absente du PDF; déduite du coûtant et de la marge: 12",
+   "page": 98,
+   "cmd": "601063",
+   "nom": "TOFU BIO FERME HERBS 454.00GR"
+  },
+  {
+   "niveau": "orange",
+   "code": "qte_deduite",
+   "message": "Quantité par caisse absente du PDF; déduite du coûtant et de la marge: 12",
+   "page": 99,
+   "cmd": "601074",
+   "nom": "TOFU BIO X-FERME 350.00GR"
+  },
+  {
+   "niveau": "orange",
+   "code": "qte_deduite",
+   "message": "Quantité par caisse absente du PDF; déduite du coûtant et de la marge: 12",
+   "page": 99,
+   "cmd": "601061",
+   "nom": "TOFU FERME BIO REG 454.00GR"
+  },
+  {
+   "niveau": "orange",
+   "code": "format_inconnu",
+   "message": "Format / quantité par caisse non reconnu",
+   "page": 100,
+   "cmd": "1441868",
+   "nom": "YVES CND XL ORIGINAL HACHE 6"
+  },
+  {
+   "niveau": "orange",
+   "code": "qte_deduite",
+   "message": "Quantité par caisse absente du PDF; déduite du coûtant et de la marge: 6",
+   "page": 100,
+   "cmd": "1441868",
+   "nom": "YVES CND XL ORIGINAL HACHE 6"
+  },
+  {
+   "niveau": "orange",
+   "code": "cout_absent",
+   "message": "Coûtant absent",
+   "page": 101,
+   "cmd": "296502",
+   "nom": "CITY SNACKS COLLATION BAN FRAISE 3X8/17G"
+  },
+  {
+   "niveau": "orange",
+   "code": "cout_absent",
+   "message": "Coûtant absent",
+   "page": 101,
+   "cmd": "673305",
+   "nom": "CITYSNAC COLLATION AUX FRAISES 3X8/11G"
+  },
+  {
+   "niveau": "orange",
+   "code": "cout_absent",
+   "message": "Coûtant absent",
+   "page": 104,
+   "cmd": "1344093",
+   "nom": "NATRSRCE MELANG COLLATION MASSALA 8/450G"
+  },
+  {
+   "niveau": "orange",
+   "code": "vendant_absent",
+   "message": "Vendant régulier absent",
+   "page": 104,
+   "cmd": "1344093",
+   "nom": "NATRSRCE MELANG COLLATION MASSALA 8/450G"
+  },
+  {
+   "niveau": "orange",
+   "code": "cout_absent",
+   "message": "Coûtant absent",
+   "page": 104,
+   "cmd": "1343944",
+   "nom": "NATRSRCE MELANGE COLLATION CHURRO 8/450G"
+  },
+  {
+   "niveau": "orange",
+   "code": "vendant_absent",
+   "message": "Vendant régulier absent",
+   "page": 104,
+   "cmd": "1343944",
+   "nom": "NATRSRCE MELANGE COLLATION CHURRO 8/450G"
+  },
+  {
+   "niveau": "orange",
+   "code": "cout_absent",
+   "message": "Coûtant absent",
+   "page": 104,
+   "cmd": "1343942",
+   "nom": "NATRSRCE MELANGE COLLATION MIEL 8/450G"
+  },
+  {
+   "niveau": "orange",
+   "code": "vendant_absent",
+   "message": "Vendant régulier absent",
+   "page": 104,
+   "cmd": "1343942",
+   "nom": "NATRSRCE MELANGE COLLATION MIEL 8/450G"
+  },
+  {
+   "niveau": "orange",
+   "code": "cout_absent",
+   "message": "Coûtant absent",
+   "page": 106,
+   "cmd": "1304401",
+   "nom": "NATURSRC PRESENTOIR AUTOMNE 24/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "vendant_absent",
+   "message": "Vendant régulier absent",
+   "page": 106,
+   "cmd": "1304401",
+   "nom": "NATURSRC PRESENTOIR AUTOMNE 24/1UN"
+  },
+  {
+   "niveau": "orange",
+   "code": "caractere_illisible",
+   "message": "Accent perdu dans le PDF; nom réparé: « ROYLNUTS MÉLANGE DE NOIX N SALÉ »",
+   "page": 109,
+   "cmd": "114952",
+   "nom": "ROYLNUTS M�LANGE DE NOIX N SAL� 12/908G"
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 02-54570-00000 sur 2 lignes: 201408 CLEMENTINE 4LB 1/1UN | 606298 CLEMENTINE 4LBS 7/1.81KG",
+   "page": null,
+   "cmd": "201408,606298",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 00-33383-00145 sur 2 lignes: 201408 CLEMENTINE 4LB 1/1UN | 606298 CLEMENTINE 4LBS 7/1.81KG",
+   "page": null,
+   "cmd": "201408,606298",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 02-03488-00000 sur 2 lignes: 611793 MANGUE ROUGE 8-9 8/1UN | 456336 MANGUE ROUGES 8/1UN",
+   "page": null,
+   "cmd": "611793,456336",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 02-04124-00000 sur 2 lignes: 806858 COMP POMME EMPIRE QUE BIN 81.651/1KG | 7557 POMME EMPIRE PETITE 18.14KG/1KG",
+   "page": null,
+   "cmd": "806858,7557",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 02-04152-00000 sur 2 lignes: 806866 COMP POMME MCINTOSH QUE BIN 81.651/1KG | 7549 POMME MCINTOSH PETITE 18.14KG/1KG",
+   "page": null,
+   "cmd": "806866,7549",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 02-04177-00000 sur 2 lignes: 806875 COMP POMME SPARTAN QUE BIN 81.651/1KG | 9483 POMME SPARTAN PETITE 18.14KG/1KG",
+   "page": null,
+   "cmd": "806875,9483",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 02-03283-00000 sur 2 lignes: 417139 POMME HONEYCRISP 18.14KG/1KG | 73854 Pommes Honeycrisp Bin 1X81.65KG",
+   "page": null,
+   "cmd": "417139,73854",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 02-04899-00000 sur 2 lignes: 105055 PERSIL FRISE 60/1UN | 131425 PERSIL FRISE 12/1UN",
+   "page": null,
+   "cmd": "105055,131425",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 00-68820-12677 sur 2 lignes: 323169 MASTER COMP PATATES JAUNES 5/4.54kg | 339315 PAL COMP PATATE JAUNES 10LB QUE 60/4.54K",
+   "page": null,
+   "cmd": "323169,339315",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 00-61925-85014 sur 2 lignes: 608575 MASTER COMP PATATES ROUGES 5/4.54kg | 245315 PAL COMP PATATES RGE 10LB QUE 60/4.54KG",
+   "page": null,
+   "cmd": "608575,245315",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 00-68820-10020 sur 2 lignes: 608575 MASTER COMP PATATES ROUGES 5/4.54kg | 245315 PAL COMP PATATES RGE 10LB QUE 60/4.54KG",
+   "page": null,
+   "cmd": "608575,245315",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 00-61925-85002 sur 2 lignes: 608569 MASTER COMP PDT RUSSET/BLANCHE5/4.54KG | 261508 PAL COMP PATATES BL 10LB QUE 100/4.54KG",
+   "page": null,
+   "cmd": "608569,261508",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 00-68820-10013 sur 2 lignes: 608569 MASTER COMP PDT RUSSET/BLANCHE5/4.54KG | 261508 PAL COMP PATATES BL 10LB QUE 100/4.54KG",
+   "page": null,
+   "cmd": "608569,261508",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 00-60841-01020 sur 2 lignes: 262086 Etalage Confiture SC 144X45G | 19803 Freshana Poudre Conf Cong 24X45G",
+   "page": null,
+   "cmd": "262086,19803",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 00-14113-73406 sur 2 lignes: 344121 WOND PISTACHE GRIL ROTI SALE 10/170G | 763822 WONDER PIST ECAL ROTI SALEES 72/1UN",
+   "page": null,
+   "cmd": "344121,763822",
+   "nom": null
+  },
+  {
+   "niveau": "orange",
+   "code": "cup_partage",
+   "message": "CUP 00-14113-91284 sur 2 lignes: 344121 WOND PISTACHE GRIL ROTI SALE 10/170G | 763822 WONDER PIST ECAL ROTI SALEES 72/1UN",
+   "page": null,
+   "cmd": "344121,763822",
+   "nom": null
+  }
+ ],
+ "resume": {
+  "produitsAvant": 1168,
+  "produitsApres": 1150,
+  "nouveaux": 0,
+  "disparus": 4,
+  "fusionnes": 14,
+  "revenus": 0,
+  "modifies": 10,
+  "lignesNouvelles": 0,
+  "lignesDisparues": 0,
+  "lignesChangees": 0,
+  "prixChanges": 0,
+  "notesMigrees": 0,
+  "notesActives": 0,
+  "notesOrphelines": 0,
+  "photosGardees": 34,
+  "photosAvant": 34,
+  "comparaisonPrix": false
+ },
+ "importeLe": "2026-11-30T18:12:42.571Z"
+}

@@ -16879,5 +16879,65 @@
     "utilisé"
    ]
   }
+ },
+ {
+  "id": "id_mx40pq4y_82bxam",
+  "d": "2026-12-01T01:28:12.178Z",
+  "u": "Max",
+  "a": "modif",
+  "pid": "h_1pw1xog",
+  "plu": "4889",
+  "n": "AROMATE CORIANDRE 6/115G",
+  "ch": {
+   "p": [
+    "∅",
+    "4889"
+   ]
+  }
+ },
+ {
+  "id": "id_mx40q7bo_1r1a51",
+  "d": "2026-12-01T01:28:34.452Z",
+  "u": "Max",
+  "a": "modif",
+  "pid": "h_1o95ga7",
+  "plu": "4889",
+  "n": "CORIANDRE FRAICHE 24/1UN",
+  "ch": {
+   "p": [
+    "∅",
+    "4889"
+   ]
+  }
+ },
+ {
+  "id": "id_mx40qmw7_d8tkd3",
+  "d": "2026-12-01T01:28:54.631Z",
+  "u": "Max",
+  "a": "modif",
+  "pid": "h_1pw1xog",
+  "plu": "",
+  "n": "AROMATE CORIANDRE 6/115G",
+  "ch": {
+   "p": [
+    "4889",
+    "∅"
+   ]
+  }
+ },
+ {
+  "id": "id_mx40rdqe_bi1zlw",
+  "d": "2026-12-01T01:29:29.414Z",
+  "u": "Max",
+  "a": "modif",
+  "pid": "h_1xrn39n",
+  "plu": "4901",
+  "n": "PERSIL ITALIEN 30/1UN",
+  "ch": {
+   "p": [
+    "∅",
+    "4901"
+   ]
+  }
  }
 ]

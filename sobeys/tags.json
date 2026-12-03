@@ -48,14 +48,14 @@
      "taille": "petite",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": "2026-12-03T22:55:21.218Z",
+     "fait": true,
+     "faitLe": "2026-12-03T22:55:28.632Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-03T22:55:21.218Z"
+     "majLe": "2026-12-03T22:55:28.632Z"
     }
    ],
-   "majLe": "2026-12-03T22:55:21.218Z"
+   "majLe": "2026-12-03T22:55:28.632Z"
   }
  },
  "vedettes": {}

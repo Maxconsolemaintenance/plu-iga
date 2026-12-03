@@ -1,0 +1,62 @@
+{
+ "version": 1,
+ "definitions": [
+  {
+   "id": "inventaire",
+   "nom": "Vérifier l'inventaire",
+   "emoji": "📦",
+   "couleur": "#1565c0",
+   "systeme": true,
+   "majLe": null,
+   "supprime": false
+  },
+  {
+   "id": "etiquette",
+   "nom": "Étiquette à remplacer",
+   "emoji": "🏷️",
+   "couleur": "#e65100",
+   "systeme": true,
+   "sousOptions": {
+    "taille": [
+     "grosse",
+     "petite"
+    ],
+    "type": [
+     "regulier",
+     "special"
+    ]
+   },
+   "majLe": null,
+   "supprime": false
+  },
+  {
+   "id": "cupping",
+   "nom": "Emballé en cupping",
+   "emoji": "🧁",
+   "couleur": "#6a1b9a",
+   "systeme": true,
+   "majLe": null,
+   "supprime": false
+  }
+ ],
+ "items": {
+  "h_1qn53rb": {
+   "_id": "h_1qn53rb",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-03T22:55:04.189Z"
+    }
+   ],
+   "majLe": "2026-12-03T22:55:04.189Z"
+  }
+ },
+ "vedettes": {}
+}

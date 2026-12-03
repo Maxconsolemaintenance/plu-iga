@@ -25,6 +25,32 @@
     "photosAvant": 34,
     "comparaisonPrix": false
    }
+  },
+  {
+   "importId": "2026-11-16T08:35:07-08296",
+   "dateEffective": "2026-11-19",
+   "importeLe": "2026-12-03T10:32:49.678Z",
+   "importePar": "Max",
+   "fichier": "2026-11-19-2026-11-16T083507-08296.json",
+   "resume": {
+    "produitsAvant": 1150,
+    "produitsApres": 1143,
+    "nouveaux": 15,
+    "disparus": 22,
+    "fusionnes": 0,
+    "revenus": 0,
+    "modifies": 8,
+    "lignesNouvelles": 17,
+    "lignesDisparues": 22,
+    "lignesChangees": 269,
+    "prixChanges": 268,
+    "notesMigrees": 0,
+    "notesActives": 0,
+    "notesOrphelines": 0,
+    "photosGardees": 34,
+    "photosAvant": 34,
+    "comparaisonPrix": true
+   }
   }
  ],
  "disparusActifs": [
@@ -88,6 +114,366 @@
    "notes": [],
    "depuis": "2026-11-26",
    "importId": "2026-11-23T08:31:09-08296"
+  },
+  {
+   "_id": "p_506147",
+   "nom": "CLEMENTINE BIO 2LB 15/907G",
+   "plu": null,
+   "cup": "00-14668-41001",
+   "cat": "Agrumes",
+   "cles": [
+    "cup:00-14668-41001",
+    "cup:06-85750-09139",
+    "cmd:506147"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_467497",
+   "nom": "LONGAN 4/500G",
+   "plu": null,
+   "cup": "00-56719-00180",
+   "cat": "Fruits Ethniques",
+   "cles": [
+    "cup:00-56719-00180",
+    "cup:08-00293-63211",
+    "cmd:467497"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "h_x5ii5l",
+   "nom": "ARILS DE GRENADE 6/113G",
+   "plu": null,
+   "cup": "06-28451-43949",
+   "cat": "Fruits Saisonniers",
+   "cles": [
+    "cup:06-28451-43949",
+    "cmd:1353879"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_1365808",
+   "nom": "CHATAIGNES 10X908G",
+   "plu": null,
+   "cup": "00-56719-00330",
+   "cat": "Fruits Saisonniers",
+   "cles": [
+    "cup:00-56719-00330",
+    "cup:08-01994-00315",
+    "cmd:1365808"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "h_1r42jys",
+   "nom": "CHATAIGNES 11.34KG/1KG",
+   "plu": "4927",
+   "cup": "02-04927-00000",
+   "cat": "Fruits Saisonniers",
+   "cles": [
+    "plu:4927",
+    "cup:02-04927-00000",
+    "cmd:173437"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_240395",
+   "nom": "GRENADE 9/11 10/1UN",
+   "plu": null,
+   "cup": null,
+   "cat": "Fruits Saisonniers",
+   "cles": [
+    "cmd:240395"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_256812",
+   "nom": "KAKIS CAISSE 1/1UN",
+   "plu": "49583",
+   "cup": "02-49583-00000",
+   "cat": "Fruits Saisonniers",
+   "cles": [
+    "plu:49583",
+    "cup:02-49583-00000",
+    "cup:72-90010-58280",
+    "cmd:256812"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_514059",
+   "nom": "KIWI ROUGE 1Lb 8/454G",
+   "plu": null,
+   "cup": "00-14666-53001",
+   "cat": "Fruits Tropicaux",
+   "cles": [
+    "cup:00-14666-53001",
+    "cup:01-46685-30014",
+    "cmd:514059"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "h_625vum",
+   "nom": "MANGUE PALMER 7-9 8/1UN",
+   "plu": "3363",
+   "cup": "02-03363-00000",
+   "cat": "Fruits Tropicaux",
+   "cles": [
+    "plu:3363",
+    "cup:02-03363-00000",
+    "cmd:268257"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_1308894",
+   "nom": "POMMES CORTLAND 8LB 5/1UN",
+   "plu": null,
+   "cup": "00-33383-44093",
+   "cat": "Pommes",
+   "cles": [
+    "cup:00-33383-44093",
+    "cmd:1308894"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "h_71dfb7",
+   "nom": "ASPERGE BIO 5KG/1KG",
+   "plu": "94080",
+   "cup": "02-94080-00000",
+   "cat": "Légumes Cuisson",
+   "cles": [
+    "plu:94080",
+    "cup:02-94080-00000",
+    "cmd:1546908"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_694832",
+   "nom": "SUCRE DE CANNE NOIR 10/1UN",
+   "plu": null,
+   "cup": "02-60317-00000",
+   "cat": "Légumes Ethniques",
+   "cles": [
+    "cup:02-60317-00000",
+    "cmd:694832"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_1478824",
+   "nom": "Savoura La Cerise 14/454G",
+   "plu": null,
+   "cup": "08-11594-00381",
+   "cat": "Tomates",
+   "cles": [
+    "cup:08-11594-00381",
+    "cmd:1478824"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_1375605",
+   "nom": "TOUTPRET PATATE DOUCE MORCEAUX 6/624g",
+   "plu": null,
+   "cup": "06-28341-28115",
+   "cat": "Fruits & Légumes V. Ajout",
+   "cles": [
+    "cup:06-28341-28115",
+    "cmd:1375605"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_1464732",
+   "nom": "MAG VINAIG CESAR 12/360ML",
+   "plu": null,
+   "cup": "07-72643-30511",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "cles": [
+    "cup:07-72643-30511",
+    "cmd:1464732"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_1464993",
+   "nom": "MAG VINAIG CESAR 12/650ML",
+   "plu": null,
+   "cup": "07-72643-30512",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "cles": [
+    "cup:07-72643-30512",
+    "cmd:1464993"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_1465003",
+   "nom": "MAG VINAIG CESAR LEGER 12/360ML",
+   "plu": null,
+   "cup": "07-72643-30513",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "cles": [
+    "cup:07-72643-30513",
+    "cmd:1465003"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_1464219",
+   "nom": "MAG VINAIG CESAR LEGER 12/650ML",
+   "plu": null,
+   "cup": "07-72643-30514",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "cles": [
+    "cup:07-72643-30514",
+    "cmd:1464219"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_1464974",
+   "nom": "MAG VINAIG GREC 12/360ML",
+   "plu": null,
+   "cup": "07-72643-30515",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "cles": [
+    "cup:07-72643-30515",
+    "cmd:1464974"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_1464862",
+   "nom": "MAG VINAIG GREC 12/650ML",
+   "plu": null,
+   "cup": "07-72643-30516",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "cles": [
+    "cup:07-72643-30516",
+    "cmd:1464862"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_1464829",
+   "nom": "MAG VINAIG RANCH 12/360ML",
+   "plu": null,
+   "cup": "07-72643-30509",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "cles": [
+    "cup:07-72643-30509",
+    "cmd:1464829"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
+  },
+  {
+   "_id": "p_1464861",
+   "nom": "MAG VINAIG RANCH 12/650ML",
+   "plu": null,
+   "cup": "07-72643-30510",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "cles": [
+    "cup:07-72643-30510",
+    "cmd:1464861"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-11-19",
+   "importId": "2026-11-16T08:35:07-08296"
   }
  ]
 }

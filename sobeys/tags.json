@@ -8,7 +8,9 @@
    "couleur": "#1565c0",
    "systeme": true,
    "majLe": null,
-   "supprime": false
+   "supprime": false,
+   "permanent": false,
+   "identification": false
   },
   {
    "id": "etiquette",
@@ -16,6 +18,7 @@
    "emoji": "🏷️",
    "couleur": "#e65100",
    "systeme": true,
+   "identification": true,
    "sousOptions": {
     "taille": [
      "grosse",
@@ -27,14 +30,28 @@
     ]
    },
    "majLe": null,
-   "supprime": false
+   "supprime": false,
+   "permanent": false
   },
   {
    "id": "cupping",
    "nom": "Emballé en cupping",
-   "emoji": "🧁",
+   "emoji": "🍱",
    "couleur": "#6a1b9a",
    "systeme": true,
+   "identification": true,
+   "majLe": null,
+   "supprime": false,
+   "permanent": false
+  },
+  {
+   "id": "filles",
+   "nom": "Produits pour les filles",
+   "emoji": "🥗",
+   "couleur": "#ad1457",
+   "systeme": true,
+   "permanent": true,
+   "identification": true,
    "majLe": null,
    "supprime": false
   }
@@ -52,10 +69,13 @@
      "faitLe": "2026-12-03T23:52:07.306Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-03T23:52:07.306Z"
+     "majLe": "2026-12-03T23:52:07.306Z",
+     "cleProduit": "plu:4240"
     }
    ],
    "majLe": "2026-12-03T23:52:07.306Z"
   }
- }
+ },
+ "defautsEtiquette": {},
+ "codesSupplementaires": {}
 }

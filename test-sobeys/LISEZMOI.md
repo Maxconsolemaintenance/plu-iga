@@ -1,8 +1,12 @@
-# PLU IGA — version web (Safari / iPhone) — 2.9
+# PLU IGA — version web (Safari / iPhone) — 2.9.1
 
 À publier dans le dépôt `maxconsolemaintenance/plu-iga`, branche `main`, dossier `test-sobeys/`.
 
 Lien : https://maxconsolemaintenance.github.io/plu-iga/test-sobeys/
+
+## Ce qui change en 2.9.1
+- **Lien personnel permanent** pour Safari / iPhone : `#cle=TOKEN` (et `&nom=Prénom` optionnel) dans l'URL. Au chargement, la page enregistre la clé (et le nom) avant la synchro. Le fragment n'est pas retiré (l'icône écran d'accueil le garde). Il n'est jamais envoyé au serveur, ni affiché en clair.
+- **Paramètres** : bouton « 🔗 Créer un lien personnel » (prénom optionnel, Partager / Copier). Avertissement : « Ce lien contient la clé : envoie-le seulement à la personne concernée. » Sans clé : « Colle d'abord une clé ».
 
 ## Ce qui change en 2.9
 - **Plus d'invite** à chaque changement : tout est gardé sur le téléphone (file persistante, compteur « N changements à partager », fusion, nouvel essai en cas de conflit).

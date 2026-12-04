@@ -27,6 +27,25 @@ window.SOBEYS_TEST = { actif: true, dossier: "test-sobeys/", prefixe: "sobeystes
   var partages = { github_token: 1, plu_user_name: 1, plu_user_asked: 1 }; // token et nom : les mêmes que la vraie app
   function k(x){ return partages[x] ? x : SOBEYS_TEST.prefixe + x; }
   window.LS = { getItem: function(x){ return localStorage.getItem(k(x)); }, setItem: function(x,v){ return localStorage.setItem(k(x), v); }, removeItem: function(x){ return localStorage.removeItem(k(x)); } };
+
+  // Lien personnel #cle=… : enregistrer la clé (et le nom) AVANT toute synchro. Ne pas retirer le fragment (icône écran d'accueil). Ne pas journaliser.
+  (function(){
+    try {
+      var h = location.hash;
+      if (!h || h.indexOf('cle=') < 0) return;
+      var p = new URLSearchParams(h.charAt(0) === '#' ? h.slice(1) : h);
+      var cle = (p.get('cle') || '').trim();
+      if (!cle) return;
+      var store = window.LS || localStorage;
+      if ((store.getItem('github_token') || '') !== cle) store.setItem('github_token', cle);
+      var nom = p.get('nom');
+      if (nom != null && String(nom).trim()) {
+        nom = String(nom).trim();
+        if ((store.getItem('plu_user_name') || '') !== nom) store.setItem('plu_user_name', nom);
+        store.setItem('plu_user_asked', '1');
+      }
+    } catch (e) {}
+  })();
 })();
 </script>
 <script src="JsBarcode.all.min.js"></script>
@@ -426,6 +445,7 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <div id="setTok" style="font-size:.9em;color:#ccc;margin-bottom:8px"></div>
 <button class="btn" id="setTokB">Entrer / changer le token</button>
 <button class="btn" id="clrTokB" style="background:#c62828">Effacer le token</button>
+<button class="btn" id="setLienPersoB" type="button">🔗 Créer un lien personnel</button>
 <h3>📜 Journal</h3>
 <button class="btn" id="logB" style="background:#1565c0">Journal des modifications</button>
 <h3>📥 Bottin Sobeys</h3>
@@ -1579,6 +1599,19 @@ function navState(){
   })};
 }
 function navHash(){
+  // Conserver #cle=… (lien personnel) : l'icône « écran d'accueil » doit garder la clé. La pile d'écrans est dans history.state.
+  try {
+    const raw = location.hash || '';
+    const corps = raw.charAt(0) === '#' ? raw.slice(1) : raw;
+    const p = new URLSearchParams(corps);
+    const cle = (p.get('cle') || '').trim();
+    if (cle) {
+      let h = '#cle=' + encodeURIComponent(cle);
+      const nom = p.get('nom');
+      if (nom != null && String(nom).trim()) h += '&nom=' + encodeURIComponent(String(nom).trim());
+      return h;
+    }
+  } catch(e) {}
   const top=nav[nav.length-1]||{screen:"s"};
   return "#/"+top.screen+"/"+nav.length;
 }

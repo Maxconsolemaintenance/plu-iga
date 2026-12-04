@@ -9,9 +9,13 @@ import { filtrerPrixChanges, estFait, signatureLigne, fusionnerFaits, trierFaits
 import { storeVide, versStockage, ICONE_CUPPING, fusionnerTags, appliquerTag, retirerTag, cocherFaitTag, creerTagPerso, modifierTagPerso, supprimerTagPerso, listerLignes, filtrerLignes, compteur, badgesProduit, tagsActifsDuProduit, cleAffectation, definitionsActives } from './bottin-tags.js';
 import { creerFile, normaliserPend, total as totalPend, libelle as libellePend } from './bottin-partage.js';
 import { cupDepuisScan } from './decoder-codes.js';
+import { lireFragment, appliquerFragment, construireLien, masquerLien, LIEN_BASE } from './lien-personnel.js';
 import { decoderMsiImageData, dessinerMsiSurCanvas, creerDetecteurNatif, detecterSurCanvas, imageDataDepuisCanvas, encoderMsiModules, decoderMsiLigne, mod10Msi } from './decoder-codes.js';
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.min.js', import.meta.url).href;
 const TEST = !!(window.SOBEYS_TEST && SOBEYS_TEST.actif);
+// Filet : le fragment est déjà appliqué par le script du <head> (avant la synchro de l'hôte). Idempotent, ne retire pas le hash, ne journalise pas la clé.
+try { appliquerFragment((typeof LS !== 'undefined' && LS) || window.localStorage, window.location.hash); } catch (e) {}
+
 // Android (WebView) : le « travailleur » pdf.js est créé à partir d'un Blob, car les requêtes faites
 // depuis un worker ne passent pas toujours par l'app. En cas d'échec, pdf.js lit le PDF sans worker.
 let _workerPret = null;
@@ -726,7 +730,7 @@ $('sobImportB').onclick = lancerImport;
 $('sobFile').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) lireFichier(f); }; // vider : permet de choisir le même PDF une 2e fois
 $('sobHistB').onclick = () => pushNav({ screen: 'sobhist' });
 $('sobRapB').onclick = () => { etat.enCours = null; pushNav({ screen: 'sobrap' }); };
-window.SobeysUI = { verifierMeta, pousserNotes, afficher, fiche, etat, lireFichier, trouverParCode, lignesDe, codeUnite, ouvrirScanneur, fermerScanneur, fermerRapport, appliquerCodeLu, decoderDepuisCanvas, dessinerMsiSurCanvas, decoderMsiImageData, decoderMsiLigne, encoderMsiModules, mod10Msi, renderPrixChanges, cocherFait, toutDecocher, filtresPrix, renderTags, ouvrirSelecteurTags, fermerSelecteurTags, synchroniserTags, synchroniserPrixFaits, marquerChangement, partagerMaintenant, toucherDisquette, demanderQuitter, retourAndroid, etatPartage: () => filePartage.etat(), remplirChampCode, afficherNonReconnu, etatAssoc: () => _assoc, onCodeLu };
+window.SobeysUI = { verifierMeta, pousserNotes, afficher, fiche, etat, lireFichier, trouverParCode, lignesDe, codeUnite, ouvrirScanneur, fermerScanneur, fermerRapport, appliquerCodeLu, decoderDepuisCanvas, dessinerMsiSurCanvas, decoderMsiImageData, decoderMsiLigne, encoderMsiModules, mod10Msi, renderPrixChanges, cocherFait, toutDecocher, filtresPrix, renderTags, ouvrirSelecteurTags, fermerSelecteurTags, synchroniserTags, synchroniserPrixFaits, marquerChangement, partagerMaintenant, toucherDisquette, demanderQuitter, retourAndroid, etatPartage: () => filePartage.etat(), remplirChampCode, afficherNonReconnu, etatAssoc: () => _assoc, onCodeLu, ouvrirLienPersonnel, construireLienPersonnel: (nom) => construireLien({ cle: (typeof LS !== 'undefined' && LS.getItem('github_token')) || '', nom }), masquerLien, dernierLienPersonnel: () => _lienPersoCourant, LIEN_BASE };
 try { await chargerCache(); } finally { _cachePretOk(); }
 hookRenderList(); hookShowAssociation();
 try { await chargerDepuisPublic(); } catch (e) { console.warn(e); }
@@ -1601,6 +1605,76 @@ function ouvrirGererTags() {
 function fermerGererTags() { const ov = $('sobTagGerer'); if (ov) ov.hidden = true; }
 
 
+
+// ----- Lien personnel permanent (Safari / écran d'accueil) : la clé voyage dans le fragment #cle=, jamais envoyé au serveur.
+let _lienPersoCourant = '';
+function prenomLien() { const i = $('sobLienNom'); return i ? i.value.trim() : ''; }
+function rafraichirLienPersoApercu() {
+  const apercu = $('sobLienApercu');
+  if (!apercu || !_lienPersoCourant) return;
+  apercu.textContent = masquerLien(_lienPersoCourant);
+}
+function reconstruireLienPerso() {
+  const cle = ((typeof LS !== 'undefined' && LS.getItem('github_token')) || '');
+  _lienPersoCourant = construireLien({ cle, nom: prenomLien() });
+  rafraichirLienPersoApercu();
+  return _lienPersoCourant;
+}
+async function copierTexte(texte) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(texte); return true; }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea'); ta.value = texte; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
+async function partagerOuCopierLien(url) {
+  if (!url) return;
+  const titre = 'Lien personnel PLU IGA';
+  const texte = 'Ton lien personnel pour ouvrir PLU IGA avec ta clé.';
+  if (window.AndroidApp && typeof AndroidApp.partager === 'function') {
+    try { AndroidApp.partager(titre, texte, url); return 'partage'; } catch (e) {}
+  }
+  if (navigator.share) {
+    try { await navigator.share({ title: titre, text: texte, url }); return 'partage'; } catch (e) { if (e && e.name === 'AbortError') return 'annule'; }
+  }
+  const ok = await copierTexte(url);
+  if (ok) toast('Lien copié');
+  else if (typeof setStatus === 'function') setStatus('Impossible de copier le lien');
+  return ok ? 'copie' : 'echec';
+}
+function ouvrirLienPersonnel() {
+  const ov = $('sobPart'), card = $('sobPartCard');
+  if (!ov || !card) return;
+  const cle = (typeof LS !== 'undefined' && LS.getItem('github_token')) || '';
+  _modePartage = 'lien';
+  _depuisSortie = false;
+  const gros = (id, cls, txt) => `<button type="button" class="btn ${cls} sob-gros" id="${id}">${txt}</button>`;
+  if (!cle.trim()) {
+    _lienPersoCourant = '';
+    card.innerHTML = `<h3>Lien personnel</h3><p>Colle d'abord une clé</p>${gros('sobPartFermerB', '', 'Fermer')}`;
+    ov.hidden = false;
+    const b = $('sobPartFermerB'); if (b) b.onclick = () => fermerInvite();
+    return;
+  }
+  _lienPersoCourant = construireLien({ cle, nom: '' });
+  card.innerHTML = `<h3>🔗 Lien personnel</h3>
+    <label style="font-size:.85em;color:#aaa" for="sobLienNom">Prénom (optionnel, pour l'auteur des tags)</label>
+    <input type="text" id="sobLienNom" placeholder="Ex. : Prénom" autocomplete="name" style="width:100%;margin:8px 0;padding:8px;border-radius:8px;border:1px solid #444;background:#1a1a1a;color:#eee">
+    <p id="sobLienApercu" class="sob-muted" style="font-size:.8em;word-break:break-all;margin:8px 0"></p>
+    <p style="font-size:.85em;color:#e6a23c;margin:8px 0 12px">Ce lien contient la clé : envoie-le seulement à la personne concernée.</p>
+    ${gros('sobLienPartagerB', 'p', 'Partager')}${gros('sobLienCopierB', '', 'Copier')}${gros('sobPartFermerB', '', 'Fermer')}`;
+  ov.hidden = false;
+  const nom = $('sobLienNom');
+  if (nom) nom.addEventListener('input', () => reconstruireLienPerso());
+  rafraichirLienPersoApercu();
+  const clic = (id, f) => { const b = $(id); if (b) b.onclick = f; };
+  clic('sobLienPartagerB', () => { reconstruireLienPerso(); partagerOuCopierLien(_lienPersoCourant); });
+  clic('sobLienCopierB', async () => { reconstruireLienPerso(); const ok = await copierTexte(_lienPersoCourant); toast(ok ? 'Lien copié' : 'Impossible de copier le lien'); });
+  clic('sobPartFermerB', () => fermerInvite());
+}
+
 function brancherUi() {
   const f = () => fermerRapport();
   if ($('sobRapFermerHautB')) $('sobRapFermerHautB').onclick = f;
@@ -1621,6 +1695,7 @@ function brancherUi() {
   if ($('sobTagsGererB')) $('sobTagsGererB').onclick = () => ouvrirGererTags();
   for (const id of ['sobPartMaintenantTagsB', 'sobPartMaintenantSetB', 'sobPartBandeau']) if ($(id)) $(id).onclick = () => partagerMaintenant();
   if ($('sobDisque')) $('sobDisque').onclick = () => toucherDisquette();
+  if ($('setLienPersoB')) $('setLienPersoB').onclick = () => ouvrirLienPersonnel();
   majCompteursPartage();
   if ($('sobTagSelFermerB')) $('sobTagSelFermerB').onclick = () => fermerSelecteurTags();
   if ($('sobTagGererFermerB')) $('sobTagGererFermerB').onclick = () => fermerGererTags();

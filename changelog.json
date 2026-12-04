@@ -447,5 +447,50 @@
     "2026-12-04T19:17:28.718Z"
    ]
   }
+ },
+ {
+  "id": "j_mx9gw29r_16oguq",
+  "d": "2026-12-04T20:59:52.575Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur CELERI CELLO 24/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_rzv66a"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_rzv66a",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-04T20:59:52.572Z",
+       "cleProduit": "plu:4583",
+       "instanceId": "a_20261204205952a0e5",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-04T20:59:52.572Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur CELERI CELLO 24/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur CELERI CELLO 24/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

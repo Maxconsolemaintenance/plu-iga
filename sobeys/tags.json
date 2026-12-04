@@ -65,17 +65,17 @@
      "taille": "grosse",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-04T18:47:32.269Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-04T16:07:25.344Z",
+     "majLe": "2026-12-04T18:47:32.269Z",
      "cleProduit": "cup:008186400145",
      "instanceId": "a_20261204160725ajfx",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-04T16:07:25.344Z"
+   "majLe": "2026-12-04T18:47:32.269Z"
   },
   "h_uk6ott": {
    "_id": "h_uk6ott",
@@ -85,17 +85,17 @@
      "taille": "grosse",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-04T18:47:47.242Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-04T16:07:42.128Z",
+     "majLe": "2026-12-04T18:47:47.242Z",
      "cleProduit": "cup:008186400144",
      "instanceId": "a_202612041607426wy3",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-04T16:07:42.128Z"
+   "majLe": "2026-12-04T18:47:47.242Z"
   },
   "h_afwvaf": {
    "_id": "h_afwvaf",
@@ -105,17 +105,17 @@
      "taille": "grosse",
      "type": "special",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-04T19:17:28.718Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-04T16:50:42.844Z",
+     "majLe": "2026-12-04T19:17:28.718Z",
      "cleProduit": "plu:4445",
      "instanceId": "a_202612041650426p2c",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-04T16:50:42.844Z"
+   "majLe": "2026-12-04T19:17:28.718Z"
   },
   "h_1wanyfl": {
    "_id": "h_1wanyfl",

@@ -58,5 +58,18 @@
  ],
  "items": {},
  "defautsEtiquette": {},
- "codesSupplementaires": {}
+ "codesSupplementaires": {
+  "plu:3216": {
+   "codes": [
+    {
+     "code": "46-77940-00091",
+     "chiffres": "4677940000917",
+     "par": "Max",
+     "le": "2026-12-04T15:44:56.096Z",
+     "retire": false
+    }
+   ],
+   "majLe": "2026-12-04T15:44:56.096Z"
+  }
+ }
 }

@@ -136,6 +136,26 @@
     }
    ],
    "majLe": "2026-12-04T17:07:50.671Z"
+  },
+  "h_rzv66a": {
+   "_id": "h_rzv66a",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-04T20:59:52.572Z",
+     "cleProduit": "plu:4583",
+     "instanceId": "a_20261204205952a0e5",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-04T20:59:52.572Z"
   }
  },
  "defautsEtiquette": {

@@ -31,12 +31,12 @@ export function appliquerFragment(stockage, hash) {
   }
   const actuel = (stockage.getItem('github_token') || '').trim();
   const cleChangee = actuel !== lu.cle;
-  if (cleChangee) stockage.setItem('github_token', lu.cle);
+  if (cleChangee) stockage.setItem('github_token', lu.cle); // journal: réglage local (clé personnelle), pas une donnée
   let nomApplique = false;
   if (lu.nom) {
     const nomActuel = (stockage.getItem('plu_user_name') || '').trim();
-    if (nomActuel !== lu.nom) stockage.setItem('plu_user_name', lu.nom);
-    if (typeof stockage.setItem === 'function') stockage.setItem('plu_user_asked', '1');
+    if (nomActuel !== lu.nom) stockage.setItem('plu_user_name', lu.nom); // journal: réglage local (nom)
+    if (typeof stockage.setItem === 'function') stockage.setItem('plu_user_asked', '1'); // journal: réglage local
     nomApplique = true;
   }
   return { applique: true, cleChangee, nomApplique };

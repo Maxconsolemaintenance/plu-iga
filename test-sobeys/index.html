@@ -26,6 +26,7 @@ window.SOBEYS_TEST = { actif: true, dossier: "test-sobeys/", prefixe: "sobeystes
 (function(){
   var partages = { github_token: 1, plu_user_name: 1, plu_user_asked: 1 }; // token et nom : les mêmes que la vraie app
   function k(x){ return partages[x] ? x : SOBEYS_TEST.prefixe + x; }
+  // journal: enveloppe technique du stockage (préfixe test) ; les données passent par enregistrerDonnees
   window.LS = { getItem: function(x){ return localStorage.getItem(k(x)); }, setItem: function(x,v){ return localStorage.setItem(k(x), v); }, removeItem: function(x){ return localStorage.removeItem(k(x)); } };
 
   // Lien personnel #cle=… : enregistrer la clé (et le nom) AVANT toute synchro. Ne pas retirer le fragment (icône écran d'accueil). Ne pas journaliser.
@@ -37,15 +38,333 @@ window.SOBEYS_TEST = { actif: true, dossier: "test-sobeys/", prefixe: "sobeystes
       var cle = (p.get('cle') || '').trim();
       if (!cle) return;
       var store = window.LS || localStorage;
-      if ((store.getItem('github_token') || '') !== cle) store.setItem('github_token', cle);
+      if ((store.getItem('github_token') || '') !== cle) store.setItem('github_token', cle); // journal: clé d'accès (secret, jamais journalisée)
       var nom = p.get('nom');
       if (nom != null && String(nom).trim()) {
         nom = String(nom).trim();
-        if ((store.getItem('plu_user_name') || '') !== nom) store.setItem('plu_user_name', nom);
-        store.setItem('plu_user_asked', '1');
+        if ((store.getItem('plu_user_name') || '') !== nom) store.setItem('plu_user_name', nom); // journal: réglage personnel
+        store.setItem('plu_user_asked', '1'); // journal: réglage personnel
       }
     } catch (e) {}
   })();
+})();
+</script>
+<script>
+/* Journal universel 3.0 (copie de js/journal.mjs) */
+window.Journal = (function(){
+// Journal universel des modifications (3.0) — logique pure, sans DOM.
+// Toute donnée enregistrée passe par enregistrerDonnees(fichier, avant, apres, action) (dans l'app), qui appelle creerEntree() ici :
+// diff JSON générique profond → un nouveau fichier ou un nouveau champ est journalisé sans code supplémentaire.
+// Ce fichier est aussi injecté tel quel (sans « export ») dans la page, sous window.Journal.
+
+const LOG_JOURS = 30;          // purge automatique fixe
+const LOG_MAX = 2000;          // plafond de sécurité
+const ANNULER_JOURS = 3;       // « Annuler » possible sur les entrées de moins de 3 jours
+const FRAIS_JOURS = 7;         // pastille « modifié récemment »
+const SUPPR_JOURNAL_JOURS = 30;  // liste de suppression : ids du journal (l'entrée elle-même est purgée à 30 jours)
+const SUPPR_TAGS_JOURS = 180;    // liste de suppression : tags supprimés (plus long : un vieil appareil pourrait les renvoyer)
+const DETAILS_MAX = 60;
+
+const JOUR = 86400000;
+// Métadonnées techniques ignorées partout (le reste, même un champ jamais vu, est journalisé).
+const BRUIT = /^(sha|_sha|ts|_ts|.*_ts|majLe|modifieLe|synchroLe|syncedAt|_cache.*|cache|compteur|_vu|_tmp.*)$/i;
+function estBruit(cle) { return BRUIT.test(String(cle)); }
+
+const CHAMPS_PRODUIT = { n: 'Nom', p: 'PLU', c: 'CUP', cat: 'Catégorie', tags: 'Tags', notes: 'Notes', photo: 'Photo', stock: 'Stock', img: 'Image' };
+const ACTIONS = { ajout: '➕ Ajout', modif: '✏️ Modification', suppr: '🗑️ Suppression', lot: '📦 Changement en lot', tags: '🏷️ Tags', prix: '💲 Prix changés', import: '📥 Import bottin', annulation: '↩️ Annulation' };
+function libelleAction(a) { return ACTIONS[a] || a || ''; }
+
+const estObjet = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+function vide(v) {
+  if (v === undefined || v === null || v === '') return true;
+  if (Array.isArray(v)) return v.length === 0;
+  if (estObjet(v)) return Object.keys(v).length === 0;
+  return false;
+}
+const egal = (a, b) => (vide(a) && vide(b)) || JSON.stringify(a) === JSON.stringify(b);
+const CLES_ID = ['_id', 'instanceId', 'id', 'signature', 'cmd', 'cle'];
+function cleIdentite(a, b) {
+  const tous = [...(a || []), ...(b || [])];
+  if (!tous.length || !tous.every(estObjet)) return null;
+  for (const k of CLES_ID) {
+    if (!tous.every((x) => x[k] != null && x[k] !== '')) continue;
+    const uniq = (l) => new Set(l.map((x) => String(x[k]))).size === l.length;
+    if (uniq(a || []) && uniq(b || [])) return k;
+  }
+  return null;
+}
+const segElem = (k, v) => `[${k}=${v}]`;
+const lireSeg = (s) => { const m = /^\[([^=\]]+)=(.*)\]$/.exec(String(s)); return m ? { k: m[1], v: m[2] } : null; };
+
+/** Valeur gardée dans le journal : brute si petite (pour « Annuler »), sinon résumé non réversible. */
+function garder(v) {
+  if (typeof v === 'string' && (v.startsWith('data:') || v.length > 400)) return { v: v.startsWith('data:') ? '(image)' : v.slice(0, 120) + '…', x: 1 };
+  if (v !== null && typeof v === 'object') { const j = JSON.stringify(v); if (j.length > 4000) return { v: `(${Array.isArray(v) ? 'liste' : 'objet'} de ${j.length} car.)`, x: 1 }; }
+  return { v };
+}
+
+/** Diff profond générique : [{ c: [chemin], k: '+'|'~'|'-', o, n }]. */
+function diffProfond(avant, apres, chemin = [], out = []) {
+  if (egal(avant, apres)) return out;
+  if (estObjet(avant) && estObjet(apres)) {
+    for (const k of new Set([...Object.keys(avant), ...Object.keys(apres)])) {
+      if (estBruit(k)) continue;
+      diffProfond(avant[k], apres[k], [...chemin, k], out);
+    }
+    return out;
+  }
+  if (Array.isArray(avant) && Array.isArray(apres)) {
+    const id = cleIdentite(avant, apres);
+    if (id) {
+      const ma = new Map(avant.map((x) => [String(x[id]), x])), mb = new Map(apres.map((x) => [String(x[id]), x]));
+      for (const [v, x] of ma) diffProfond(x, mb.get(v), [...chemin, segElem(id, v)], out);
+      for (const [v, x] of mb) if (!ma.has(v)) diffProfond(undefined, x, [...chemin, segElem(id, v)], out);
+      return out;
+    }
+  }
+  if (vide(avant) && estObjet(apres) && Object.keys(apres).some((k) => !estBruit(k) && !vide(apres[k]))) {
+    // élément ajouté : un seul détail (l'objet entier, sans le bruit)
+    out.push({ c: chemin, k: '+', ...enc('n', sansBruit(apres)) });
+    return out;
+  }
+  if (vide(apres) && estObjet(avant) && Object.keys(avant).some((k) => !estBruit(k) && !vide(avant[k]))) {
+    out.push({ c: chemin, k: '-', ...enc('o', avant) });
+    return out;
+  }
+  const k = vide(avant) ? '+' : vide(apres) ? '-' : '~';
+  const d = { c: chemin, k };
+  if (!vide(avant)) Object.assign(d, enc('o', avant));
+  if (!vide(apres)) Object.assign(d, enc('n', apres));
+  out.push(d);
+  return out;
+}
+function enc(champ, v) { const g = garder(v); return g.x ? { [champ]: g.v, x: 1 } : { [champ]: g.v }; }
+function sansBruit(o) { const r = {}; for (const k of Object.keys(o)) if (!estBruit(k) || k === 'majLe') r[k] = o[k]; return r; }
+
+function lireChemin(racine, chemin) {
+  let cur = racine;
+  for (const s of chemin) {
+    if (cur == null) return undefined;
+    const e = lireSeg(s);
+    cur = e && Array.isArray(cur) ? cur.find((x) => x && String(x[e.k]) === e.v) : cur[s];
+  }
+  return cur;
+}
+function fmt(v) {
+  if (v === undefined || v === null || v === '') return '∅';
+  if (typeof v === 'boolean') return v ? 'oui' : 'non';
+  if (Array.isArray(v)) return v.every((x) => x === null || typeof x !== 'object') ? v.join(', ') || '∅' : `${v.length} élément(s)`;
+  if (typeof v === 'object') { const j = JSON.stringify(v); return j.length > 80 ? j.slice(0, 80) + '…' : j; }
+  return String(v);
+}
+
+/** Libellé lisible d'un chemin (produit par nom, tag par nom, ligne de prix par nom), sinon chemin brut. */
+function libelleChemin(fichier, chemin, { avant, apres, ctx = {}, pid } = {}) {
+  const f = String(fichier || '');
+  const brut = chemin.map((s) => { const e = lireSeg(s); return e ? e.v : s; }).join(' › ');
+  const nomProd = (id) => { const r = ctx.produit && ctx.produit(id); return r && typeof r === 'object' ? (r.n || r.p || null) : (r || null); };
+  if (/plu_data\.json$/.test(f)) {
+    let ch = chemin, prefixe = '';
+    if (!pid && ch.length && nomProd(ch[0])) { prefixe = nomProd(ch[0]) + ' › '; ch = ch.slice(1); }
+    if (!ch.length) return prefixe.replace(/ › $/, '') || brut;
+    return prefixe + [CHAMPS_PRODUIT[ch[0]] || ch[0], ...ch.slice(1)].join(' › ');
+  }
+  if (/tags\.json$/.test(f)) {
+    if (chemin[0] === 'items' && chemin.length >= 2 && chemin.length < 4) {
+      const it = lireChemin(apres, chemin.slice(0, 2)) || lireChemin(avant, chemin.slice(0, 2)) || {};
+      const noms = [...new Set((Array.isArray(it.tags) ? it.tags : []).map((a) => (ctx.libelleTag && ctx.libelleTag(a)) || (a && a.tagId) || 'tag'))];
+      return `Tag${noms.length > 1 ? 's' : ''} « ${noms.join(', ') || 'tag'} » sur ${nomProd(chemin[1]) || chemin[1]}`;
+    }
+    if (chemin[0] === 'items' && chemin.length >= 4) {
+      const aff = lireChemin(apres, chemin.slice(0, 4)) || lireChemin(avant, chemin.slice(0, 4)) || {};
+      const nomTag = (ctx.libelleTag && ctx.libelleTag(aff)) || aff.tagId || 'tag';
+      const champ = chemin[4] ? ' : ' + ({ fait: 'fait', retire: 'retiré', note: 'note', auteur: 'auteur', faitLe: 'fait le' }[chemin[4]] || chemin.slice(4).join(' › ')) : '';
+      return `Tag « ${nomTag} » sur ${nomProd(chemin[1]) || chemin[1]}${champ}`;
+    }
+    if (chemin[0] === 'defautsEtiquette' && chemin.length >= 2) {
+      const k = String(chemin[1]).replace(/^plu:/, 'PLU ').replace(/^cup:/, 'CUP ');
+      const T = { regulier: 'régulier', special: 'spécial', dernierType: 'dernier type', taille: 'taille', par: 'auteur', le: 'date' };
+      return `Étiquette par défaut du produit ${k}${chemin.length > 2 ? ' : ' + chemin.slice(2).map((x) => T[x] || x).join(' › ') : ''}`;
+    }
+    if (chemin[0] === 'definitions' && chemin.length >= 2) {
+      const d = lireChemin(apres, chemin.slice(0, 2)) || lireChemin(avant, chemin.slice(0, 2)) || {};
+      return `Tag « ${d.nom || (lireSeg(chemin[1]) || {}).v} »${chemin[2] ? ' : ' + chemin.slice(2).join(' › ') : ''}`;
+    }
+  }
+  if (/prix-changes\.json$/.test(f) && chemin[0] === 'faits' && chemin.length >= 2) {
+    const nom = (ctx.ligne && ctx.ligne(chemin[1])) || chemin[1];
+    return `Prix changé ${nom}${chemin[2] ? ' : ' + chemin.slice(2).join(' › ') : ''}`;
+  }
+  return brut || f;
+}
+
+function typeDeFichier(f, det) {
+  f = String(f || '');
+  if (/tags\.json$/.test(f)) return 'tags';
+  if (/notes\.json$/.test(f)) return 'notes';
+  if (/prix-changes\.json$/.test(f)) return 'prix';
+  if (/plu_data\.json$/.test(f) || !f) {
+    if (det && det.length && det.every((d) => d.c[d.c.length - 1] === 'notes' || d.c[0] === 'notes')) return 'notes';
+    return 'produits';
+  }
+  return 'autres';
+}
+const TYPES = { produits: 'Produits', tags: 'Tags / étiquettes', notes: 'Notes', prix: 'Prix changés', autres: 'Autres' };
+/** Type d'une entrée, y compris les anciennes (format produit 2.x : { pid, ch }). */
+function typeEntree(e) {
+  if (!e) return 'autres';
+  if (e.t) return e.t;
+  if (e.ch && Object.keys(e.ch).length && Object.keys(e.ch).every((k) => k === 'notes')) return 'notes';
+  return e.f ? typeDeFichier(e.f, e.det) : 'produits';
+}
+
+let _seq = 0;
+function nouvelId(quand) { return 'j_' + quand.getTime().toString(36) + '_' + (++_seq).toString(36) + Math.random().toString(36).slice(2, 7); }
+
+/**
+ * Crée une entrée de journal, ou null si rien n'a changé.
+ * opts : { fichier, action, avant, apres, auteur, maintenant, ctx, resume, pid, plu, n, force }
+ */
+function creerEntree(opts = {}) {
+  const { fichier = '', action = 'modif', avant, apres, auteur = 'Inconnu', ctx = {}, pid, plu, n, force } = opts;
+  const quand = opts.maintenant ? new Date(opts.maintenant) : new Date();
+  const tous = opts.sansDetails ? [] : diffProfond(avant, apres);
+  if (!tous.length && !force) return null;
+  const det = tous.slice(0, DETAILS_MAX).map((d) => ({ ...d, l: libelleChemin(fichier, d.c, { avant, apres, ctx, pid }) }));
+  const e = { id: nouvelId(quand), d: quand.toISOString(), u: auteur || 'Inconnu', a: action, f: fichier, t: typeDeFichier(fichier, tous) };
+  if (pid) { e.pid = pid; e.plu = plu || ''; e.n = n || ''; }
+  e.r = opts.resume || resumer(e, det, tous.length);
+  if (det.length) e.det = det;
+  if (tous.length > det.length) e.nd = tous.length;
+  // Compatibilité avec les versions 2.x (affichage « champ : avant → après ») : clé de champ produit quand le chemin a 1 niveau.
+  const ch = {};
+  const resumeVal = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? '(ajouté)' : fmt(v));
+  for (const d of det.slice(0, 12)) ch[d.c.length === 1 && pid ? d.c[0] : d.l] = [d.k === '+' ? '∅' : resumeVal(d.o).replace('ajouté', 'élément'), d.k === '-' ? '∅' : resumeVal(d.n)];
+  if (Object.keys(ch).length) e.ch = ch;
+  return e;
+}
+function resumer(e, det, total) {
+  const qui = e.n ? e.n + ' : ' : '';
+  if (!det.length) return qui + libelleAction(e.a);
+  const noms = [...new Set(det.map((d) => d.l))];
+  const tete = noms.slice(0, 3).join(' ; ');
+  return qui + tete + (noms.length > 3 || total > det.length ? ` (+${Math.max(noms.length - 3, total - 3)})` : '');
+}
+
+/** Lignes de détail lisibles d'une entrée (nouveau format ou ancien). */
+function lignesDetail(e, champs = CHAMPS_PRODUIT) {
+  if (e && Array.isArray(e.det)) {
+    const obj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+    const l = e.det.map((d) => {
+      const nom = d.l || d.c.join(' › ');
+      if (d.k === '+' && obj(d.n)) return `${nom} : ajouté`;
+      if (d.k === '-' && obj(d.o)) return `${nom} : retiré`;
+      return `${nom} : ${d.k === '+' ? '∅' : fmt(d.o)} → ${d.k === '-' ? '∅' : fmt(d.n)}`;
+    });
+    if (e.nd) l.push(`… ${e.nd - e.det.length} autre(s) changement(s)`);
+    return l;
+  }
+  return Object.entries((e && e.ch) || {}).map(([k, v]) => `${champs[k] || k} : ${v[0]} → ${v[1]}`);
+}
+
+/** Texte cherchable (filtre de l'écran journal). */
+function texteEntree(e) {
+  return [e.u, e.n, e.plu, e.r, libelleAction(e.a), e.f, ...lignesDetail(e)].filter(Boolean).join(' ');
+}
+
+/** Purge : 30 jours fixes + plafond LOG_MAX + ids supprimés (jamais réaffichés). */
+function purger(entries, { jours = LOG_JOURS, max = LOG_MAX, maintenant = Date.now(), supprimes = null } = {}) {
+  const lim = new Date(+new Date(maintenant) - jours * JOUR).toISOString();
+  const supp = supprimes ? (supprimes instanceof Set ? supprimes : new Set(Object.keys(supprimes))) : null;
+  return (entries || []).filter((e) => e && e.id && (!e.d || e.d >= lim) && !(supp && supp.has(e.id)))
+    .sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : 0)).slice(-max);
+}
+function fusionnerJournal(a, b, opts = {}) {
+  const m = new Map();
+  for (const e of [...(a || []), ...(b || [])]) if (e && e.id) m.set(e.id, e);
+  return purger([...m.values()], opts);
+}
+
+// ---------- « Annuler » (moins de 3 jours)
+const FICHIERS_ANNULABLES = /(plu_data\.json|tags\.json|prix-changes\.json)$/;
+function annulable(e, maintenant = Date.now(), jours = ANNULER_JOURS) {
+  if (!e || !e.d || !e.f || e.a === 'import' || !FICHIERS_ANNULABLES.test(e.f)) return false;
+  if (+new Date(maintenant) - Date.parse(e.d) > jours * JOUR) return false;
+  return Array.isArray(e.det) && e.det.some((d) => !d.x) && !e.nd;
+}
+function poser(racine, chemin, valeur, retirer) {
+  let cur = racine;
+  for (let i = 0; i < chemin.length; i++) {
+    const s = chemin[i], dernier = i === chemin.length - 1, e = lireSeg(s);
+    if (e && Array.isArray(cur)) {
+      const j = cur.findIndex((x) => x && String(x[e.k]) === e.v);
+      if (dernier) {
+        if (retirer) { if (j >= 0) cur.splice(j, 1); }
+        else if (j >= 0) cur[j] = valeur; else cur.push(valeur);
+        return;
+      }
+      if (j < 0) { if (retirer) return; cur.push({ [e.k]: e.v }); cur = cur[cur.length - 1]; } else cur = cur[j];
+    } else {
+      if (dernier) { if (retirer) delete cur[s]; else cur[s] = valeur; return; }
+      if (cur[s] == null) { if (retirer) return; cur[s] = lireSeg(chemin[i + 1]) ? [] : {}; }
+      cur = cur[s];
+    }
+  }
+}
+/** Remet les valeurs d'avant (sur une copie). `quand` : met à jour les majLe rencontrés pour que la fusion retienne l'annulation. */
+function inverser(racine, det, quand = new Date().toISOString()) {
+  const out = JSON.parse(JSON.stringify(racine));
+  for (const d of [...(det || [])].reverse()) {
+    if (d.x) continue;
+    if (d.k === '+') poser(out, d.c, undefined, true);
+    else poser(out, d.c, JSON.parse(JSON.stringify(d.o)), false);
+    // horodatage de modification : sur chaque niveau du chemin qui en a un
+    let cur = out;
+    for (const s of d.c) {
+      if (cur == null) break;
+      if (estObjet(cur) && 'majLe' in cur) cur.majLe = quand;
+      const e = lireSeg(s); cur = e && Array.isArray(cur) ? cur.find((x) => x && String(x[e.k]) === e.v) : cur[s];
+    }
+    if (estObjet(cur) && 'majLe' in cur) cur.majLe = quand;
+  }
+  return out;
+}
+
+// ---------- Liste de suppression partagée (ids seulement, jamais affichée)
+function supprimesVide() { return { version: 1, journal: {}, tags: {} }; }
+function normaliserSupprimes(s) {
+  const o = supprimesVide();
+  if (s && typeof s === 'object') for (const k of ['journal', 'tags']) if (s[k] && typeof s[k] === 'object') for (const [id, d] of Object.entries(s[k])) if (id) o[k][id] = String(d || '');
+  return o;
+}
+function fusionnerSupprimes(a, b) {
+  const x = normaliserSupprimes(a), y = normaliserSupprimes(b);
+  for (const k of ['journal', 'tags']) for (const [id, d] of Object.entries(y[k])) if (!x[k][id] || d < x[k][id]) x[k][id] = d;
+  return x;
+}
+function purgerSupprimes(s, maintenant = Date.now()) {
+  const o = normaliserSupprimes(s), t = +new Date(maintenant);
+  const lim = (j) => new Date(t - j * JOUR).toISOString();
+  for (const [k, j] of [['journal', SUPPR_JOURNAL_JOURS], ['tags', SUPPR_TAGS_JOURS]]) for (const [id, d] of Object.entries(o[k])) if (d && d < lim(j)) delete o[k][id];
+  return o;
+}
+
+// ---------- Fraîcheur : produits modifiés dans les 7 derniers jours (d'après le journal)
+function datesFraicheur(entries, maintenant = Date.now(), jours = FRAIS_JOURS) {
+  const lim = new Date(+new Date(maintenant) - jours * JOUR).toISOString();
+  const m = new Map();
+  const noter = (id, d) => { if (id && d >= lim && (!m.has(id) || m.get(id) < d)) m.set(id, d); };
+  for (const e of entries || []) {
+    if (!e || !e.d || e.d < lim) continue;
+    const t = typeEntree(e);
+    if (t !== 'produits' && t !== 'notes') continue;
+    if (e.pid) noter(e.pid, e.d);
+    else for (const d of e.det || []) noter(d.c[0], e.d);
+  }
+  return m;
+}
+
+return { LOG_JOURS, LOG_MAX, ANNULER_JOURS, FRAIS_JOURS, SUPPR_JOURNAL_JOURS, SUPPR_TAGS_JOURS, DETAILS_MAX, estBruit, libelleAction, diffProfond, lireChemin, fmt, libelleChemin, typeDeFichier, TYPES, typeEntree, creerEntree, lignesDetail, texteEntree, purger, fusionnerJournal, annulable, inverser, supprimesVide, normaliserSupprimes, fusionnerSupprimes, purgerSupprimes, datesFraicheur };
 })();
 </script>
 <script src="JsBarcode.all.min.js"></script>
@@ -199,6 +518,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 .sob-prog{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:10000}
 .sob-prog[hidden]{display:none}.sob-prog-card{background:#222;padding:18px;border-radius:12px;width:80%;max-width:360px;text-align:center}
 .sob-prog-out{background:#444;height:10px;border-radius:5px;margin-top:12px;overflow:hidden}#sobProgBar{background:#2e7d32;height:100%;width:0}
+.sob-dlg{z-index:10120}.sob-dlg input[type=password],.sob-dlg input[type=text],.sob-dlg input[type=search]{width:100%;margin:6px 0;padding:10px;border-radius:8px;border:1px solid #555;background:#1a1a1a;color:#eee;font-size:1.1em}
+.sob-dlg .sob-err{color:#ff8a80;min-height:1.2em;font-size:.9em}
+.sob-cat-list{max-height:45vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #333;border-radius:8px;margin:6px 0}
+.sob-cat-list button{display:block;width:100%;text-align:left;padding:12px;background:#222;color:#eee;border:0;border-bottom:1px solid #333;font-size:1em}
+.sob-cat-list button.on{background:#1b5e20}
+.sob-admin-cache{display:none!important}
+.log-filtres{display:flex;gap:6px;margin:6px 0}.log-filtres select{flex:1;min-width:0}
+.log-admin{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.logrow .log-sel{float:right;padding:4px 6px}.logrow .log-sel input{width:20px;height:20px}
+#invEtat{flex:1 0 100%;width:100%}
+.inv-lot{display:flex;gap:6px;flex-wrap:wrap;flex:1 0 100%}.inv-lot .btn{flex:1;min-width:0;padding:8px 6px;font-size:.85em}
+.inv-ck,.item .tick{touch-action:none}
+.multi-bar{flex-wrap:wrap}
+.sob-frais{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:9px;background:#0d47a1;color:#fff;font-size:.72em;font-weight:600;vertical-align:middle;white-space:nowrap}
+.sob-suppr-tag{background:#5d4037!important}
+.sob-sel-tag{display:inline-flex;align-items:center;gap:4px;margin-left:10px}
 
 
 .btn.voice{background:#1565c0;padding:16px 20px;font-size:22px;min-width:60px;min-height:52px}
@@ -343,7 +678,6 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <select id="tagF"><option value="">Tous tags</option></select>
 
 <button class="btn" id="scanB" title="Scanner un code-barres avec la caméra">📷 Scanner</button>
-<button class="btn" id="catMgmtB" title="Gérer catégories" style="background:#455a64">📁</button>
 <button class="btn" id="multiB" type="button" aria-pressed="false" title="Sélectionner plusieurs produits">Multi-sélection</button>
 <button class="btn" id="githubLoadB" title="Charger depuis GitHub" style="background:#1565c0">🔄 Charger</button>
 <button class="btn" id="githubSaveB" title="Sauvegarder sur GitHub" style="background:#2e7d32">💾 GitHub</button>
@@ -352,6 +686,8 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 </div>
 <div id="multiBar" class="multi-bar" hidden>
 <span id="multiCount">Touchez les produits à modifier.</span>
+<button type="button" class="btn" id="multiToutB">Tout sélectionner</button>
+<button type="button" class="btn" id="multiRienB">Rien</button>
 <button type="button" class="btn p" id="multiCatB" hidden>Modifier catégorie</button>
 <button type="button" class="btn" id="multiDoneB">Terminé</button>
 </div>
@@ -438,6 +774,11 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <label style="font-size:.85em;color:#aaa">Ton nom (apparaît dans le journal)</label>
 <input type="text" id="setName" placeholder="Ex. : Max">
 <button class="btn p" id="setNameB">Enregistrer le nom</button>
+<button class="btn sob-libre" id="sobNipB" type="button">🔒 Déverrouiller (NIP)</button>
+<h3>🛡️ Administrateur</h3>
+<div id="sobNipInfo" style="font-size:.85em;color:#aaa;margin-bottom:8px"></div>
+<button class="btn" id="sobNipChangerB" type="button">🔑 Voir / changer le NIP</button>
+<button class="btn" id="sobNipVerrouB" type="button">🔒 Verrouiller maintenant</button>
 <h3>📤 Partage avec les autres</h3>
 <div id="sobPartCompteurSet" style="font-size:.9em;color:#ccc;margin-bottom:8px"></div>
 <button class="btn p" id="sobPartMaintenantSetB" type="button">Partager maintenant</button>
@@ -457,7 +798,7 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <h3>Inventaire — fruits et légumes</h3>
 <p style="font-size:.85em;color:#aaa;line-height:1.35;margin-bottom:8px">La recherche principale affiche seulement le stock utilisé. L'inventaire complet liste tous les fruits et légumes : cochez pour les ajouter au stock utilisé, décochez pour les en retirer.</p>
 <button class="btn p" id="invOpenB" type="button">Inventaire complet</button>
-<div style="font-size:.75em;color:#666;margin-top:18px">PLU IGA v1.2 — TEST bottin Sobeys (J6)</div>
+<div style="font-size:.75em;color:#666;margin-top:18px">PLU IGA 3.0.1 — version web (test-sobeys)</div>
 </div>
 </div>
 
@@ -466,6 +807,13 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <button class="btn back" id="invBackB" type="button">Retour</button>
 <input type="text" id="invQ" placeholder="Rechercher un produit..." autocomplete="off">
 <select id="invCat" aria-label="Catégorie"><option value="">Toutes catégories</option></select>
+<select id="invEtat" aria-label="État"><option value="">Tous</option><option value="on">Sélectionnés (cochés)</option><option value="off">Désélectionnés</option></select>
+<div class="inv-lot">
+<button type="button" class="btn" id="invToutB">Tout cocher</button>
+<button type="button" class="btn" id="invRienB">Tout décocher</button>
+<button type="button" class="btn" id="invInverserB">Inverser</button>
+<button type="button" class="btn" id="invRemettreB">Tout remettre</button>
+</div>
 </div>
 <div id="invHint" class="inv-hint"></div>
 <div class="results" id="invList"></div>
@@ -475,7 +823,15 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <button class="btn back" id="logBackB" type="button">Retour</button>
 <div class="setp">
 <h3 id="logTitle">📜 Journal des modifications</h3>
-<input type="text" id="logQ" placeholder="Filtrer (nom, produit, PLU)…">
+<input type="text" id="logQ" placeholder="Rechercher (nom, produit, PLU, tag, auteur)…">
+<div class="log-filtres">
+<select id="logType" aria-label="Type"><option value="">Tous les types</option><option value="produits">Produits</option><option value="tags">Tags / étiquettes</option><option value="notes">Notes</option><option value="prix">Prix changés</option><option value="autres">Autres</option></select>
+<select id="logAuteur" aria-label="Auteur"><option value="">Tous les auteurs</option></select>
+</div>
+<div class="log-admin">
+<button type="button" class="btn" id="logSupprB" disabled>🗑️ Supprimer la sélection</button>
+<button type="button" class="btn" id="logViderB" style="background:#c62828">Vider le journal</button>
+</div>
 <div id="logInfo" style="font-size:.75em;color:#888;margin-bottom:8px"></div>
 <div id="logList"></div>
 </div>
@@ -571,7 +927,7 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <select id="sobTagsVue"><option value="tous">À faire et historique</option><option value="afaire">À faire</option><option value="faits">Historique : étiquettes faites</option></select>
 <div class="sob-tags-lab">Filtrer par tag (plusieurs à la fois)</div>
 <div id="sobTagsChips" class="sob-chips"></div>
-<div class="sob-tags-lab">Sous-options d'étiquette</div>
+<div class="sob-tags-lab">Sous-filtres de « Étiquette à remplacer » : la taille d'abord, le type ensuite (ET entre les deux)</div>
 <div id="sobTagsSous" class="sob-chips">
 <button type="button" class="sob-chip" data-filtre="taille:grosse">Grosse</button>
 <button type="button" class="sob-chip" data-filtre="taille:petite">Petite</button>
@@ -596,6 +952,7 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
   <div id="sobTagGererBody" class="sob-scroll" style="padding:12px;background:#111;color:#eee"></div>
 </div>
 <div id="sobPart" class="sob-part" hidden role="dialog" aria-modal="true"><div id="sobPartCard" class="sob-part-card"></div></div>
+<div id="sobDlg" class="sob-part sob-dlg" hidden role="dialog" aria-modal="true"><div id="sobDlgCard" class="sob-part-card"></div></div>
 <button type="button" id="sobDisque" class="sob-disque" title="Rien à partager" aria-label="Rien à partager">💾<span id="sobDisqueBadge" class="sob-disque-badge" hidden></span></button>
 <div id="sobToast" class="sob-toast" role="status" hidden></div>
 <div id="sobProg" class="sob-prog" hidden><div class="sob-prog-card"><div id="sobProgTxt">Lecture…</div><div class="sob-prog-out"><div id="sobProgBar"></div></div></div></div>
@@ -662,45 +1019,10 @@ function updateCatFilter(){
   if(cats.includes(current)) sel.value = current;
 }
 
-function manageCategories(){
-  const cats = getCategories();
-  if(!cats.length){ alert("Aucune catégorie."); return; }
-  let msg = "Catégories actuelles:\n" + cats.map((c,i)=>`${i+1}. ${c}`).join("\n");
-  msg += "\n\nEntrez le numéro à supprimer, ou un nouveau nom pour en ajouter, ou 'renommer' pour renommer.";
-  const input = prompt(msg);
-  if(!input) return;
-  const num = parseInt(input);
-  if(!isNaN(num) && num >= 1 && num <= cats.length){
-    const toDelete = cats[num-1];
-    if(confirm(`Supprimer la catégorie "${toDelete}" ?\nLes produits seront déplacés vers "Standard".`)){
-      P.forEach(p => { if(p.cat === toDelete) p.cat = "Standard"; });
-      saveLocal();
-      updateCatFilter();
-      updateTagFilter();
-      renderMain();
-      alert(`Catégorie "${toDelete}" supprimée.`);
-    }
-  } else if(input.toLowerCase() === "renommer"){
-    const oldName = prompt("Nom actuel de la catégorie à renommer:");
-    if(!oldName || !cats.includes(oldName)){ alert("Catégorie introuvable."); return; }
-    const newName = prompt("Nouveau nom:");
-    if(!newName || !newName.trim()) return;
-    P.forEach(p => { if(p.cat === oldName) p.cat = newName.trim(); });
-    saveLocal();
-    updateCatFilter();
-    renderMain();
-    alert(`Renommée en "${newName.trim()}".`);
-  } else {
-    // Ajouter une nouvelle catégorie
-    const newCat = input.trim();
-    if(cats.includes(newCat)){ alert("Cette catégorie existe déjà."); return; }
-    // On l'ajoute simplement en créant un produit temporaire ou on la laisse disponible via le formulaire
-    alert(`Catégorie "${newCat}" disponible. Assignez-la à un produit via le formulaire pour qu'elle apparaisse.`);
-  }
-}
 
 
 function saveLocal() {
+  // journal: persistance de P (copie locale) ; chaque appelant journalise via enregistrerDonnees/logChange (vérifié par le garde-fou)
   try {
     LS.setItem("plu_data_local", JSON.stringify(P));
     LS.setItem("plu_data_local_ts", Date.now().toString());
@@ -718,7 +1040,7 @@ function trackUsage(name){
   // Plafond à 10000 : au-delà, c'est déjà clairement prioritaire
   if (current < 10000) {
     u[name] = current + 1;
-    try { LS.setItem("plu_usage", JSON.stringify(u)); } catch(e) {}
+    try { LS.setItem("plu_usage", JSON.stringify(u)); } catch(e) {} // journal: statistiques d'usage locales (bruit)
   }
 }
 
@@ -780,11 +1102,14 @@ function renderInventoryScreen(){
   const query=(qEl && qEl.value || "").trim();
   const nq=norm(query);
   const cat=(catEl && catEl.value || "").trim();
+  const etatF=((document.getElementById("invEtat")||{}).value||"");
   const items=[];
   for(let i=0;i<P.length;i++){
     const p=P[i];
     if(!isFruitsLegumes(p)) continue;
     if(cat && (p.cat||"").trim() !== cat) continue;
+    if(etatF==="on" && !isStockUsed(p)) continue;
+    if(etatF==="off" && isStockUsed(p)) continue;
     if(nq && !norm(p.n).includes(nq) && !String(p.p||"").includes(query) && !String(p.c||"").includes(query)) continue;
     items.push(i);
   }
@@ -1806,7 +2131,7 @@ function updateMultiChrome(){
     label.textContent = n === 0 ? "Touchez les produits à modifier."
       : (n === 1 ? "1 produit sélectionné." : n + " produits sélectionnés.");
   }
-  if(catB) catB.hidden = n < 2;
+  if(catB) catB.hidden = n < 1;
 }
 function exitMultiQuiet(){
   multiOn = false;
@@ -1848,7 +2173,7 @@ function closeCatPick(){
   return true;
 }
 function openCatPick(){
-  if(multiSel.size < 2) return;
+  if(multiSel.size < 1) return;
   const cats = getCategories();
   if(!cats.length){ alert("Aucune catégorie."); return; }
   const sel = document.getElementById("catPickSel");
@@ -1862,15 +2187,19 @@ function openCatPick(){
 function applyBulkCategory(cat){
   const idSet = new Set(multiSel);
   let changed = 0;
+  const avLot = {}, apLot = {};
   for(let i=0;i<P.length;i++){
     const p = P[i];
     if(!p || !idSet.has(p._id)) continue;
     if((p.cat || "") === cat) continue;
-    const before = {};
-    for(const k in p) before[k] = p[k];
+    avLot[p._id] = { cat: p.cat || "" };
     p.cat = cat;
-    logChange("modif", before, p);
+    apLot[p._id] = { cat };
     changed++;
+  }
+  if(changed){
+    enregistrerDonnees(GITHUB_FILE, avLot, apLot, "lot", { resume: "Catégorie « "+cat+" » : "+changed+" produit"+(changed>1?"s":"") });
+    try{ if(window.SobeysUI && SobeysUI.marquerChangement) SobeysUI.marquerChangement("produits"); }catch(err){}
   }
   saveLocal();
   updateCatFilter();
@@ -1907,25 +2236,32 @@ document.getElementById("qd").oninput = e=>{
 document.getElementById("addB").onclick = ()=>openForm(null, -1);
 document.getElementById("multiB").onclick = ()=>setMulti(!multiOn);
 document.getElementById("multiDoneB").onclick = ()=>setMulti(false);
+document.getElementById("multiToutB").onclick = ()=>{ filterList(q).forEach(p=>{ if(!p._id) p._id=newId(); multiSel.add(p._id); }); renderMain(); };
+document.getElementById("multiRienB").onclick = ()=>{ multiSel.clear(); renderMain(); };
 document.getElementById("multiCatB").onclick = ()=>openCatPick();
 document.getElementById("catPickCancel").onclick = ()=>closeCatPick();
 document.getElementById("catPick").addEventListener("click", e=>{ if(e.target && e.target.id==="catPick") closeCatPick(); });
 document.getElementById("catPickOk").onclick = ()=>{
   const cat = (document.getElementById("catPickSel").value || "").trim();
-  if(!cat || multiSel.size < 2) return;
+  if(!cat || multiSel.size < 1) return;
   closeCatPick();
   applyBulkCategory(cat);
 };
-document.getElementById("catMgmtB").onclick = manageCategories;
 document.getElementById("githubSaveB").onclick = ()=>{ if(window.SobeysUI && SobeysUI.partagerMaintenant) SobeysUI.partagerMaintenant(); else saveToGitHub(); };
 document.getElementById("setB").onclick = openSettings;
 document.getElementById("logB").onclick = openLog;
 document.getElementById("logQ").oninput = renderLog;
+document.getElementById("logType").onchange = renderLog;
+document.getElementById("logAuteur").onchange = ()=>{ logUser=null; renderLog(); };
+document.getElementById("logSupprB").onclick = async ()=>{ const ids=logSelection(); if(ids.length && window.SobeysUI && SobeysUI.supprimerEntreesJournal){ await SobeysUI.supprimerEntreesJournal(ids); recalculerLogAll(); renderLog(); } };
+document.getElementById("logViderB").onclick = async ()=>{ if(window.SobeysUI && SobeysUI.viderJournal){ await SobeysUI.viderJournal(); recalculerLogAll(); renderLog(); } };
+// journal: nom de l'utilisateur (réglage personnel de cet appareil)
 document.getElementById("setNameB").onclick = ()=>{ const v=document.getElementById("setName").value.trim(); LS.setItem("plu_user_name", v); alert(v?("✅ Nom enregistré : "+v):"Nom effacé."); };
 document.getElementById("invOpenB").onclick = ()=>pushNav({screen:"inv"});
 let invFilterTimer=0;
 document.getElementById("invQ").oninput = ()=>{ clearTimeout(invFilterTimer); invFilterTimer=setTimeout(()=>renderInventoryScreen(), 120); };
 document.getElementById("invCat").onchange = ()=>renderInventoryScreen();
+document.getElementById("invEtat").onchange = ()=>renderInventoryScreen();
 document.getElementById("invList").addEventListener("change", onInvToggle);
 document.getElementById("invList").addEventListener("click", (e)=>{
   if(e.target && e.target.closest && e.target.closest("input[data-stock-i], .inv-ck")) return;
@@ -1934,6 +2270,7 @@ document.getElementById("invList").addEventListener("click", (e)=>{
   const p=P[parseInt(row.getAttribute("data-i"),10)];
   if(p) show(p);
 });
+// journal: clé d'accès (secret, jamais journalisée)
 document.getElementById("setTokB").onclick = ()=>{ const t=prompt("Colle ton token GitHub (fine-grained, Contents: Read and write sur plu-iga) :"); if(t&&t.trim()){ LS.setItem("github_token", t.trim()); refreshTokUI(); alert("✅ Token enregistré."); } };
 document.getElementById("clrTokB").onclick = ()=>{ if(confirm("Effacer le token de ce téléphone ?")){ LS.removeItem("github_token"); refreshTokUI(); } };
 document.getElementById("fphotoB").onclick = ()=>document.getElementById("fphotoIn").click();
@@ -2273,6 +2610,7 @@ function ser(p){ return p ? JSON.stringify(p) : null; }
 function toMap(arr){ const m=new Map(); (arr||[]).forEach(p=>m.set(p._id,p)); return m; }
 function getBase(){ try{ const b=LS.getItem("plu_sync_base"); return b?JSON.parse(b):null; }catch(e){ return null; } }
 function setBase(arr,sha){
+  // journal: base de synchro (métadonnée technique)
   try{ LS.setItem("plu_sync_base", JSON.stringify(arr)); if(sha) LS.setItem("plu_sync_sha", sha);
        LS.setItem("plu_sync_time", Date.now().toString()); }catch(e){ console.warn("base non sauvegardée",e); }
 }
@@ -2324,6 +2662,7 @@ async function syncFromGitHub(manual){
     if(!remote.data){ setStatus("Aucun fichier sur GitHub pour l'instant."); return false; }
     const pending=hasLocalChanges() && getBase();
     const m=sobeysMerge(getBase(), P, remote.data);
+    // journal: synchro entrante (changements des autres, déjà journalisés par eux)
     P=m.data; setBase(remote.data, remote.sha); saveLocal(); refreshUI();
     const msg = pending ? `✅ À jour avec GitHub (${fmtTime()}). Tes modifications locales sont gardées — appuie sur 💾 pour les envoyer.`
                         : `✅ À jour avec GitHub (${fmtTime()}) — ${P.length} produits.`;
@@ -2349,51 +2688,60 @@ function showScreen(id){ document.querySelectorAll(".screen").forEach(s=>s.class
 function openSettings(){ document.getElementById("setName").value = LS.getItem("plu_user_name")||""; refreshTokUI(); pushNav({screen:"set"}); }
 function askNameOnce(){
   if(LS.getItem("plu_user_name") || LS.getItem("plu_user_asked")) return;
-  LS.setItem("plu_user_asked","1");
+  LS.setItem("plu_user_asked","1"); // journal: réglage personnel
   const v=prompt("Bienvenue ! Quel est ton nom ? (sert au journal des modifications)\nTu peux laisser vide et le changer plus tard dans ⚙️ Paramètres.");
-  if(v && v.trim()) LS.setItem("plu_user_name", v.trim());
+  if(v && v.trim()) LS.setItem("plu_user_name", v.trim()); // journal: réglage personnel
 }
 
-// ===== JOURNAL DES MODIFICATIONS =====
-const LOG_FILE=SOBEYS_TEST.dossier+"changelog.json", LOG_MAX=2000;
+// ===== JOURNAL DES MODIFICATIONS (3.0 : journal universel) =====
+// RÈGLE : toute donnée enregistrée passe par enregistrerDonnees(fichier, avant, apres, action) — un seul point.
+// Diff générique profond (window.Journal = js/journal.mjs) : un nouveau fichier ou un nouveau champ est journalisé sans code en plus.
+const LOG_FILE=SOBEYS_TEST.dossier+"changelog.json", LOG_MAX=(window.Journal?Journal.LOG_MAX:2000);
 const LOG_FIELDS={n:"Nom",p:"PLU",c:"CUP",cat:"Catégorie",tags:"Tags",notes:"Notes",photo:"Photo",stock:"Stock"};
-function fmtVal(k,v){ if(k==="photo") return v?"oui":"non"; if(k==="stock") return v==="utilise"?"utilisé":(v==="non"?"non utilisé":"∅"); if(Array.isArray(v)) return v.join(", "); return (v===undefined||v===null||v==="")?"∅":String(v); }
-function diffProduct(a,b){
-  const ch={};
-  for(const k in LOG_FIELDS){
-    const o=a?fmtVal(k,a[k]):undefined, n=b?fmtVal(k,b[k]):undefined;
-    if(!a){ if(n!=="∅" && n!=="non") ch[k]=["∅",n]; }
-    else if(!b){ if(o!=="∅" && o!=="non") ch[k]=[o,"∅"]; }
-    else if(o!==n) ch[k]=[o,n];
-    else if(k==="photo" && a.photo && b.photo && a.photo.v!==b.photo.v) ch[k]=["oui","nouvelle photo"];
-  }
-  return ch;
-}
 function getJSON(k,d){ try{ const v=LS.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
-function setJSON(k,v){ try{ LS.setItem(k, JSON.stringify(v)); }catch(e){ console.warn(e); } }
+function setJSON(k,v){ try{ LS.setItem(k, JSON.stringify(v)); }catch(e){ console.warn(e); } } // journal: écriture brute ; les appelants de données passent par enregistrerDonnees
+function supprimesLocaux(){ return Journal.normaliserSupprimes(getJSON("sobeys_supprimes",null)); }
+function optsPurge(){ return { supprimes: supprimesLocaux().journal }; }
+function journalCtx(){
+  return {
+    produit: id=>{ const p=P.find(x=>x._id===id); return p ? (p.n||p.p||id) : null; },
+    libelleTag: a=>{ try{ return (window.SobeysUI && SobeysUI.libelleTag) ? SobeysUI.libelleTag(a) : (a&&a.tagId); }catch(e){ return a&&a.tagId; } },
+    ligne: sig=>{ try{ return (window.SobeysUI && SobeysUI.nomLignePrix) ? SobeysUI.nomLignePrix(sig) : null; }catch(e){ return null; } }
+  };
+}
+/** LE point unique du journal. Renvoie l'entrée ajoutée (ou null si rien n'a changé). */
+function enregistrerDonnees(fichier, avant, apres, action, opts){
+  if(!window.Journal) return null;
+  opts=opts||{};
+  const e=Journal.creerEntree(Object.assign({}, opts, { fichier, action, avant, apres, auteur:userName(), ctx:journalCtx() }));
+  if(!e) return null;
+  const pend=getJSON("plu_log_pending",[]); pend.push(e);
+  setJSON("plu_log_pending", Journal.purger(pend, optsPurge())); // journal: le journal lui-même
+  try{ if(window.SobeysUI && SobeysUI.apresJournal) SobeysUI.apresJournal(e); }catch(err){}
+  return e;
+}
+window.enregistrerDonnees=enregistrerDonnees;
+/** Produits (plu_data.json) : une entrée par fiche ; même point unique. */
 function logChange(action, oldP, newP){
-  const ch=diffProduct(oldP,newP);
-  if(action==="modif" && !Object.keys(ch).length) return;
-  const p=newP||oldP;
-  const e={ id:newId(), d:new Date().toISOString(), u:userName(), a:action, pid:p._id, plu:p.p||"", n:p.n||"", ch };
-  const pend=getJSON("plu_log_pending",[]); pend.push(e); setJSON("plu_log_pending", pend.slice(-LOG_MAX));
+  const p=newP||oldP; if(!p) return;
+  const e=enregistrerDonnees(GITHUB_FILE, oldP, newP, action, { pid:p._id, plu:p.p||"", n:p.n||"" });
+  if(!e) return;
   try{ if(window.SobeysUI && SobeysUI.marquerChangement) SobeysUI.marquerChangement("produits"); }catch(err){}
 }
-function mergeLog(a,b){
-  const m=new Map(); (a||[]).concat(b||[]).forEach(e=>{ if(e&&e.id) m.set(e.id,e); });
-  return Array.from(m.values()).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0).slice(-LOG_MAX);
-}
+function mergeLog(a,b){ return Journal.fusionnerJournal(a,b,optsPurge()); }
 let logUser=null, logAll=[];
+function recalculerLogAll(){ logAll=mergeLog(getJSON("plu_log_cache",[]), getJSON("plu_log_pending",[])); return logAll; }
 async function openLog(){
+  if(window.SobeysUI && SobeysUI.exigerNip){ const ok=await SobeysUI.exigerNip("journal"); if(!ok) return; }
   logUser=null; document.getElementById("logQ").value="";
-  logAll=mergeLog(getJSON("plu_log_cache",[]), getJSON("plu_log_pending",[]));
+  recalculerLogAll();
   pushNav({screen:"logs", user:""});
   const info=document.getElementById("logInfo");
   info.textContent="Chargement depuis GitHub…";
   try{
     const r=await fetchFile(LOG_FILE);
-    if(r.data){ setJSON("plu_log_cache", r.data); logAll=mergeLog(r.data, getJSON("plu_log_pending",[])); }
-    if(nav[nav.length-1].screen==="logs") info.textContent="✅ Journal à jour.";
+    if(r.data){ setJSON("plu_log_cache", mergeLog(r.data, [])); recalculerLogAll(); } // journal: copie locale du journal partagé (entrant)
+    if(nav[nav.length-1].screen==="logs") info.textContent="✅ Journal à jour. Gardé 30 jours.";
   }catch(e){ if(nav[nav.length-1].screen==="logs") info.textContent="📴 Hors ligne — journal du téléphone seulement."; }
   if(nav[nav.length-1].screen==="logs") renderLog();
 }
@@ -2405,22 +2753,33 @@ function groupLogByUser(entries){
   entries.forEach(e=>{ const u=e.u||"Inconnu"; if(!g[u]) g[u]={u, count:0, last:""}; g[u].count++; if(e.d>g[u].last) g[u].last=e.d; });
   return Object.values(g).sort((a,b)=>a.last<b.last?1:-1);
 }
+function logSelection(){ return [...document.querySelectorAll('#logList input[data-log-sel]:checked')].map(x=>x.getAttribute("data-log-sel")); }
+function majBoutonsLog(){ const n=logSelection().length; const b=document.getElementById("logSupprB"); if(b){ b.disabled=!n; b.textContent=n?("🗑️ Supprimer la sélection ("+n+")"):"🗑️ Supprimer la sélection"; } }
 function renderLog(){
   const fq=norm(document.getElementById("logQ").value.trim());
+  const ft=(document.getElementById("logType")||{}).value||"";
+  const selA=document.getElementById("logAuteur");
+  if(selA){
+    const cur=selA.value||logUser||"";
+    const us=[...new Set(logAll.map(e=>e.u||"Inconnu"))].sort((a,b)=>a.localeCompare(b,"fr"));
+    selA.innerHTML='<option value="">Tous les auteurs</option>'+us.map(u=>'<option value="'+esc(u)+'">'+esc(u)+'</option>').join("");
+    if(us.includes(cur)) selA.value=cur;
+  }
+  const fa=(selA&&selA.value)||"";
   const pending=new Set(getJSON("plu_log_pending",[]).map(e=>e.id));
   const list=document.getElementById("logList");
-  const match=e=>!fq || norm([e.u,e.n,e.plu,e.a,JSON.stringify(e.ch)].join(" ")).includes(fq);
-  if(logUser===null){
-    document.getElementById("logTitle").textContent="📜 Journal des modifications";
-    const groups=groupLogByUser(logAll.filter(match));
-    list.innerHTML = groups.length ? groups.map(g=>`<div class="logrow" data-u="${esc(g.u)}" style="cursor:pointer"><b>👤 ${esc(g.u)}</b> — ${g.count} modification${g.count>1?"s":""}<div class="lc">Dernière : ${fmtDate(g.last)}</div></div>`).join("") : '<div class="empty">Aucune modification.</div>';
-    list.querySelectorAll(".logrow").forEach(el=>el.onclick=()=>{ pushNav({screen:"logs", user:el.dataset.u||""}); });
-  } else {
-    document.getElementById("logTitle").textContent="👤 "+logUser;
-    const items=logAll.filter(e=>(e.u||"Inconnu")===logUser && match(e)).reverse();
-    list.innerHTML = items.length ? items.map(e=>`<div class="logrow"><b>${ACT[e.a]||e.a}</b> · ${esc(e.n)}${e.plu?' <span class="plu">PLU '+esc(e.plu)+'</span>':''}${pending.has(e.id)?' <span style="color:#ff9800">(pas encore envoyé)</span>':''}
-<div class="lc">${fmtDate(e.d)}\n${Object.entries(e.ch||{}).map(([k,v])=>`${LOG_FIELDS[k]||k} : ${esc(v[0])} → ${esc(v[1])}`).join("\n")}</div></div>`).join("") : '<div class="empty">Aucune modification.</div>';
-  }
+  document.getElementById("logTitle").textContent="📜 Journal des modifications";
+  const items=logAll.filter(e=>(!ft||Journal.typeEntree(e)===ft) && (!fa||(e.u||"Inconnu")===fa) && (!fq||norm(Journal.texteEntree(e)).includes(fq))).reverse();
+  list.innerHTML = items.length ? items.map(e=>{
+    const titre = e.r || [e.n, e.plu?("PLU "+e.plu):""].filter(Boolean).join(" ");
+    return '<div class="logrow" data-id="'+esc(e.id)+'"><label class="log-sel"><input type="checkbox" data-log-sel="'+esc(e.id)+'" aria-label="Sélectionner"></label>'
+      +'<b>'+esc(Journal.libelleAction(e.a))+'</b> · '+esc(titre)+(e.plu&&e.r&&e.r.indexOf(e.plu)<0?' <span class="plu">PLU '+esc(e.plu)+'</span>':'')+(pending.has(e.id)?' <span style="color:#ff9800">(pas encore envoyé)</span>':'')
+      +'<div class="lc">'+fmtDate(e.d)+' · 👤 '+esc(e.u||"Inconnu")+' · '+esc(Journal.TYPES[Journal.typeEntree(e)]||"")+"\n"+Journal.lignesDetail(e, LOG_FIELDS).map(esc).join("\n")+'</div>'
+      +(Journal.annulable(e)?'<button type="button" class="btn sob-mini" data-log-annuler="'+esc(e.id)+'">↩️ Annuler</button>':'')+'</div>';
+  }).join("") : '<div class="empty">Aucune modification.</div>';
+  list.querySelectorAll("input[data-log-sel]").forEach(x=>x.onchange=majBoutonsLog);
+  list.querySelectorAll("[data-log-annuler]").forEach(b=>b.onclick=async ()=>{ if(window.SobeysUI && SobeysUI.annulerEntree){ await SobeysUI.annulerEntree(b.getAttribute("data-log-annuler")); recalculerLogAll(); renderLog(); } });
+  majBoutonsLog();
 }
 
 // ===== PHOTOS (IndexedDB + images/<id>.jpg sur GitHub) =====
@@ -2457,11 +2816,13 @@ async function initFormPhoto(p){
   formPhoto={action:"keep"}; renderFormPhoto(null);
   if(p && p.photo){ const d=await loadPhoto(p); if(formPhoto.action==="keep") renderFormPhoto(d || null); if(!d) document.getElementById("fphotoDelB").style.display="inline-block"; }
 }
+// journal: file technique des photos (le changement de photo est journalisé avec la fiche)
 function markPhotoDelete(id){ const l=getJSON("plu_img_del",[]); if(!l.includes(id)) l.push(id); setJSON("plu_img_del",l); photoDel(id); }
 function applyFormPhoto(obj){
   if(formPhoto.action==="set"){
     const v=Date.now(); obj.photo={path:photoPath(obj._id), v};
     photoPut(obj._id,{data:formPhoto.data, v, pending:true});
+    // journal: file technique des photos (journalisé avec la fiche)
     setJSON("plu_img_del", getJSON("plu_img_del",[]).filter(x=>x!==obj._id));
   } else if(formPhoto.action==="remove"){
     if(obj.photo) markPhotoDelete(obj._id);
@@ -2504,28 +2865,32 @@ async function pushPhotos(){
   for(const [id,v] of pend){
     const body={message:"Photo produit "+id, content:v.data.split(",")[1], branch:"main"};
     if(shas[id+".jpg"]) body.sha=shas[id+".jpg"];
+    // journal: envoi des photos (journalisées avec la fiche)
     const r=await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${photoPath(id)}`,{method:"PUT",headers:ghHeaders(true),body:JSON.stringify(body)});
     if(r.ok){ const j=await r.json().catch(()=>({})); v.pending=false; v.sha=j.content&&j.content.sha; await photoPut(id,v); up++; } else fail++;
   }
   const left=[];
   for(const id of dels){
     const sha=shas[id+".jpg"]; if(!sha){ del++; continue; }
+    // journal: suppression de photo sur GitHub (journalisée avec la fiche)
     const r=await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${photoPath(id)}`,{method:"DELETE",headers:ghHeaders(true),body:JSON.stringify({message:"Suppression photo "+id, sha, branch:"main"})});
     if(r.ok||r.status===404) del++; else { fail++; left.push(id); }
   }
-  setJSON("plu_img_del",left);
+  setJSON("plu_img_del",left); // journal: file technique des photos
   return {up,del,fail};
 }
 async function pushLog(){
   const pend=getJSON("plu_log_pending",[]);
-  if(!pend.length) return 0;
+  const nettoyer=!!getJSON("sobeys_journal_a_nettoyer",false);
+  if(!pend.length && !nettoyer) return 0;
   for(let attempt=0; attempt<2; attempt++){
     const r=await fetchFile(LOG_FILE);
     const merged=mergeLog(r.data||[], pend);
     const body={message:"Journal des modifications ("+userName()+")", content:btoa(unescape(encodeURIComponent(JSON.stringify(merged,null,1)))), branch:"main"};
     if(r.sha) body.sha=r.sha;
+    // journal: envoi du journal lui-même (purgé : 30 jours, LOG_MAX, entrées supprimées)
     const res=await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${LOG_FILE}`,{method:"PUT",headers:ghHeaders(true),body:JSON.stringify(body)});
-    if(res.ok){ setJSON("plu_log_cache",merged); const sent=new Set(pend.map(e=>e.id)); setJSON("plu_log_pending", getJSON("plu_log_pending",[]).filter(e=>!sent.has(e.id))); return pend.length; }
+    if(res.ok){ setJSON("plu_log_cache",merged); const sent=new Set(pend.map(e=>e.id)); setJSON("plu_log_pending", getJSON("plu_log_pending",[]).filter(e=>!sent.has(e.id))); if(nettoyer) setJSON("sobeys_journal_a_nettoyer", false); return pend.length || (nettoyer?1:0); }
     if(res.status!==409 && res.status!==422) throw new Error("journal : GitHub "+res.status);
   }
   throw new Error("journal : conflit, réessaie 💾");
@@ -2565,11 +2930,13 @@ async function saveToGitHub(opts) {
       const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(merged, null, 2))));
       const putBody = { message: "Mise à jour des données PLU depuis l'app", content: contentB64, branch: "main" };
       if (remote.sha) putBody.sha = remote.sha;
+      // journal: envoi de changements déjà journalisés
       const putRes = await fetch(API_URL, { method: "PUT",
         headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
         body: JSON.stringify(putBody) });
       if (putRes.ok) {
         const r=await putRes.json().catch(()=>({}));
+        // journal: fusion après envoi (les changements locaux sont déjà journalisés)
         P=merged; setBase(merged, r.content && r.content.sha); saveLocal(); refreshUI();
         let extra="";
         try{ setStatus("⬆️ Envoi des photos…"); const ph=await pushPhotos(); if(ph.up||ph.del) extra+=`\n📷 Photos : ${ph.up} envoyée(s), ${ph.del} retirée(s).`; if(ph.fail) extra+=`\n⚠️ ${ph.fail} photo(s) non envoyée(s) — réessaie 💾.`; }
@@ -2618,6 +2985,7 @@ async function loadExternalData() {
       if (res.ok) { const data = await res.json(); if (Array.isArray(data) && data.length > 0) { P = data; ok=true; } }
     } catch (e) { console.log("Pas de plu_data.json externe"); }
   }
+  // journal: chargement au démarrage
   ensureIds(P); saveLocal();
   return ok;
 }

@@ -6,9 +6,11 @@
 export const ICONE_CUPPING = '⟦cupping⟧';
 export const TAGS_SYSTEME = [
   { id: 'inventaire', nom: "Vérifier l'inventaire", emoji: '📦', couleur: '#1565c0', systeme: true },
-  { id: 'etiquette', nom: 'Étiquette à remplacer', emoji: '🏷️', couleur: '#e65100', systeme: true,
+  { id: 'etiquette', nom: 'Étiquette à remplacer', emoji: '🏷️', couleur: '#e65100', systeme: true, identification: true,
     sousOptions: { taille: ['grosse', 'petite'], type: ['regulier', 'special'] } },
-  { id: 'cupping', nom: 'Emballé en cupping', emoji: ICONE_CUPPING, couleur: '#6a1b9a', systeme: true },
+  { id: 'cupping', nom: 'Emballé en cupping', emoji: ICONE_CUPPING, couleur: '#6a1b9a', systeme: true, identification: true },
+  // 3.0.1 : tag permanent (jamais « fait » ni dans l'historique), sans sous-options : les produits que les filles commandent tout le temps
+  { id: 'filles', nom: 'Produits pour les filles', emoji: '🥗', couleur: '#ad1457', systeme: true, permanent: true, identification: true },
 ];
 
 export const LIBELLES_SOUS = { grosse: 'Grosse', petite: 'Petite', regulier: 'Régulier', special: 'Spécial' };
@@ -16,7 +18,80 @@ export const LIBELLES_SOUS = { grosse: 'Grosse', petite: 'Petite', regulier: 'R�
 const t = (x) => Date.parse((x && (x.majLe || x.modifieLe || x.faitLe || x.creeLe)) || 0) || 0;
 
 export function storeVide() {
-  return { version: 1, definitions: TAGS_SYSTEME.map((d) => ({ ...d, majLe: null })), items: {} };
+  return { version: 1, definitions: TAGS_SYSTEME.map((d) => ({ ...d, majLe: null })), items: {}, defautsEtiquette: {} };
+}
+
+// ---------- 3.0.1 : combinaison d'étiquette retenue par produit (défaut), partagée dans tags.json
+// Clé d'ancrage STABLE : le PLU (« plu:4053 »), sinon le code CUP en chiffres (« cup:0715756300009 »). Jamais un _id ni un index.
+export function cleDefautEtiquette(p) {
+  if (!p) return null;
+  const plu = String(p.p == null ? '' : p.p).replace(/\s+/g, '');
+  if (plu) return 'plu:' + plu;
+  const cup = String(p.c == null ? '' : p.c).replace(/\D/g, '');
+  return /[1-9]/.test(cup) ? 'cup:' + cup : null;
+}
+const TAILLES = ['grosse', 'petite'], TYPES_ETQ = ['regulier', 'special'];
+const dateDe = (x) => Date.parse((x && x.le) || 0) || 0;
+/**
+ * Défauts par produit : { [cle]: { regulier: {taille, par, le}, special: {taille, par, le}, dernierType, par, le } }.
+ * La taille est retenue séparément pour le régulier et pour le spécial ; `dernierType` est le dernier type utilisé.
+ * Ancien format 3.0.1 de travail { taille, type, par, le } accepté et converti.
+ */
+export function normaliserDefauts(d) {
+  const out = {};
+  if (!d || typeof d !== 'object') return out;
+  for (const [k, v] of Object.entries(d)) {
+    if (!k || !v || typeof v !== 'object') continue;
+    const e = {};
+    if (TAILLES.includes(v.taille) && TYPES_ETQ.includes(v.type)) e[v.type] = { taille: v.taille, par: v.par || null, le: v.le || null }; // ancien format
+    for (const t of TYPES_ETQ) if (v[t] && TAILLES.includes(v[t].taille)) e[t] = { taille: v[t].taille, par: v[t].par || null, le: v[t].le || null };
+    if (!e.regulier && !e.special) continue;
+    const dt = TYPES_ETQ.includes(v.dernierType) && e[v.dernierType] ? v.dernierType : (TYPES_ETQ.includes(v.type) && e[v.type] ? v.type : (e.special && !e.regulier ? 'special' : 'regulier'));
+    out[k] = { ...e, dernierType: dt, par: v.par || e[dt].par || null, le: v.le || e[dt].le || null };
+  }
+  return out;
+}
+/** Fusion par clé : chaque type (le plus récent gagne), et le dernier type utilisé (le plus récent gagne). */
+export function fusionnerDefauts(a, b) {
+  const x = normaliserDefauts(a), y = normaliserDefauts(b), out = {};
+  for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) {
+    const u = x[k], v = y[k];
+    if (!u || !v) { out[k] = { ...(u || v) }; continue; }
+    const e = {};
+    for (const t of TYPES_ETQ) {
+      const c = [u[t], v[t]].filter(Boolean);
+      if (c.length) e[t] = c.length === 2 ? (dateDe(v[t]) >= dateDe(u[t]) ? v[t] : u[t]) : c[0];
+    }
+    const g = dateDe(v) >= dateDe(u) ? v : u;
+    out[k] = { ...e, dernierType: g.dernierType, par: g.par, le: g.le };
+  }
+  return out;
+}
+/** Défaut du produit : { dernierType, regulier?: {taille}, special?: {taille} } ou null. */
+export function defautEtiquette(store, p) {
+  const k = cleDefautEtiquette(p);
+  const d = k && normaliserStore(store).defautsEtiquette[k];
+  return d || null;
+}
+/** Taille retenue pour un type (ou null). */
+export function tailleDefaut(store, p, type) {
+  const d = defautEtiquette(store, p);
+  return (d && d[type] && d[type].taille) || null;
+}
+/** Après « Annuler » d'une entrée de tags : le défaut annulé prend la date de l'annulation (sinon la fusion garderait la version récente des autres) ; un défaut retiré revient tel quel (la fusion le ferait revenir). */
+export function reconcilierDefautsAnnulation(st, courant, quand) {
+  const nv = normaliserDefauts(st.defautsEtiquette), cur = normaliserDefauts(courant);
+  for (const k of Object.keys(cur)) {
+    if (!nv[k]) { nv[k] = cur[k]; continue; }
+    for (const t of TYPES_ETQ) {
+      if (!nv[k][t] && cur[k][t]) nv[k][t] = cur[k][t];
+      else if (nv[k][t] && (!cur[k][t] || cur[k][t].taille !== nv[k][t].taille)) nv[k][t] = { ...nv[k][t], le: quand };
+    }
+    if (nv[k].dernierType !== cur[k].dernierType) nv[k].le = quand;
+  }
+  for (const k of Object.keys(nv)) if (!cur[k]) for (const t of TYPES_ETQ) if (nv[k][t]) nv[k][t] = { ...nv[k][t], le: quand };
+  st.defautsEtiquette = nv;
+  return st;
 }
 
 export function normaliserStore(st) {
@@ -26,7 +101,7 @@ export function normaliserStore(st) {
   for (const d of st.definitions || []) {
     if (!d || !d.id) continue;
     const sys = TAGS_SYSTEME.find((x) => x.id === d.id);
-    if (sys) vues.set(d.id, { ...sys, ...d, id: sys.id, systeme: true, supprime: false, sousOptions: sys.sousOptions, ...(sys.id === 'cupping' ? { emoji: sys.emoji } : {}) }); // migration à l'affichage : ancien 🧁 / 🍱 stocké → icône barquette (tag système seulement)
+    if (sys) vues.set(d.id, { ...sys, ...d, id: sys.id, systeme: true, supprime: false, sousOptions: sys.sousOptions, permanent: !!sys.permanent, identification: !!sys.identification, ...(sys.id === 'cupping' ? { emoji: sys.emoji } : {}) }); // migration à l'affichage : ancien 🧁 / 🍱 stocké → icône barquette (tag système seulement)
     else vues.set(d.id, { ...d, systeme: false });
   }
   out.definitions = [...vues.values()];
@@ -35,6 +110,7 @@ export function normaliserStore(st) {
     if (!it) continue;
     out.items[id] = { _id: it._id || id, tags: Array.isArray(it.tags) ? it.tags.map((a) => ({ ...a })) : [], majLe: it.majLe || null };
   }
+  out.defautsEtiquette = normaliserDefauts(st.defautsEtiquette);
   // Ancien champ `vedettes` (retiré en 2.6) : ignoré, pas d'erreur.
   return out;
 }
@@ -103,7 +179,7 @@ export function fusionnerTags(base, apport) {
   }
   for (const sys of TAGS_SYSTEME) {
     const cur = defs.get(sys.id) || {};
-    defs.set(sys.id, { ...sys, ...cur, id: sys.id, systeme: true, supprime: false, sousOptions: sys.sousOptions });
+    defs.set(sys.id, { ...sys, ...cur, id: sys.id, systeme: true, supprime: false, sousOptions: sys.sousOptions, permanent: !!sys.permanent, identification: !!sys.identification });
   }
   const items = {};
   const ids = new Set([...Object.keys(a.items), ...Object.keys(b.items)]);
@@ -116,19 +192,20 @@ export function fusionnerTags(base, apport) {
         const k = cleAffectation(aff);
         if (!k) continue;
         const prev = map.get(k);
-        if (!prev || t(aff) >= t(prev)) map.set(k, { ...aff });
+        if (!prev || t(aff) >= t(prev)) map.set(k, { ...aff, ...(!aff.cleProduit && prev && prev.cleProduit ? { cleProduit: prev.cleProduit } : {}) });
+        else if (!prev.cleProduit && aff.cleProduit) prev.cleProduit = aff.cleProduit;
       }
     }
     const majLe = [ia && ia.majLe, ib && ib.majLe].filter(Boolean).sort().slice(-1)[0] || null;
     items[id] = { _id: id, tags: [...map.values()], majLe };
   }
-  return { version: 1, definitions: [...defs.values()], items };
+  return { version: 1, definitions: [...defs.values()], items, defautsEtiquette: fusionnerDefauts(a.defautsEtiquette, b.defautsEtiquette) };
 }
 
 
 function clone(st) { return JSON.parse(JSON.stringify(normaliserStore(st))); }
 
-export function appliquerTag(store, { _id, tagId, taille = null, type = null, note = '', auteur = 'Inconnu', maintenant = new Date() }) {
+export function appliquerTag(store, { _id, tagId, taille = null, type = null, note = '', auteur = 'Inconnu', maintenant = new Date(), cleProduit = null }) {
   if (!_id || !tagId) return normaliserStore(store);
   const st = clone(store);
   const quand = (maintenant instanceof Date ? maintenant : new Date(maintenant)).toISOString();
@@ -150,17 +227,30 @@ export function appliquerTag(store, { _id, tagId, taille = null, type = null, no
     tagId, taille: tagId === 'etiquette' ? taille : null, type: tagId === 'etiquette' ? type : null,
     note: String(note || '').trim(), fait: false, faitLe: null, retire: false, auteur, majLe: quand,
   };
+  if (cleProduit) aff.cleProduit = cleProduit; // 3.0.1 : ancrage stable (PLU / CUP) de l'identification
   if (i >= 0) {
     const ancien = item.tags[i];
     if (ancien.instanceId) aff.instanceId = ancien.instanceId;
+    aff.creePar = ancien.creePar || ancien.auteur || auteur;
+    if (!aff.cleProduit && ancien.cleProduit) aff.cleProduit = ancien.cleProduit;
     if (note == null) aff.note = ancien.note || '';
     item.tags[i] = aff;
   } else {
     aff.instanceId = nouvelInstanceId(quand);
+    aff.creePar = auteur;
     item.tags.push(aff);
   }
   item.majLe = quand;
   st.items[_id] = item;
+  // 3.0.1 : la taille choisie devient le défaut de CE type (régulier / spécial) pour ce produit (clé stable PLU / CUP) ; le type devient « dernier type ». Seulement si ça change.
+  if (tagId === 'etiquette' && cleProduit) {
+    const d = st.defautsEtiquette[cleProduit] || {};
+    const nv = { ...d };
+    let change = false;
+    if (!d[type] || d[type].taille !== taille) { nv[type] = { taille, par: auteur, le: quand }; change = true; }
+    if (d.dernierType !== type) { nv.dernierType = type; change = true; }
+    if (change) { nv.par = auteur; nv.le = quand; st.defautsEtiquette[cleProduit] = nv; }
+  }
   return st;
 }
 
@@ -180,6 +270,8 @@ export function cocherFaitTag(store, { _id, cle, fait, auteur = 'Inconnu', maint
   const st = clone(store);
   const item = st.items[_id];
   if (!item) return st;
+  const permanents = new Set(st.definitions.filter((d) => d.permanent).map((d) => d.id));
+  if (affectationsParCle(item.tags, cle).every((a) => permanents.has(a.tagId))) return st; // tag permanent : jamais « fait »
   const quand = (maintenant instanceof Date ? maintenant : new Date(maintenant)).toISOString();
   const vises = new Set(affectationsParCle(item.tags, cle).map((a) => cleAffectation(a)));
   item.tags = item.tags.map((a) => (vises.has(cleAffectation(a)) && !a.retire)
@@ -249,9 +341,13 @@ export function listerLignes(store, P = [], disparus = []) {
         taille: a.taille || null,
         type: a.type || null,
         note: a.note || '',
-        fait: !!a.fait,
+        fait: def.permanent ? false : !!a.fait,
+        permanent: !!def.permanent,
+        identification: !!def.identification,
+        cleProduit: a.cleProduit || null,
         faitLe: a.faitLe || null,
         auteur: a.auteur || null,
+        creePar: createurDe(a),
         majLe: a.majLe || item.majLe,
         nom: prod.nom,
         plu: prod.plu,
@@ -270,16 +366,18 @@ export function listerLignes(store, P = [], disparus = []) {
 export function filtrerLignes(lignes, { tags = [], vue = 'afaire', q = '' } = {}) {
   const qn = String(q || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const sel = (tags || []).filter(Boolean);
+  const tailles = sel.filter((f) => f.startsWith('taille:')).map((f) => f.slice(7));
+  const types = sel.filter((f) => f.startsWith('type:')).map((f) => f.slice(5));
+  const main = sel.filter((f) => !f.startsWith('taille:') && !f.startsWith('type:'));
+  const sous = tailles.length + types.length > 0;
   let L = (lignes || []).filter((it) => {
     if (vue === 'afaire' && it.fait) return false;
     if (vue === 'faits' && !it.fait) return false;
-    if (sel.length) {
-      const ok = sel.some((f) => {
-        if (f === 'taille:grosse' || f === 'taille:petite') return it.tagId === 'etiquette' && it.taille === f.slice(7);
-        if (f === 'type:regulier' || f === 'type:special') return it.tagId === 'etiquette' && it.type === f.slice(5);
-        return it.tagId === f;
-      });
-      if (!ok) return false;
+    if (sel.length || sous) {
+      // Tags principaux : OU. Sous-filtres (Étiquette à remplacer seulement) : la taille est l'axe principal ; ET entre taille et type, OU dans un groupe.
+      const subOk = (!tailles.length || tailles.includes(it.taille)) && (!types.length || types.includes(it.type));
+      if (main.length) { if (!main.includes(it.tagId)) return false; if (it.tagId === 'etiquette' && !subOk) return false; }
+      else if (it.tagId !== 'etiquette' || !subOk) return false;
     }
     if (!qn) return true;
     const blob = [it.nom, it.plu, it.cup, it.cat, it.note, it.libelle, it.tagId].filter(Boolean).join(' ')
@@ -291,8 +389,9 @@ export function filtrerLignes(lignes, { tags = [], vue = 'afaire', q = '' } = {}
 }
 
 export function compteur(lignes) {
-  const total = (lignes || []).length;
-  const faits = (lignes || []).filter((x) => x.fait).length;
+  const util = (lignes || []).filter((x) => !x.permanent);
+  const total = util.length;
+  const faits = util.filter((x) => x.fait).length;
   return { total, faits, afaire: total - faits };
 }
 
@@ -325,4 +424,88 @@ export function tagsActifsDuProduit(store, _id) {
 /** Un import de bottin ne doit pas toucher au magasin de tags : on le renvoie tel quel. */
 export function conserverTagsApresImport(storeTags) {
   return normaliserStore(storeTags);
+}
+
+// ---------- Suppression TOTALE d'un tag posé (3.0) : aucune trace dans le fichier ; la clé va dans la liste de suppression partagée.
+/** Créateur d'une affectation : creePar (3.0), sinon auteur (données plus anciennes). */
+export function createurDe(a) { return (a && (a.creePar || a.auteur)) || null; }
+export function cleSuppressionTag(_id, a) { return `${_id}|${typeof a === 'string' ? a : cleAffectation(a)}`; }
+/** Peut-on supprimer ? Son propre tag (créateur = son nom), ou l'administrateur (NIP). */
+export function peutSupprimerTag(a, utilisateur, admin = false) {
+  if (admin) return true;
+  if (a && a.identification) return false; // 3.0.1 : une identification permanente (cupping, étiquette, filles) ne se retire qu'avec le NIP, même pour son créateur
+  const c = createurDe(a);
+  return !!(c && utilisateur && c === utilisateur);
+}
+/** Retire complètement l'affectation (et son historique « fait ») ; renvoie { store, cles } (clés pour la liste de suppression). */
+export function supprimerAffectation(store, { _id, cle }) {
+  const st = clone(store);
+  const item = st.items[_id];
+  if (!item) return { store: st, cles: [] };
+  const vises = (item.tags || []).filter((a) => cleAffectation(a) === cle);
+  const viser = vises.length ? vises : (item.tags || []).filter((a) => cleBase(a) === cle);
+  const set = new Set(viser.map((a) => cleAffectation(a)));
+  item.tags = (item.tags || []).filter((a) => !set.has(cleAffectation(a)));
+  if (!item.tags.length) delete st.items[_id];
+  return { store: st, cles: [...set].map((k) => cleSuppressionTag(_id, k)) };
+}
+/** Filtre les tags supprimés (liste partagée) : après chaque fusion, rien ne réapparaît. */
+export function appliquerSuppressionsTags(store, tagsSupp) {
+  const st = normaliserStore(store);
+  const supp = tagsSupp || {};
+  if (!Object.keys(supp).length) return st;
+  for (const [id, item] of Object.entries(st.items)) {
+    item.tags = (item.tags || []).filter((a) => !supp[cleSuppressionTag(id, a)]);
+    if (!item.tags.length) delete st.items[id];
+  }
+  return st;
+}
+
+// ---------- 3.0.1 : identifications PERMANENTES du produit (cupping, étiquette à remplacer, produits pour les filles)
+// Ancrées sur une clé stable (cleProduit : plu: / cup:), jamais retirées par un processus automatique (import, synchro, fusion, purge, disparition).
+// Ajouter ou retirer une identification exige le NIP admin (appliqué par l'interface) ; cocher « fait » ne la retire pas.
+export function idsIdentification(store) { return normaliserStore(store).definitions.filter((d) => d.identification && !d.supprime).map((d) => d.id); }
+/** Ensemble des identifications du produit : affectations non retirées (« fait » comprises : l'historique garde l'identification). */
+export function identificationsDe(store, _id) {
+  const st = normaliserStore(store), ids = new Set(idsIdentification(st));
+  const item = st.items[_id];
+  return new Set(((item && item.tags) || []).filter((a) => !a.retire && ids.has(a.tagId)).map((a) => a.tagId));
+}
+/** Différence d'identifications pour un produit entre deux états : { ajoutees, retirees } (tagIds). */
+export function changementIdentifications(avant, apres, _id) {
+  const a = identificationsDe(avant, _id), b = identificationsDe(apres, _id);
+  return { ajoutees: [...b].filter((x) => !a.has(x)), retirees: [...a].filter((x) => !b.has(x)) };
+}
+/**
+ * Ré-ancrage par clé stable : une identification dont le produit n'existe plus sous cet _id (import qui regroupe / change l'_id)
+ * est rattachée au produit actuel de même PLU / CUP (clé unique seulement). Remplit aussi cleProduit des identifications plus anciennes.
+ * N'enlève JAMAIS une identification : elle change seulement d'adresse. Renvoie { store, changed }.
+ */
+export function reancrerParCle(store, P) {
+  const st = clone(store);
+  if (!Array.isArray(P) || !P.length) return { store: st, changed: false };
+  const ids = new Set(idsIdentification(st));
+  const parId = new Map(P.filter((p) => p && p._id).map((p) => [p._id, p]));
+  const parCle = new Map();
+  for (const p of parId.values()) { const k = cleDefautEtiquette(p); if (k) parCle.set(k, (parCle.get(k) || []).concat(p._id)); }
+  let changed = false;
+  for (const [id, item] of Object.entries(st.items)) {
+    if (parId.has(id)) { // produit présent : compléter l'ancrage des identifications plus anciennes
+      const k = cleDefautEtiquette(parId.get(id));
+      if (k) for (const a of item.tags || []) if (ids.has(a.tagId) && !a.cleProduit) { a.cleProduit = k; changed = true; }
+      continue;
+    }
+    const gardees = [];
+    for (const a of item.tags || []) {
+      const cibles = ids.has(a.tagId) && a.cleProduit ? (parCle.get(a.cleProduit) || []) : [];
+      if (cibles.length !== 1) { gardees.push(a); continue; }
+      const cible = st.items[cibles[0]] || (st.items[cibles[0]] = { _id: cibles[0], tags: [], majLe: item.majLe || null });
+      const k = cleAffectation(a), ex = cible.tags.findIndex((x) => cleAffectation(x) === k);
+      if (ex < 0) cible.tags.push({ ...a }); else if (t(a) > t(cible.tags[ex])) cible.tags[ex] = { ...a };
+      cible.majLe = [cible.majLe, item.majLe].filter(Boolean).sort().slice(-1)[0] || null;
+      changed = true;
+    }
+    if (gardees.length !== (item.tags || []).length) { if (gardees.length) item.tags = gardees; else delete st.items[id]; }
+  }
+  return { store: st, changed };
 }

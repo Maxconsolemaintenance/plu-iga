@@ -6,10 +6,12 @@ import { parseBottin, extrairePages } from './bottin-core.js';
 import { preparerImport, majNotesDepuisP, clesProduit } from './bottin-import.js';
 import { proposer, listeSpeciaux, trierEtFiltrerPropositions } from './bottin-propositions.js';
 import { filtrerPrixChanges, estFait, signatureLigne, fusionnerFaits, trierFaits } from './bottin-prix-changes.js';
-import { storeVide, versStockage, ICONE_CUPPING, fusionnerTags, appliquerTag, retirerTag, cocherFaitTag, creerTagPerso, modifierTagPerso, supprimerTagPerso, listerLignes, filtrerLignes, compteur, badgesProduit, tagsActifsDuProduit, cleAffectation, definitionsActives } from './bottin-tags.js';
+import { changementIdentifications, reancrerParCle, LIBELLES_SOUS, storeVide, versStockage, ICONE_CUPPING, fusionnerTags, appliquerTag, retirerTag, cocherFaitTag, creerTagPerso, modifierTagPerso, supprimerTagPerso, listerLignes, filtrerLignes, compteur, badgesProduit, tagsActifsDuProduit, cleAffectation, definitionsActives } from './bottin-tags.js';
 import { creerFile, normaliserPend, total as totalPend, libelle as libellePend } from './bottin-partage.js';
 import { cupDepuisScan } from './decoder-codes.js';
 import { lireFragment, appliquerFragment, construireLien, masquerLien, LIEN_BASE } from './lien-personnel.js';
+import { nipValide, creerFichierNip, verifierNip, fichierNipValide, plusRecent, SESSION_MS } from './admin-nip.js';
+import { cleDefautEtiquette, defautEtiquette, tailleDefaut, reconcilierDefautsAnnulation, supprimerAffectation, appliquerSuppressionsTags, peutSupprimerTag, cleSuppressionTag, libelleAffectation, normaliserStore, createurDe } from './bottin-tags.js';
 import { decoderMsiImageData, dessinerMsiSurCanvas, creerDetecteurNatif, detecterSurCanvas, imageDataDepuisCanvas, encoderMsiModules, decoderMsiLigne, mod10Msi } from './decoder-codes.js';
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.min.js', import.meta.url).href;
 const TEST = !!(window.SOBEYS_TEST && SOBEYS_TEST.actif);
@@ -64,6 +66,11 @@ let _periTab = null, _saisonTab = null, _grosTab = null, _propCache = null;
 // La synchro de l'app hôte peut appeler SobeysUI avant la fin de chargerCache() : sans cette barrière, un état vide écraserait les données locales (tags gardés sur le téléphone).
 let _assoc = null; // scan non reconnu : { code, attend }
 let _cachePretOk; const _cachePret = new Promise((r) => { _cachePretOk = r; });
+// 3.0 : journal universel, NIP administrateur, sélection en lot (déclarés ici : utilisables dès le début, pas de TDZ)
+const J = window.Journal;
+let _adminJusqua = 0, _nipSession = '', _dlgResolve = null, _fraisCache = null;
+let _invOuverture = null, _invAvantLot = null, _glisse = null, _dernierPointeur = 0;
+try { const v = Number(sessionStorage.getItem('sobeys_admin_jusqua') || 0); if (v > Date.now()) _adminJusqua = v; } catch (e) {}
 // Icône du tag système « cupping » : barquette de plastique transparente (nervures, film au-dessus), lisible sur fond clair ou foncé (double trait).
 const SVG_CUPPING = (() => {
   // Barquette de plastique grise à nervures, couvercle transparent entrouvert (soulevé à droite) ; contour bleu-gris foncé, remplissage gris clair.
@@ -159,7 +166,7 @@ async function ecrireJSON(path, obj, message, indent, shaFourni) {
   const sha = shaFourni !== undefined ? shaFourni : await shaDe(path);
   const body = { message, content: b64(JSON.stringify(obj, null, indent)), branch: 'main' };
   if (sha) body.sha = sha;
-  const r = await fetch(api(path), { method: 'PUT', headers: ghHeaders(true), body: JSON.stringify(body) });
+  const r = await fetch(api(path), { method: 'PUT', headers: ghHeaders(true), body: JSON.stringify(body) }); // journal: écriture brute ; chaque appelant est vérifié par le garde-fou
   if (!r.ok) { const e = new Error(`GitHub ${r.status} (${path})`); e.status = r.status; throw e; }
   const j = await r.json().catch(() => ({}));
   return j.content && j.content.sha;
@@ -172,7 +179,7 @@ async function ecrireFusion(path, fusionner, message, indent) {
     const distant = sha ? await lireApiStrict(path) : null;
     const obj = fusionner(distant);
     if (obj === undefined) return null; // rien à écrire
-    try { await ecrireJSON(path, obj, message, indent, sha); return obj; }
+    try { await ecrireJSON(path, obj, message, indent, sha); return obj; } // journal: écriture brute (appelants vérifiés)
     catch (e) { derniere = e; if (e && (e.status === 409 || e.status === 422)) continue; throw e; }
   }
   throw derniere;
@@ -185,7 +192,8 @@ const PEND_KEY = 'sobeys_a_partager';
 function lirePend() { try { return normaliserPend(JSON.parse(LS.getItem(PEND_KEY) || '{}')); } catch (e) { return normaliserPend(null); } }
 const filePartage = creerFile(lirePend());
 let _modePartage = null, _msgErreur = '', _msgsOk = [], _partageEnCours = false, _apresPartage = null, _depuisSortie = false;
-function sauverPend() { try { LS.setItem(PEND_KEY, JSON.stringify(filePartage.pend())); } catch (e) { console.warn(e); } majCompteursPartage(); }
+function sauverPend() { try { LS.setItem(PEND_KEY, // journal: compteur de file (bruit)
+ JSON.stringify(filePartage.pend())); } catch (e) { console.warn(e); } majCompteursPartage(); }
 function heureCourte() { return new Date().toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Toronto' }); }
 const estApk = () => !!(window.AndroidApp && window.AndroidApp.quitter);
 let _toastT = null;
@@ -236,7 +244,7 @@ function rendreInvite() {
   } else if (_modePartage === 'ok') {
     card.innerHTML = `<h3>Partagé ✅</h3>${_msgsOk.map((m) => `<p class="sob-muted">${esc(m)}</p>`).join('')}`;
   } else if (_modePartage === 'cle') {
-    card.innerHTML = `<h3>Il faut une clé d'accès</h3><p>Pour partager avec tout le monde, une clé d'accès GitHub est requise. Tes changements sont gardés sur ton téléphone (« à partager »). Tu peux continuer à tout consulter et utiliser ici.</p>${gros('sobPartParamB', 'p', 'Ouvrir les paramètres')}${sortie}`;
+    card.innerHTML = `<h3>Il faut une clé d'accès</h3><p>Pour partager avec tout le monde, une clé d'accès GitHub est requise. Tes changements sont gardés sur ton téléphone (« à partager »). Tu peux continuer à tout consulter et utiliser ici. Demande à Max un lien personnel (il contient la clé).</p>${gros('sobPartParamB', 'p', 'Ouvrir les paramètres')}${sortie}`;
   } else {
     card.innerHTML = `<h3>Pas partagé</h3><p>${esc(_msgErreur)}</p>${gros('sobPartOui', 'p', 'Réessayer')}${sortie}`;
   }
@@ -258,6 +266,7 @@ async function executerPartage(opts = {}) {
   const snap = filePartage.demarrer(); _modePartage = 'envoi'; rendreInvite();
   _msgsOk = [];
   try {
+    if (snap.admin || LS.getItem('sobeys_supprimes_a_envoyer') || LS.getItem('sobeys_admin_a_envoyer')) { await pousserAdmin(); filePartage.genreReussi('admin', snap); sauverPend(); }
     if (snap.tags) { await partagerTags(); filePartage.genreReussi('tags', snap); sauverPend(); }
     if (snap.prix) {
       const r = await partagerPrix();
@@ -270,6 +279,8 @@ async function executerPartage(opts = {}) {
       if (!ok) throw erreurDepuis(window.__erreurPartage);
       filePartage.genreReussi('produits', snap); sauverPend();
     }
+    // Le journal part toujours avec la disquette (entrées en attente, purge 30 jours, entrées supprimées retirées du fichier partagé)
+    if (typeof pushLog === 'function') await pushLog();
     filePartage.terminer(); sauverPend();
     _modePartage = 'ok'; setStatus(`Partagé ✅ (${heureCourte()})`); rendreInvite();
     const quitter = !!opts.quitter;
@@ -302,6 +313,7 @@ function demanderQuitter() {
 }
 /** Hook appelé par le bouton retour Android (MainActivity.onBackPressed). true = géré par la page ; false = Android quitte / revient comme avant. */
 function retourAndroid() {
+  if ($('sobDlg') && !$('sobDlg').hidden) { fermerDlg(); return true; }
   const ov = $('sobPart');
   if (ov && !ov.hidden) { if (_modePartage === 'envoi') return true; fermerInvite(); return true; } // « Rester »
   const sc = $('sobScan'); if (sc && !sc.hidden) { fermerScanneur(); return true; }
@@ -336,11 +348,13 @@ async function chargerDepuisPublic() {
     tags: tags ? fusionnerTags(tags, storeTags()) : storeTags(),
   });
   await Promise.all([
+    // journal: bottin importé par quelqu'un d'autre (entrant ; son import est déjà journalisé par lui)
     kvSet('meta', etat.meta), kvSet('catalogue', etat.catalogue), kvSet('notes', etat.notes),
     kvSet('index', etat.index), kvSet('prixChanges', etat.prixChanges), kvSet('tags', etat.tags),
   ]);
+  // journal: métadonnées techniques de l'import (entrant)
   { let av = []; try { av = JSON.parse(LS.getItem('sobeys_retires') || '[]'); } catch (e) {} LS.setItem('sobeys_retires', JSON.stringify([...new Set([...av, ...((meta && meta.retiresIds) || [])])])); }
-  LS.setItem('sobeys_import_id', meta.importId);
+  LS.setItem('sobeys_import_id', meta.importId); // journal: métadonnée technique
   majInfo();
   setStatus(`📥 Bottin du ${dateFr(meta.dateEffective)} chargé` + (meta.importePar ? ` (importé par ${meta.importePar})` : '') + '.');
   return true;
@@ -362,7 +376,7 @@ async function synchroniserPrixFaits() {
   if (distant.importId !== st.importId) { try { if (typeof renderPrixChanges === 'function') renderPrixChanges(); } catch (e) {} return; }
   const faits = fusionnerFaits(distant, st).faits;
   etat.prixChanges = { ...st, faits };
-  await kvSet('prixChanges', etat.prixChanges);
+  await kvSet('prixChanges', etat.prixChanges); // journal: synchro entrante (les « fait » des autres sont journalisés par eux)
   try { if (typeof renderPrixChanges === 'function') renderPrixChanges(); } catch (e) {}
 }
 async function assurerBottinDansP() {
@@ -376,7 +390,7 @@ async function assurerBottinDansP() {
     if (!Array.isArray(data) || !data.some((p) => p.sobeys)) return;
     P = data;
     if (typeof ensureIds === 'function') ensureIds(P);
-    if (typeof saveLocal === 'function') saveLocal();
+    if (typeof saveLocal === 'function') saveLocal(); // journal: base publique chargée (entrant)
     if (typeof refreshUI === 'function') refreshUI();
     majInfo();
   } catch (e) { console.warn('plu_data public', e); }
@@ -386,12 +400,13 @@ async function assurerBottinDansP() {
 async function pousserNotes() {
   await _cachePret;
   let n = 0, derniere = null;
+  // journal: dérivé des fiches produit (chaque note est journalisée à la modification de la fiche)
   const obj = await ecrireFusion(SOB_PART + 'notes.json', (distant) => {
     const m = majNotesDepuisP(distant || etat.notes, P, userName());
     n = m.changees; derniere = m.store;
     return m.changees ? m.store : undefined;
   }, `Notes par code (${userName()})`, 1);
-  if (obj) { etat.notes = obj; await kvSet('notes', obj); }
+  if (obj) { etat.notes = obj; await kvSet('notes', obj); } // journal: notes rangées par code, dérivées des fiches (déjà journalisées)
   return n;
 }
 
@@ -527,7 +542,10 @@ async function remplacer() {
      _propCache = null;
     Object.assign(etat, { catalogue: res.catalogue, meta: prep.meta, notes: prep.notes, index: prep.index, rapport, prixChanges: prep.prixChanges, enCours: null });
     await Promise.all([kvSet('catalogue', res.catalogue), kvSet('meta', prep.meta), kvSet('notes', prep.notes), kvSet('index', prep.index), kvSet('rapport', rapport), kvSet('prixChanges', prep.prixChanges)]);
+    try { await reancrerTagsLocal(); } catch (e) { console.warn(e); } // 3.0.1 : les identifications suivent leur produit par PLU / CUP
     etat.vientDeRemplacer = true; refreshUI(); majInfo();
+    enregistrerDonnees(GITHUB_FILE, null, null, 'import', { force: true, sansDetails: true, resume: `Import bottin du ${dateFr(res.meta.dateEffective)} : ${P.length} produits, ${((prep.prixChanges && prep.prixChanges.lignes) || []).length} prix changés` });
+    try { if (typeof pushLog === 'function') await pushLog(); } catch (e) { console.warn('journal', e); }
     setStatus(`✅ Base remplacée par le bottin du ${dateFr(res.meta.dateEffective)} — ${P.length} produits.`);
     alert(`✅ Base remplacée : ${P.length} produits.\n${s.disparus} disparus, ${s.nouveaux} nouveaux.`);
     renderRapport();
@@ -723,6 +741,7 @@ function afficher(screen) {
   else if (screen === 'sobspe') renderSpeciaux();
   else if (screen === 'sobprop') renderPropositions();
   else if (screen === 'sobprix') renderPrixChanges();
+  else if (screen === 'sobtags') renderTags(); // 3.0 : toujours à jour en arrivant sur l'écran (tags reçus ou supprimés ailleurs)
 }
 
 // ---------- branchements
@@ -730,12 +749,13 @@ $('sobImportB').onclick = lancerImport;
 $('sobFile').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) lireFichier(f); }; // vider : permet de choisir le même PDF une 2e fois
 $('sobHistB').onclick = () => pushNav({ screen: 'sobhist' });
 $('sobRapB').onclick = () => { etat.enCours = null; pushNav({ screen: 'sobrap' }); };
-window.SobeysUI = { verifierMeta, pousserNotes, afficher, fiche, etat, lireFichier, trouverParCode, lignesDe, codeUnite, ouvrirScanneur, fermerScanneur, fermerRapport, appliquerCodeLu, decoderDepuisCanvas, dessinerMsiSurCanvas, decoderMsiImageData, decoderMsiLigne, encoderMsiModules, mod10Msi, renderPrixChanges, cocherFait, toutDecocher, filtresPrix, renderTags, ouvrirSelecteurTags, fermerSelecteurTags, synchroniserTags, synchroniserPrixFaits, marquerChangement, partagerMaintenant, toucherDisquette, demanderQuitter, retourAndroid, etatPartage: () => filePartage.etat(), remplirChampCode, afficherNonReconnu, etatAssoc: () => _assoc, onCodeLu, ouvrirLienPersonnel, construireLienPersonnel: (nom) => construireLien({ cle: (typeof LS !== 'undefined' && LS.getItem('github_token')) || '', nom }), masquerLien, dernierLienPersonnel: () => _lienPersoCourant, LIEN_BASE };
+window.SobeysUI = { verifierMeta, pousserNotes, afficher, fiche, etat, lireFichier, trouverParCode, lignesDe, codeUnite, ouvrirScanneur, fermerScanneur, fermerRapport, appliquerCodeLu, decoderDepuisCanvas, dessinerMsiSurCanvas, decoderMsiImageData, decoderMsiLigne, encoderMsiModules, mod10Msi, renderPrixChanges, cocherFait, toutDecocher, filtresPrix, renderTags, ouvrirSelecteurTags, fermerSelecteurTags, synchroniserTags, synchroniserPrixFaits, marquerChangement, partagerMaintenant, toucherDisquette, demanderQuitter, retourAndroid, etatPartage: () => filePartage.etat(), remplirChampCode, afficherNonReconnu, etatAssoc: () => _assoc, onCodeLu, ouvrirLienPersonnel, construireLienPersonnel: (nom) => construireLien({ cle: (typeof LS !== 'undefined' && LS.getItem('github_token')) || '', nom }), masquerLien, dernierLienPersonnel: () => _lienPersoCourant, LIEN_BASE, exigerNip, deverrouiller, verrouiller, adminOuvert, changerNip, annulerEntree, supprimerEntreesJournal, viderJournal, supprimerTagsLignes, libelleTag, nomLignePrix, apresJournal, carteFraicheur, htmlFrais, invToutCocher, invInverser, invToutRemettre, appliquerStockLot, ouvrirChoixCategorie, supprimesLocaux, pousserAdmin, appliquerVerrouParametres, choisir, fermerDlg, rafraichirJournalPublic, cleDefautEtiquette, defautEtiquette, reancrerTagsLocal };
 try { await chargerCache(); } finally { _cachePretOk(); }
 hookRenderList(); hookShowAssociation();
 try { await chargerDepuisPublic(); } catch (e) { console.warn(e); }
 try { await synchroniserPrixFaits(); } catch (e) { console.warn(e); }
 try { await assurerBottinDansP(); } catch (e) {}
+try { await reancrerTagsLocal(); } catch (e) { console.warn(e); }
 const top = (typeof nav !== 'undefined' && nav[nav.length - 1]) || null;
 if (top && String(top.screen).startsWith('sob')) afficher(top.screen);
 if (typeof cur !== 'undefined' && cur && $('d').classList.contains('active')) fiche(cur);
@@ -1264,8 +1284,9 @@ function renderPrixChanges() {
   });
 }
 
-async function enregistrerPrixChanges(st, message) {
+async function enregistrerPrixChanges(st, message, avant, opts = {}) {
   // Plus d'écriture silencieuse : on garde en local (IndexedDB) et on propose le partage.
+  enregistrerDonnees(SOB_PART + 'prix-changes.json', avant || etat.prixChanges, st, opts.action || 'prix', opts.resume ? { resume: opts.resume } : {});
   etat.prixChanges = st;
   await kvSet('prixChanges', st);
   marquerChangement('prix');
@@ -1275,6 +1296,7 @@ async function enregistrerPrixChanges(st, message) {
 async function partagerPrix() {
   const local = etat.prixChanges; if (!local) return { saute: 'rien' };
   let saute = null;
+  // journal: partage de changements déjà journalisés
   const obj = await ecrireFusion(SOB_PART + 'prix-changes.json', (distant) => {
     if (distant && distant.importId !== local.importId) {
       saute = { raison: 'bottin', local: local.dateEffective, depot: distant.dateEffective };
@@ -1282,7 +1304,7 @@ async function partagerPrix() {
     }
     return distant ? { ...local, faits: fusionnerFaits(distant, local).faits } : local;
   }, `Prix changés : faits (${userName()})`, 1);
-  if (obj) { etat.prixChanges = obj; await kvSet('prixChanges', obj); }
+  if (obj) { etat.prixChanges = obj; await kvSet('prixChanges', obj); } // journal: envoi (déjà journalisé à la modification)
   return saute ? { saute: saute.raison, ...saute } : { ok: true };
 }
 
@@ -1296,15 +1318,17 @@ function cleOuLigne(cle) {
 async function cocherFait(cle, valeur) {
   const { st, L, cle: k } = cleOuLigne(cle);
   if (!st || !k) return;
+  const avant = JSON.parse(JSON.stringify(st));
   st.faits = st.faits || {};
   st.faits[k] = { fait: !!valeur, faitLe: new Date().toISOString(), auteur: userName(), cmd: L && L.cmd, _id: L && L._id, importId: st.importId };
   renderPrixChanges();
-  await enregistrerPrixChanges(st);
+  await enregistrerPrixChanges(st, undefined, avant);
 }
 
 async function toutDecocher() {
   const st = etat.prixChanges; if (!st || !(st.lignes || []).length) return;
   if (!confirm('Tout décocher ? Les lignes redeviennent à faire, aussi chez tes collègues après la synchro.')) return;
+  const avant = JSON.parse(JSON.stringify(st));
   st.faits = st.faits || {};
   const quand = new Date().toISOString(), qui = userName();
   for (const L of st.lignes) {
@@ -1312,7 +1336,7 @@ async function toutDecocher() {
     st.faits[k] = { fait: false, faitLe: quand, auteur: qui, cmd: L.cmd, _id: L._id, importId: st.importId };
   }
   renderPrixChanges();
-  await enregistrerPrixChanges(st, `Prix changés : tout décoché (${qui})`);
+  await enregistrerPrixChanges(st, `Prix changés : tout décoché (${qui})`, avant, { action: 'lot', resume: 'Prix changés : tout décoché' });
 }
 
 
@@ -1321,19 +1345,34 @@ async function toutDecocher() {
 const filtresTagsSel = new Set();
 
 function storeTags() { return etat.tags || storeVide(); }
+/** 3.0.1 : ré-ancrage par clé stable (PLU / CUP) des identifications dont le produit a changé d'_id (import qui regroupe). Ne retire rien. */
+async function reancrerTagsLocal() {
+  if (typeof P === 'undefined' || !P.length || !etat.tags) return false;
+  const r = reancrerParCle(etat.tags, P);
+  if (!r.changed) return false;
+  etat.tags = r.store;
+  await kvSet('tags', etat.tags); // journal: ré-ancrage automatique (même identification, nouvelle adresse ; aucune donnée de travail ne change)
+  marquerChangement('tags');
+  return true;
+}
 
 async function synchroniserTags() {
   await _cachePret;
   let distant = null;
   try { distant = await lireJSON(SOB_PART + 'tags.json'); } catch (e) {}
   const local = storeTags();
-  etat.tags = distant ? fusionnerTags(distant, local) : local;
-  await kvSet('tags', etat.tags);
+  try { const sd = await lireJSON(SOB_PART + 'supprimes.json'); if (sd) fusionnerSupprimesLocaux(sd); } catch (e) {}
+  etat.tags = appliquerSuppressionsTags(distant ? fusionnerTags(distant, local) : local, supprimesLocaux().tags);
+  if (typeof P !== 'undefined' && P.length) { const r = reancrerParCle(etat.tags, P); if (r.changed) { etat.tags = r.store; marquerChangement('tags'); } }
+  await kvSet('tags', etat.tags); // journal: synchro entrante (tags des autres, journalisés par eux)
+  try { rafraichirBadgesVisibles(); } catch (e) {}
   return etat.tags;
 }
 
-async function enregistrerTags(st, message) {
+async function enregistrerTags(st, message, opts = {}) {
   // Plus d'écriture silencieuse : copie locale (IndexedDB) + proposition de partage.
+  // Journal : diff générique du fichier tags.json (sauf suppression totale demandée : aucune trace).
+  if (!opts.sansTrace) enregistrerDonnees(SOB_PART + 'tags.json', versStockage(etat.tags || storeVide()), versStockage(st), opts.action || 'tags', opts.resume ? { resume: opts.resume } : {});
   etat.tags = st;
   await kvSet('tags', st);
   renderTags();
@@ -1343,8 +1382,9 @@ async function enregistrerTags(st, message) {
 
 /** Partage réel des tags (racine du dépôt) : relit le distant, fusionne (historique compris), écrit ; conflit → réessai. */
 async function partagerTags() {
-  const obj = await ecrireFusion(SOB_PART + 'tags.json', (distant) => versStockage(distant ? fusionnerTags(distant, storeTags()) : storeTags()), `Tags (${userName()})`, 1);
-  if (obj) { etat.tags = obj; await kvSet('tags', obj); }
+  // journal: partage de changements déjà journalisés ; la liste de suppression est respectée (rien ne réapparaît)
+  const obj = await ecrireFusion(SOB_PART + 'tags.json', (distant) => versStockage(reancrerParCle(appliquerSuppressionsTags(distant ? fusionnerTags(distant, storeTags()) : storeTags(), supprimesLocaux().tags), typeof P !== 'undefined' ? P : []).store), `Tags (${userName()})`, 1);
+  if (obj) { etat.tags = normaliserStore(obj); await kvSet('tags', etat.tags); } // journal: copie locale après envoi
   renderTags();
   rafraichirBadgesVisibles();
 }
@@ -1372,7 +1412,7 @@ function brancherBoutonsProduit(racine) {
 
 function injecterTagsFiche(p) {
   if (!p) return;
-  const bloc = `<div class="sob-fiche-tags">${htmlBadges(p._id)}${htmlBoutonsProduit(p._id)}</div>`;
+  const bloc = `<div class="sob-fiche-tags">${htmlFrais(p._id)}${htmlBadges(p._id)}${htmlBoutonsProduit(p._id)}</div>`;
   const dt = $('dt');
   if (dt) {
     let box = $('sobTagsFiche');
@@ -1404,6 +1444,8 @@ function enrichirResultats(container) {
     }
     box.innerHTML = htmlBadges(p._id) + htmlBoutonsProduit(p._id);
     brancherBoutonsProduit(box);
+    const nom = el.querySelector('.name');
+    if (nom && !nom.querySelector('.sob-frais')) { const f = htmlFrais(p._id); if (f) nom.insertAdjacentHTML('beforeend', f); }
   });
 }
 
@@ -1462,8 +1504,10 @@ function renderTags() {
     return;
   }
   if (!L.length) { box.innerHTML = '<p class="sob-muted" style="padding:16px">Aucun produit ne correspond aux filtres.</p>'; return; }
+  const admin = adminOuvert(), moi = userName();
   const carte = (it) => {
     const quand = it.fait && (it.faitLe || it.majLe) ? dateHeureFr(it.faitLe || it.majLe) : '';
+    const peut = peutSupprimerTag(it, moi, admin);
     const metaFait = it.fait ? `<div class="sob-muted">Faite${quand ? ' le ' + esc(quand) : ''}${it.auteur ? ' · ' + esc(it.auteur) : ''}</div>` : '';
     return `<div class="sob-card ${it.fait ? 'sob-hist' : ''}" data-id="${esc(it._id)}" data-cle="${esc(it.cle)}">
     <h4>${esc(it.nom)}${it.disparu ? ' <span class="sob-muted">(disparu)</span>' : ''}</h4>
@@ -1472,24 +1516,39 @@ function renderTags() {
     <div><span class="sob-tag-badge" style="background:${esc((it.def && it.def.couleur) || '#37474f')}">${htmlIcone(it.libelle)}</span></div>
     ${it.note ? `<div class="sob-muted">📝 ${esc(it.note)}</div>` : ''}
     ${metaFait}
-    <label class="sob-fait-lab"><input type="checkbox" data-fait-tag="${esc(it._id)}" data-cle="${esc(it.cle)}" ${it.fait ? 'checked' : ''}> Fait</label>
+    ${it.permanent ? '<div class="sob-muted">Permanent : reste sur le produit jusqu\'à ce que tu le retires (fiche › 🏷️ Tags).</div>' : `<label class="sob-fait-lab"><input type="checkbox" data-fait-tag="${esc(it._id)}" data-cle="${esc(it.cle)}" ${it.fait ? 'checked' : ''}> Fait</label>`}
+    ${peut ? `<button type="button" class="btn sob-mini sob-suppr-tag" data-suppr-tag="${esc(it._id)}" data-cle="${esc(it.cle)}">🗑️ Supprimer</button>` : ''}
+    ${admin ? `<label class="sob-sel-tag"><input type="checkbox" data-sel-tag="${esc(it._id)}" data-cle="${esc(it.cle)}"> Sélection</label>` : ''}
   </div>`;
   };
-  const aFaire = L.filter((x) => !x.fait);
-  const faits = L.filter((x) => x.fait).slice().sort((a, b) => String(b.faitLe || b.majLe || '').localeCompare(String(a.faitLe || a.majLe || '')));
+  const perm = L.filter((x) => x.permanent);
+  const aFaire = L.filter((x) => !x.fait && !x.permanent);
+  const faits = L.filter((x) => x.fait && !x.permanent).slice().sort((a, b) => String(b.faitLe || b.majLe || '').localeCompare(String(a.faitLe || a.majLe || '')));
   let html = '';
   if (vue !== 'faits') {
     if (vue === 'tous') html += '<h3 class="sob-tags-sec">À faire</h3>';
     html += aFaire.length ? aFaire.map(carte).join('') : (vue === 'tous' ? '<p class="sob-muted" style="padding:8px 16px">Rien à faire pour l\'instant.</p>' : '');
   }
+  if (perm.length && vue !== 'faits') html += '<h3 class="sob-tags-sec">Permanents</h3>' + perm.map(carte).join('');
   if (vue !== 'afaire') {
     html += '<h3 class="sob-tags-sec">Historique : étiquettes faites</h3>';
     html += faits.length ? faits.map(carte).join('') : '<p class="sob-muted" style="padding:8px 16px">Aucun tag dans l\'historique.</p>';
   }
+  if (admin) html = `<div class="sob-tags-admin" style="padding:6px 12px"><button type="button" class="btn" id="sobTagsSupprSelB" disabled>🗑️ Supprimer la sélection</button> <span class="sob-muted">NIP : tu peux supprimer n'importe quel tag ou historique.</span></div>` + html;
   box.innerHTML = html;
+  const parCle = new Map(L.map((x) => [x._id + '|' + x.cle, x]));
+  box.querySelectorAll('[data-suppr-tag]').forEach((b) => {
+    b.onclick = async (e) => { e.stopPropagation(); const l = parCle.get(b.getAttribute('data-suppr-tag') + '|' + b.getAttribute('data-cle')); if (l) await supprimerTagsLignes([l]); };
+  });
+  const majSel = () => { const n = box.querySelectorAll('[data-sel-tag]:checked').length; const b = $('sobTagsSupprSelB'); if (b) { b.disabled = !n; b.textContent = n ? `🗑️ Supprimer la sélection (${n})` : '🗑️ Supprimer la sélection'; } };
+  box.querySelectorAll('[data-sel-tag]').forEach((c) => { c.addEventListener('click', (e) => e.stopPropagation()); c.onchange = majSel; });
+  if ($('sobTagsSupprSelB')) $('sobTagsSupprSelB').onclick = async () => {
+    const l = [...box.querySelectorAll('[data-sel-tag]:checked')].map((c) => parCle.get(c.getAttribute('data-sel-tag') + '|' + c.getAttribute('data-cle'))).filter(Boolean);
+    if (l.length) await supprimerTagsLignes(l);
+  };
   box.querySelectorAll('.sob-card').forEach((c) => {
     c.onclick = (e) => {
-      if (e.target.closest && e.target.closest('[data-fait-tag], label')) return;
+      if (e.target.closest && e.target.closest('[data-fait-tag], [data-suppr-tag], [data-sel-tag], label')) return;
       const p = (typeof P !== 'undefined' && P.find((x) => x._id === c.dataset.id));
       if (p && typeof show === 'function') show(p);
     };
@@ -1510,13 +1569,16 @@ function ouvrirSelecteurTags(p) {
   const defs = definitionsActives(storeTags());
   const curA = tagsActifsDuProduit(storeTags(), p._id);
   const parId = new Map(curA.map((a) => [a.tagId, a]));
-  const etq = parId.get('etiquette') || {};
+  // 3.0.1 : défauts retenus pour ce produit (PLU / CUP), séparément pour le régulier et le spécial ; au départ, le dernier type utilisé
+  const defautE = defautEtiquette(storeTags(), p);
+  const etq = parId.get('etiquette') || (defautE ? { type: defautE.dernierType, taille: (defautE[defautE.dernierType] || {}).taille } : {});
   $('sobTagSelTitre').textContent = '🏷️ Tags — ' + (p.n || 'Produit');
   const body = $('sobTagSelBody');
   body.innerHTML = `<div class="sob-muted" style="padding:0 0 8px">${esc(p.n || '')}${p.p ? ' · PLU ' + esc(p.p) : ''}. Les tags déjà faits restent dans l'historique ; en cocher un ici en ajoute un nouveau, sans effacer l'ancien.</div>
     ${defs.map((d) => {
       const on = parId.has(d.id);
       const extra = d.id === 'etiquette' ? `<div class="sob-etq-opts" data-etq-opts>
+        ${defautE ? `<div class="sob-muted sob-etq-defaut">Retenu pour ce produit : ${['regulier', 'special'].filter((t) => defautE[t]).map((t) => `${esc(LIBELLES_SOUS[t])} → ${esc(LIBELLES_SOUS[defautE[t].taille])}`).join(' · ')} (tu peux changer)</div>` : ''}
         <div>Taille : <label><input type="radio" name="sobEtqTaille" value="grosse" ${etq.taille === 'grosse' ? 'checked' : ''}> Grosse</label>
         <label><input type="radio" name="sobEtqTaille" value="petite" ${etq.taille === 'petite' ? 'checked' : ''}> Petite</label></div>
         <div>Type : <label><input type="radio" name="sobEtqType" value="regulier" ${etq.type === 'regulier' ? 'checked' : ''}> Régulier</label>
@@ -1528,7 +1590,15 @@ function ouvrirSelecteurTags(p) {
         ${extra}
         <input type="text" class="sob-tag-note" data-note-for="${esc(d.id)}" placeholder="Note (optionnelle)" value="${esc(note)}">`;
     }).join('')}
+    <div class="sob-muted" style="margin-top:8px">🔒 Ajouter ou retirer « étiquette », « cupping » ou « produits pour les filles » demande le NIP. Cocher « fait » dans l'onglet Tags n'en demande pas.</div>
     <button class="btn" type="button" id="sobTagSelSauverB" style="margin-top:10px">Enregistrer</button>`;
+  // Choisir un type pré-sélectionne la taille retenue pour ce type
+  body.querySelectorAll('input[name="sobEtqType"]').forEach((r) => {
+    r.addEventListener('change', () => {
+      const t = tailleDefaut(storeTags(), p, r.value);
+      if (t) { const rt = body.querySelector(`input[name="sobEtqTaille"][value="${t}"]`); if (rt) rt.checked = true; }
+    });
+  });
   const sauver = $('sobTagSelSauverB');
   if (sauver) sauver.onclick = () => sauverSelecteurTags(p);
 }
@@ -1550,9 +1620,14 @@ async function sauverSelecteurTags(p) {
         taille: (body.querySelector('input[name="sobEtqTaille"]:checked') || {}).value,
         type: (body.querySelector('input[name="sobEtqType"]:checked') || {}).value,
       } : {};
-      st = appliquerTag(st, { _id: p._id, tagId: id, note, auteur: userName(), ...opts });
+      st = appliquerTag(st, { _id: p._id, tagId: id, note, auteur: userName(), cleProduit: cleDefautEtiquette(p), ...opts });
     }
   } catch (e) { alert(e.message || String(e)); return; }
+  // 3.0.1 : ajouter ou retirer une identification permanente (cupping, étiquette, filles) exige le NIP admin, même pour son créateur
+  const chg = changementIdentifications(storeTags(), st, p._id);
+  if (chg.ajoutees.length || chg.retirees.length) {
+    if (!(await exigerNip('identification'))) { toast('NIP requis pour ajouter ou retirer une identification du produit'); return; }
+  }
   await enregistrerTags(st, `Tags de ${p.n || p._id} (${userName()})`);
   fermerSelecteurTags();
   if (typeof cur !== 'undefined' && cur && cur._id === p._id) fiche(cur);
@@ -1563,11 +1638,11 @@ function ouvrirGererTags() {
   ov.hidden = false;
   const box = $('sobTagGererBody'); if (!box) return;
   const perso = definitionsActives(storeTags()).filter((d) => !d.systeme);
-  box.innerHTML = `<p class="sob-muted">Les trois tags de base (inventaire, étiquette, cupping) restent. Tu peux en créer d'autres, les renommer ou les supprimer.</p>
+  box.innerHTML = `<p class="sob-muted">Les quatre tags de base (inventaire, étiquette, cupping, produits pour les filles) restent. Tu peux en créer d'autres, les renommer ou les supprimer.</p>
     ${perso.map((d) => `<div class="sob-al" data-def="${esc(d.id)}">
       <span class="sob-tag-badge" style="background:${esc(d.couleur)}">${htmlIcone(d.emoji || '')} ${esc(d.nom)}</span>
       <button type="button" class="btn sob-mini" data-renommer="${esc(d.id)}">Renommer</button>
-      <button type="button" class="btn sob-mini" data-supprimer="${esc(d.id)}">Supprimer</button>
+      ${(d.auteur && d.auteur === userName()) || adminOuvert() ? `<button type="button" class="btn sob-mini" data-supprimer="${esc(d.id)}">Supprimer</button>` : '<span class="sob-muted">(créé par ' + esc(d.auteur || 'un autre') + ')</span>'}
     </div>`).join('') || '<p class="sob-muted">Pas encore de tag perso.</p>'}
     <h4>Nouveau tag</h4>
     <input type="text" id="sobTagNouveauNom" placeholder="Nom du tag" autocomplete="off">
@@ -1675,6 +1750,451 @@ function ouvrirLienPersonnel() {
   clic('sobPartFermerB', () => fermerInvite());
 }
 
+
+// =====================================================================================
+// 3.0 — journal universel (point unique enregistrerDonnees dans la page), NIP administrateur, suppression totale,
+// paramètres minimal, sélection en lot, fraîcheur. Toute nouvelle donnée doit passer par enregistrerDonnees.
+// =====================================================================================
+function enregistrerDonnees(fichier, avant, apres, action, opts) {
+  return (typeof window.enregistrerDonnees === 'function') ? window.enregistrerDonnees(fichier, avant, apres, action, opts) : null;
+}
+function lireLS(k, d) { try { const v = LS.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+function ecrireLS(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) { console.warn(e); } } // journal: écriture brute (appelants : journal, liste de suppression, NIP)
+function supprimesLocaux() { return J.normaliserSupprimes(lireLS('sobeys_supprimes', null)); }
+function fusionnerSupprimesLocaux(autre) { // journal: liste de suppression (ids seulement, jamais affichée ; pas journalisée par conception)
+  const m = J.purgerSupprimes(J.fusionnerSupprimes(supprimesLocaux(), autre));
+  ecrireLS('sobeys_supprimes', m);
+  return m;
+}
+function ajouterSupprimes(genre, ids) { // journal: suppression totale demandée (aucune trace)
+  const s = supprimesLocaux(); const q = new Date().toISOString();
+  for (const id of ids) if (id) s[genre][id] = q;
+  ecrireLS('sobeys_supprimes', J.purgerSupprimes(s));
+  LS.setItem('sobeys_supprimes_a_envoyer', '1'); // journal: drapeau technique
+  marquerChangement('admin');
+}
+/** Envoie la liste de suppression et le fichier NIP (hash salé) : appelé par la disquette. */
+async function pousserAdmin() {
+  if (LS.getItem('sobeys_supprimes_a_envoyer')) {
+    // journal: liste de suppression (ids seulement ; jamais journalisée, jamais affichée)
+    const obj = await ecrireFusion(SOB_PART + 'supprimes.json', (d) => J.purgerSupprimes(J.fusionnerSupprimes(d, supprimesLocaux())), `Réglages (${userName()})`, 1);
+    if (obj) ecrireLS('sobeys_supprimes', obj);
+    LS.removeItem('sobeys_supprimes_a_envoyer');
+  }
+  if (LS.getItem('sobeys_admin_a_envoyer')) {
+    const f = lireLS('sobeys_admin_nip', null);
+    // journal: fichier du NIP (hash salé seulement, jamais le NIP) — pas une donnée de travail
+    if (fichierNipValide(f)) await ecrireJSON(SOB_PART + 'admin.json', f, `Réglage administrateur (${userName()})`, 1);
+    LS.removeItem('sobeys_admin_a_envoyer');
+  }
+}
+
+// ---------- fenêtre générique dans l'app (défile, pas de prompt système)
+function ouvrirDlg(html, brancher) {
+  const ov = $('sobDlg'), c = $('sobDlgCard'); if (!ov || !c) return null;
+  c.innerHTML = html; ov.hidden = false; if (brancher) brancher(c);
+  return c;
+}
+function fermerDlg(valeur = null) {
+  const ov = $('sobDlg'); if (!ov || ov.hidden) return false;
+  ov.hidden = true; const r = _dlgResolve; _dlgResolve = null; if (r) r(valeur);
+  return true;
+}
+/** Boutons [{ id, txt, cls }] → Promise de l'id choisi (null = fermé). */
+function choisir(titre, texte, boutons) {
+  return new Promise((res) => {
+    if (_dlgResolve) { const r = _dlgResolve; _dlgResolve = null; r(null); }
+    ouvrirDlg(`<h3>${esc(titre)}</h3>${texte ? `<p>${esc(texte)}</p>` : ''}${boutons.map((b) => `<button type="button" class="btn sob-gros ${b.cls || ''}" data-choix="${esc(b.id)}">${esc(b.txt)}</button>`).join('')}`, (c) => {
+      c.querySelectorAll('[data-choix]').forEach((b) => { b.onclick = () => fermerDlg(b.getAttribute('data-choix')); });
+    });
+    _dlgResolve = res;
+  });
+}
+async function confirmer(titre, texte, oui = 'Confirmer') {
+  return (await choisir(titre, texte, [{ id: 'oui', txt: oui, cls: 'p' }, { id: 'non', txt: 'Annuler' }])) === 'oui';
+}
+
+// ---------- NIP administrateur (4 chiffres, hash salé PBKDF2 dans sobeys/admin.json ; jamais en clair)
+function adminOuvert() { return _adminJusqua > Date.now(); }
+function ouvrirSession(nip) {
+  _adminJusqua = Date.now() + SESSION_MS; _nipSession = nip;
+  try { sessionStorage.setItem('sobeys_admin_jusqua', String(_adminJusqua)); } catch (e) {} // journal: session (technique)
+  appliquerVerrouParametres(); rafraichirApresAdmin();
+}
+function verrouiller() {
+  _adminJusqua = 0; _nipSession = '';
+  try { sessionStorage.removeItem('sobeys_admin_jusqua'); } catch (e) {}
+  appliquerVerrouParametres(); rafraichirApresAdmin();
+  const top = (typeof nav !== 'undefined' && nav[nav.length - 1]) || null;
+  if (top && top.screen === 'logs' && typeof resetToRoot === 'function') resetToRoot();
+}
+function rafraichirApresAdmin() {
+  const top = (typeof nav !== 'undefined' && nav[nav.length - 1]) || null;
+  try { if (top && top.screen === 'sobtags') renderTags(); } catch (e) {}
+}
+async function chargerFichierNip() {
+  const local = lireLS('sobeys_admin_nip', null);
+  let distant = null;
+  try { distant = await Promise.race([lireJSON(SOB_PART + 'admin.json'), new Promise((r) => setTimeout(() => r(null), 6000))]); } catch (e) {}
+  const f = plusRecent(local, distant);
+  if (f && f === distant && !LS.getItem('sobeys_admin_a_envoyer')) ecrireLS('sobeys_admin_nip', f); // journal: copie locale du fichier NIP (entrant)
+  return f;
+}
+/** Demande le NIP (ou le fait définir au premier usage). true si déverrouillé. */
+async function exigerNip(raison = '') {
+  if (adminOuvert()) { _adminJusqua = Date.now() + SESSION_MS; return true; }
+  const f = await chargerFichierNip();
+  return new Promise((res) => {
+    if (_dlgResolve) { const r = _dlgResolve; _dlgResolve = null; r(null); }
+    const champ = (id, ph) => `<input type="password" id="${id}" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="${ph}">`;
+    const premier = !f;
+    ouvrirDlg(premier
+      ? `<h3>🔒 Définir le NIP administrateur</h3><p>Premier usage : choisis un NIP de 4 chiffres (à saisir deux fois). Seul un hash salé est enregistré, pour qu'il marche sur tous les appareils.</p>${champ('sobNip1', 'NIP (4 chiffres)')}${champ('sobNip2', 'Encore une fois')}<div class="sob-err" id="sobNipErr"></div><button type="button" class="btn p sob-gros" id="sobNipOk">Enregistrer le NIP</button><button type="button" class="btn sob-gros" id="sobNipAnnuler">Annuler</button>`
+      : `<h3>🔒 NIP administrateur</h3><p>${esc(raison === 'journal' ? 'Le journal demande le NIP.' : 'Cette action demande le NIP.')}</p>${champ('sobNip1', 'NIP (4 chiffres)')}<div class="sob-err" id="sobNipErr"></div><button type="button" class="btn p sob-gros" id="sobNipOk">Déverrouiller</button><button type="button" class="btn sob-gros" id="sobNipAnnuler">Annuler</button>`,
+    (c) => {
+      const err = (t) => { $('sobNipErr').textContent = t; };
+      const ok = async () => {
+        const n1 = ($('sobNip1') || {}).value || '';
+        if (!nipValide(n1)) { err('Le NIP doit avoir exactement 4 chiffres.'); return; }
+        if (premier) {
+          if (n1 !== (($('sobNip2') || {}).value || '')) { err('Les deux NIP ne sont pas pareils.'); return; }
+          const nf = await creerFichierNip(n1, { auteur: userName() });
+          ecrireLS('sobeys_admin_nip', nf); LS.setItem('sobeys_admin_a_envoyer', '1'); marquerChangement('admin'); // journal: fichier NIP (hash salé), réglage
+          if (LS.getItem('github_token')) { try { await pousserAdmin(); } catch (e) { console.warn('NIP', e); } }
+        } else if (!(await verifierNip(n1, f))) { err('NIP incorrect.'); ($('sobNip1') || {}).value = ''; return; }
+        _dlgResolve = null; $('sobDlg').hidden = true; ouvrirSession(n1); res(true);
+      };
+      $('sobNipOk').onclick = ok;
+      c.querySelectorAll('input').forEach((i) => i.addEventListener('keydown', (e) => { if (e.key === 'Enter') ok(); }));
+      $('sobNipAnnuler').onclick = () => fermerDlg(false);
+      setTimeout(() => { try { $('sobNip1').focus(); } catch (e) {} }, 50);
+    });
+    _dlgResolve = (v) => res(!!v);
+  });
+}
+/** Tests / automatisation : déverrouille avec un NIP (le définit s'il n'existe pas). */
+async function deverrouiller(nip) {
+  const f = await chargerFichierNip();
+  if (!f) { const nf = await creerFichierNip(nip, { auteur: userName() }); ecrireLS('sobeys_admin_nip', nf); LS.setItem('sobeys_admin_a_envoyer', '1'); marquerChangement('admin'); } // journal: fichier NIP (hash salé)
+  else if (!(await verifierNip(nip, f))) return false;
+  ouvrirSession(nip); return true;
+}
+async function changerNip() {
+  if (!(await exigerNip('nip'))) return false;
+  return new Promise((res) => {
+    const champ = (id, ph) => `<input type="password" id="${id}" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="${ph}">`;
+    ouvrirDlg(`<h3>🔑 NIP administrateur</h3><p>NIP de cette session : <b id="sobNipVu">••••</b> <button type="button" class="btn sob-mini" id="sobNipVoirB">Afficher</button></p><p class="sob-muted">Seul un hash salé est enregistré : le NIP ne peut être affiché que pendant la session où tu l'as saisi.</p><h4>Nouveau NIP</h4>${champ('sobNipN1', 'Nouveau NIP (4 chiffres)')}${champ('sobNipN2', 'Encore une fois')}<div class="sob-err" id="sobNipErr"></div><button type="button" class="btn p sob-gros" id="sobNipChOk">Changer le NIP</button><button type="button" class="btn sob-gros" id="sobNipChAnnuler">Fermer</button>`, () => {
+      $('sobNipVoirB').onclick = () => { $('sobNipVu').textContent = _nipSession || '(inconnu)'; };
+      $('sobNipChAnnuler').onclick = () => fermerDlg(false);
+      $('sobNipChOk').onclick = async () => {
+        const a = $('sobNipN1').value, b = $('sobNipN2').value;
+        if (!nipValide(a)) { $('sobNipErr').textContent = 'Le NIP doit avoir exactement 4 chiffres.'; return; }
+        if (a !== b) { $('sobNipErr').textContent = 'Les deux NIP ne sont pas pareils.'; return; }
+        const nf = await creerFichierNip(a, { auteur: userName() });
+        ecrireLS('sobeys_admin_nip', nf); LS.setItem('sobeys_admin_a_envoyer', '1'); marquerChangement('admin'); // journal: fichier NIP (hash salé)
+        if (LS.getItem('github_token')) { try { await pousserAdmin(); } catch (e) { console.warn('NIP', e); } }
+        _nipSession = a; fermerDlg(true); toast('NIP changé ✅'); res(true);
+      };
+    });
+    _dlgResolve = (v) => res(!!v);
+  });
+}
+
+// ---------- Paramètres minimal : sans NIP, seulement « Ton nom » et « Déverrouiller »
+function appliquerVerrouParametres() {
+  const box = document.querySelector('#set .setp'); if (!box) return;
+  const ouvert = adminOuvert();
+  const enfants = [...box.children];
+  const libres = new Set([enfants[0], $('setName'), $('setNameB'), $('sobNipB'), enfants[enfants.length - 1]]);
+  const nom = $('setName'); if (nom && nom.previousElementSibling && nom.previousElementSibling.tagName === 'LABEL') libres.add(nom.previousElementSibling);
+  for (const el of enfants) el.classList.toggle('sob-admin-cache', !ouvert && !libres.has(el));
+  const b = $('sobNipB'); if (b) b.classList.toggle('sob-admin-cache', ouvert);
+  const info = $('sobNipInfo');
+  if (info) info.textContent = ouvert ? `Déverrouillé jusqu'à ${new Date(_adminJusqua).toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Toronto' })} (environ 10 minutes).` : '';
+}
+
+// ---------- Journal : actions administrateur
+async function supprimerEntreesJournal(ids) {
+  if (!ids || !ids.length || !(await exigerNip('journal'))) return 0;
+  if (!(await confirmer('Supprimer définitivement ?', `${ids.length} entrée${ids.length > 1 ? 's' : ''} du journal. Aucune trace ne reste, ni ici ni sur les autres appareils.`, 'Supprimer'))) return 0;
+  effacerDuJournal(ids);
+  toast(`${ids.length} entrée${ids.length > 1 ? 's' : ''} supprimée${ids.length > 1 ? 's' : ''}`);
+  return ids.length;
+}
+function effacerDuJournal(ids) { // journal: suppression totale demandée (pas d'entrée « supprimée »)
+  const set = new Set(ids);
+  ecrireLS('plu_log_pending', lireLS('plu_log_pending', []).filter((e) => !set.has(e.id)));
+  ecrireLS('plu_log_cache', lireLS('plu_log_cache', []).filter((e) => !set.has(e.id)));
+  ajouterSupprimes('journal', ids);
+  LS.setItem('sobeys_journal_a_nettoyer', 'true'); // journal: drapeau technique
+  _fraisCache = null;
+}
+async function viderJournal() {
+  if (!(await exigerNip('journal'))) return 0;
+  const tous = J.fusionnerJournal(lireLS('plu_log_cache', []), lireLS('plu_log_pending', []), { supprimes: supprimesLocaux().journal });
+  if (!tous.length) { toast('Le journal est déjà vide'); return 0; }
+  if (!(await confirmer('Vider le journal ?', `${tous.length} entrée(s), sur tous les appareils après la 💾. Aucune trace ne reste.`, 'Vider le journal'))) return 0;
+  effacerDuJournal(tous.map((e) => e.id));
+  toast('Journal vidé');
+  return tous.length;
+}
+function trouverEntree(id) {
+  return J.fusionnerJournal(lireLS('plu_log_cache', []), lireLS('plu_log_pending', []), { supprimes: supprimesLocaux().journal }).find((e) => e.id === id) || null;
+}
+/** « Annuler » (moins de 3 jours) : remet la valeur d'avant ; partagée avec la 💾 ; elle-même journalisée. */
+async function annulerEntree(id) {
+  if (!(await exigerNip('annuler'))) return false;
+  const e = trouverEntree(id);
+  if (!e || !J.annulable(e)) { toast('Cette modification ne peut plus être annulée (plus de 3 jours)'); return false; }
+  if (!(await confirmer('Annuler cette modification ?', `${e.r || ''} — la valeur d'avant sera remise (partagée avec la 💾).`, 'Annuler la modification'))) return false;
+  const quand = new Date().toISOString();
+  const resume = `Annulation : ${e.r || J.libelleAction(e.a)}`;
+  if (/plu_data\.json$/.test(e.f)) {
+    const det = e.pid ? e.det.map((d) => ({ ...d, c: [e.pid, ...d.c] })) : e.det;
+    const ids = [...new Set(det.map((d) => d.c[0]))];
+    const racine = {}; for (const pid of ids) { const p = P.find((x) => x._id === pid); if (p) racine[pid] = p; }
+    const avant = JSON.parse(JSON.stringify(racine));
+    const apres = J.inverser(racine, det, quand);
+    for (const pid of ids) {
+      const nv = apres[pid], i = P.findIndex((x) => x._id === pid);
+      const videProd = !nv || !Object.keys(nv).some((k) => k !== '_id' && k !== 'img' && nv[k] !== '' && nv[k] != null && !(Array.isArray(nv[k]) && !nv[k].length));
+      if (videProd) { if (i >= 0) P.splice(i, 1); }
+      else if (i >= 0) P[i] = { ...nv, _id: pid };
+      else P.unshift({ n: '', p: '', c: '', cat: '', tags: [], notes: '', img: '', ...nv, _id: pid });
+    }
+    enregistrerDonnees(GITHUB_FILE, avant, apres, 'annulation', { resume, pid: e.pid, plu: e.plu, n: e.n });
+    marquerChangement('produits');
+    saveLocal();
+    if (typeof refreshUI === 'function') refreshUI();
+  } else if (/tags\.json$/.test(e.f)) {
+    const st = normaliserStore(J.inverser(versStockage(storeTags()), e.det, quand));
+    reconcilierDefautsAnnulation(st, storeTags().defautsEtiquette, quand); // 3.0.1 : défauts d'étiquette (date d'annulation ; un défaut retiré revient)
+    await enregistrerTags(st, resume, { action: 'annulation', resume });
+  } else if (/prix-changes\.json$/.test(e.f)) {
+    const avant = JSON.parse(JSON.stringify(etat.prixChanges));
+    const st = J.inverser(etat.prixChanges, e.det, quand);
+    await enregistrerPrixChanges(st, resume, avant, { action: 'annulation', resume });
+    renderPrixChanges();
+  } else return false;
+  _fraisCache = null;
+  toast('Annulé ✅ (partagé avec la 💾)');
+  return true;
+}
+
+// ---------- Tags : suppression TOTALE (son propre tag ; ceux des autres seulement avec le NIP)
+async function supprimerTagsLignes(lignes, { sansConfirmer = false } = {}) {
+  const admin = adminOuvert(), moi = userName();
+  const permises = lignes.filter((l) => peutSupprimerTag(l, moi, admin));
+  if (!permises.length) { toast('Tu peux seulement supprimer les tags que tu as créés (ou avec le NIP).'); return 0; }
+  if (!sansConfirmer && !(await confirmer('Supprimer définitivement ?', `${permises.length} tag${permises.length > 1 ? 's' : ''} et ${permises.length > 1 ? 'leur' : 'son'} historique. Aucune trace ne reste, et ${permises.length > 1 ? 'ils ne reviendront' : 'il ne reviendra'} pas après une synchro.`, 'Supprimer'))) return 0;
+  let st = storeTags(); const cles = [], instances = [];
+  for (const l of permises) {
+    const aff = ((st.items[l._id] || {}).tags || []).filter((a) => cleSuppressionTag(l._id, a) === cleSuppressionTag(l._id, l.cle));
+    instances.push(...aff.map((a) => ({ _id: l._id, inst: a.instanceId })));
+    const r = supprimerAffectation(st, { _id: l._id, cle: l.cle }); st = r.store; cles.push(...r.cles);
+  }
+  ajouterSupprimes('tags', cles);
+  // Les entrées du journal qui ne parlent que de ces tags disparaissent aussi (suppression totale)
+  const vis = new Set(instances.filter((x) => x.inst).map((x) => `${x._id}|[instanceId=${x.inst}]`));
+  const tous = J.fusionnerJournal(lireLS('plu_log_cache', []), lireLS('plu_log_pending', []), { supprimes: supprimesLocaux().journal });
+  const aEffacer = tous.filter((e) => /tags\.json$/.test(e.f || '') && Array.isArray(e.det) && e.det.length && !e.nd
+    && e.det.some((d) => d.c[0] === 'items') && e.det.every((d) => d.c[0] === 'defautsEtiquette' || (d.c[0] === 'items' && (vis.has(`${d.c[1]}|${d.c[3]}`) || (d.c.length === 2 && !st.items[d.c[1]]))))).map((e) => e.id);
+  if (aEffacer.length) effacerDuJournal(aEffacer);
+  await enregistrerTags(normaliserStore(st), 'Tag supprimé', { sansTrace: true }); // journal: suppression totale demandée (aucune trace, par conception)
+  toast(`${permises.length} tag${permises.length > 1 ? 's' : ''} supprimé${permises.length > 1 ? 's' : ''}`);
+  return permises.length;
+}
+function libelleTag(a) { try { return libelleAffectation(a, storeTags()).replace(ICONE_CUPPING, '🍱'); } catch (e) { return (a && a.tagId) || ''; } }
+function nomLignePrix(sig) { const L = ((etat.prixChanges && etat.prixChanges.lignes) || []).find((x) => x.signature === sig || x.cmd === sig); return L ? L.nom : null; }
+
+// ---------- Fraîcheur : pastille sur un produit modifié dans les 7 derniers jours (journal + prix changés)
+function carteFraicheur() {
+  if (_fraisCache) return _fraisCache;
+  const m = J.datesFraicheur(J.fusionnerJournal(lireLS('plu_log_cache', []), lireLS('plu_log_pending', []), { supprimes: supprimesLocaux().journal }));
+  const st = etat.prixChanges, lim = new Date(Date.now() - J.FRAIS_JOURS * 86400000).toISOString().slice(0, 10);
+  if (st && st.dateEffective && st.dateEffective >= lim) for (const L of st.lignes || []) if (L._id && (!m.has(L._id) || m.get(L._id) < st.dateEffective)) m.set(L._id, st.dateEffective + 'T12:00:00.000Z');
+  _fraisCache = m; return m;
+}
+function htmlFrais(_id) {
+  const d = _id && carteFraicheur().get(_id); if (!d) return '';
+  return `<span class="sob-frais" title="Modifié récemment (${esc(dateHeureFr(d))})">🆕 ${esc(dateFr(d).slice(0, 5))}</span>`;
+}
+function apresJournal() { _fraisCache = null; }
+async function rafraichirJournalPublic() { // journal: copie locale du journal partagé (entrant, jamais rejournalisé)
+  try {
+    const d = await lireJSON(DOSSIER + 'changelog.json');
+    if (Array.isArray(d)) { ecrireLS('plu_log_cache', J.fusionnerJournal(d, [], { supprimes: supprimesLocaux().journal })); _fraisCache = null; if (typeof renderMain === 'function') renderMain(); }
+  } catch (e) {}
+}
+
+// ---------- Sélection en glissant le doigt (inventaire, multi-sélection)
+function installerGlisser(conteneur, { poignee, ligne, lire, poser, fin }) {
+  if (!conteneur || conteneur.__glisser) return; conteneur.__glisser = true;
+  const ligneSous = (x, y) => { const el = document.elementFromPoint(x, y); const l = el && el.closest && el.closest(ligne); return l && conteneur.contains(l) ? l : null; };
+  conteneur.addEventListener('pointerdown', (e) => {
+    const h = e.target.closest && e.target.closest(poignee); if (!h || !conteneur.contains(h)) return;
+    const l = h.closest(ligne); if (!l || lire(l) === null) return;
+    e.preventDefault();
+    _glisse = { val: !lire(l), vues: new Set([l]), conteneur };
+    poser(l, _glisse.val);
+    _dernierPointeur = Date.now();
+    try { conteneur.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  conteneur.addEventListener('pointermove', (e) => {
+    if (!_glisse || _glisse.conteneur !== conteneur) return;
+    const l = ligneSous(e.clientX, e.clientY);
+    if (l && !_glisse.vues.has(l)) { _glisse.vues.add(l); if (lire(l) !== null && lire(l) !== _glisse.val) poser(l, _glisse.val); }
+    _dernierPointeur = Date.now();
+  });
+  const finir = () => { if (!_glisse || _glisse.conteneur !== conteneur) return; const g = _glisse; _glisse = null; _dernierPointeur = Date.now(); fin(g); };
+  conteneur.addEventListener('pointerup', finir);
+  conteneur.addEventListener('pointercancel', finir);
+  // Le clic qui suit un appui géré ici ne doit pas re-basculer la case (le clavier, lui, garde le comportement natif).
+  conteneur.addEventListener('click', (e) => {
+    if (e.detail === 0 || Date.now() - _dernierPointeur > 700) return;
+    if (e.target.closest && e.target.closest(poignee)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+}
+
+// ---------- Inventaire complet : changements en lot = UNE entrée de journal
+function etatStockTous() { const m = new Map(); for (const p of P) if (p && p._id && isFruitsLegumes(p)) m.set(p._id, p.stock === undefined ? null : p.stock); return m; }
+function valeursStock(p) { return { stock: p.stock === undefined ? null : p.stock }; }
+/** cible(p) → 'utilise' | 'non' | null(=par défaut) | undefined(=ne pas toucher). Une seule entrée de journal. */
+function appliquerStockLot(produits, cible, resume, { garderAvant = true } = {}) {
+  const av = {}, ap = {}; let n = 0;
+  const snap = etatStockTous();
+  for (const p of produits) {
+    if (!p || !isFruitsLegumes(p)) continue;
+    const v = cible(p); if (v === undefined) continue;
+    const ancien = p.stock === undefined ? null : p.stock;
+    if (ancien === v) continue;
+    if (v === null) delete p.stock; else p.stock = v;
+    av[p._id] = { stock: ancien }; ap[p._id] = { stock: v }; n++;
+  }
+  if (!n) { toast('Rien à changer'); return 0; }
+  if (garderAvant) _invAvantLot = snap;
+  enregistrerDonnees(GITHUB_FILE, av, ap, 'lot', { resume: `${resume} : ${n} produit${n > 1 ? 's' : ''}` });
+  marquerChangement('produits');
+  saveLocal();
+  try { renderInventoryScreen(); if (typeof updateInvHint === 'function') updateInvHint(); } catch (e) {}
+  toast(`${resume} : ${n} produit${n > 1 ? 's' : ''}`);
+  return n;
+}
+function produitsAffichesInventaire() {
+  return [...document.querySelectorAll('#invList input[data-stock-i]')].map((i) => P[parseInt(i.getAttribute('data-stock-i'), 10)]).filter(Boolean);
+}
+function invToutCocher(val) { return appliquerStockLot(produitsAffichesInventaire(), () => (val ? 'utilise' : 'non'), val ? 'Tout cocher' : 'Tout décocher'); }
+function invInverser() { return appliquerStockLot(produitsAffichesInventaire(), (p) => (isStockUsed(p) ? 'non' : 'utilise'), 'Inverser'); }
+async function invToutRemettre() {
+  let cible = _invOuverture;
+  if (_invAvantLot) {
+    const c = await choisir('Tout remettre ?', 'Remettre les cases comme elles étaient :', [{ id: 'lot', txt: 'Avant le dernier changement en lot', cls: 'p' }, { id: 'ouv', txt: "Comme à l'ouverture de l'écran" }, { id: 'non', txt: 'Annuler' }]);
+    if (c === 'lot') cible = _invAvantLot; else if (c !== 'ouv') return 0;
+  } else if (!cible || !(await confirmer('Tout remettre ?', "Remettre toutes les cases comme à l'ouverture de l'écran ?", 'Tout remettre'))) return 0;
+  if (!cible) return 0;
+  return appliquerStockLot(P.filter((p) => p && cible.has(p._id)), (p) => cible.get(p._id), 'Tout remettre');
+}
+function brancherInventaireLot() {
+  const b = (id, f) => { const el = $(id); if (el) el.onclick = f; };
+  b('invToutB', () => invToutCocher(true)); b('invRienB', () => invToutCocher(false));
+  b('invInverserB', () => invInverser()); b('invRemettreB', () => invToutRemettre());
+  const box = $('invList');
+  installerGlisser(box, {
+    poignee: '.inv-ck', ligne: '.inv-row',
+    lire: (l) => { const i = l.querySelector('input[data-stock-i]'); return i ? !!i.checked : null; },
+    poser: (l, v) => { const i = l.querySelector('input[data-stock-i]'); if (!i) return; i.checked = v; l.dataset.glisse = v ? 'utilise' : 'non'; },
+    fin: (g) => {
+      const lignes = [...g.vues].filter((l) => l.dataset.glisse);
+      const prods = lignes.map((l) => P[parseInt(l.getAttribute('data-i'), 10)]).filter(Boolean);
+      const cibles = new Map(lignes.map((l) => [l.getAttribute('data-i'), l.dataset.glisse]));
+      lignes.forEach((l) => delete l.dataset.glisse);
+      if (prods.length === 1) { // une seule case : modification normale d'une fiche
+        const p = prods[0], v = cibles.get(String(P.indexOf(p))) === 'utilise';
+        if (typeof setStock === 'function') setStock(p, v);
+        try { renderInventoryScreen(); if (typeof updateInvHint === 'function') updateInvHint(); } catch (e) {}
+        return;
+      }
+      appliquerStockLot(prods, (p) => cibles.get(String(P.indexOf(p))), 'Sélection en glissant');
+    },
+  });
+}
+
+// ---------- Recherche : multi-sélection en glissant + liste de catégories qui défile (recherche, nouvelle catégorie, résumé)
+function brancherMultiGlisser() {
+  installerGlisser($('res'), {
+    poignee: '.tick', ligne: '.item',
+    lire: (l) => { if (typeof multiOn === 'undefined' || !multiOn) return null; const p = P[parseInt(l.dataset.i, 10)]; return p ? multiSel.has(p._id) : null; },
+    poser: (l, v) => {
+      const p = P[parseInt(l.dataset.i, 10)]; if (!p) return;
+      if (!p._id && typeof newId === 'function') p._id = newId();
+      if (v) multiSel.add(p._id); else multiSel.delete(p._id);
+      l.classList.toggle('sel', v); l.setAttribute('aria-checked', v ? 'true' : 'false');
+      const t = l.querySelector('.tick'); if (t) t.textContent = v ? '✓' : '';
+    },
+    fin: () => { if (typeof updateMultiChrome === 'function') updateMultiChrome(); },
+  });
+}
+function ouvrirChoixCategorie() {
+  if (typeof multiSel === 'undefined' || !multiSel.size) return;
+  const cats = (typeof getCategories === 'function') ? getCategories() : [];
+  const choix = { cat: '' };
+  const dessiner = (c) => {
+    const f = norm(($('sobCatQ') || {}).value || '');
+    const l = cats.filter((x) => !f || norm(x).includes(f));
+    $('sobCatListe').innerHTML = l.map((x) => `<button type="button" data-cat="${esc(x)}" class="${x === choix.cat ? 'on' : ''}">${esc(x)}</button>`).join('') || '<p class="sob-muted" style="padding:10px">Aucune catégorie ne correspond.</p>';
+    $('sobCatListe').querySelectorAll('[data-cat]').forEach((b) => { b.onclick = () => resume(b.getAttribute('data-cat')); });
+  };
+  const resume = (cat) => {
+    cat = String(cat || '').trim(); if (!cat) return;
+    const ids = new Set(multiSel); const sel = P.filter((p) => ids.has(p._id));
+    const deja = sel.filter((p) => (p.cat || '') === cat).length;
+    ouvrirDlg(`<h3>Confirmer</h3><p>${sel.length} produit${sel.length > 1 ? 's' : ''} sélectionné${sel.length > 1 ? 's' : ''} → catégorie « ${esc(cat)} »${deja ? ` (${deja} déjà dedans)` : ''}.</p><p class="sob-muted">${esc(sel.slice(0, 8).map((p) => p.n).join(', '))}${sel.length > 8 ? '…' : ''}</p><button type="button" class="btn p sob-gros" id="sobCatAppliquerB">Appliquer</button><button type="button" class="btn sob-gros" id="sobCatRetourB">Retour à la liste</button>`, () => {
+      $('sobCatAppliquerB').onclick = () => { fermerDlg(); if (typeof applyBulkCategory === 'function') applyBulkCategory(cat); };
+      $('sobCatRetourB').onclick = () => ouvrirChoixCategorie();
+    });
+  };
+  ouvrirDlg(`<h3>Changer la catégorie</h3><p class="sob-muted">${multiSel.size} produit${multiSel.size > 1 ? 's' : ''} sélectionné${multiSel.size > 1 ? 's' : ''}.</p><input type="search" id="sobCatQ" placeholder="Chercher une catégorie…" autocomplete="off"><div class="sob-cat-list" id="sobCatListe"></div><button type="button" class="btn sob-gros" id="sobCatNouvelleB">➕ Nouvelle catégorie…</button><div id="sobCatNouvelleBox" hidden><input type="text" id="sobCatNouvelle" placeholder="Nom de la nouvelle catégorie" autocomplete="off"><button type="button" class="btn p sob-gros" id="sobCatNouvelleOk">Continuer</button></div><button type="button" class="btn sob-gros" id="sobCatAnnulerB">Annuler</button>`, () => {
+    dessiner();
+    $('sobCatQ').oninput = () => dessiner();
+    $('sobCatNouvelleB').onclick = () => { $('sobCatNouvelleBox').hidden = false; try { $('sobCatNouvelle').focus(); } catch (e) {} };
+    $('sobCatNouvelleOk').onclick = () => resume($('sobCatNouvelle').value);
+    $('sobCatAnnulerB').onclick = () => fermerDlg();
+  });
+}
+
+function brancher30() {
+  // NIP / paramètres
+  if ($('sobNipB')) $('sobNipB').onclick = async () => { if (await exigerNip('parametres')) appliquerVerrouParametres(); };
+  if ($('sobNipChangerB')) $('sobNipChangerB').onclick = () => changerNip();
+  if ($('sobNipVerrouB')) $('sobNipVerrouB').onclick = () => { verrouiller(); toast('Verrouillé'); };
+  if ($('logB')) $('logB').onclick = () => { if (typeof openLog === 'function') openLog(); };
+  const _openSettings = window.openSettings;
+  if (typeof _openSettings === 'function') window.openSettings = function () { const r = _openSettings.apply(this, arguments); appliquerVerrouParametres(); return r; };
+  if ($('setB')) $('setB').onclick = () => window.openSettings();
+  const _applyNav = window.applyNav;
+  if (typeof _applyNav === 'function') {
+    window.applyNav = function (entry) {
+      if (entry && entry.screen === 'logs' && !adminOuvert()) { setTimeout(() => { if (typeof resetToRoot === 'function') resetToRoot(); }, 0); return _applyNav.call(this, { screen: 's' }); }
+      const pile = (typeof nav !== 'undefined') ? nav : [];
+      if (pile.some((x) => x.screen === 'inv') || (entry && entry.screen === 'inv')) { if (!_invOuverture) { _invOuverture = etatStockTous(); _invAvantLot = null; } }
+      else { _invOuverture = null; _invAvantLot = null; }
+      const r = _applyNav.apply(this, arguments);
+      if (entry && entry.screen === 'set') appliquerVerrouParametres();
+      return r;
+    };
+  }
+  appliquerVerrouParametres();
+  setInterval(() => { if (_adminJusqua && Date.now() > _adminJusqua) verrouiller(); }, 5000);
+  // Inventaire / multi-sélection / catégories
+  brancherInventaireLot();
+  brancherMultiGlisser();
+  window.openCatPick = ouvrirChoixCategorie;
+  const _close = window.closeCatPick;
+  window.closeCatPick = function () { const a = fermerDlg(); const b = _close ? _close() : false; return a || b; };
+  // Journal partagé (fraîcheur des produits modifiés par les autres)
+  _cachePret.then(() => rafraichirJournalPublic());
+}
+
 function brancherUi() {
   const f = () => fermerRapport();
   if ($('sobRapFermerHautB')) $('sobRapFermerHautB').onclick = f;
@@ -1700,6 +2220,7 @@ function brancherUi() {
   if ($('sobTagSelFermerB')) $('sobTagSelFermerB').onclick = () => fermerSelecteurTags();
   if ($('sobTagGererFermerB')) $('sobTagGererFermerB').onclick = () => fermerGererTags();
   hookRenderList();
+  brancher30();
   document.querySelectorAll('[data-mode="tags"]').forEach((t) => {
     t.addEventListener('click', () => {
       setTimeout(() => { renderTags(); Promise.resolve(synchroniserTags()).then(() => renderTags()).catch(() => {}); }, 50);
@@ -1708,6 +2229,7 @@ function brancherUi() {
   const _back = window.handleAppBack;
 
   window.handleAppBack = function () {
+    if ($('sobDlg') && !$('sobDlg').hidden) { fermerDlg(); return true; }
     if ($('sobScan') && !$('sobScan').hidden) { fermerScanneur(); return true; }
     if ($('sobTagSel') && !$('sobTagSel').hidden) { fermerSelecteurTags(); return true; }
     if ($('sobTagGerer') && !$('sobTagGerer').hidden) { fermerGererTags(); return true; }

@@ -1,10 +1,10 @@
 // File d'attente « à partager » : changements de données partagées (tags, prix changés « fait », produits/notes).
 // Logique pure (sans DOM) : une seule invite à la fois, regroupée ; « garder sur mon téléphone » ne perd rien.
 
-export const GENRES = ['tags', 'prix', 'produits'];
-const ETIQ = { tags: ['tag', 'tags'], prix: ['prix changé', 'prix changés'], produits: ['modification de produit', 'modifications de produits'] };
+export const GENRES = ['tags', 'prix', 'produits', 'admin'];
+const ETIQ = { tags: ['tag', 'tags'], prix: ['prix changé', 'prix changés'], produits: ['modification de produit', 'modifications de produits'], admin: ['réglage administrateur', 'réglages administrateur'] };
 
-export function pendVide() { return { tags: 0, prix: 0, produits: 0 }; }
+export function pendVide() { return { tags: 0, prix: 0, produits: 0, admin: 0 }; }
 
 export function normaliserPend(o) {
   const out = pendVide();

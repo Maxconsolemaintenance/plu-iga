@@ -1,8 +1,22 @@
-# PLU IGA — version web (Safari / iPhone) — 2.9.1
+# PLU IGA — version web (Safari / iPhone) — 3.0.1
 
 À publier dans le dépôt `maxconsolemaintenance/plu-iga`, branche `main`, dossier `test-sobeys/`.
 
 Lien : https://maxconsolemaintenance.github.io/plu-iga/test-sobeys/
+
+## Ce qui change en 3.0.1
+- **Étiquette à remplacer** : la taille utilisée est retenue par produit, séparément pour le régulier et le spécial (clé PLU, sinon CUP), partagée dans `sobeys/tags.json › defautsEtiquette` (jamais dans `plu_data.json`, jamais effacée par un import). Le dernier type utilisé et sa taille sont pré-sélectionnés ; tout reste modifiable.
+- **Filtre Tags** : la taille est l'axe principal (ET avec le type, OU dans un groupe) ; seulement pour « Étiquette à remplacer ».
+- **Nouveau tag « 🥗 Produits pour les filles »** : permanent (pas de « Fait »), sans sous-options.
+- **Identifications permanentes** (Étiquette à remplacer, Cupping, Produits pour les filles) : ancrées sur la clé PLU (sinon CUP), elles survivent aux imports, synchros, fusions et purges, et suivent le produit si son identifiant change. **Les ajouter ou les retirer demande le NIP admin**, même pour leur créateur ; cocher « fait » reste libre et ne les retire pas.
+
+## Ce qui change en 3.0
+- **Journal universel** : toute modification enregistrée est journalisée (point unique `enregistrerDonnees`, diff générique, champs et fichiers futurs compris). Import du bottin = une seule entrée ; changements en lot = une entrée. Purge automatique fixe de **30 jours** (sans réglage ; ne touche pas l'historique des étiquettes faites). Filtres par type et par auteur, recherche. Le journal part avec la 💾.
+- **NIP administrateur** (4 chiffres) : défini par Max au premier usage (saisi deux fois). Seul un hash salé est stocké (`sobeys/admin.json`), jamais le NIP. Session d'environ 10 minutes. Le NIP permet d'ouvrir le journal, d'« Annuler » une entrée de moins de 3 jours et de supprimer totalement des entrées ou des tags (liste de suppression partagée `sobeys/supprimes.json`, sans réapparition). ⚠️ Un NIP dans une page web n'est pas une vraie sécurité.
+- **Paramètres minimal** : sans NIP, seulement « Ton nom » et « 🔒 Déverrouiller (NIP) ». La 💾 et les liens `#cle=` marchent sans NIP.
+- **Tags** : chacun peut supprimer les tags qu'il a créés ; ceux des autres se cochent seulement « fait » (sauf avec le NIP).
+- Bouton 📁 « Gérer catégories » retiré. Inventaire et multi-sélection : Tout cocher / décocher / inverser / remettre, filtre par état, glisser le doigt, liste de catégories défilable avec recherche. Pastille 🆕 sur les produits modifiés depuis 7 jours. Pied de page « 3.0 ».
+- **Règle : toute nouvelle donnée doit passer par `enregistrerDonnees`.**
 
 ## Ce qui change en 2.9.1
 - **Lien personnel permanent** pour Safari / iPhone : `#cle=TOKEN` (et `&nom=Prénom` optionnel) dans l'URL. Au chargement, la page enregistre la clé (et le nom) avant la synchro. Le fragment n'est pas retiré (l'icône écran d'accueil le garde). Il n'est jamais envoyé au serveur, ni affiché en clair.

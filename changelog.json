@@ -1,1 +1,67 @@
-[]
+[
+ {
+  "id": "j_mx95n1nl_1qxbe7",
+  "d": "2026-12-04T15:44:56.097Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Code supplémentaire du produit PLU 3216",
+  "det": [
+   {
+    "c": [
+     "codesSupplementaires",
+     "plu:3216"
+    ],
+    "k": "+",
+    "n": {
+     "codes": [
+      {
+       "code": "46-77940-00091",
+       "chiffres": "4677940000917",
+       "par": "Max",
+       "le": "2026-12-04T15:44:56.096Z",
+       "retire": false
+      }
+     ],
+     "majLe": "2026-12-04T15:44:56.096Z"
+    },
+    "l": "Code supplémentaire du produit PLU 3216"
+   }
+  ],
+  "ch": {
+   "Code supplémentaire du produit PLU 3216": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mx95n4mf_26pz04",
+  "d": "2026-12-04T15:44:59.943Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_lnvnxx",
+  "plu": "3216",
+  "n": "TOMATES RAISINS PINTE 12/1UN",
+  "r": "TOMATES RAISINS PINTE 12/1UN : Stock",
+  "det": [
+   {
+    "c": [
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "Stock"
+   }
+  ],
+  "ch": {
+   "stock": [
+    "∅",
+    "utilise"
+   ]
+  }
+ }
+]

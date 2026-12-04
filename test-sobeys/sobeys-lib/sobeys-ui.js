@@ -6,7 +6,7 @@ import { parseBottin, extrairePages } from './bottin-core.js';
 import { preparerImport, majNotesDepuisP, clesProduit } from './bottin-import.js';
 import { proposer, listeSpeciaux, trierEtFiltrerPropositions } from './bottin-propositions.js';
 import { filtrerPrixChanges, estFait, signatureLigne, fusionnerFaits, trierFaits } from './bottin-prix-changes.js';
-import { changementIdentifications, reancrerParCle, LIBELLES_SOUS, storeVide, versStockage, ICONE_CUPPING, fusionnerTags, appliquerTag, retirerTag, cocherFaitTag, creerTagPerso, modifierTagPerso, supprimerTagPerso, listerLignes, filtrerLignes, compteur, badgesProduit, tagsActifsDuProduit, cleAffectation, definitionsActives } from './bottin-tags.js';
+import { changementIdentifications, reancrerParCle, codesSuppDuProduit, ajouterCodeSupp, retirerCodeSupp, LIBELLES_SOUS, storeVide, versStockage, ICONE_CUPPING, fusionnerTags, appliquerTag, retirerTag, cocherFaitTag, creerTagPerso, modifierTagPerso, supprimerTagPerso, listerLignes, filtrerLignes, compteur, badgesProduit, tagsActifsDuProduit, cleAffectation, definitionsActives } from './bottin-tags.js';
 import { creerFile, normaliserPend, total as totalPend, libelle as libellePend } from './bottin-partage.js';
 import { cupDepuisScan } from './decoder-codes.js';
 import { lireFragment, appliquerFragment, construireLien, masquerLien, LIEN_BASE } from './lien-personnel.js';
@@ -615,7 +615,7 @@ function lignesDe(p) {
   return L.filter((x) => !x.interne && cmds.has(x.cmd));
 }
 function construireIndex() {
-  const cle = [etat.catalogue, P, P.length];
+  const cle = [etat.catalogue, P, P.length, etat.tags];
   if (indexCodes && indexCle && cle.every((v, i) => v === indexCle[i])) return indexCodes;
   const m = new Map(); // code normalisé → { p, sorte }
   const ajoute = (code, p, sorte) => { const k = sansZeros(code); if (k.length < 3) return; if (!m.has(k)) m.set(k, []); const a = m.get(k); const e = a.find((e) => e.p === p); if (!e) a.push({ p, sorte }); else if (e.sorte !== sorte) e.sorte = 'les deux'; };
@@ -629,6 +629,12 @@ function construireIndex() {
       if (x.plu) ajoute(x.plu, p, 'unite');
     }
     for (const c of (p.sobeys && p.sobeys.cmd) || []) ajoute(c, p, 'caisse');
+    for (const c of codesSuppDuProduit(storeTags(), p)) {
+      if (c.code) ajoute(c.code, p, 'unite');
+      if (c.chiffres) ajoute(c.chiffres, p, 'unite');
+      const u = codeUnite(c.code) || (c.chiffres && c.chiffres.length === 12 ? codeUnite(c.chiffres) : null);
+      if (u) ajoute(u.scan, p, 'unite');
+    }
   }
   indexCodes = m; indexCle = cle; return m;
 }
@@ -727,6 +733,7 @@ function fiche(p) {
     ${L.map(bloc).join('')}</div>`;
   el.querySelectorAll('svg.sob-bc').forEach((svg) => { const f = svg.dataset.f || 'CODE128'; try { JsBarcode(svg, f === 'MSI' ? svg.dataset.v : svg.dataset.v.slice(0, -1), { format: f, width: f === 'MSI' ? 1.6 : 2, height: 50, displayValue: true, fontSize: 14, margin: 8, background: '#fff', flat: f !== 'MSI' }); } catch (e) { console.warn('code-barres', f, e); svg.remove(); } });
   injecterTagsFiche(p);
+  injecterCodesSuppFiche(p);
 }
 
 
@@ -749,7 +756,7 @@ $('sobImportB').onclick = lancerImport;
 $('sobFile').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) lireFichier(f); }; // vider : permet de choisir le même PDF une 2e fois
 $('sobHistB').onclick = () => pushNav({ screen: 'sobhist' });
 $('sobRapB').onclick = () => { etat.enCours = null; pushNav({ screen: 'sobrap' }); };
-window.SobeysUI = { verifierMeta, pousserNotes, afficher, fiche, etat, lireFichier, trouverParCode, lignesDe, codeUnite, ouvrirScanneur, fermerScanneur, fermerRapport, appliquerCodeLu, decoderDepuisCanvas, dessinerMsiSurCanvas, decoderMsiImageData, decoderMsiLigne, encoderMsiModules, mod10Msi, renderPrixChanges, cocherFait, toutDecocher, filtresPrix, renderTags, ouvrirSelecteurTags, fermerSelecteurTags, synchroniserTags, synchroniserPrixFaits, marquerChangement, partagerMaintenant, toucherDisquette, demanderQuitter, retourAndroid, etatPartage: () => filePartage.etat(), remplirChampCode, afficherNonReconnu, etatAssoc: () => _assoc, onCodeLu, ouvrirLienPersonnel, construireLienPersonnel: (nom) => construireLien({ cle: (typeof LS !== 'undefined' && LS.getItem('github_token')) || '', nom }), masquerLien, dernierLienPersonnel: () => _lienPersoCourant, LIEN_BASE, exigerNip, deverrouiller, verrouiller, adminOuvert, changerNip, annulerEntree, supprimerEntreesJournal, viderJournal, supprimerTagsLignes, libelleTag, nomLignePrix, apresJournal, carteFraicheur, htmlFrais, invToutCocher, invInverser, invToutRemettre, appliquerStockLot, ouvrirChoixCategorie, supprimesLocaux, pousserAdmin, appliquerVerrouParametres, choisir, fermerDlg, rafraichirJournalPublic, cleDefautEtiquette, defautEtiquette, reancrerTagsLocal };
+window.SobeysUI = { verifierMeta, pousserNotes, afficher, fiche, etat, lireFichier, trouverParCode, lignesDe, codeUnite, ouvrirScanneur, fermerScanneur, fermerRapport, appliquerCodeLu, decoderDepuisCanvas, dessinerMsiSurCanvas, decoderMsiImageData, decoderMsiLigne, encoderMsiModules, mod10Msi, renderPrixChanges, cocherFait, toutDecocher, filtresPrix, renderTags, ouvrirSelecteurTags, fermerSelecteurTags, synchroniserTags, synchroniserPrixFaits, marquerChangement, partagerMaintenant, toucherDisquette, demanderQuitter, retourAndroid, etatPartage: () => filePartage.etat(), remplirChampCode, afficherNonReconnu, etatAssoc: () => _assoc, onCodeLu, ouvrirLienPersonnel, construireLienPersonnel: (nom) => construireLien({ cle: (typeof LS !== 'undefined' && LS.getItem('github_token')) || '', nom }), masquerLien, dernierLienPersonnel: () => _lienPersoCourant, LIEN_BASE, exigerNip, deverrouiller, verrouiller, adminOuvert, changerNip, annulerEntree, supprimerEntreesJournal, viderJournal, supprimerTagsLignes, libelleTag, nomLignePrix, apresJournal, carteFraicheur, htmlFrais, invToutCocher, invInverser, invToutRemettre, appliquerStockLot, ouvrirChoixCategorie, supprimesLocaux, pousserAdmin, appliquerVerrouParametres, choisir, fermerDlg, rafraichirJournalPublic, cleDefautEtiquette, defautEtiquette, reancrerTagsLocal, codesSuppDuProduit, associerCodeAuProduit };
 try { await chargerCache(); } finally { _cachePretOk(); }
 hookRenderList(); hookShowAssociation();
 try { await chargerDepuisPublic(); } catch (e) { console.warn(e); }
@@ -1067,7 +1074,11 @@ async function onCodeLu(texte) {
   const cible = _scan.cible;
   bipEtVibre();
   fermerScanneur();
-  if (cible) { remplirChampCode(cible, code); return; }
+  if (cible) {
+    const p = (typeof editIdx === 'number' && editIdx >= 0 && typeof P !== 'undefined') ? P[editIdx] : null;
+    if (p && cleDefautEtiquette(p)) { await associerCodeAuProduit(p, code, { depuisForm: true }); return; }
+    remplirChampCode(cible, code); return;
+  }
   appliquerCodeLu(code);
 }
 
@@ -1108,17 +1119,68 @@ function rendreNonReconnu() {
   clic('sobAssocFermerB', effacerNonReconnu);
   clic('sobAssocAnnulerB', effacerNonReconnu);
 }
-/** Le produit choisi pendant une association : ouvre « Modifier le produit » avec le code scanné déjà dans le champ code-barres. */
+/** Le produit choisi pendant une association : le code scanné s'ajoute aux codes existants (sans les remplacer) et la fiche s'ouvre. */
 function ouvrirFormAvecCode(p) {
   const a = _assoc; _assoc = null; rendreNonReconnu();
-  const idx = P.indexOf(p);
-  openForm(p, idx);
-  const ancien = p.c || '';
-  const r = remplirChampCode('fc', a.code);
-  const h = $('sobFcHint');
-  if (h && r) h.textContent = `Code scanné ${r.cup ? `${r.chiffres} → CUP ${r.cup}` : r.valeur} inséré${ancien ? ` (ancien code : ${ancien})` : ''}. Touche « Sauver » pour confirmer.`;
+  void associerCodeAuProduit(p, a && a.code);
+  if (typeof show === 'function') show(p);
+}
+function _chiffresNorm(c) { return String(c == null ? '' : c).replace(/\D/g, ''); }
+function _dejaCodeDuProduit(p, chiffres) {
+  const n = (c) => _chiffresNorm(c).replace(/^0+/, '');
+  const cible = n(chiffres);
+  if (!cible) return false;
+  if ([p.p, p.c, ...((p.sobeys && p.sobeys.codes) || [])].some((c) => n(c) === cible)) return 'officiel';
+  if (codesSuppDuProduit(storeTags(), p).some((c) => n(c.chiffres || c.code) === cible)) return 'supp';
+  return false;
+}
+async function associerCodeAuProduit(p, codeBrut, opts = {}) {
+  const r = cupDepuisScan(codeBrut);
+  const ch = r.chiffres || _chiffresNorm(r.valeur || codeBrut);
+  const hint = (t) => { const h = $('sobFcHint'); if (h && opts.depuisForm) { h.textContent = t; h.hidden = false; } };
+  if (!p || !cleDefautEtiquette(p)) { toast('Ce produit n\'a ni PLU ni CUP : impossible d\'y attacher un code supplémentaire.'); hint('Pas de PLU ni de CUP pour attacher ce code.'); return r; }
+  const deja = _dejaCodeDuProduit(p, ch);
+  if (deja === 'officiel') { toast('Ce code est déjà celui du produit.'); hint('Ce code est déjà le code du produit. Rien n\'a été remplacé.'); return r; }
+  if (deja === 'supp') { toast('Ce code supplémentaire est déjà enregistré.'); hint('Ce code supplémentaire est déjà enregistré.'); return r; }
+  const affiche = r.cup ? r.valeur : (r.valeur || String(codeBrut || '').trim());
+  const res = ajouterCodeSupp(storeTags(), { p, code: affiche, chiffres: ch, auteur: userName() });
+  if (!res.ok) { toast('Impossible d\'ajouter ce code.'); return r; }
+  await enregistrerTags(res.store, `Code supplémentaire de ${p.n || p._id} (${userName()})`);
+  indexCodes = null;
+  injecterCodesSuppFiche(p);
+  if (opts.depuisForm) hint(`Code ${affiche} ajouté en plus des codes existants (il reste après un import de bottin).`);
+  toast('Code supplémentaire enregistré');
   return r;
 }
+function injecterCodesSuppFiche(p) {
+  if (!p) return;
+  let box = $('sobCodesSupp');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'sobCodesSupp';
+    const cupBox = $('cupBox');
+    if (cupBox && cupBox.parentNode) cupBox.insertAdjacentElement('afterend', box);
+    else if ($('dt')) $('dt').insertAdjacentElement('beforebegin', box);
+    else if ($('d')) $('d').appendChild(box);
+  }
+  const liste = codesSuppDuProduit(storeTags(), p);
+  if (!liste.length) { box.innerHTML = ''; box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = `<div class="sob-muted" style="font-size:.75em;margin:8px 0 4px">Codes supplémentaires (ajoutés au scan, conservés lors d'un import)</div>`
+    + liste.map((c) => `<div class="sob-code-supp" style="display:flex;align-items:center;gap:8px;margin:4px 0">${esc(c.code)} <button type="button" class="btn sob-mini" data-retirer-code="${esc(c.chiffres)}" aria-label="Supprimer ce code">✕</button></div>`).join('');
+  box.querySelectorAll('[data-retirer-code]').forEach((b) => {
+    b.onclick = async (e) => {
+      e.stopPropagation();
+      const res = retirerCodeSupp(storeTags(), { p, chiffres: b.getAttribute('data-retirer-code'), auteur: userName() });
+      if (!res.ok) return;
+      await enregistrerTags(res.store, `Code supplémentaire retiré (${userName()})`);
+      indexCodes = null;
+      injecterCodesSuppFiche(p);
+      toast('Code supplémentaire retiré');
+    };
+  });
+}
+
 function hookShowAssociation() {
   if (typeof window.show !== 'function' || window.__sobShowHook) return;
   const orig = window.show; window.__sobShowHook = true;
@@ -1466,7 +1528,7 @@ function rafraichirBadgesVisibles() {
   if (top && top.screen === 'sobprop') renderPropositions();
   if (top && top.screen === 'sobprix') renderPrixChanges();
   if (top && top.screen === 'sobtags') renderTags();
-  if (typeof cur !== 'undefined' && cur) injecterTagsFiche(cur);
+  if (typeof cur !== 'undefined' && cur) { injecterTagsFiche(cur); injecterCodesSuppFiche(cur); }
 }
 
 function dessinerChipsTags() {
@@ -1590,7 +1652,7 @@ function ouvrirSelecteurTags(p) {
         ${extra}
         <input type="text" class="sob-tag-note" data-note-for="${esc(d.id)}" placeholder="Note (optionnelle)" value="${esc(note)}">`;
     }).join('')}
-    <div class="sob-muted" style="margin-top:8px">🔒 Ajouter ou retirer « étiquette », « cupping » ou « produits pour les filles » demande le NIP. Cocher « fait » dans l'onglet Tags n'en demande pas.</div>
+    <div class="sob-muted" style="margin-top:8px">🔒 Ajouter ou retirer « cupping » ou « produits pour les filles » demande le NIP. « Étiquette à remplacer » s'ajoute et se retire sans NIP. Cocher « fait » n'en demande pas. Supprimer l'historique demande le NIP.</div>
     <button class="btn" type="button" id="sobTagSelSauverB" style="margin-top:10px">Enregistrer</button>`;
   // Choisir un type pré-sélectionne la taille retenue pour ce type
   body.querySelectorAll('input[name="sobEtqType"]').forEach((r) => {
@@ -1623,9 +1685,9 @@ async function sauverSelecteurTags(p) {
       st = appliquerTag(st, { _id: p._id, tagId: id, note, auteur: userName(), cleProduit: cleDefautEtiquette(p), ...opts });
     }
   } catch (e) { alert(e.message || String(e)); return; }
-  // 3.0.1 : ajouter ou retirer une identification permanente (cupping, étiquette, filles) exige le NIP admin, même pour son créateur
+  // 3.0.2 : l'étiquette s'ajoute et se retire sans NIP ; cupping et filles exigent encore le NIP pour les deux
   const chg = changementIdentifications(storeTags(), st, p._id);
-  if (chg.ajoutees.length || chg.retirees.length) {
+  if ([...chg.ajoutees, ...chg.retirees].some((id) => id !== 'etiquette')) {
     if (!(await exigerNip('identification'))) { toast('NIP requis pour ajouter ou retirer une identification du produit'); return; }
   }
   await enregistrerTags(st, `Tags de ${p.n || p._id} (${userName()})`);

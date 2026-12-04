@@ -1,8 +1,12 @@
-# PLU IGA — version web (Safari / iPhone) — 3.0.1
+# PLU IGA — version web (Safari / iPhone) — 3.0.2
 
 À publier dans le dépôt `maxconsolemaintenance/plu-iga`, branche `main`, dossier `test-sobeys/`.
 
 Lien : https://maxconsolemaintenance.github.io/plu-iga/test-sobeys/
+
+## Ce qui change en 3.0.2
+- **Étiquette à remplacer** : tout le monde peut l'ajouter et la retirer **sans NIP**. Cupping et « Produits pour les filles » : le NIP reste requis pour ajouter et pour retirer. Supprimer l'historique (étiquettes ou journal) exige toujours le NIP.
+- **Codes scannés supplémentaires** : un code associé (scan non reconnu ou 📷 de la fiche) s'ajoute sans remplacer les codes existants, est conservé dans `sobeys/tags.json` (hors `plu_data.json`) lors des imports et synchros, et se retire seulement avec le ✕ de la fiche.
 
 ## Ce qui change en 3.0.1
 - **Étiquette à remplacer** : la taille utilisée est retenue par produit, séparément pour le régulier et le spécial (clé PLU, sinon CUP), partagée dans `sobeys/tags.json › defautsEtiquette` (jamais dans `plu_data.json`, jamais effacée par un import). Le dernier type utilisé et sa taille sont pré-sélectionnés ; tout reste modifiable.

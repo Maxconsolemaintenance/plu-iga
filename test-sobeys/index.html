@@ -186,6 +186,10 @@ function libelleChemin(fichier, chemin, { avant, apres, ctx = {}, pid } = {}) {
       const T = { regulier: 'régulier', special: 'spécial', dernierType: 'dernier type', taille: 'taille', par: 'auteur', le: 'date' };
       return `Étiquette par défaut du produit ${k}${chemin.length > 2 ? ' : ' + chemin.slice(2).map((x) => T[x] || x).join(' › ') : ''}`;
     }
+    if (chemin[0] === 'codesSupplementaires' && chemin.length >= 2) {
+      const k = String(chemin[1]).replace(/^plu:/, 'PLU ').replace(/^cup:/, 'CUP ');
+      return `Code supplémentaire du produit ${k}${chemin.length > 2 ? ' : ' + chemin.slice(2).join(' › ') : ''}`;
+    }
     if (chemin[0] === 'definitions' && chemin.length >= 2) {
       const d = lireChemin(apres, chemin.slice(0, 2)) || lireChemin(avant, chemin.slice(0, 2)) || {};
       return `Tag « ${d.nom || (lireSeg(chemin[1]) || {}).v} »${chemin[2] ? ' : ' + chemin.slice(2).join(' › ') : ''}`;
@@ -798,7 +802,7 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <h3>Inventaire — fruits et légumes</h3>
 <p style="font-size:.85em;color:#aaa;line-height:1.35;margin-bottom:8px">La recherche principale affiche seulement le stock utilisé. L'inventaire complet liste tous les fruits et légumes : cochez pour les ajouter au stock utilisé, décochez pour les en retirer.</p>
 <button class="btn p" id="invOpenB" type="button">Inventaire complet</button>
-<div style="font-size:.75em;color:#666;margin-top:18px">PLU IGA 3.0.1 — version web (test-sobeys)</div>
+<div style="font-size:.75em;color:#666;margin-top:18px">PLU IGA 3.0.2 — version web (test-sobeys)</div>
 </div>
 </div>
 

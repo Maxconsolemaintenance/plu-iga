@@ -132,6 +132,10 @@ export function libelleChemin(fichier, chemin, { avant, apres, ctx = {}, pid } =
       const T = { regulier: 'régulier', special: 'spécial', dernierType: 'dernier type', taille: 'taille', par: 'auteur', le: 'date' };
       return `Étiquette par défaut du produit ${k}${chemin.length > 2 ? ' : ' + chemin.slice(2).map((x) => T[x] || x).join(' › ') : ''}`;
     }
+    if (chemin[0] === 'codesSupplementaires' && chemin.length >= 2) {
+      const k = String(chemin[1]).replace(/^plu:/, 'PLU ').replace(/^cup:/, 'CUP ');
+      return `Code supplémentaire du produit ${k}${chemin.length > 2 ? ' : ' + chemin.slice(2).join(' › ') : ''}`;
+    }
     if (chemin[0] === 'definitions' && chemin.length >= 2) {
       const d = lireChemin(apres, chemin.slice(0, 2)) || lireChemin(avant, chemin.slice(0, 2)) || {};
       return `Tag « ${d.nom || (lireSeg(chemin[1]) || {}).v} »${chemin[2] ? ' : ' + chemin.slice(2).join(' › ') : ''}`;

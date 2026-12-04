@@ -18,7 +18,7 @@ export const LIBELLES_SOUS = { grosse: 'Grosse', petite: 'Petite', regulier: 'R�
 const t = (x) => Date.parse((x && (x.majLe || x.modifieLe || x.faitLe || x.creeLe)) || 0) || 0;
 
 export function storeVide() {
-  return { version: 1, definitions: TAGS_SYSTEME.map((d) => ({ ...d, majLe: null })), items: {}, defautsEtiquette: {} };
+  return { version: 1, definitions: TAGS_SYSTEME.map((d) => ({ ...d, majLe: null })), items: {}, defautsEtiquette: {}, codesSupplementaires: {} };
 }
 
 // ---------- 3.0.1 : combinaison d'étiquette retenue par produit (défaut), partagée dans tags.json
@@ -94,6 +94,74 @@ export function reconcilierDefautsAnnulation(st, courant, quand) {
   return st;
 }
 
+
+// ---------- 3.0.2 : codes scannés supplémentaires (hors plu_data.json), ancrés sur la même clé stable que les défauts d'étiquette
+const chiffresCode = (c) => String(c == null ? '' : c).replace(/\D/g, '');
+export function normaliserCodesSupp(d) {
+  const out = {};
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return out;
+  for (const [k, v] of Object.entries(d)) {
+    if (!k || !v || typeof v !== 'object') continue;
+    const codes = (Array.isArray(v.codes) ? v.codes : []).map((c) => ({
+      code: String((c && c.code) || ''),
+      chiffres: chiffresCode((c && (c.chiffres || c.code)) || ''),
+      par: (c && c.par) || null,
+      le: (c && c.le) || null,
+      retire: !!(c && c.retire),
+    })).filter((c) => c.chiffres);
+    out[k] = { codes, majLe: v.majLe || null };
+  }
+  return out;
+}
+export function fusionnerCodesSupp(a, b) {
+  const A = normaliserCodesSupp(a), B = normaliserCodesSupp(b), out = {};
+  for (const k of new Set([...Object.keys(A), ...Object.keys(B)])) {
+    const map = new Map();
+    for (const src of [A[k], B[k]]) {
+      if (!src) continue;
+      for (const c of src.codes || []) {
+        const prev = map.get(c.chiffres);
+        const dc = dateDe(c), dp = prev ? dateDe(prev) : -1;
+        if (!prev || dc > dp || (dc === dp && c.retire && !prev.retire)) map.set(c.chiffres, { ...c });
+      }
+    }
+    const majLe = [A[k] && A[k].majLe, B[k] && B[k].majLe].filter(Boolean).sort().slice(-1)[0] || null;
+    out[k] = { codes: [...map.values()], majLe };
+  }
+  return out;
+}
+export function codesSuppDuProduit(store, p) {
+  const k = cleDefautEtiquette(p);
+  if (!k) return [];
+  return ((normaliserStore(store).codesSupplementaires || {})[k] || { codes: [] }).codes.filter((c) => !c.retire);
+}
+export function ajouterCodeSupp(store, { p, code, chiffres, auteur = 'Inconnu', maintenant = new Date() }) {
+  const st = clone(store);
+  const k = cleDefautEtiquette(p);
+  const ch = chiffresCode(chiffres || code);
+  if (!k || !ch) return { store: st, ok: false, raison: !k ? 'cle' : 'code' };
+  const rec = st.codesSupplementaires[k] || (st.codesSupplementaires[k] = { codes: [], majLe: null });
+  const le = new Date(maintenant).toISOString();
+  const nouv = { code: String(code || ch), chiffres: ch, par: auteur, le, retire: false };
+  const i = rec.codes.findIndex((c) => c.chiffres === ch);
+  if (i >= 0) rec.codes[i] = nouv; else rec.codes.push(nouv);
+  rec.majLe = le;
+  return { store: st, ok: true, cle: k };
+}
+export function retirerCodeSupp(store, { p, chiffres, auteur = 'Inconnu', maintenant = new Date() }) {
+  const st = clone(store);
+  const k = cleDefautEtiquette(p);
+  const ch = chiffresCode(chiffres);
+  const rec = k && st.codesSupplementaires[k];
+  if (!rec) return { store: st, ok: false };
+  const i = rec.codes.findIndex((c) => c.chiffres === ch && !c.retire);
+  if (i < 0) return { store: st, ok: false };
+  const le = new Date(maintenant).toISOString();
+  rec.codes[i] = { ...rec.codes[i], retire: true, par: auteur, le };
+  rec.majLe = le;
+  return { store: st, ok: true };
+}
+
 export function normaliserStore(st) {
   const out = storeVide();
   if (!st || typeof st !== 'object') return out;
@@ -111,6 +179,7 @@ export function normaliserStore(st) {
     out.items[id] = { _id: it._id || id, tags: Array.isArray(it.tags) ? it.tags.map((a) => ({ ...a })) : [], majLe: it.majLe || null };
   }
   out.defautsEtiquette = normaliserDefauts(st.defautsEtiquette);
+  out.codesSupplementaires = normaliserCodesSupp(st.codesSupplementaires);
   // Ancien champ `vedettes` (retiré en 2.6) : ignoré, pas d'erreur.
   return out;
 }
@@ -199,7 +268,7 @@ export function fusionnerTags(base, apport) {
     const majLe = [ia && ia.majLe, ib && ib.majLe].filter(Boolean).sort().slice(-1)[0] || null;
     items[id] = { _id: id, tags: [...map.values()], majLe };
   }
-  return { version: 1, definitions: [...defs.values()], items, defautsEtiquette: fusionnerDefauts(a.defautsEtiquette, b.defautsEtiquette) };
+  return { version: 1, definitions: [...defs.values()], items, defautsEtiquette: fusionnerDefauts(a.defautsEtiquette, b.defautsEtiquette), codesSupplementaires: fusionnerCodesSupp(a.codesSupplementaires, b.codesSupplementaires) };
 }
 
 
@@ -463,7 +532,7 @@ export function appliquerSuppressionsTags(store, tagsSupp) {
 
 // ---------- 3.0.1 : identifications PERMANENTES du produit (cupping, étiquette à remplacer, produits pour les filles)
 // Ancrées sur une clé stable (cleProduit : plu: / cup:), jamais retirées par un processus automatique (import, synchro, fusion, purge, disparition).
-// Ajouter ou retirer une identification exige le NIP admin (appliqué par l'interface) ; cocher « fait » ne la retire pas.
+// 3.0.2 : « Étiquette à remplacer » s'ajoute et se retire sans NIP (appliqué par l'interface). Cupping et « Produits pour les filles » : le NIP reste requis pour ajouter et retirer. Cocher « fait » ne retire pas l'identification. Supprimer l'historique exige le NIP.
 export function idsIdentification(store) { return normaliserStore(store).definitions.filter((d) => d.identification && !d.supprime).map((d) => d.id); }
 /** Ensemble des identifications du produit : affectations non retirées (« fait » comprises : l'historique garde l'identification). */
 export function identificationsDe(store, _id) {

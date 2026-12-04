@@ -56,26 +56,7 @@
    "supprime": false
   }
  ],
- "items": {
-  "h_1qn53rb": {
-   "_id": "h_1qn53rb",
-   "tags": [
-    {
-     "tagId": "etiquette",
-     "taille": "petite",
-     "type": "regulier",
-     "note": "",
-     "fait": true,
-     "faitLe": "2026-12-03T23:52:07.306Z",
-     "retire": false,
-     "auteur": "Max",
-     "majLe": "2026-12-03T23:52:07.306Z",
-     "cleProduit": "plu:4240"
-    }
-   ],
-   "majLe": "2026-12-03T23:52:07.306Z"
-  }
- },
+ "items": {},
  "defautsEtiquette": {},
  "codesSupplementaires": {}
 }

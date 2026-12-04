@@ -266,51 +266,6 @@
   }
  },
  {
-  "id": "j_mx98lo2b_2jsq2s",
-  "d": "2026-12-04T17:07:50.675Z",
-  "u": "Max",
-  "a": "tags",
-  "f": "sobeys/tags.json",
-  "t": "tags",
-  "r": "Tag « 📦 Vérifier l'inventaire » sur BROCOLI 14/1UN",
-  "det": [
-   {
-    "c": [
-     "items",
-     "h_1wanyfl"
-    ],
-    "k": "+",
-    "n": {
-     "_id": "h_1wanyfl",
-     "tags": [
-      {
-       "tagId": "inventaire",
-       "taille": null,
-       "type": null,
-       "note": "",
-       "fait": false,
-       "faitLe": null,
-       "retire": false,
-       "auteur": "Max",
-       "majLe": "2026-12-04T17:07:50.671Z",
-       "cleProduit": "plu:4060",
-       "instanceId": "a_2026120417075064m5",
-       "creePar": "Max"
-      }
-     ],
-     "majLe": "2026-12-04T17:07:50.671Z"
-    },
-    "l": "Tag « 📦 Vérifier l'inventaire » sur BROCOLI 14/1UN"
-   }
-  ],
-  "ch": {
-   "Tag « 📦 Vérifier l'inventaire » sur BROCOLI 14/1UN": [
-    "∅",
-    "(ajouté)"
-   ]
-  }
- },
- {
   "id": "j_mx9c5vhs_14tdcw",
   "d": "2026-12-04T18:47:32.272Z",
   "u": "Max",
@@ -445,51 +400,6 @@
    "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur GRENADE 9/11 10/1UN : fait le": [
     "∅",
     "2026-12-04T19:17:28.718Z"
-   ]
-  }
- },
- {
-  "id": "j_mx9gw29r_16oguq",
-  "d": "2026-12-04T20:59:52.575Z",
-  "u": "Max",
-  "a": "tags",
-  "f": "sobeys/tags.json",
-  "t": "tags",
-  "r": "Tag « 📦 Vérifier l'inventaire » sur CELERI CELLO 24/1UN",
-  "det": [
-   {
-    "c": [
-     "items",
-     "h_rzv66a"
-    ],
-    "k": "+",
-    "n": {
-     "_id": "h_rzv66a",
-     "tags": [
-      {
-       "tagId": "inventaire",
-       "taille": null,
-       "type": null,
-       "note": "",
-       "fait": false,
-       "faitLe": null,
-       "retire": false,
-       "auteur": "Max",
-       "majLe": "2026-12-04T20:59:52.572Z",
-       "cleProduit": "plu:4583",
-       "instanceId": "a_20261204205952a0e5",
-       "creePar": "Max"
-      }
-     ],
-     "majLe": "2026-12-04T20:59:52.572Z"
-    },
-    "l": "Tag « 📦 Vérifier l'inventaire » sur CELERI CELLO 24/1UN"
-   }
-  ],
-  "ch": {
-   "Tag « 📦 Vérifier l'inventaire » sur CELERI CELLO 24/1UN": [
-    "∅",
-    "(ajouté)"
    ]
   }
  }

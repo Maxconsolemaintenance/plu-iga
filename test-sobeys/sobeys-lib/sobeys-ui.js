@@ -1,10 +1,29 @@
-// Interface « bottin Sobeys » pour l'app PLU IGA (version TEST). Module chargé après le script principal.
+// Interface « bottin Sobeys » pour l'app PLU IGA (page de test ou app de production selon window.SOBEYS_TEST). Module chargé après le script principal.
 // Utilise les fonctions globales de l'app : P, saveLocal, setBase, refreshUI, ensureIds, pushNav, handleAppBack,
 // listDir, ghHeaders, getGitHubToken, userName, setStatus, show, LS, GITHUB_OWNER, GITHUB_REPO, JsBarcode.
 import * as pdfjs from './pdf.min.js';
 import { parseBottin, extrairePages } from './bottin-core.js';
 import { preparerImport, majNotesDepuisP, clesProduit } from './bottin-import.js';
+import { proposer, listeSpeciaux, trierEtFiltrerPropositions } from './bottin-propositions.js';
+import { filtrerPrixChanges, estFait, signatureLigne, fusionnerFaits, trierFaits } from './bottin-prix-changes.js';
+import { storeVide, fusionnerTags, appliquerTag, retirerTag, cocherFaitTag, creerTagPerso, modifierTagPerso, supprimerTagPerso, listerLignes, filtrerLignes, compteur, badgesProduit, tagsActifsDuProduit, cleAffectation, definitionsActives } from './bottin-tags.js';
+import { decoderMsiImageData, dessinerMsiSurCanvas, creerDetecteurNatif, detecterSurCanvas, imageDataDepuisCanvas, encoderMsiModules, decoderMsiLigne, mod10Msi } from './decoder-codes.js';
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.min.js', import.meta.url).href;
+const TEST = !!(window.SOBEYS_TEST && SOBEYS_TEST.actif);
+// Android (WebView) : le « travailleur » pdf.js est créé à partir d'un Blob, car les requêtes faites
+// depuis un worker ne passent pas toujours par l'app. En cas d'échec, pdf.js lit le PDF sans worker.
+let _workerPret = null;
+function preparerWorker() {
+  if (_workerPret) return _workerPret;
+  _workerPret = (async () => {
+    try {
+      const t = await (await fetch(pdfjs.GlobalWorkerOptions.workerSrc)).text();
+      const u = URL.createObjectURL(new Blob([t], { type: 'text/javascript' }));
+      pdfjs.GlobalWorkerOptions.workerPort = new Worker(u, { type: 'module' }); etat.worker = 'blob';
+    } catch (e) { etat.worker = 'repli'; console.warn('worker pdf.js : repli sans worker', e); }
+  })();
+  return _workerPret;
+}
 
 const DOSSIER = (window.SOBEYS_TEST && SOBEYS_TEST.dossier) || '';
 const SOB = DOSSIER + 'sobeys/';
@@ -13,6 +32,12 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const argent = (c) => (c == null ? '—' : (c / 100).toFixed(2).replace('.', ',') + ' $');
 const fmtPrix = (p) => !p ? '—' : p.prix != null ? argent(p.prix) : `${argent(p.parKg)}/kg · ${argent(p.parLb)}/lb`;
 const dateFr = (iso) => { if (!iso) return '—'; const [y, m, d] = iso.slice(0, 10).split('-'); return `${d}/${m}/${y}`; };
+const dateHeureFr = (iso) => {
+  if (!iso) return '';
+  try {
+    return new Date(iso).toLocaleString('fr-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  } catch (e) { return dateFr(iso); }
+};
 
 // ---------- petit magasin IndexedDB (catalogue, notes, historique, rapport)
 let _db;
@@ -24,9 +49,11 @@ function db() {
 async function kvGet(k) { const d = await db(); return new Promise((res) => { const t = d.transaction('kv').objectStore('kv').get(k); t.onsuccess = () => res(t.result ?? null); t.onerror = () => res(null); }); }
 async function kvSet(k, v) { const d = await db(); return new Promise((res, rej) => { const tx = d.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
 
-const etat = { catalogue: null, meta: null, notes: null, index: null, rapport: null, enCours: null };
+const etat = { catalogue: null, meta: null, notes: null, index: null, rapport: null, prixChanges: null, tags: null, enCours: null };
+let _periTab = null, _saisonTab = null, _grosTab = null, _propCache = null;
 async function chargerCache() {
-  for (const k of ['catalogue', 'meta', 'notes', 'index', 'rapport']) etat[k] = await kvGet(k);
+  for (const k of ['catalogue', 'meta', 'notes', 'index', 'rapport', 'prixChanges', 'tags']) etat[k] = await kvGet(k);
+  if (!etat.tags) etat.tags = storeVide();
   majInfo();
 }
 
@@ -38,15 +65,56 @@ async function shaDe(path) {
   const e = (Array.isArray(l) ? l : []).find((x) => x.name === path.slice(i + 1));
   return e ? e.sha : null;
 }
+function cheminPublic(path) {
+  return (DOSSIER && path.startsWith(DOSSIER)) ? path.slice(DOSSIER.length) : path;
+}
+/** URL d'un fichier servi avec la page (GitHub Pages / assets), pas relativement au module sobeys-lib/. */
+function urlPage(pathRelatif) {
+  const u = new URL(location.href);
+  u.hash = ''; u.search = '';
+  if (!u.pathname.endsWith('/')) u.pathname = u.pathname.replace(/[^/]+$/, '');
+  return new URL(pathRelatif, u).href;
+}
+async function fetchJsonOk(url, headers) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch(url, { headers: headers || {}, cache: 'no-store', signal: ctl.signal });
+    if (r.status === 404) return { vide: true };
+    if (!r.ok) return null;
+    return { data: JSON.parse(await r.text()) };
+  } catch (e) { return null; }
+  finally { clearTimeout(t); }
+}
 async function lireJSON(path) {
-  const h = ghHeaders(); h.Accept = 'application/vnd.github.raw';
-  const r = await fetch(api(path) + `?ref=main&t=${Date.now()}`, { headers: h, cache: 'no-store' });
-  if (r.status === 404) return null;
-  if (!r.ok) throw new Error('GitHub ' + r.status);
-  return JSON.parse(await r.text());
+  // Sans clé : d'abord les fichiers de la page (GitHub Pages), pour ne pas dépendre du quota de l'API.
+  // Avec clé : d'abord l'API GitHub (plus à jour entre collègues), puis repli sur la page.
+  const depuisPage = () => fetchJsonOk(`${urlPage(cheminPublic(path))}?t=${Date.now()}`);
+  const depuisGitHub = () => {
+    const h = ghHeaders(); h.Accept = 'application/vnd.github.raw';
+    return fetchJsonOk(api(path) + `?ref=main&t=${Date.now()}`, h);
+  };
+  const sansCle = typeof LS !== 'undefined' && !LS.getItem('github_token');
+  const ordre = sansCle ? [depuisPage, depuisGitHub] : [depuisGitHub, depuisPage];
+  for (const fn of ordre) {
+    const r = await fn();
+    if (r && r.vide) return null;
+    if (r && 'data' in r) return r.data;
+  }
+  return null;
+}
+let _avisSansCle = false;
+function avisEcritureSansCle() {
+  if (_avisSansCle) return;
+  _avisSansCle = true;
+  if (typeof setStatus === 'function') setStatus("Changements gardés sur cet appareil. Pour les partager avec les autres, une clé d'accès GitHub est requise (⚙️ Paramètres).");
 }
 const b64 = (s) => { const u = new TextEncoder().encode(s); let b = ''; for (let i = 0; i < u.length; i += 0x8000) b += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(b); };
 async function ecrireJSON(path, obj, message, indent) {
+  if (typeof LS !== 'undefined' && !LS.getItem('github_token')) {
+    const err = new Error("Clé d'accès requise pour envoyer aux autres");
+    err.status = 401; err.sansCle = true; throw err;
+  }
   const sha = await shaDe(path);
   const body = { message, content: b64(JSON.stringify(obj, null, indent)), branch: 'main' };
   if (sha) body.sha = sha;
@@ -57,17 +125,55 @@ async function ecrireJSON(path, obj, message, indent) {
 }
 
 // ---------- appelé par l'app pendant la synchro : un nouveau bottin a-t-il été importé par quelqu'un d'autre ?
-async function verifierMeta() {
+async function chargerDepuisPublic() {
   const meta = await lireJSON(SOB + 'meta.json');
-  if (!meta || meta.importId === LS.getItem('sobeys_import_id')) return false;
-  const [catalogue, notes, index] = await Promise.all([lireJSON(SOB + 'catalogue.json'), lireJSON(SOB + 'notes.json'), lireJSON(SOB + 'historique/index.json')]);
-  Object.assign(etat, { meta, catalogue, notes, index });
-  await Promise.all([kvSet('meta', meta), kvSet('catalogue', catalogue), kvSet('notes', notes), kvSet('index', index)]);
-  { let av = []; try { av = JSON.parse(LS.getItem('sobeys_retires') || '[]'); } catch (e) {} LS.setItem('sobeys_retires', JSON.stringify([...new Set([...av, ...(meta.retiresIds || [])])])); }
+  if (!meta) return false;
+  if (meta.importId === LS.getItem('sobeys_import_id') && etat.catalogue) {
+    try { await synchroniserTags(); } catch (e) {}
+    return false;
+  }
+  const [catalogue, notes, index, prixChanges, tags] = await Promise.all([
+    lireJSON(SOB + 'catalogue.json'), lireJSON(SOB + 'notes.json'), lireJSON(SOB + 'historique/index.json'),
+    lireJSON(SOB + 'prix-changes.json'), lireJSON(SOB + 'tags.json'),
+  ]);
+  _propCache = null;
+  Object.assign(etat, {
+    meta,
+    catalogue: catalogue || etat.catalogue,
+    notes: notes || etat.notes,
+    index: index || etat.index,
+    prixChanges: prixChanges || etat.prixChanges,
+    tags: tags ? fusionnerTags(tags, storeTags()) : storeTags(),
+  });
+  await Promise.all([
+    kvSet('meta', etat.meta), kvSet('catalogue', etat.catalogue), kvSet('notes', etat.notes),
+    kvSet('index', etat.index), kvSet('prixChanges', etat.prixChanges), kvSet('tags', etat.tags),
+  ]);
+  { let av = []; try { av = JSON.parse(LS.getItem('sobeys_retires') || '[]'); } catch (e) {} LS.setItem('sobeys_retires', JSON.stringify([...new Set([...av, ...((meta && meta.retiresIds) || [])])])); }
   LS.setItem('sobeys_import_id', meta.importId);
   majInfo();
-  setStatus(`📥 Nouveau bottin du ${dateFr(meta.dateEffective)} chargé par ${meta.importePar || '?'}.`);
+  setStatus(`📥 Bottin du ${dateFr(meta.dateEffective)} chargé` + (meta.importePar ? ` (importé par ${meta.importePar})` : '') + '.');
   return true;
+}
+async function verifierMeta() {
+  try { await synchroniserTags(); } catch (e) { console.warn('tags', e); }
+  return chargerDepuisPublic();
+}
+async function assurerBottinDansP() {
+  if (typeof P === 'undefined' || !etat.meta) return;
+  const aJour = P.some((p) => p.sobeys) && LS.getItem('sobeys_import_id') === etat.meta.importId;
+  if (aJour) return;
+  try {
+    const r = await fetch(urlPage('plu_data.json') + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const data = await r.json();
+    if (!Array.isArray(data) || !data.some((p) => p.sobeys)) return;
+    P = data;
+    if (typeof ensureIds === 'function') ensureIds(P);
+    if (typeof saveLocal === 'function') saveLocal();
+    if (typeof refreshUI === 'function') refreshUI();
+    majInfo();
+  } catch (e) { console.warn('plu_data public', e); }
 }
 
 // ---------- appelé après 💾 : range les notes modifiées dans sobeys/notes.json (par PLU / code-barres / # commande)
@@ -89,6 +195,7 @@ function progression(txt, pct) {
 async function lireFichier(file) {
   try {
     progression('Ouverture du PDF…', 2);
+    await preparerWorker();
     const buf = await file.arrayBuffer();
     const sha = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', buf))).map((b) => b.toString(16).padStart(2, '0')).join('');
     const G = await (await fetch(new URL('./gabarit.json', import.meta.url), { cache: 'no-store' })).json();
@@ -97,9 +204,10 @@ async function lireFichier(file) {
     progression('Vérification…', 92);
     const res = parseBottin({ pages, gabarit: G, pdfSha256: sha, lecteur: 'app PLU (pdf.js)' });
     // dernière version des fichiers Sobeys (GitHub si possible, sinon le téléphone)
-    let notes = etat.notes, index = etat.index, cata = etat.catalogue;
-    try { const [n, i, c] = await Promise.all([lireJSON(SOB + 'notes.json'), lireJSON(SOB + 'historique/index.json'), lireJSON(SOB + 'catalogue.json')]); notes = n ?? notes; index = i ?? index; cata = c ?? cata; } catch (e) { /* hors ligne */ }
-    const prep = preparerImport({ resultat: res, ancienP: P, ancienCatalogue: cata, notesStore: notes, histIndex: index, auteur: userName() });
+    let notes = etat.notes, index = etat.index, cata = etat.catalogue, prixCh = etat.prixChanges;
+    try { const [n, i, c, px] = await Promise.all([lireJSON(SOB + 'notes.json'), lireJSON(SOB + 'historique/index.json'), lireJSON(SOB + 'catalogue.json'), lireJSON(SOB + 'prix-changes.json')]); notes = n ?? notes; index = i ?? index; cata = c ?? cata; prixCh = px ?? prixCh; } catch (e) { /* hors ligne */ }
+    const memePdf = !!(etat.meta && etat.meta.pdfSha256 === sha);
+    const prep = preparerImport({ resultat: res, ancienP: P, ancienCatalogue: cata, notesStore: notes, histIndex: index, auteur: userName(), prixChangesExistant: prixCh, memePdf, ancienMeta: etat.meta });
     // règles bloquantes de l'import (en plus de celles du lecteur)
     const min = G.validation.minProduitsVsAncienPct;
     if (P.length && prep.resume.produitsApres < P.length * min / 100)
@@ -144,11 +252,12 @@ function renderRapport() {
   box.innerHTML = `
     <div class="sob-badge" style="background:${badge[1]}">${badge[0]}</div>
     ${ec && ec.memePdf ? '<div class="sob-q">ℹ️ C\'est le même PDF que le bottin déjà chargé. Remplacer refera la base à partir de ce PDF (tes notes et photos restent).</div>' : ''}
+    ${avertissementAncien(ec)}
     <h3>🟢 Le bottin</h3>
     <table class="sob-t">
       <tr><td>Magasin / département</td><td><b>${esc(m.magasin)} / ${esc(m.departement)}</b></td></tr>
       <tr><td>Date effective</td><td><b>${dateFr(m.dateEffective)}</b> (imprimé le ${dateFr(m.imprimeLe)})</td></tr>
-      <tr><td>Pages lues</td><td><b>${c.pages ?? '—'}</b>${ec ? ` en ${(ec.ms / 1000).toFixed(1)} s` : ''}</td></tr>
+      <tr><td>Pages lues</td><td><b>${c.pages ?? '—'}</b>${ec ? ` en ${(ec.ms / 1000).toFixed(1)} s` : ''}${(m.pagesVides || (r.items||[]).filter(i=>i.code==='page_vide').length) ? ` · ${(m.pagesVides || (r.items||[]).filter(i=>i.code==='page_vide').length)} page(s) vide(s) ignorée(s)` : ''}</td></tr>
       <tr><td>Lignes de commande</td><td><b>${c.lignesCommande ?? '—'}</b></td></tr>
       <tr><td>Produits vendables (pertes/ventes)</td><td><b>${c.produitsVendables ?? '—'}</b></td></tr>
       <tr><td>Produits en spécial</td><td><b>${c.avecSpecial ?? '—'}</b></td></tr>
@@ -162,7 +271,7 @@ function renderRapport() {
       <tr><td>Formats regroupés (même PLU / code)</td><td><b>${s.fusionnes}</b></td></tr>
       <tr><td>Revenus</td><td><b>${s.revenus}</b></td></tr>
       <tr><td>Fiches modifiées (nom, PLU, code, catégorie)</td><td><b>${s.modifies}</b></td></tr>
-      <tr><td>Prix changés</td><td><b>${s.comparaisonPrix ? s.prixChanges : '— (1er bottin)'}</b></td></tr>
+      <tr><td>Prix changés</td><td><b>${s.comparaisonPrix ? s.prixChanges : '— (1er bottin)'}</b>${s.comparaisonPrix && s.prixChanges ? ' — vois l’onglet Prix changés' : ''}</td></tr>
       <tr><td>Photos gardées</td><td><b>${s.photosGardees} / ${s.photosAvant}</b></td></tr>
       <tr><td>Notes (gardées / orphelines)</td><td><b>${s.notesActives} / ${s.notesOrphelines}</b></td></tr>
     </table>` : ''}
@@ -175,15 +284,20 @@ function renderRapport() {
   act.innerHTML = r.etat === 'rouge'
     ? `<button class="btn" id="sobAnnulerB">Fermer</button><div class="sob-muted">Le remplacement est bloqué tant qu'il y a du 🔴.</div>`
     : `<button class="btn p sob-gros" id="sobRemplacerB">✅ Remplacer la base (${ec.prep.resume.produitsApres} produits)</button><button class="btn" id="sobAnnulerB">Annuler</button>`;
-  $('sobAnnulerB').onclick = () => { etat.enCours = null; handleAppBack(); };
+  $('sobAnnulerB').onclick = () => fermerRapport();
+  if ($('sobRapFermerHautB')) $('sobRapFermerHautB').onclick = () => fermerRapport();
+  if ($('sobRapRetourB')) $('sobRapRetourB').onclick = () => fermerRapport();
   if ($('sobRemplacerB')) $('sobRemplacerB').onclick = remplacer;
 }
 
 async function remplacer() {
   const ec = etat.enCours; if (!ec || ec.res.meta.etat === 'rouge') return;
   const s = ec.prep.resume;
-  if (!getGitHubToken()) return;
-  if (!confirm(`Remplacer la base de test ?\n\n${s.produitsAvant} produits → ${s.produitsApres}\n${s.disparus} disparus (gardés dans 🗂️ Disparus)\nPhotos et notes conservées.`)) return;
+  if (!getGitHubToken()) {
+    alert("Remplacer la base partagée demande une clé d'accès GitHub (⚙️ Paramètres → Entrer / changer le token).\n\nSans clé, tu peux tout consulter sur cet appareil, mais le nouveau bottin ne sera pas envoyé aux autres téléphones.");
+    return;
+  }
+  if (!confirm(`Remplacer la base${TEST ? ' de test' : ''} ?\n\n${s.produitsAvant} produits → ${s.produitsApres}\n${s.disparus} disparus (gardés dans 🗂️ Disparus)\nPhotos et notes conservées.`)) return;
   const btn = $('sobRemplacerB'); btn.disabled = true;
   const { prep, res } = ec;
   const id = res.meta.importId, qui = userName();
@@ -191,7 +305,7 @@ async function remplacer() {
     const rapport = { ...res.rapport, meta: prep.meta, resume: prep.resume, importeLe: prep.meta.importeLe };
     const etapes = [
       [SOB + 'catalogue.json', res.catalogue, 0], [SOB + 'notes.json', prep.notes, 1], [prep.historiqueFichier.replace(/^sobeys\//, SOB), prep.historique, 1],
-      [SOB + 'historique/index.json', prep.index, 1], [SOB + 'rapports/' + id.replace(/[^0-9A-Za-z-]/g, '') + '.json', rapport, 1], [SOB + 'meta.json', prep.meta, 1],
+      [SOB + 'historique/index.json', prep.index, 1], [SOB + 'rapports/' + id.replace(/[^0-9A-Za-z-]/g, '') + '.json', rapport, 1], [SOB + 'prix-changes.json', prep.prixChanges, 1], [SOB + 'meta.json', prep.meta, 1],
     ];
     let k = 0;
     for (const [path, obj, ind] of etapes) { btn.textContent = `⏳ Envoi ${++k}/${etapes.length + 1}…`; await ecrireJSON(path, obj, `Bottin Sobeys ${res.meta.dateEffective} : ${path.split('/').pop()} (${qui})`, ind || undefined); }
@@ -199,8 +313,9 @@ async function remplacer() {
     const shaP = await ecrireJSON(GITHUB_FILE, prep.nouveauP, `Remplacement complet par le bottin Sobeys du ${dateFr(res.meta.dateEffective)} (${prep.nouveauP.length} produits, ${qui})`, 2);
     P = prep.nouveauP; ensureIds(P); setBase(P, shaP); saveLocal();
     LS.setItem('sobeys_import_id', id); { let av = []; try { av = JSON.parse(LS.getItem('sobeys_retires') || '[]'); } catch (e) {} const ids = new Set(P.map((x) => x._id)); LS.setItem('sobeys_retires', JSON.stringify([...new Set([...av, ...prep.meta.retiresIds])].filter((x) => !ids.has(x)))); }
-    Object.assign(etat, { catalogue: res.catalogue, meta: prep.meta, notes: prep.notes, index: prep.index, rapport, enCours: null });
-    await Promise.all([kvSet('catalogue', res.catalogue), kvSet('meta', prep.meta), kvSet('notes', prep.notes), kvSet('index', prep.index), kvSet('rapport', rapport)]);
+     _propCache = null;
+    Object.assign(etat, { catalogue: res.catalogue, meta: prep.meta, notes: prep.notes, index: prep.index, rapport, prixChanges: prep.prixChanges, enCours: null });
+    await Promise.all([kvSet('catalogue', res.catalogue), kvSet('meta', prep.meta), kvSet('notes', prep.notes), kvSet('index', prep.index), kvSet('rapport', rapport), kvSet('prixChanges', prep.prixChanges)]);
     etat.vientDeRemplacer = true; refreshUI(); majInfo();
     setStatus(`✅ Base remplacée par le bottin du ${dateFr(res.meta.dateEffective)} — ${P.length} produits.`);
     alert(`✅ Base remplacée : ${P.length} produits.\n${s.disparus} disparus, ${s.nouveaux} nouveaux.`);
@@ -382,16 +497,21 @@ function fiche(p) {
     ${p.notes ? `<div class="sob-note">📝 ${esc(p.notes)}</div>` : ''}
     ${L.map(bloc).join('')}</div>`;
   el.querySelectorAll('svg.sob-bc').forEach((svg) => { const f = svg.dataset.f || 'CODE128'; try { JsBarcode(svg, f === 'MSI' ? svg.dataset.v : svg.dataset.v.slice(0, -1), { format: f, width: f === 'MSI' ? 1.6 : 2, height: 50, displayValue: true, fontSize: 14, margin: 8, background: '#fff', flat: f !== 'MSI' }); } catch (e) { console.warn('code-barres', f, e); svg.remove(); } });
+  injecterTagsFiche(p);
 }
+
 
 function majInfo() {
   const el = $('sobInfo'); if (!el) return;
-  el.textContent = etat.meta ? `Bottin actif : ${dateFr(etat.meta.dateEffective)} (magasin ${etat.meta.magasin}) — importé par ${etat.meta.importePar || '?'} le ${dateFr(etat.meta.importeLe)}.` : 'Aucun bottin importé dans cette base de test.';
+  el.textContent = etat.meta ? `Bottin actif : ${dateFr(etat.meta.dateEffective)} (magasin ${etat.meta.magasin}) — importé par ${etat.meta.importePar || '?'} le ${dateFr(etat.meta.importeLe)}.` : (TEST ? 'Aucun bottin importé dans cette base de test.' : 'Aucun bottin importé pour l\'instant.');
 }
 
 function afficher(screen) {
   if (screen === 'sobrap') renderRapport();
   else if (screen === 'sobhist') renderHistorique();
+  else if (screen === 'sobspe') renderSpeciaux();
+  else if (screen === 'sobprop') renderPropositions();
+  else if (screen === 'sobprix') renderPrixChanges();
 }
 
 // ---------- branchements
@@ -399,9 +519,834 @@ $('sobImportB').onclick = lancerImport;
 $('sobFile').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) lireFichier(f); }; // vider : permet de choisir le même PDF une 2e fois
 $('sobHistB').onclick = () => pushNav({ screen: 'sobhist' });
 $('sobRapB').onclick = () => { etat.enCours = null; pushNav({ screen: 'sobrap' }); };
-window.SobeysUI = { verifierMeta, pousserNotes, afficher, fiche, etat, lireFichier, trouverParCode, lignesDe, codeUnite };
+window.SobeysUI = { verifierMeta, pousserNotes, afficher, fiche, etat, lireFichier, trouverParCode, lignesDe, codeUnite, ouvrirScanneur, fermerScanneur, fermerRapport, appliquerCodeLu, decoderDepuisCanvas, dessinerMsiSurCanvas, decoderMsiImageData, decoderMsiLigne, encoderMsiModules, mod10Msi, renderPrixChanges, cocherFait, toutDecocher, filtresPrix, renderTags, ouvrirSelecteurTags, fermerSelecteurTags, synchroniserTags };
 await chargerCache();
+hookRenderList();
+try { await chargerDepuisPublic(); } catch (e) { console.warn(e); }
+try { await assurerBottinDansP(); } catch (e) {}
 const top = (typeof nav !== 'undefined' && nav[nav.length - 1]) || null;
 if (top && String(top.screen).startsWith('sob')) afficher(top.screen);
 if (typeof cur !== 'undefined' && cur && $('d').classList.contains('active')) fiche(cur);
-if (typeof renderMain === 'function' && typeof q !== 'undefined' && q) renderMain();
+if (typeof renderMain === 'function') renderMain();
+
+
+// ---------- fermeture du rapport (ne pas se fier seulement à history.back())
+function fermerRapport() {
+  etat.enCours = null;
+  etat.vientDeRemplacer = false;
+  const surRap = typeof nav !== 'undefined' && nav.length && nav[nav.length - 1] && nav[nav.length - 1].screen === 'sobrap';
+  if (surRap) {
+    nav.pop();
+    const next = nav[nav.length - 1] || { screen: 's' };
+    if (typeof applyNav === 'function') applyNav(next);
+    try { if (typeof replaceHist === 'function') replaceHist(); } catch (e) {}
+  } else if (typeof handleAppBack === 'function') {
+    handleAppBack();
+  }
+}
+
+function avertissementAncien(ec) {
+  if (!ec || !etat.meta || !etat.meta.dateEffective || !ec.res.meta.dateEffective) return '';
+  if (String(ec.res.meta.dateEffective) < String(etat.meta.dateEffective)) {
+    return `<div class="sob-q">⚠️ Ce bottin est plus ancien que la base actuelle (date effective ${dateFr(ec.res.meta.dateEffective)} &lt; ${dateFr(etat.meta.dateEffective)}). Tu peux quand même remplacer, mais les prix et la liste reviendront en arrière.</div>`;
+  }
+  return '';
+}
+
+function lienProduit(it) {
+  if (!it) return null;
+  if (it._id) { const p = P.find((x) => x._id === it._id); if (p) return p; }
+  if (it.venteId) { const p = P.find((x) => x.sobeys && x.sobeys.venteId === it.venteId); if (p) return p; }
+  if (it.plu) { const p = P.find((x) => String(x.p || '') === String(it.plu)); if (p) return p; }
+  if (it.cmd) { const p = P.find((x) => x.sobeys && (x.sobeys.cmd || []).map(String).includes(String(it.cmd))); if (p) return p; }
+  return null;
+}
+
+function pills(it) {
+  const etq = it.periEtiquette || ({1:'se garde bien (≈ 1 sem.+)',2:'moyen (≈ 3-6 jours)',3:'fragile (≈ 1-3 jours)'}[it.perissabilite] || 'moyen (≈ 3-6 jours)');
+  let s = `<span class="sob-peri sob-peri-${it.perissabilite || 2}" title="approximatif / idée générale"></span><span class="sob-peri-lib" title="approximatif / idée générale">${esc(etq)}</span>`;
+  if (it.special) s += '<span class="sob-pill" style="background:#b71c1c;color:#ffcdd2">spécial</span>';
+  if (it.saison) s += '<span class="sob-pill sob-pill-sai">saison</span>';
+  if (it.appel) s += '<span class="sob-pill sob-pill-app">produit d\'appel</span>';
+  return s;
+}
+
+function carteProduit(it, extra) {
+  return `<div class="sob-card" data-cmd="${esc(it.cmd || '')}" data-plu="${esc(it.plu || '')}" data-vid="${esc(it.venteId || '')}" data-id="${esc(it._id || '')}">
+    <h4>${esc(it.nom)}</h4>
+    <div>${pills(it)} <span class="sob-muted">${esc(it.cat || '')}</span></div>
+    <div>Rég. ${argent(it.prixReg)}${it.special && it.prixSpecial != null ? ` → <b>${argent(it.prixSpecial)}</b>` : ''} · marge ${it.marge != null ? (String(it.marge).replace('.', ',') + ' %') : '—'} ${it.score != null ? ` · score ${String(it.score).replace('.', ',')}` : ''}${it.rabaisPct != null ? ` · rabais ${String(it.rabaisPct).replace('.', ',')} %` : ''}</div>
+    ${it.noteQte ? `<div class="sob-muted">${esc(it.noteQte)}</div>` : ''}
+    ${it.familleVolume ? `<div class="sob-muted">${esc(it.familleVolume.nom)}${it.suggestion ? ' · suggestion (pas de données de ventes)' : ''}</div>` : ''}
+    ${htmlBadges(it._id)}
+    ${htmlBoutonsProduit(it._id)}
+    ${extra || ''}
+  </div>`;
+}
+
+function brancherCartes(el) {
+  if (!el) return;
+  el.querySelectorAll('.sob-card').forEach((c) => {
+    c.onclick = (e) => {
+      if (e.target.closest && e.target.closest('[data-ouvrir-tags], .sob-prod-actions, label')) return;
+      const p = lienProduit({ _id: c.dataset.id, venteId: c.dataset.vid, plu: c.dataset.plu, cmd: c.dataset.cmd });
+      if (p && typeof show === 'function') show(p);
+    };
+  });
+  brancherBoutonsProduit(el);
+}
+
+async function tablesProp() {
+  if (_periTab && _saisonTab && _grosTab) return { peri: _periTab, saison: _saisonTab, gros: _grosTab };
+  const base = new URL('./', import.meta.url);
+  const [peri, saison, gros] = await Promise.all([
+    fetch(new URL('perissabilite.json', base)).then((r) => r.json()),
+    fetch(new URL('saison-quebec.json', base)).then((r) => r.json()),
+    fetch(new URL('gros-volume.json', base)).then((r) => r.json()),
+  ]);
+  _periTab = peri; _saisonTab = saison; _grosTab = gros;
+  return { peri, saison, gros };
+}
+
+async function calcProp() {
+  const { peri, saison, gros } = await tablesProp();
+  const cat = etat.catalogue;
+  if (!cat) return null;
+  _propCache = null; // toujours recalculer à partir du bottin / de la base actuels, jamais un ancien top 5
+  const dateEffective = (etat.meta && etat.meta.dateEffective) || (etat.enCours && etat.enCours.res.meta.dateEffective) || null;
+  return {
+    prop: proposer({ catalogue: cat, ventes: typeof P !== 'undefined' ? P : [], perissabilite: peri, saisonCal: saison, grosVolume: gros, dateEffective }),
+    spe: listeSpeciaux({ catalogue: cat, ventes: typeof P !== 'undefined' ? P : [] }),
+  };
+}
+
+function renderSpeciaux() {
+  const box = $('sobSpeList'), info = $('sobSpeInfo'), sel = $('sobSpeCat');
+  if (!box) return;
+  if (!etat.catalogue) {
+    if (info) info.textContent = '';
+    box.innerHTML = '<p class="sob-muted" style="padding:16px">Aucun bottin importé pour l\'instant. Va dans ⚙️ Paramètres → « 📥 Nouvelle base de données » pour charger le bottin Sobeys.</p>';
+    return;
+  }
+  calcProp().then((d) => {
+    if (!d) return;
+    const q = normTxt(($('sobSpeQ') && $('sobSpeQ').value) || '');
+    const cat = sel ? sel.value : '';
+    const cats = [...new Set(d.spe.map((x) => x.cat).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+    if (sel && sel.options.length <= 1) {
+      sel.innerHTML = '<option value="">Toutes catégories</option>' + cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      if (cat) sel.value = cat;
+    }
+    let L = d.spe;
+    if (cat) L = L.filter((x) => x.cat === cat);
+    if (q) L = L.filter((x) => normTxt(x.nom).includes(q) || String(x.plu || '').includes(q));
+    if (info) info.textContent = L.length ? `${L.length} spécial${L.length > 1 ? 'aux' : ''} cette semaine (triés par rabais).` : 'Aucun spécial à afficher.';
+    box.innerHTML = L.length ? L.map((it) => carteProduit({ ...it, special: true, perissabilite: 2 })).join('') : '<p class="sob-muted" style="padding:16px">Aucun spécial ne correspond.</p>';
+    brancherCartes(box);
+  }).catch((e) => { console.warn(e); box.innerHTML = '<p class="sob-muted">Impossible de calculer les spéciaux.</p>'; });
+}
+
+function normTxt(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+
+function renderPropositions() {
+  const box = $('sobPropBody'); if (!box) return;
+  if (!etat.catalogue) {
+    box.innerHTML = '<p class="sob-muted">Aucun bottin importé pour l\'instant. Importe un bottin pour voir les propositions de commande.</p>';
+    return;
+  }
+  box.innerHTML = '<p class="sob-muted">Calcul des propositions…</p>';
+  calcProp().then((d) => {
+    if (!d) return;
+    const p = d.prop;
+    const moisNoms = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    const aide = `<details class="sob-aide" id="sobPropAide"><summary><b>Comment ça marche</b></summary>
+      <p>${esc(p.formule)}</p>
+      <ul>
+        <li>On ne propose que les fruits et légumes frais (pas les jus, collations, présentoirs, ni les produits sans coûtant ou sans vendant).</li>
+        <li>Le tri par défaut (« meilleures propositions ») reprend le score du top 5 : une bonne marge, un spécial, un produit de saison au Québec (calendrier Mangez Québec, mois de la date effective du bottin : ${esc(moisNoms[p.mois] || p.mois)}), et un « produit d'appel » (banane, pomme, patate, oignon, carotte, tomate, laitue, orange, clémentine, raisin, citron) ajoutent des points. Tu peux aussi trier par meilleure marge, par plus gros rabais, ou par plus gros volume.</li>
+        <li>Le tri « plus gros volume » met en avant les familles du fichier gros-volume.json (petits fruits d'abord). Ce n'est pas basé sur des chiffres de ventes — on n'en a pas. Les familles « suggestion » sont indiquées comme telles.</li>
+        <li>Le filtre de durabilité se combine avec n'importe quel tri. Il s'appuie sur les zones approximatives (fichier éditable) : 🟢 meilleure = se garde bien (≈ 1 sem.+), 🔴 moindre = fragile (≈ 1-3 jours). Ce n'est pas une date exacte. La périssabilité n'enlève pas de points au score.</li>
+        <li>La section « Gros spéciaux » (en haut) est à part : spéciaux des familles à gros volume, triés par profondeur du rabais puis par marge.</li>
+        <li>Sources : calendrier des arrivages Mangez Québec / Aliments du Québec (consulté le 3 décembre 2026). Les familles absentes du calendrier (ex. banane, avocat, agrumes d'importation) restent « saison inconnue ».</li>
+      </ul>
+    </details>`;
+    const non = p.nonClasses && p.nonClasses.length ? `<details class="sob-aide"><summary>Produits dont la périssabilité ou la saison n'est pas classée (${p.nonClasses.length}) — à corriger si tu veux</summary>${p.nonClasses.slice(0, 200).map((x) => `<div>${esc(x.nom)}</div>`).join('')}</details>` : '';
+    const controles = `<div class="header sob-prop-filtres" style="position:static">
+      <label class="sob-prop-lab">Trier par
+        <select id="sobPropTri">
+          <option value="score">Meilleures propositions (score)</option>
+          <option value="marge">Meilleure marge</option>
+          <option value="rabais">Plus gros rabais</option>
+          <option value="volume">Plus gros volume</option>
+        </select>
+      </label>
+      <label class="sob-prop-lab">Durabilité
+        <select id="sobPropDura">
+          <option value="">Toutes</option>
+          <option value="meilleure">Meilleure durabilité</option>
+          <option value="moindre">Moindre durabilité</option>
+        </select>
+      </label>
+      <input type="text" id="sobPropQ" placeholder="Nom ou PLU…" autocomplete="off">
+      <label style="color:#ccc;font-size:13px"><input type="checkbox" id="sobPropSpeSeulement"> en spécial seulement</label>
+      <select id="sobPropCat"><option value="">Toutes catégories</option>${(p.familles || []).map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select>
+    </div>
+    <p class="sob-muted" id="sobPropTriNote"></p>
+    <div id="sobPropListe"></div>`;
+    box.innerHTML = `${aide}
+      <p class="sob-muted">${p.compte.admissibles} produits frais admissibles · ${p.compte.speciaux} en spécial · mois évalué : ${esc(moisNoms[p.mois] || '')}.</p>
+      <h3>Gros spéciaux</h3>
+      <p class="sob-muted">Indépendant de la marge : spéciaux des familles à gros volume (petits fruits d'abord — ceux qu'on vend en tonnes). Triés par profondeur du rabais (régulier → spécial), puis par marge. Les familles « suggestion » n'ont pas de données de ventes — on n'invente pas de chiffres.</p>
+      ${(p.grosSpeciaux || []).map((it) => carteProduit(it)).join('') || '<p class="sob-muted">Aucun gros spécial cette semaine.</p>'}
+      <h3>Classement</h3>
+      ${controles}
+      ${non}`;
+    const noteVolume = 'Le tri « plus gros volume » met les familles de gros-volume.json en premier (petits fruits d\'abord). Pas de chiffres de ventes — on n\'en a pas.';
+    const dessiner = () => {
+      const tri = ($('sobPropTri') && $('sobPropTri').value) || 'score';
+      const durabilite = ($('sobPropDura') && $('sobPropDura').value) || '';
+      const q = ($('sobPropQ') && $('sobPropQ').value) || '';
+      const only = $('sobPropSpeSeulement') && $('sobPropSpeSeulement').checked;
+      const cat = $('sobPropCat') && $('sobPropCat').value;
+      const L = trierEtFiltrerPropositions(p.tous || p.top100 || [], { tri, durabilite, q, cat, specialSeul: only, tableVolume: _grosTab });
+      const dest = $('sobPropListe');
+      const note = $('sobPropTriNote');
+      if (note) note.textContent = tri === 'volume' ? noteVolume : (durabilite ? 'Filtre de durabilité combiné au tri choisi (zones approximatives, fichier éditable).' : '');
+      const defaut = tri === 'score' && !durabilite && !q && !only && !cat;
+      if (!L.length) {
+        dest.innerHTML = '<p class="sob-muted">Aucun produit ne correspond aux filtres.</p>';
+        return;
+      }
+      if (defaut) {
+        dest.innerHTML = `<h3>Top 5 — à commander en priorité</h3>
+          ${p.top5.map((it) => carteProduit(it)).join('') || '<p class="sob-muted">Rien à proposer pour l\'instant.</p>'}
+          <h3>Top 5 filets de sécurité</h3>
+          <p class="sob-muted">Intéressants (marge ou spécial) mais qui se gardent mieux (zones verte ou jaune, idée générale), au cas où un spécial fragile est dans le top 5. Les durées sont approximatives.</p>
+          ${p.backups.map((it) => carteProduit(it, it.noteBackup ? `<div class="sob-muted">${esc(it.noteBackup)}</div>` : '')).join('') || '<p class="sob-muted">Pas de filet de sécurité cette semaine.</p>'}
+          <h3>Toutes les propositions</h3>
+          ${L.map((it) => carteProduit(it)).join('')}`;
+      } else {
+        const titres = { score: 'Meilleures propositions', marge: 'Meilleure marge', rabais: 'Plus gros rabais', volume: 'Plus gros volume' };
+        const dLab = durabilite === 'meilleure' ? ' — meilleure durabilité' : (durabilite === 'moindre' ? ' — moindre durabilité' : '');
+        dest.innerHTML = `<h3>${titres[tri] || 'Classement'}${dLab}</h3>` + L.map((it) => carteProduit(it)).join('');
+      }
+      brancherCartes(dest);
+    };
+    if ($('sobPropTri')) $('sobPropTri').onchange = dessiner;
+    if ($('sobPropDura')) $('sobPropDura').onchange = dessiner;
+    if ($('sobPropQ')) $('sobPropQ').oninput = dessiner;
+    if ($('sobPropSpeSeulement')) $('sobPropSpeSeulement').onchange = dessiner;
+    if ($('sobPropCat')) $('sobPropCat').onchange = dessiner;
+    dessiner();
+    brancherCartes(box);
+  }).catch((e) => { console.warn(e); box.innerHTML = '<p class="sob-muted">Impossible de calculer les propositions.</p>'; });
+}
+
+// ---------- scanneur caméra (getUserMedia + BarcodeDetector / ZXing / MSI local)
+let _scan = { actif: false, stream: null, zxing: null, timer: null, lu: false };
+
+function bipEtVibre() {
+  try { if (navigator.vibrate) navigator.vibrate(80); } catch (e) {}
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = 1200; o.connect(g); g.connect(ctx.destination);
+    g.gain.setValueAtTime(0.12, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+    o.start(); o.stop(ctx.currentTime + 0.15);
+  } catch (e) {}
+}
+
+function msgScan(t) { const el = $('sobScanMsg'); if (el) el.textContent = t; }
+
+async function ouvrirScanneur() {
+  const ov = $('sobScan'); if (!ov) { if (typeof scanFromPhoto === 'function') scanFromPhoto(null); return; }
+  _scan.lu = false;
+  ov.hidden = false;
+  $('sobScanPhotoB').hidden = true;
+  msgScan('Pointe la caméra vers le code-barres (caisse, emballage ou PLU).');
+  const video = $('sobScanVideo');
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('getUserMedia absent');
+    _scan.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+    video.srcObject = _scan.stream;
+    await video.play().catch(() => {});
+    _scan.actif = true;
+    const natif = creerDetecteurNatif();
+    const canvas = document.createElement('canvas');
+    const tour = async () => {
+      if (!_scan.actif || _scan.lu) return;
+      if (video.videoWidth) {
+        canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(video, 0, 0);
+        let texte = null;
+        const d = await detecterSurCanvas(natif, canvas);
+        if (d) texte = d.texte;
+        if (!texte) {
+          try {
+            const msi = decoderMsiImageData(ctx.getImageData(0, 0, canvas.width, canvas.height));
+            if (msi) texte = msi;
+          } catch (e) {}
+        }
+        if (texte) { await onCodeLu(texte); return; }
+      }
+      _scan.timer = setTimeout(tour, 180);
+    };
+    if (window.ZXing && ZXing.BrowserMultiFormatReader) {
+      try {
+        _scan.zxing = new ZXing.BrowserMultiFormatReader();
+        const cb = (result, err) => { if (_scan.lu || !result) return; onCodeLu(result.text); };
+        if (_scan.zxing.decodeFromStream) _scan.zxing.decodeFromStream(_scan.stream, video, cb);
+        else if (_scan.zxing.decodeFromVideoElement) _scan.zxing.decodeFromVideoElement(video, cb);
+      } catch (e) { console.warn('ZXing vidéo', e); }
+    }
+    tour();
+  } catch (e) {
+    console.warn('caméra', e);
+    const refuse = /NotAllowedError|PermissionDenied|not allowed|denied|Permission/i.test(String(e && (e.name || e.message))) || (e && e.name === 'NotAllowedError');
+    msgScan(refuse
+      ? 'La caméra a été refusée. Autorise l\'accès à la caméra dans les réglages du téléphone, ou choisis une photo du code-barres.'
+      : 'Impossible d\'ouvrir la caméra sur cet appareil. Tu peux choisir une photo du code-barres à la place.');
+    $('sobScanPhotoB').hidden = false;
+  }
+}
+
+function fermerScanneur() {
+  _scan.actif = false; _scan.lu = true;
+  if (_scan.timer) { clearTimeout(_scan.timer); _scan.timer = null; }
+  try { if (_scan.zxing && _scan.zxing.reset) _scan.zxing.reset(); } catch (e) {}
+  _scan.zxing = null;
+  if (_scan.stream) { try { _scan.stream.getTracks().forEach((t) => t.stop()); } catch (e) {} _scan.stream = null; }
+  const video = $('sobScanVideo');
+  if (video) { try { video.pause(); } catch (e) {} video.srcObject = null; }
+  const ov = $('sobScan'); if (ov) ov.hidden = true;
+}
+
+async function onCodeLu(texte) {
+  if (_scan.lu) return;
+  const code = String(texte || '').trim();
+  if (!code) return;
+  _scan.lu = true;
+  bipEtVibre();
+  fermerScanneur();
+  appliquerCodeLu(code);
+}
+
+function appliquerCodeLu(code) {
+  const ecran = typeof nav !== 'undefined' && nav.length && nav[nav.length - 1] && nav[nav.length - 1].screen;
+  const surTags = ecran === 'sobtags';
+  if (surTags) {
+    const qEl = $('sobTagsQ'); if (qEl) qEl.value = String(code);
+    renderTags();
+    return [];
+  }
+  const surPrix = ecran === 'sobprix';
+  if (surPrix) {
+    const qEl = $('sobPrixQ'); if (qEl) qEl.value = String(code);
+    renderPrixChanges();
+    const hits = filtrerListePrixCourante(String(code));
+    if (hits.length === 1) ouvrirLignePrix(hits[0]);
+    return hits;
+  }
+  if (typeof goRecherche === 'function') goRecherche();
+  q = String(code);
+  const qEl = $('q'); if (qEl) qEl.value = q;
+  if (typeof renderMain === 'function') renderMain();
+  const hits = trouverParCode(code);
+  if (hits.length === 1 && typeof show === 'function') show(hits[0].p);
+  return hits;
+}
+
+function canvasAvecMarge(src, pad = 40) {
+  const c = document.createElement('canvas');
+  c.width = src.width + pad * 2; c.height = src.height + pad * 2;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(src, pad, pad);
+  return c;
+}
+async function decoderDepuisCanvas(canvas) {
+  const cibles = [canvas, canvasAvecMarge(canvas, 40)];
+  for (const c of cibles) {
+    const natif = creerDetecteurNatif();
+    const d = await detecterSurCanvas(natif, c);
+    if (d) return d.texte;
+    if (window.ZXing && ZXing.BrowserMultiFormatReader) {
+      try {
+        const r = new ZXing.BrowserMultiFormatReader();
+        const result = await r.decodeFromImageUrl(c.toDataURL('image/png'));
+        if (result && result.text) return result.text;
+      } catch (e) {}
+    }
+    try {
+      const msi = decoderMsiImageData(imageDataDepuisCanvas(c));
+      if (msi) return msi;
+    } catch (e) {}
+  }
+  return null;
+}
+
+
+function filtresPrix() {
+  return {
+    sens: ($('sobPrixSens') && $('sobPrixSens').value) || '',
+    cat: ($('sobPrixCat') && $('sobPrixCat').value) || '',
+    seuil: Number(($('sobPrixSeuil') && $('sobPrixSeuil').value) || 0),
+    q: ($('sobPrixQ') && $('sobPrixQ').value) || '',
+    vue: ($('sobPrixVue') && $('sobPrixVue').value) || 'afaire',
+  };
+}
+
+function fmtEcart(e, sorte) {
+  if (!e) return '';
+  const u = e.unite === 'kg' ? '/kg' : '';
+  const fleche = e.ecart > 0 ? '↑' : (e.ecart < 0 ? '↓' : '→');
+  const cls = sorte === 'cout'
+    ? (e.ecart > 0 ? 'sob-fleche-up-cout' : 'sob-fleche-dn-cout')
+    : (e.ecart > 0 ? 'sob-fleche-up-vend' : 'sob-fleche-dn-vend');
+  const lab = sorte === 'cout' ? 'coûtant' : (sorte === 'regulier' ? 'vendant rég.' : 'vendant spé.');
+  const pct = e.pct != null ? ` (${e.pct > 0 ? '+' : ''}${String(e.pct).replace('.', ',')} %)` : '';
+  const ev = e.ecart != null ? `${e.ecart > 0 ? '+' : ''}${argent(e.ecart)}${u}` : '—';
+  return `<div><span class="${cls}">${fleche} ${lab}</span> ${argent(e.avant)}${u} → <b>${argent(e.apres)}${u}</b> · ${ev}${pct}</div>`;
+}
+
+function ouvrirLignePrix(L) {
+  const p = lienProduit(L);
+  if (p && typeof show === 'function') show(p);
+}
+
+function filtrerListePrixCourante(qForce) {
+  const st = etat.prixChanges;
+  if (!st || !st.lignes) return [];
+  const f = filtresPrix();
+  if (qForce != null) f.q = qForce;
+  const faits = st.faits || st.vus || {};
+  return filtrerPrixChanges(st.lignes, { ...f, faits, dateEffective: st.dateEffective });
+}
+
+function renderPrixChanges() {
+  const box = $('sobPrixList'), info = $('sobPrixInfo');
+  if (!box) return;
+  const st = etat.prixChanges;
+  const sel = $('sobPrixCat');
+  if (!st || st.vide || !(st.lignes || []).length) {
+    const pourquoi = (st && st.raison === 'premier') || !st
+      ? "C'est le premier bottin chargé (ou il n'y a pas encore de comparaison). Les prix changés apparaîtront à la prochaine mise à jour, par rapport à ce bottin-ci."
+      : "Aucun prix changé à afficher pour l'instant.";
+    if (info) info.textContent = '';
+    box.innerHTML = `<p class="sob-muted" style="padding:16px">${pourquoi}</p>`;
+    return;
+  }
+  const lignesReg = (st.lignes || []).filter((x) => x.regulier);
+  const cats = [...new Set(lignesReg.map((x) => x.cat).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+  if (sel && sel.options.length <= 1) {
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">Toutes catégories</option>' + cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    if (cur) sel.value = cur;
+  }
+  const f = filtresPrix();
+  const faits = st.faits || st.vus || {};
+  let L = filtrerPrixChanges(lignesReg, { ...f, faits, dateEffective: st.dateEffective });
+  if (f.vue === 'tous') L = trierFaits(L, faits, st.dateEffective);
+  const nHausse = lignesReg.filter((x) => x.regulier && x.regulier.ecart > 0).length;
+  const nBaisse = lignesReg.filter((x) => x.regulier && x.regulier.ecart < 0).length;
+  const nFait = lignesReg.filter((x) => estFait(x, faits, st.dateEffective)).length;
+  const nTot = lignesReg.length;
+  if (info) {
+    info.innerHTML = `${nTot} prix réguliers changés (${dateFr(st.dateEffectiveAvant)} → ${dateFr(st.dateEffective)}) : ${nHausse} hausse${nHausse > 1 ? 's' : ''}, ${nBaisse} baisse${nBaisse > 1 ? 's' : ''}`
+      + ` · <b>${nFait} / ${nTot} faits</b>.`
+      + ` Affichés : ${L.length}. Les spéciaux sont dans l'onglet Spéciaux.`;
+  }
+  if (!L.length) { box.innerHTML = '<p class="sob-muted" style="padding:16px">Aucun changement ne correspond aux filtres.</p>'; return; }
+  box.innerHTML = L.map((it) => {
+    const fait = estFait(it, faits, st.dateEffective);
+    const marge = it.marge && (it.marge.avant != null || it.marge.apres != null)
+      ? `<div class="sob-muted">Marge ${it.marge.avant != null ? String(it.marge.avant).replace('.', ',') + ' %' : '—'} → ${it.marge.apres != null ? String(it.marge.apres).replace('.', ',') + ' %' : '—'}${it.marge.ecart != null ? ` (${it.marge.ecart > 0 ? '+' : ''}${String(it.marge.ecart).replace('.', ',')} pt)` : ''}</div>` : '';
+    return `<div class="sob-card ${fait ? 'sob-fait' : ''}" data-cmd="${esc(it.cmd)}" data-sig="${esc(it.signature || '')}">
+      <h4>${esc(it.nom)}</h4>
+      <div class="sob-muted">${it.plu ? 'PLU ' + esc(it.plu) + ' · ' : ''}${it.cup ? esc(it.cup) + ' · ' : ''}# ${esc(it.cmd)}${it.format ? ' · ' + esc(it.format) : ''} · ${esc(it.cat || '')}</div>
+      <div class="sob-prix-ligne">
+        ${fmtEcart(it.regulier, 'regulier')}${fmtEcart(it.cout, 'cout')}
+      </div>
+      ${marge}
+      <label class="sob-fait-lab"><input type="checkbox" data-fait="${esc(it.signature || it.cmd)}" ${fait ? 'checked' : ''}> J'ai changé le prix (étiquette)</label>
+    </div>`;
+  }).join('');
+  box.querySelectorAll('.sob-card').forEach((c) => {
+    c.addEventListener('click', (e) => {
+      if (e.target.closest && e.target.closest('[data-fait], label')) return;
+      const ligne = (st.lignes || []).find((x) => x.cmd === c.dataset.cmd);
+      if (ligne) ouvrirLignePrix(ligne);
+    });
+  });
+  box.querySelectorAll('[data-fait]').forEach((b) => {
+    b.addEventListener('click', (e) => e.stopPropagation());
+    b.addEventListener('change', (e) => { e.stopPropagation(); cocherFait(b.getAttribute('data-fait'), b.checked); });
+  });
+}
+
+async function enregistrerPrixChanges(st, message) {
+  try {
+    const distant = await lireJSON(SOB + 'prix-changes.json');
+    if (distant && st && distant.importId === st.importId) {
+      st.faits = fusionnerFaits(distant, st).faits;
+    }
+  } catch (e) {}
+  etat.prixChanges = st;
+  await kvSet('prixChanges', st);
+  try { await ecrireJSON(SOB + 'prix-changes.json', st, message || `Prix changés : faits (${userName()})`, 1); } catch (e) { if (e && e.sansCle) avisEcritureSansCle(); else console.warn('prix-changes hors ligne', e); }
+}
+
+function cleOuLigne(cle) {
+  const st = etat.prixChanges;
+  if (!st) return { st: null, L: null, cle };
+  const L = (st.lignes || []).find((x) => x.signature === cle || x.cmd === cle);
+  return { st, L, cle: (L && (L.signature || signatureLigne(L, st.dateEffective))) || cle };
+}
+
+async function cocherFait(cle, valeur) {
+  const { st, L, cle: k } = cleOuLigne(cle);
+  if (!st || !k) return;
+  st.faits = st.faits || {};
+  st.faits[k] = { fait: !!valeur, faitLe: new Date().toISOString(), auteur: userName(), cmd: L && L.cmd, _id: L && L._id, importId: st.importId };
+  renderPrixChanges();
+  await enregistrerPrixChanges(st);
+}
+
+async function toutDecocher() {
+  const st = etat.prixChanges; if (!st || !(st.lignes || []).length) return;
+  if (!confirm('Tout décocher ? Les lignes redeviennent à faire, aussi chez tes collègues après la synchro.')) return;
+  st.faits = st.faits || {};
+  const quand = new Date().toISOString(), qui = userName();
+  for (const L of st.lignes) {
+    const k = L.signature || signatureLigne(L, st.dateEffective);
+    st.faits[k] = { fait: false, faitLe: quand, auteur: qui, cmd: L.cmd, _id: L._id, importId: st.importId };
+  }
+  renderPrixChanges();
+  await enregistrerPrixChanges(st, `Prix changés : tout décoché (${qui})`);
+}
+
+
+
+// ---------- Tags (fichier sobeys/tags.json, liés au _id)
+const filtresTagsSel = new Set();
+
+function storeTags() { return etat.tags || storeVide(); }
+
+async function synchroniserTags() {
+  let distant = null;
+  try { distant = await lireJSON(SOB + 'tags.json'); } catch (e) {}
+  const local = storeTags();
+  etat.tags = distant ? fusionnerTags(distant, local) : local;
+  await kvSet('tags', etat.tags);
+  return etat.tags;
+}
+
+async function enregistrerTags(st, message) {
+  try {
+    const distant = await lireJSON(SOB + 'tags.json');
+    if (distant) st = fusionnerTags(distant, st);
+  } catch (e) {}
+  etat.tags = st;
+  await kvSet('tags', st);
+  try { await ecrireJSON(SOB + 'tags.json', st, message || `Tags (${userName()})`, 1); } catch (e) { if (e && e.sansCle) avisEcritureSansCle(); else console.warn('tags hors ligne', e); }
+  renderTags();
+  rafraichirBadgesVisibles();
+}
+
+function htmlBadges(_id) {
+  if (!_id) return '';
+  const bs = badgesProduit(storeTags(), _id);
+  const pills = bs.map((b) => `<span class="sob-tag-badge${b.fait ? ' sob-tag-fait' : ''}" style="background:${esc(b.couleur)}">${esc(b.libelle)}</span>`).join('');
+  return `<div class="sob-tag-badges">${pills}</div>`;
+}
+
+function htmlBoutonsProduit(_id, opts = {}) {
+  if (!_id) return '';
+  return `<div class="sob-prod-actions">
+    <button type="button" class="btn sob-mini" data-ouvrir-tags="${esc(_id)}">🏷️ Tags</button>
+  </div>`;
+}
+
+function brancherBoutonsProduit(racine) {
+  if (!racine) return;
+  racine.querySelectorAll('[data-ouvrir-tags]').forEach((b) => {
+    b.onclick = (e) => { e.preventDefault(); e.stopPropagation(); const p = (typeof P !== 'undefined' && P.find((x) => x._id === b.getAttribute('data-ouvrir-tags'))); if (p) ouvrirSelecteurTags(p); };
+  });
+}
+
+function injecterTagsFiche(p) {
+  if (!p) return;
+  const bloc = `<div class="sob-fiche-tags">${htmlBadges(p._id)}${htmlBoutonsProduit(p._id)}</div>`;
+  const dt = $('dt');
+  if (dt) {
+    let box = $('sobTagsFiche');
+    if (!box) { box = document.createElement('div'); box.id = 'sobTagsFiche'; dt.insertAdjacentElement('afterend', box); }
+    box.innerHTML = bloc;
+    brancherBoutonsProduit(box);
+  }
+  const fic = $('sobFiche');
+  if (fic) {
+    let box = fic.querySelector('.sob-fiche-tags');
+    if (!box) { box = document.createElement('div'); box.className = 'sob-fiche-tags'; fic.insertBefore(box, fic.firstChild); }
+    box.innerHTML = bloc;
+    brancherBoutonsProduit(box);
+  }
+}
+
+function enrichirResultats(container) {
+  if (!container) return;
+  container.querySelectorAll('.item').forEach((el) => {
+    const p = (typeof P !== 'undefined') ? P[parseInt(el.dataset.i, 10)] : null;
+    if (!p || !p._id) return;
+    let box = el.querySelector('.sob-tags-inline');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'sob-tags-inline';
+      const info = el.querySelector('.info') || el;
+      info.appendChild(box);
+      box.addEventListener('click', (e) => e.stopPropagation());
+    }
+    box.innerHTML = htmlBadges(p._id) + htmlBoutonsProduit(p._id);
+    brancherBoutonsProduit(box);
+  });
+}
+
+function hookRenderList() {
+  if (typeof window.renderList !== 'function' || window.__sobTagsListHook) return;
+  window.__sobTagsListHook = true;
+  const orig = window.renderList;
+  window.renderList = function (container, items) {
+    orig(container, items);
+    enrichirResultats(container);
+  };
+}
+
+function rafraichirBadgesVisibles() {
+  if (typeof renderMain === 'function') { try { renderMain(); } catch (e) {} }
+  const top = (typeof nav !== 'undefined' && nav[nav.length - 1]) || null;
+  if (top && top.screen === 'sobspe') renderSpeciaux();
+  if (top && top.screen === 'sobprop') renderPropositions();
+  if (top && top.screen === 'sobprix') renderPrixChanges();
+  if (top && top.screen === 'sobtags') renderTags();
+  if (typeof cur !== 'undefined' && cur) injecterTagsFiche(cur);
+}
+
+function dessinerChipsTags() {
+  const box = $('sobTagsChips'); if (!box) return;
+  box.innerHTML = definitionsActives(storeTags()).map((d) => {
+    const on = filtresTagsSel.has(d.id) ? ' on' : '';
+    return `<button type="button" class="sob-chip${on}" data-filtre="${esc(d.id)}">${esc(d.emoji || '')} ${esc(d.nom)}</button>`;
+  }).join('');
+  box.querySelectorAll('[data-filtre]').forEach((b) => {
+    b.onclick = () => { const k = b.getAttribute('data-filtre'); if (filtresTagsSel.has(k)) filtresTagsSel.delete(k); else filtresTagsSel.add(k); renderTags(); };
+  });
+  const sous = $('sobTagsSous');
+  if (sous) {
+    sous.querySelectorAll('[data-filtre]').forEach((b) => {
+      const k = b.getAttribute('data-filtre');
+      b.classList.toggle('on', filtresTagsSel.has(k));
+      b.onclick = () => { if (filtresTagsSel.has(k)) filtresTagsSel.delete(k); else filtresTagsSel.add(k); renderTags(); };
+    });
+  }
+}
+
+function renderTags() {
+  const box = $('sobTagsList'), info = $('sobTagsInfo');
+  if (!box) return;
+  dessinerChipsTags();
+  const disparus = (etat.index && etat.index.disparusActifs) || [];
+  const toutes = listerLignes(storeTags(), typeof P !== 'undefined' ? P : [], disparus);
+  const vue = ($('sobTagsVue') && $('sobTagsVue').value) || 'tous';
+  const q = ($('sobTagsQ') && $('sobTagsQ').value) || '';
+  const L = filtrerLignes(toutes, { tags: [...filtresTagsSel], vue, q });
+  const c = compteur(toutes);
+  if (info) info.innerHTML = `<b>${c.faits} / ${c.total} faits</b> dans l'historique · ${c.afaire} à faire. Affichés : ${L.length}. Cocher « fait » envoie le tag dans l'historique (date et auteur), sans l'effacer. Tu peux le décocher si c'est une erreur, ou en remettre un nouveau sur le même produit : l'ancien reste dans l'historique. Les tags restent accrochés au produit (même après un nouveau bottin).`;
+  if (!toutes.length) {
+    box.innerHTML = '<p class="sob-muted" style="padding:16px">Aucun produit taggé pour l\'instant. Ouvre une fiche (ou une ligne de Spéciaux, Propositions, Prix changés) et appuie sur « 🏷️ Tags ».</p>';
+    return;
+  }
+  if (!L.length) { box.innerHTML = '<p class="sob-muted" style="padding:16px">Aucun produit ne correspond aux filtres.</p>'; return; }
+  const carte = (it) => {
+    const quand = it.fait && (it.faitLe || it.majLe) ? dateHeureFr(it.faitLe || it.majLe) : '';
+    const metaFait = it.fait ? `<div class="sob-muted">Faite${quand ? ' le ' + esc(quand) : ''}${it.auteur ? ' · ' + esc(it.auteur) : ''}</div>` : '';
+    return `<div class="sob-card ${it.fait ? 'sob-hist' : ''}" data-id="${esc(it._id)}" data-cle="${esc(it.cle)}">
+    <h4>${esc(it.nom)}${it.disparu ? ' <span class="sob-muted">(disparu)</span>' : ''}</h4>
+    ${htmlBadges(it._id)}
+    <div class="sob-muted">${it.plu ? 'PLU ' + esc(it.plu) : ''} ${it.cat ? ' · ' + esc(it.cat) : ''}</div>
+    <div><span class="sob-tag-badge" style="background:${esc((it.def && it.def.couleur) || '#37474f')}">${esc(it.libelle)}</span></div>
+    ${it.note ? `<div class="sob-muted">📝 ${esc(it.note)}</div>` : ''}
+    ${metaFait}
+    <label class="sob-fait-lab"><input type="checkbox" data-fait-tag="${esc(it._id)}" data-cle="${esc(it.cle)}" ${it.fait ? 'checked' : ''}> Fait</label>
+  </div>`;
+  };
+  const aFaire = L.filter((x) => !x.fait);
+  const faits = L.filter((x) => x.fait).slice().sort((a, b) => String(b.faitLe || b.majLe || '').localeCompare(String(a.faitLe || a.majLe || '')));
+  let html = '';
+  if (vue !== 'faits') {
+    if (vue === 'tous') html += '<h3 class="sob-tags-sec">À faire</h3>';
+    html += aFaire.length ? aFaire.map(carte).join('') : (vue === 'tous' ? '<p class="sob-muted" style="padding:8px 16px">Rien à faire pour l\'instant.</p>' : '');
+  }
+  if (vue !== 'afaire') {
+    html += '<h3 class="sob-tags-sec">Historique : étiquettes faites</h3>';
+    html += faits.length ? faits.map(carte).join('') : '<p class="sob-muted" style="padding:8px 16px">Aucun tag dans l\'historique.</p>';
+  }
+  box.innerHTML = html;
+  box.querySelectorAll('.sob-card').forEach((c) => {
+    c.onclick = (e) => {
+      if (e.target.closest && e.target.closest('[data-fait-tag], label')) return;
+      const p = (typeof P !== 'undefined' && P.find((x) => x._id === c.dataset.id));
+      if (p && typeof show === 'function') show(p);
+    };
+  });
+  box.querySelectorAll('[data-fait-tag]').forEach((b) => {
+    b.addEventListener('change', (e) => { e.stopPropagation(); cocherFaitLigneTag(b.getAttribute('data-fait-tag'), b.getAttribute('data-cle'), b.checked); });
+  });
+}
+
+async function cocherFaitLigneTag(_id, cle, valeur) {
+  const st = cocherFaitTag(storeTags(), { _id, cle, fait: !!valeur, auteur: userName() });
+  await enregistrerTags(st, `Tag ${valeur ? 'fait' : 'à faire'} (${userName()})`);
+}
+
+function ouvrirSelecteurTags(p) {
+  const ov = $('sobTagSel'); if (!ov || !p || !p._id) return;
+  ov.hidden = false;
+  const defs = definitionsActives(storeTags());
+  const curA = tagsActifsDuProduit(storeTags(), p._id);
+  const parId = new Map(curA.map((a) => [a.tagId, a]));
+  const etq = parId.get('etiquette') || {};
+  $('sobTagSelTitre').textContent = '🏷️ Tags — ' + (p.n || 'Produit');
+  const body = $('sobTagSelBody');
+  body.innerHTML = `<div class="sob-muted" style="padding:0 0 8px">${esc(p.n || '')}${p.p ? ' · PLU ' + esc(p.p) : ''}. Les tags déjà faits restent dans l'historique ; en cocher un ici en ajoute un nouveau, sans effacer l'ancien.</div>
+    ${defs.map((d) => {
+      const on = parId.has(d.id);
+      const extra = d.id === 'etiquette' ? `<div class="sob-etq-opts" data-etq-opts>
+        <div>Taille : <label><input type="radio" name="sobEtqTaille" value="grosse" ${etq.taille === 'grosse' ? 'checked' : ''}> Grosse</label>
+        <label><input type="radio" name="sobEtqTaille" value="petite" ${etq.taille === 'petite' ? 'checked' : ''}> Petite</label></div>
+        <div>Type : <label><input type="radio" name="sobEtqType" value="regulier" ${etq.type === 'regulier' ? 'checked' : ''}> Régulier</label>
+        <label><input type="radio" name="sobEtqType" value="special" ${etq.type === 'special' ? 'checked' : ''}> Spécial</label></div>
+      </div>` : '';
+      const note = on ? (parId.get(d.id).note || '') : '';
+      return `<label class="sob-tag-opt"><input type="checkbox" data-tag-id="${esc(d.id)}" ${on ? 'checked' : ''}>
+        <span class="sob-tag-badge" style="background:${esc(d.couleur)}">${esc(d.emoji || '')} ${esc(d.nom)}</span></label>
+        ${extra}
+        <input type="text" class="sob-tag-note" data-note-for="${esc(d.id)}" placeholder="Note (optionnelle)" value="${esc(note)}">`;
+    }).join('')}
+    <button class="btn" type="button" id="sobTagSelSauverB" style="margin-top:10px">Enregistrer</button>`;
+  const sauver = $('sobTagSelSauverB');
+  if (sauver) sauver.onclick = () => sauverSelecteurTags(p);
+}
+
+function fermerSelecteurTags() { const ov = $('sobTagSel'); if (ov) ov.hidden = true; }
+
+async function sauverSelecteurTags(p) {
+  const body = $('sobTagSelBody'); if (!body) return;
+  let st = storeTags();
+  const actuel = tagsActifsDuProduit(st, p._id);
+  const voulu = new Set([...body.querySelectorAll('[data-tag-id]:checked')].map((x) => x.getAttribute('data-tag-id')));
+  try {
+    for (const a of actuel) {
+      if (!voulu.has(a.tagId)) st = retirerTag(st, { _id: p._id, cle: cleAffectation(a), auteur: userName() });
+    }
+    for (const id of voulu) {
+      const note = (body.querySelector(`[data-note-for="${id}"]`) || {}).value || '';
+      const opts = id === 'etiquette' ? {
+        taille: (body.querySelector('input[name="sobEtqTaille"]:checked') || {}).value,
+        type: (body.querySelector('input[name="sobEtqType"]:checked') || {}).value,
+      } : {};
+      st = appliquerTag(st, { _id: p._id, tagId: id, note, auteur: userName(), ...opts });
+    }
+  } catch (e) { alert(e.message || String(e)); return; }
+  await enregistrerTags(st, `Tags de ${p.n || p._id} (${userName()})`);
+  fermerSelecteurTags();
+  if (typeof cur !== 'undefined' && cur && cur._id === p._id) fiche(cur);
+}
+
+function ouvrirGererTags() {
+  const ov = $('sobTagGerer'); if (!ov) return;
+  ov.hidden = false;
+  const box = $('sobTagGererBody'); if (!box) return;
+  const perso = definitionsActives(storeTags()).filter((d) => !d.systeme);
+  box.innerHTML = `<p class="sob-muted">Les trois tags de base (inventaire, étiquette, cupping) restent. Tu peux en créer d'autres, les renommer ou les supprimer.</p>
+    ${perso.map((d) => `<div class="sob-al" data-def="${esc(d.id)}">
+      <span class="sob-tag-badge" style="background:${esc(d.couleur)}">${esc(d.emoji || '')} ${esc(d.nom)}</span>
+      <button type="button" class="btn sob-mini" data-renommer="${esc(d.id)}">Renommer</button>
+      <button type="button" class="btn sob-mini" data-supprimer="${esc(d.id)}">Supprimer</button>
+    </div>`).join('') || '<p class="sob-muted">Pas encore de tag perso.</p>'}
+    <h4>Nouveau tag</h4>
+    <input type="text" id="sobTagNouveauNom" placeholder="Nom du tag" autocomplete="off">
+    <input type="text" id="sobTagNouveauEmoji" placeholder="Emoji (ex. ⚖️)" maxlength="4" style="width:6em">
+    <input type="color" id="sobTagNouveauCouleur" value="#37474f">
+    <button type="button" class="btn" id="sobTagCreerB">Créer</button>`;
+  box.querySelectorAll('[data-renommer]').forEach((b) => {
+    b.onclick = async () => {
+      const id = b.getAttribute('data-renommer');
+      const d = definitionsActives(storeTags()).find((x) => x.id === id);
+      const nom = prompt('Nouveau nom :', d ? d.nom : '');
+      if (!nom) return;
+      const st = modifierTagPerso(storeTags(), { id, nom, auteur: userName() });
+      await enregistrerTags(st, `Tag renommé (${userName()})`);
+      ouvrirGererTags();
+    };
+  });
+  box.querySelectorAll('[data-supprimer]').forEach((b) => {
+    b.onclick = async () => {
+      if (!confirm('Supprimer ce tag ? Il sera retiré des produits, aussi chez tes collègues après la synchro.')) return;
+      const st = supprimerTagPerso(storeTags(), { id: b.getAttribute('data-supprimer'), auteur: userName() });
+      await enregistrerTags(st, `Tag supprimé (${userName()})`);
+      ouvrirGererTags();
+    };
+  });
+  const creer = $('sobTagCreerB');
+  if (creer) creer.onclick = async () => {
+    try {
+      const r = creerTagPerso(storeTags(), { nom: ($('sobTagNouveauNom') || {}).value, emoji: ($('sobTagNouveauEmoji') || {}).value || '🏷️', couleur: ($('sobTagNouveauCouleur') || {}).value, auteur: userName() });
+      await enregistrerTags(r.store, `Nouveau tag (${userName()})`);
+      ouvrirGererTags();
+    } catch (e) { alert(e.message || String(e)); }
+  };
+}
+function fermerGererTags() { const ov = $('sobTagGerer'); if (ov) ov.hidden = true; }
+
+
+function brancherUi() {
+  const f = () => fermerRapport();
+  if ($('sobRapFermerHautB')) $('sobRapFermerHautB').onclick = f;
+  if ($('sobRapRetourB')) $('sobRapRetourB').onclick = f;
+  if ($('sobScanAnnulerB')) $('sobScanAnnulerB').onclick = () => fermerScanneur();
+  if ($('sobScanPhotoB')) $('sobScanPhotoB').onclick = () => { fermerScanneur(); if (typeof scanFromPhoto === 'function') scanFromPhoto(null); };
+  if ($('sobSpeQ')) $('sobSpeQ').oninput = renderSpeciaux;
+  if ($('sobSpeCat')) $('sobSpeCat').onchange = renderSpeciaux;
+  ['sobPrixQ','sobPrixSens','sobPrixCat','sobPrixSeuil','sobPrixVue'].forEach((id) => {
+    const el = $(id); if (!el) return;
+    el.addEventListener(id === 'sobPrixQ' ? 'input' : 'change', () => renderPrixChanges());
+  });
+  if ($('sobPrixScanB')) $('sobPrixScanB').onclick = () => ouvrirScanneur();
+  if ($('sobPrixToutDecocherB')) $('sobPrixToutDecocherB').onclick = () => toutDecocher();
+  if ($('sobTagsQ')) $('sobTagsQ').addEventListener('input', () => renderTags());
+  if ($('sobTagsVue')) $('sobTagsVue').addEventListener('change', () => renderTags());
+  if ($('sobTagsScanB')) $('sobTagsScanB').onclick = () => ouvrirScanneur();
+  if ($('sobTagsGererB')) $('sobTagsGererB').onclick = () => ouvrirGererTags();
+  if ($('sobTagSelFermerB')) $('sobTagSelFermerB').onclick = () => fermerSelecteurTags();
+  if ($('sobTagGererFermerB')) $('sobTagGererFermerB').onclick = () => fermerGererTags();
+  hookRenderList();
+  document.querySelectorAll('[data-mode="tags"]').forEach((t) => {
+    t.addEventListener('click', () => {
+      setTimeout(() => { renderTags(); Promise.resolve(synchroniserTags()).then(() => renderTags()).catch(() => {}); }, 50);
+    });
+  });
+  const _back = window.handleAppBack;
+
+  window.handleAppBack = function () {
+    if ($('sobScan') && !$('sobScan').hidden) { fermerScanneur(); return true; }
+    if ($('sobTagSel') && !$('sobTagSel').hidden) { fermerSelecteurTags(); return true; }
+    if ($('sobTagGerer') && !$('sobTagGerer').hidden) { fermerGererTags(); return true; }
+    return _back ? _back() : false;
+  };
+}
+
+brancherUi();

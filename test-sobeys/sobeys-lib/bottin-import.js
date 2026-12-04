@@ -1,3 +1,4 @@
+import { deciderPrixChanges } from './bottin-prix-changes.js';
 // J3 — préparation d'un import : nouvelle base PLU (format plu_data.json), historique des disparus, notes par code.
 // Pur JavaScript, sans dépendance : utilisé par l'app (navigateur) et par les tests Node.
 
@@ -25,7 +26,7 @@ function uniqueId(base, used) { let id = base, n = 2; while (used.has(id)) id = 
  * @param notesStore sobeys/notes.json précédent (ou null)
  * @param histIndex  sobeys/historique/index.json précédent (ou null)
  */
-export function preparerImport({ resultat, ancienP = [], ancienCatalogue = null, notesStore = null, histIndex = null, auteur = 'Inconnu', maintenant = new Date() }) {
+export function preparerImport({ resultat, ancienP = [], ancienCatalogue = null, notesStore = null, histIndex = null, auteur = 'Inconnu', maintenant = new Date(), prixChangesExistant = null, memePdf = false, ancienMeta = null }) {
   const quand = maintenant.toISOString();
   const ventes = resultat.ventes;
   // ---- 1. appariement ancien -> nouveau
@@ -61,8 +62,16 @@ export function preparerImport({ resultat, ancienP = [], ancienCatalogue = null,
       for (const f of ['n', 'p', 'c', 'cat']) if ((prim[f] || '') !== (item[f] || '')) ch[f] = [prim[f] || '', item[f] || ''];
       if (Object.keys(ch).length) changes.push({ _id: item._id, nom: v.n, ch });
     } else {
-      item._id = uniqueId('p_' + v.sobeys.cmd[0], usedIds);
-      nouveaux.push({ _id: item._id, nom: v.n, cles: clesProduit(item) });
+      // Produit revenu : réutiliser le _id (et le stock) de l'historique, sinon photos et notes se détachent.
+      const ks = new Set(clesProduit(item));
+      const ancienDisparu = ((histIndex && histIndex.disparusActifs) || []).find((d) => (d.cles || []).some((k) => ks.has(k)));
+      if (ancienDisparu && ancienDisparu._id) {
+        item._id = uniqueId(ancienDisparu._id, usedIds);
+        if (ancienDisparu.stock) item.stock = ancienDisparu.stock;
+      } else {
+        item._id = uniqueId('p_' + v.sobeys.cmd[0], usedIds);
+        nouveaux.push({ _id: item._id, nom: v.n, cles: clesProduit(item) });
+      }
     }
     nouveauP.push(item);
   });
@@ -125,7 +134,7 @@ export function preparerImport({ resultat, ancienP = [], ancienCatalogue = null,
     produitsAvant: ancienP.length, produitsApres: nouveauP.length, nouveaux: nouveaux.length, disparus: disparus.length,
     fusionnes: fusionnes.length, revenus: revenus.length, modifies: changes.length,
     lignesNouvelles: lignesNouvelles.length, lignesDisparues: lignesDisparues.length, lignesChangees: lignesChangees.length,
-    prixChanges: lignesChangees.filter((l) => l.ch.regulier || l.ch.special || l.ch.cout).length,
+    prixChanges: lignesChangees.filter((l) => l.ch.regulier).length,
     notesMigrees: migrees, notesActives: store.notes.length - orphelines, notesOrphelines: orphelines,
     photosGardees: nouveauP.filter((p) => p.photo).length, photosAvant: ancienP.filter((p) => p.photo).length,
     comparaisonPrix: !!cataAncien,
@@ -138,7 +147,13 @@ export function preparerImport({ resultat, ancienP = [], ancienCatalogue = null,
   const meta = { ...resultat.meta, importePar: auteur, importeLe: quand, resume,
     // pour la synchro des autres téléphones : ces _id ne doivent pas être « ressuscités »
     retiresIds: [...disparus.map((d) => d._id), ...fusionnes.map((f) => f.ancienId)] };
-  return { nouveauP, notes: store, historique, historiqueFichier: 'sobeys/historique/' + fichier, index, meta, resume };
+  const prixChanges = deciderPrixChanges({
+    nouveauMeta: resultat.meta, ancienMeta, ancienCatalogue,
+    nouveauCatalogue: resultat.catalogue, nouveauP,
+    existant: prixChangesExistant, memePdf, importeLe: quand,
+  });
+  return { nouveauP, notes: store, historique, historiqueFichier: 'sobeys/historique/' + fichier, index, meta, resume, prixChanges };
+
 }
 
 /** Met à jour le magasin de notes à partir du champ « notes » des fiches (après une modification dans l'app). */

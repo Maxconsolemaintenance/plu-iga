@@ -116,13 +116,23 @@ export function parseBottin({ pages, gabarit: G, pdfSha256 = null, lecteur = 'bo
   const items = [];
   const add = (niveau, code, message, o = {}) => items.push({ niveau, code, message, page: o.page ?? null, cmd: o.cmd ?? null, nom: o.nom ?? null });
 
+  function pageSansTableau(page) {
+    const mots = page.words.map((w) => w.t).join(' ');
+    const aDoc = mots.includes(G.identification.titre) || G.identification.motsPage1.some((m) => mots.includes(m.replace(/:$/, '')));
+    const aProduit = /<\d+>/.test(mots) || mots.includes('Categorie:');
+    const aTableau = Object.values(G.entete.ancres).some((mot) => mots.includes(mot));
+    return aDoc && !aProduit && !aTableau;
+  }
   function columns(page) {
     const hdr = page.words.filter((w) => w.y < G.entete.basMaxY);
-    const anc = {};
+    const anc = {}, manquants = [];
     for (const [key, mot] of Object.entries(G.entete.ancres)) {
       const c = hdr.filter((w) => w.t === mot).map((w) => w.x);
-      if (!c.length) { add('rouge', 'entete_absente', `En-tête « ${mot} » introuvable`, { page: page.n }); return null; }
-      anc[key] = Math.min(...c);
+      if (!c.length) manquants.push(mot); else anc[key] = Math.min(...c);
+    }
+    if (manquants.length) {
+      if (pageSansTableau(page)) { add('info', 'page_vide', `Page ${page.n} sans tableau ni produit (page finale vide) — ignorée, ça ne bloque pas.`, { page: page.n }); return null; }
+      add('rouge', 'entete_absente', `En-tête « ${manquants[0]} » introuvable`, { page: page.n }); return null;
     }
     const cols = {};
     for (const [k, c] of Object.entries(G.entete.colonnes)) cols[k] = [anc[c.de] + c.decalDe, anc[c.a] + c.decalA];
@@ -379,6 +389,7 @@ export function parseBottin({ pages, gabarit: G, pdfSha256 = null, lecteur = 'bo
   const niveaux = {}; items.forEach((i) => { niveaux[i.niveau] = (niveaux[i.niveau] || 0) + 1; });
   const parCode = {}; items.forEach((i) => { const k = `${i.niveau}:${i.code}`; parCode[k] = (parCode[k] || 0) + 1; });
   meta.etat = niveaux.rouge ? 'rouge' : niveaux.orange ? 'orange' : 'vert';
+  meta.pagesVides = items.filter((i) => i.code === 'page_vide').length;
   const catname = Object.fromEntries(state.cats.map((c) => [c.code, c.nom]));
   ventes.forEach((v) => { v.cat = catname[v.cat] ?? v.cat; });
   return {

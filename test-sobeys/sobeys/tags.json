@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "definitions": [
+  {
+   "id": "inventaire",
+   "nom": "Vérifier l'inventaire",
+   "emoji": "📦",
+   "couleur": "#1565c0",
+   "systeme": true,
+   "majLe": null
+  },
+  {
+   "id": "etiquette",
+   "nom": "Étiquette à remplacer",
+   "emoji": "🏷️",
+   "couleur": "#e65100",
+   "systeme": true,
+   "sousOptions": {
+    "taille": [
+     "grosse",
+     "petite"
+    ],
+    "type": [
+     "regulier",
+     "special"
+    ]
+   },
+   "majLe": null
+  },
+  {
+   "id": "cupping",
+   "nom": "Emballé en cupping",
+   "emoji": "🧁",
+   "couleur": "#6a1b9a",
+   "systeme": true,
+   "majLe": null
+  }
+ ],
+ "items": {}
+}

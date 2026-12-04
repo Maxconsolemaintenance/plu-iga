@@ -1,0 +1,602 @@
+{
+ "imports": [
+  {
+   "importId": "2026-11-23T08:31:09-08296",
+   "dateEffective": "2026-11-26",
+   "importeLe": "2026-11-30T18:12:42.571Z",
+   "importePar": "Max",
+   "fichier": "2026-11-26-2026-11-23T083109-08296.json",
+   "resume": {
+    "produitsAvant": 1168,
+    "produitsApres": 1150,
+    "nouveaux": 0,
+    "disparus": 4,
+    "fusionnes": 14,
+    "revenus": 0,
+    "modifies": 10,
+    "lignesNouvelles": 0,
+    "lignesDisparues": 0,
+    "lignesChangees": 0,
+    "prixChanges": 0,
+    "notesMigrees": 0,
+    "notesActives": 0,
+    "notesOrphelines": 0,
+    "photosGardees": 34,
+    "photosAvant": 34,
+    "comparaisonPrix": false
+   }
+  },
+  {
+   "importId": "2026-11-16T08:35:07-08296",
+   "dateEffective": "2026-11-19",
+   "importeLe": "2026-12-03T10:32:49.678Z",
+   "importePar": "Max",
+   "fichier": "2026-11-19-2026-11-16T083507-08296.json",
+   "resume": {
+    "produitsAvant": 1150,
+    "produitsApres": 1143,
+    "nouveaux": 15,
+    "disparus": 22,
+    "fusionnes": 0,
+    "revenus": 0,
+    "modifies": 8,
+    "lignesNouvelles": 17,
+    "lignesDisparues": 22,
+    "lignesChangees": 269,
+    "prixChanges": 268,
+    "notesMigrees": 0,
+    "notesActives": 0,
+    "notesOrphelines": 0,
+    "photosGardees": 34,
+    "photosAvant": 34,
+    "comparaisonPrix": true
+   }
+  },
+  {
+   "importId": "2026-11-30T08:14:14-08296",
+   "dateEffective": "2026-12-03",
+   "importeLe": "2026-12-03T11:56:46.954Z",
+   "importePar": "Max",
+   "fichier": "2026-12-03-2026-11-30T081414-08296.json",
+   "resume": {
+    "produitsAvant": 1143,
+    "produitsApres": 1152,
+    "nouveaux": 15,
+    "disparus": 27,
+    "fusionnes": 0,
+    "revenus": 22,
+    "modifies": 15,
+    "lignesNouvelles": 42,
+    "lignesDisparues": 35,
+    "lignesChangees": 320,
+    "prixChanges": 318,
+    "notesMigrees": 0,
+    "notesActives": 0,
+    "notesOrphelines": 0,
+    "photosGardees": 30,
+    "photosAvant": 34,
+    "comparaisonPrix": true
+   }
+  }
+ ],
+ "disparusActifs": [
+  {
+   "_id": "h_10dpwk2",
+   "nom": "ADG Catch All POS Inbound - GardenCtr",
+   "plu": null,
+   "cup": "00-99000-46429",
+   "cat": "VENTE CENTR. JARDIN",
+   "cles": [
+    "cup:00-99000-46429"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-11-26",
+   "importId": "2026-11-23T08:31:09-08296"
+  },
+  {
+   "_id": "h_1p6l1as",
+   "nom": "ADG Catch All POS Inbound - Floral",
+   "plu": null,
+   "cup": "00-99000-46416",
+   "cat": "VENTE FLEURS",
+   "cles": [
+    "cup:00-99000-46416"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-11-26",
+   "importId": "2026-11-23T08:31:09-08296"
+  },
+  {
+   "_id": "h_1m1g7fo",
+   "nom": "ADG Catch All POS Inbound - Prod",
+   "plu": null,
+   "cup": "00-99000-46411",
+   "cat": "VENTE FR. ET LEG.",
+   "cles": [
+    "cup:00-99000-46411"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-11-26",
+   "importId": "2026-11-23T08:31:09-08296"
+  },
+  {
+   "_id": "p_955002",
+   "nom": "INTERNAL AB ARTICLE FRUITS ET LEG",
+   "plu": null,
+   "cup": "20-50000-14034",
+   "cat": "VENTE FR. ET LEG.",
+   "cles": [
+    "cup:20-50000-14034",
+    "cmd:955002"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-11-26",
+   "importId": "2026-11-23T08:31:09-08296"
+  },
+  {
+   "_id": "p_7726",
+   "nom": "CLEMENTINES 10KG/1KG",
+   "plu": "4450",
+   "cup": "02-04450-00000",
+   "cat": "Agrumes",
+   "cles": [
+    "plu:4450",
+    "cup:02-04450-00000",
+    "cmd:7726"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "h_fxbv1z",
+   "nom": "MANDARINE SUMO 6KG/1KG",
+   "plu": "3632",
+   "cup": "02-03632-00000",
+   "cat": "Agrumes",
+   "cles": [
+    "plu:3632",
+    "cup:02-03632-00000",
+    "cmd:379204"
+   ],
+   "photo": "images/h_fxbv1z.jpg",
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_8598",
+   "nom": "CARAMBOLE 18/1UN",
+   "plu": "4256",
+   "cup": "02-04256-00000",
+   "cat": "Fruits Ethniques",
+   "cles": [
+    "plu:4256",
+    "cup:02-04256-00000",
+    "cmd:8598"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_470929",
+   "nom": "ARILLES GRENADES 12/113G",
+   "plu": null,
+   "cup": "08-24150-91002",
+   "cat": "Fruits Saisonniers",
+   "cles": [
+    "cup:08-24150-91002",
+    "cmd:470929"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_665401",
+   "nom": "FIGUE CAISSE BIO 1/1UN",
+   "plu": null,
+   "cup": "52-13010-64003",
+   "cat": "Fruits Saisonniers",
+   "cles": [
+    "cup:52-13010-64003",
+    "cup:08-01994-50081",
+    "cmd:665401"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_696447",
+   "nom": "POMWNDFL ARILLE GRENADE(2X8OZ) 6/454G",
+   "plu": null,
+   "cup": "08-24150-11716",
+   "cat": "Fruits Saisonniers",
+   "cles": [
+    "cup:08-24150-11716",
+    "cmd:696447"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "h_16a6jwc",
+   "nom": "MANGUE ATAULFO 12-16 14/1UN",
+   "plu": "4961",
+   "cup": "02-04961-00000",
+   "cat": "Fruits Tropicaux",
+   "cles": [
+    "plu:4961",
+    "cup:02-04961-00000",
+    "cmd:681372"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_449195",
+   "nom": "POIRES BARTLETT 8/2L",
+   "plu": null,
+   "cup": "06-62241-00621",
+   "cat": "Poires",
+   "cles": [
+    "cup:06-62241-00621",
+    "cup:00-33383-46491",
+    "cmd:449195"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_16735",
+   "nom": "COMP POMMES RGE DELICIEUSES 4LB 10/1.81K",
+   "plu": null,
+   "cup": "00-68820-13695",
+   "cat": "Pommes",
+   "cles": [
+    "cup:00-68820-13695",
+    "cmd:16735"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_493329",
+   "nom": "POMME CORTLAND BIO 35LBS 15.87KG/1KG",
+   "plu": "94104",
+   "cup": "02-94104-00000",
+   "cat": "Pommes",
+   "cles": [
+    "plu:94104",
+    "cup:02-94106-00000",
+    "cup:02-94104-00000",
+    "cmd:493329"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_724194",
+   "nom": "POMME LOBO 18.14KG/1KG",
+   "plu": "4193",
+   "cup": "02-04193-00000",
+   "cat": "Pommes",
+   "cles": [
+    "plu:4193",
+    "cup:02-04193-00000",
+    "cmd:724194"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_1419260",
+   "nom": "POMMES SOLUNA 12.25KG/1KG",
+   "plu": "4214",
+   "cup": "02-04214-00000",
+   "cat": "Pommes",
+   "cles": [
+    "plu:4214",
+    "cup:02-04214-00000",
+    "cmd:1419260"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_46132",
+   "nom": "CHOU-FLEUR MAUVE 12/1UN",
+   "plu": "4568",
+   "cup": "02-04568-00000",
+   "cat": "Légumes Cuisson",
+   "cles": [
+    "plu:4568",
+    "cup:02-04568-00000",
+    "cup:00-33383-90399",
+    "cmd:46132"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "h_fau15v",
+   "nom": "CHOU-FLEUR ORANGE 12/1UN",
+   "plu": "3436",
+   "cup": "02-03436-00000",
+   "cat": "Légumes Cuisson",
+   "cles": [
+    "plu:3436",
+    "cup:02-03436-00000",
+    "cup:00-33383-69998",
+    "cmd:45674"
+   ],
+   "photo": "images/h_fau15v.jpg",
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "id_mvl863uh_1hns0q",
+   "nom": "CHOU-FLEUR ROMANESCO 12/1UN",
+   "plu": "3320",
+   "cup": "02-03320-00000",
+   "cat": "Légumes Cuisson",
+   "cles": [
+    "plu:3320",
+    "cup:02-03320-00000",
+    "cmd:834548"
+   ],
+   "photo": "images/id_mvl863uh_1hns0q.jpg",
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_1348822",
+   "nom": "EPINARD FRAIS 18/1UN",
+   "plu": "4090",
+   "cup": "02-04090-00000",
+   "cat": "Légumes Cuisson",
+   "cles": [
+    "plu:4090",
+    "cup:02-04090-00000",
+    "cmd:1348822"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_913802",
+   "nom": "Carrots Red 1X11.34KG",
+   "plu": "4565",
+   "cup": "02-04565-00000",
+   "cat": "Légumes Ethniques",
+   "cles": [
+    "plu:4565",
+    "cup:02-04565-00000",
+    "cmd:913802"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_611770",
+   "nom": "COCO MALANGUA EU 10LB 04.54 KG",
+   "plu": "4644",
+   "cup": "02-04644-00000",
+   "cat": "Légumes Ethniques",
+   "cles": [
+    "plu:4644",
+    "cup:02-04644-00000",
+    "cmd:611770"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "h_qx7jmc",
+   "nom": "JICAMA 4.54KG/1KG",
+   "plu": "4626",
+   "cup": "02-04626-00000",
+   "cat": "Légumes Ethniques",
+   "cles": [
+    "plu:4626",
+    "cup:02-04626-00000",
+    "cmd:415946"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_605386",
+   "nom": "BETTERAVES ROUGES DROLES 15LBS 1/6.80KG",
+   "plu": null,
+   "cup": "00-58451-41015",
+   "cat": "Légumes Racine",
+   "cles": [
+    "cup:00-58451-41015",
+    "cmd:605386"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_605385",
+   "nom": "CAROTTES DROLES 10LBS 1/4.54KG",
+   "plu": null,
+   "cup": "06-27557-00007",
+   "cat": "Légumes Racine",
+   "cles": [
+    "cup:06-27557-00007",
+    "cup:08-88048-06002",
+    "cmd:605385"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_946230",
+   "nom": "CROC BIO CAROTTE COULEUR BIO 15/454G",
+   "plu": null,
+   "cup": "06-28242-17007",
+   "cat": "Légumes Racine",
+   "cles": [
+    "cup:06-28242-17007",
+    "cmd:946230"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "h_1d8qd9d",
+   "nom": "LAITUE SCAROLE 12/1UN",
+   "plu": "4605",
+   "cup": "02-04605-00000",
+   "cat": "Légumes Salade",
+   "cles": [
+    "plu:4605",
+    "cup:02-04605-00000",
+    "cmd:611667"
+   ],
+   "photo": "images/h_1d8qd9d.jpg",
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_883754",
+   "nom": "POIVRONS MINI DOUX 12/454G",
+   "plu": "4715",
+   "cup": "02-04715-00000",
+   "cat": "Poivrons",
+   "cles": [
+    "plu:4715",
+    "cup:02-04715-00000",
+    "cup:06-84924-05016",
+    "cmd:883754"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_608574",
+   "nom": "COMP PATATES BLC SAC 5LB QUE 10/2.27KG",
+   "plu": null,
+   "cup": "00-68820-13219",
+   "cat": "Pommes de terre",
+   "cles": [
+    "cup:00-68820-13219",
+    "cup:00-68820-10419",
+    "cmd:608574"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "h_se6wei",
+   "nom": "TOMATES COCKTAIL ROUGES 10/454G",
+   "plu": null,
+   "cup": "00-11110-91687",
+   "cat": "Tomates",
+   "cles": [
+    "cup:00-11110-91687",
+    "cup:06-89259-00082",
+    "cmd:439790"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "h_avo7jr",
+   "nom": "MARZETTI TREMP EPINARD & PARMESAN 6/340G",
+   "plu": null,
+   "cup": "00-70200-58873",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "cles": [
+    "cup:00-70200-58873",
+    "cmd:1083464"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296"
+  }
+ ]
+}

@@ -7,6 +7,7 @@ import { preparerImport, majNotesDepuisP, clesProduit } from './bottin-import.js
 import { proposer, listeSpeciaux, trierEtFiltrerPropositions } from './bottin-propositions.js';
 import { filtrerPrixChanges, estFait, signatureLigne, fusionnerFaits, trierFaits } from './bottin-prix-changes.js';
 import { storeVide, fusionnerTags, appliquerTag, retirerTag, cocherFaitTag, creerTagPerso, modifierTagPerso, supprimerTagPerso, listerLignes, filtrerLignes, compteur, badgesProduit, tagsActifsDuProduit, cleAffectation, definitionsActives } from './bottin-tags.js';
+import { creerFile, normaliserPend, total as totalPend, libelle as libellePend, texteInvite } from './bottin-partage.js';
 import { decoderMsiImageData, dessinerMsiSurCanvas, creerDetecteurNatif, detecterSurCanvas, imageDataDepuisCanvas, encoderMsiModules, decoderMsiLigne, mod10Msi } from './decoder-codes.js';
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.min.js', import.meta.url).href;
 const TEST = !!(window.SOBEYS_TEST && SOBEYS_TEST.actif);
@@ -27,6 +28,10 @@ function preparerWorker() {
 
 const DOSSIER = (window.SOBEYS_TEST && SOBEYS_TEST.dossier) || '';
 const SOB = DOSSIER + 'sobeys/';
+// Données PARTAGÉES de travail (tags, « fait » des prix changés, notes) : toujours à la RACINE du dépôt, comme l'APK.
+// Le catalogue / bottin de la page de test peut rester dans test-sobeys/sobeys/ (SOB).
+const SOB_PART = 'sobeys/';
+const PARTAGE_SEPARE = SOB !== SOB_PART;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const argent = (c) => (c == null ? '—' : (c / 100).toFixed(2).replace('.', ',') + ' $');
@@ -51,6 +56,8 @@ async function kvSet(k, v) { const d = await db(); return new Promise((res, rej)
 
 const etat = { catalogue: null, meta: null, notes: null, index: null, rapport: null, prixChanges: null, tags: null, enCours: null };
 let _periTab = null, _saisonTab = null, _grosTab = null, _propCache = null;
+// La synchro de l'app hôte peut appeler SobeysUI avant la fin de chargerCache() : sans cette barrière, un état vide écraserait les données locales (tags gardés sur le téléphone).
+let _cachePretOk; const _cachePret = new Promise((r) => { _cachePretOk = r; });
 async function chargerCache() {
   for (const k of ['catalogue', 'meta', 'notes', 'index', 'rapport', 'prixChanges', 'tags']) etat[k] = await kvGet(k);
   if (!etat.tags) etat.tags = storeVide();
@@ -75,6 +82,12 @@ function urlPage(pathRelatif) {
   if (!u.pathname.endsWith('/')) u.pathname = u.pathname.replace(/[^/]+$/, '');
   return new URL(pathRelatif, u).href;
 }
+/** Chemin du dépôt (ex. 'sobeys/tags.json' ou 'test-sobeys/sobeys/meta.json') → URL statique servie par Pages, à partir de la page. */
+function urlDepot(path) {
+  if (DOSSIER && path.startsWith(DOSSIER)) return urlPage(path.slice(DOSSIER.length));
+  const profondeur = DOSSIER ? DOSSIER.split('/').filter(Boolean).length : 0;
+  return urlPage('../'.repeat(profondeur) + path);
+}
 async function fetchJsonOk(url, headers) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 8000);
@@ -89,7 +102,7 @@ async function fetchJsonOk(url, headers) {
 async function lireJSON(path) {
   // Sans clé : d'abord les fichiers de la page (GitHub Pages), pour ne pas dépendre du quota de l'API.
   // Avec clé : d'abord l'API GitHub (plus à jour entre collègues), puis repli sur la page.
-  const depuisPage = () => fetchJsonOk(`${urlPage(cheminPublic(path))}?t=${Date.now()}`);
+  const depuisPage = () => fetchJsonOk(`${urlDepot(path)}?t=${Date.now()}`);
   const depuisGitHub = () => {
     const h = ghHeaders(); h.Accept = 'application/vnd.github.raw';
     return fetchJsonOk(api(path) + `?ref=main&t=${Date.now()}`, h);
@@ -98,10 +111,17 @@ async function lireJSON(path) {
   const ordre = sansCle ? [depuisPage, depuisGitHub] : [depuisGitHub, depuisPage];
   for (const fn of ordre) {
     const r = await fn();
-    if (r && r.vide) return null;
     if (r && 'data' in r) return r.data;
   }
   return null;
+}
+/** Lecture stricte via l'API GitHub (avant d'écrire) : jamais de copie périmée de Pages. null = fichier absent ; erreur = on n'écrit pas. */
+async function lireApiStrict(path) {
+  const h = ghHeaders(); h.Accept = 'application/vnd.github.raw';
+  const r = await fetch(api(path) + `?ref=main&t=${Date.now()}`, { headers: h, cache: 'no-store' });
+  if (r.status === 404) return null;
+  if (!r.ok) { const e = new Error(`GitHub ${r.status} (${path})`); e.status = r.status; throw e; }
+  return JSON.parse(await r.text());
 }
 let _avisSansCle = false;
 function avisEcritureSansCle() {
@@ -110,12 +130,12 @@ function avisEcritureSansCle() {
   if (typeof setStatus === 'function') setStatus("Changements gardés sur cet appareil. Pour les partager avec les autres, une clé d'accès GitHub est requise (⚙️ Paramètres).");
 }
 const b64 = (s) => { const u = new TextEncoder().encode(s); let b = ''; for (let i = 0; i < u.length; i += 0x8000) b += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(b); };
-async function ecrireJSON(path, obj, message, indent) {
+async function ecrireJSON(path, obj, message, indent, shaFourni) {
   if (typeof LS !== 'undefined' && !LS.getItem('github_token')) {
     const err = new Error("Clé d'accès requise pour envoyer aux autres");
     err.status = 401; err.sansCle = true; throw err;
   }
-  const sha = await shaDe(path);
+  const sha = shaFourni !== undefined ? shaFourni : await shaDe(path);
   const body = { message, content: b64(JSON.stringify(obj, null, indent)), branch: 'main' };
   if (sha) body.sha = sha;
   const r = await fetch(api(path), { method: 'PUT', headers: ghHeaders(true), body: JSON.stringify(body) });
@@ -123,9 +143,124 @@ async function ecrireJSON(path, obj, message, indent) {
   const j = await r.json().catch(() => ({}));
   return j.content && j.content.sha;
 }
+/** Relit le distant (API), fusionne, écrit avec le sha lu AVANT la lecture ; conflit (409/422) → on recommence (3 essais). */
+async function ecrireFusion(path, fusionner, message, indent) {
+  let derniere = null;
+  for (let essai = 0; essai < 3; essai++) {
+    const sha = await shaDe(path);
+    const distant = sha ? await lireApiStrict(path) : null;
+    const obj = fusionner(distant);
+    if (obj === undefined) return null; // rien à écrire
+    try { await ecrireJSON(path, obj, message, indent, sha); return obj; }
+    catch (e) { derniere = e; if (e && (e.status === 409 || e.status === 422)) continue; throw e; }
+  }
+  throw derniere;
+}
+
+
+// ---------- PARTAGE : après chaque changement de donnée partagée, on demande quoi faire (jamais d'écriture silencieuse)
+const PEND_KEY = 'sobeys_a_partager';
+function lirePend() { try { return normaliserPend(JSON.parse(LS.getItem(PEND_KEY) || '{}')); } catch (e) { return normaliserPend(null); } }
+const filePartage = creerFile(lirePend());
+let _minuteurInvite = null, _modePartage = null, _msgErreur = '', _msgsOk = [], _partageEnCours = false;
+function sauverPend() { try { LS.setItem(PEND_KEY, JSON.stringify(filePartage.pend())); } catch (e) { console.warn(e); } majCompteursPartage(); }
+function heureCourte() { return new Date().toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Toronto' }); }
+
+/** Appelé après chaque modification locale de donnée partagée ('tags' | 'prix' | 'produits'). Regroupe en une seule invite. */
+function marquerChangement(genre) {
+  const r = filePartage.marquer(genre); sauverPend();
+  if (r === 'planifier') { clearTimeout(_minuteurInvite); _minuteurInvite = setTimeout(ouvrirInvite, 350); }
+  else if (r === 'maj') rendreInvite();
+}
+function ouvrirInvite() {
+  const e = filePartage.ouvrir(); if (!e) return;
+  _modePartage = 'question'; rendreInvite();
+}
+function fermerInvite() { const ov = $('sobPart'); if (ov) ov.hidden = true; _modePartage = null; }
+function majCompteursPartage() {
+  const e = filePartage.etat(), n = e.total;
+  const txt = n ? `📤 ${n} changement${n > 1 ? 's' : ''} à partager (${libellePend(e.pend)})` : '';
+  for (const id of ['sobPartBandeau', 'sobPartCompteurTags']) { const el = $(id); if (el) { el.textContent = txt; el.hidden = !n; } }
+  const cs = $('sobPartCompteurSet'); if (cs) cs.textContent = n ? txt : 'Rien en attente : tout est partagé.';
+  for (const id of ['sobPartMaintenantTagsB']) { const b = $(id); if (b) b.hidden = !n; }
+  const g = $('githubSaveB'); if (g) g.title = n ? `Partager maintenant (${n} à partager)` : 'Partager maintenant';
+}
+function erreurDepuis(info) {
+  const e = new Error((info && info.msg) || 'Échec du partage');
+  e.status = info && info.status; if (info && info.status === 'nokey') e.code = 'cle';
+  return e;
+}
+function texteErreur(e) {
+  const st = e && e.status;
+  if (st === 409 || st === 422) return "Quelqu'un d'autre a partagé en même temps. Rien n'est perdu : réessaie dans quelques secondes.";
+  if (st === 401 || st === 403) return "GitHub refuse la clé (expirée, ou sans permission d'écriture). Vérifie-la dans ⚙️ Paramètres. Ton changement reste sur ton téléphone.";
+  if (st === 404) return "Dépôt ou fichier introuvable avec cette clé. Vérifie la clé dans ⚙️ Paramètres. Ton changement reste sur ton téléphone.";
+  return `Pas de connexion à GitHub (${(e && e.message) || 'réseau'}). Ton changement reste sur ton téléphone ; tu pourras le partager avec « Partager maintenant ».`;
+}
+function rendreInvite() {
+  const ov = $('sobPart'), card = $('sobPartCard'); if (!ov || !card || !_modePartage) return;
+  const e = filePartage.etat();
+  const gros = (id, cls, txt) => `<button type="button" class="btn ${cls} sob-gros" id="${id}">${txt}</button>`;
+  if (_modePartage === 'question') {
+    const t = texteInvite(e);
+    card.innerHTML = `<h3>${esc(t.titre)}</h3><p>${esc(t.detail)}</p>${gros('sobPartOui', 'p', 'Partager avec tout le monde')}${gros('sobPartNon', '', 'Garder seulement sur mon téléphone')}`;
+  } else if (_modePartage === 'envoi') {
+    card.innerHTML = '<h3>⏳ Envoi en cours…</h3><p class="sob-muted">Ne ferme pas l\'app.</p>';
+  } else if (_modePartage === 'ok') {
+    card.innerHTML = `<h3>Partagé ✅</h3>${_msgsOk.map((m) => `<p class="sob-muted">${esc(m)}</p>`).join('')}`;
+  } else if (_modePartage === 'cle') {
+    card.innerHTML = `<h3>Il faut une clé d'accès</h3><p>Pour partager avec tout le monde, une clé d'accès GitHub est requise. Ton changement est gardé sur ton téléphone (« à partager »). Tu peux continuer à tout consulter et utiliser ici.</p>${gros('sobPartParamB', 'p', 'Ouvrir les paramètres')}${gros('sobPartNon', '', 'Garder seulement sur mon téléphone')}`;
+  } else {
+    card.innerHTML = `<h3>Pas partagé</h3><p>${esc(_msgErreur)}</p>${gros('sobPartOui', 'p', 'Réessayer')}${gros('sobPartNon', '', 'Garder seulement sur mon téléphone')}`;
+  }
+  ov.hidden = false;
+  if ($('sobPartOui')) $('sobPartOui').onclick = () => executerPartage(false);
+  if ($('sobPartNon')) $('sobPartNon').onclick = () => {
+    filePartage.garderLocal(); fermerInvite(); sauverPend();
+    setStatus(`📱 Gardé sur ton téléphone — ${filePartage.etat().total} à partager.`);
+  };
+  if ($('sobPartParamB')) $('sobPartParamB').onclick = () => { filePartage.garderLocal(); fermerInvite(); if ($('setB')) $('setB').click(); };
+}
+/** « Partager avec tout le monde » : envoie à la racine du dépôt tout ce qui est en attente. `force` : envoie aussi les produits même sans changement noté (bouton 💾). */
+async function executerPartage(force) {
+  if (_partageEnCours) return;
+  if (!LS.getItem('github_token')) { _modePartage = 'cle'; rendreInvite(); return; }
+  _partageEnCours = true;
+  const snap = filePartage.demarrer(); _modePartage = 'envoi'; rendreInvite();
+  _msgsOk = [];
+  try {
+    if (snap.tags) { await partagerTags(); filePartage.genreReussi('tags', snap); sauverPend(); }
+    if (snap.prix) {
+      const r = await partagerPrix();
+      if (r.saute === 'bottin') _msgsOk.push(`Les « j'ai changé le prix » restent sur ton téléphone : le bottin de cette page (${dateFr(r.local)}) n'est pas le même que celui du dépôt (${dateFr(r.depot)}).`);
+      filePartage.genreReussi('prix', snap); sauverPend();
+    }
+    if (snap.produits || force) {
+      window.__erreurPartage = null;
+      const ok = typeof saveToGitHub === 'function' ? await saveToGitHub({ quiet: true }) : true;
+      if (!ok) throw erreurDepuis(window.__erreurPartage);
+      filePartage.genreReussi('produits', snap); sauverPend();
+    }
+    const fin = filePartage.terminer(); sauverPend();
+    _modePartage = 'ok'; setStatus(`Partagé ✅ (${heureCourte()})`); rendreInvite();
+    setTimeout(() => { if (_modePartage === 'ok') fermerInvite(); if (fin === 'replanifier') setTimeout(ouvrirInvite, 200); }, _msgsOk.length ? 4500 : 1400);
+  } catch (e) {
+    console.warn('partage', e);
+    filePartage.echec(); sauverPend();
+    if (e && (e.sansCle || e.code === 'cle')) { _modePartage = 'cle'; }
+    else { _modePartage = 'erreur'; _msgErreur = texteErreur(e); }
+    rendreInvite();
+  } finally { _partageEnCours = false; }
+}
+/** Bouton « Partager maintenant » (Tags, Paramètres, 💾) : envoie tout ce qui est en attente d'un coup. */
+function partagerMaintenant() {
+  filePartage.ouvrir(); // marque l'invite ouverte si des nouveautés existent (évite une 2e invite)
+  executerPartage(true);
+}
 
 // ---------- appelé par l'app pendant la synchro : un nouveau bottin a-t-il été importé par quelqu'un d'autre ?
 async function chargerDepuisPublic() {
+  await _cachePret;
   const meta = await lireJSON(SOB + 'meta.json');
   if (!meta) return false;
   if (meta.importId === LS.getItem('sobeys_import_id') && etat.catalogue) {
@@ -134,7 +269,7 @@ async function chargerDepuisPublic() {
   }
   const [catalogue, notes, index, prixChanges, tags] = await Promise.all([
     lireJSON(SOB + 'catalogue.json'), lireJSON(SOB + 'notes.json'), lireJSON(SOB + 'historique/index.json'),
-    lireJSON(SOB + 'prix-changes.json'), lireJSON(SOB + 'tags.json'),
+    lireJSON(SOB + 'prix-changes.json'), lireJSON(SOB_PART + 'tags.json'),
   ]);
   _propCache = null;
   Object.assign(etat, {
@@ -156,8 +291,24 @@ async function chargerDepuisPublic() {
   return true;
 }
 async function verifierMeta() {
+  await _cachePret;
   try { await synchroniserTags(); } catch (e) { console.warn('tags', e); }
-  return chargerDepuisPublic();
+  let r = false;
+  try { r = await chargerDepuisPublic(); } finally { try { await synchroniserPrixFaits(); } catch (e) { console.warn('prix faits', e); } }
+  return r;
+}
+/** Lecture seule : relit les « fait » partagés (racine) et les fusionne dans la copie locale (le plus récent gagne). Aucune écriture. */
+async function synchroniserPrixFaits() {
+  await _cachePret;
+  const st = etat.prixChanges; if (!st) return;
+  const distant = await lireJSON(SOB_PART + 'prix-changes.json');
+  if (!distant) { etat.bottinRacine = null; return; }
+  etat.bottinRacine = { importId: distant.importId, dateEffective: distant.dateEffective };
+  if (distant.importId !== st.importId) { try { if (typeof renderPrixChanges === 'function') renderPrixChanges(); } catch (e) {} return; }
+  const faits = fusionnerFaits(distant, st).faits;
+  etat.prixChanges = { ...st, faits };
+  await kvSet('prixChanges', etat.prixChanges);
+  try { if (typeof renderPrixChanges === 'function') renderPrixChanges(); } catch (e) {}
 }
 async function assurerBottinDansP() {
   if (typeof P === 'undefined' || !etat.meta) return;
@@ -178,12 +329,15 @@ async function assurerBottinDansP() {
 
 // ---------- appelé après 💾 : range les notes modifiées dans sobeys/notes.json (par PLU / code-barres / # commande)
 async function pousserNotes() {
-  let store = null; try { store = await lireJSON(SOB + 'notes.json'); } catch (e) { store = etat.notes; }
-  const m = majNotesDepuisP(store || etat.notes, P, userName());
-  if (!m.changees) return 0;
-  await ecrireJSON(SOB + 'notes.json', m.store, `Notes par code (${userName()})`, 1);
-  etat.notes = m.store; await kvSet('notes', m.store);
-  return m.changees;
+  await _cachePret;
+  let n = 0, derniere = null;
+  const obj = await ecrireFusion(SOB_PART + 'notes.json', (distant) => {
+    const m = majNotesDepuisP(distant || etat.notes, P, userName());
+    n = m.changees; derniere = m.store;
+    return m.changees ? m.store : undefined;
+  }, `Notes par code (${userName()})`, 1);
+  if (obj) { etat.notes = obj; await kvSet('notes', obj); }
+  return n;
 }
 
 // ---------- IMPORT
@@ -207,6 +361,8 @@ async function lireFichier(file) {
     let notes = etat.notes, index = etat.index, cata = etat.catalogue, prixCh = etat.prixChanges;
     try { const [n, i, c, px] = await Promise.all([lireJSON(SOB + 'notes.json'), lireJSON(SOB + 'historique/index.json'), lireJSON(SOB + 'catalogue.json'), lireJSON(SOB + 'prix-changes.json')]); notes = n ?? notes; index = i ?? index; cata = c ?? cata; prixCh = px ?? prixCh; } catch (e) { /* hors ligne */ }
     const memePdf = !!(etat.meta && etat.meta.pdfSha256 === sha);
+    // les « fait » du jour vivent surtout dans la copie locale / à la racine : on les ajoute à ceux du fichier de la page avant de régénérer
+    if (prixCh && etat.prixChanges && etat.prixChanges.faits) prixCh = { ...prixCh, faits: fusionnerFaits(etat.prixChanges, prixCh).faits };
     const prep = preparerImport({ resultat: res, ancienP: P, ancienCatalogue: cata, notesStore: notes, histIndex: index, auteur: userName(), prixChangesExistant: prixCh, memePdf, ancienMeta: etat.meta });
     // règles bloquantes de l'import (en plus de celles du lecteur)
     const min = G.validation.minProduitsVsAncienPct;
@@ -519,10 +675,11 @@ $('sobImportB').onclick = lancerImport;
 $('sobFile').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) lireFichier(f); }; // vider : permet de choisir le même PDF une 2e fois
 $('sobHistB').onclick = () => pushNav({ screen: 'sobhist' });
 $('sobRapB').onclick = () => { etat.enCours = null; pushNav({ screen: 'sobrap' }); };
-window.SobeysUI = { verifierMeta, pousserNotes, afficher, fiche, etat, lireFichier, trouverParCode, lignesDe, codeUnite, ouvrirScanneur, fermerScanneur, fermerRapport, appliquerCodeLu, decoderDepuisCanvas, dessinerMsiSurCanvas, decoderMsiImageData, decoderMsiLigne, encoderMsiModules, mod10Msi, renderPrixChanges, cocherFait, toutDecocher, filtresPrix, renderTags, ouvrirSelecteurTags, fermerSelecteurTags, synchroniserTags };
-await chargerCache();
+window.SobeysUI = { verifierMeta, pousserNotes, afficher, fiche, etat, lireFichier, trouverParCode, lignesDe, codeUnite, ouvrirScanneur, fermerScanneur, fermerRapport, appliquerCodeLu, decoderDepuisCanvas, dessinerMsiSurCanvas, decoderMsiImageData, decoderMsiLigne, encoderMsiModules, mod10Msi, renderPrixChanges, cocherFait, toutDecocher, filtresPrix, renderTags, ouvrirSelecteurTags, fermerSelecteurTags, synchroniserTags, synchroniserPrixFaits, marquerChangement, partagerMaintenant, etatPartage: () => filePartage.etat() };
+try { await chargerCache(); } finally { _cachePretOk(); }
 hookRenderList();
 try { await chargerDepuisPublic(); } catch (e) { console.warn(e); }
+try { await synchroniserPrixFaits(); } catch (e) { console.warn(e); }
 try { await assurerBottinDansP(); } catch (e) {}
 const top = (typeof nav !== 'undefined' && nav[nav.length - 1]) || null;
 if (top && String(top.screen).startsWith('sob')) afficher(top.screen);
@@ -958,7 +1115,8 @@ function renderPrixChanges() {
   if (info) {
     info.innerHTML = `${nTot} prix réguliers changés (${dateFr(st.dateEffectiveAvant)} → ${dateFr(st.dateEffective)}) : ${nHausse} hausse${nHausse > 1 ? 's' : ''}, ${nBaisse} baisse${nBaisse > 1 ? 's' : ''}`
       + ` · <b>${nFait} / ${nTot} faits</b>.`
-      + ` Affichés : ${L.length}. Les spéciaux sont dans l'onglet Spéciaux.`;
+      + ` Affichés : ${L.length}. Les spéciaux sont dans l'onglet Spéciaux.`
+      + (etat.bottinRacine && etat.bottinRacine.importId !== st.importId ? ` <span style="color:#ffb74d">⚠️ Le bottin du dépôt (${dateFr(etat.bottinRacine.dateEffective)}) n'est pas celui de cette page (${dateFr(st.dateEffective)}) : tes « fait » restent sur ton téléphone.</span>` : '');
   }
   if (!L.length) { box.innerHTML = '<p class="sob-muted" style="padding:16px">Aucun changement ne correspond aux filtres.</p>'; return; }
   box.innerHTML = L.map((it) => {
@@ -989,15 +1147,25 @@ function renderPrixChanges() {
 }
 
 async function enregistrerPrixChanges(st, message) {
-  try {
-    const distant = await lireJSON(SOB + 'prix-changes.json');
-    if (distant && st && distant.importId === st.importId) {
-      st.faits = fusionnerFaits(distant, st).faits;
-    }
-  } catch (e) {}
+  // Plus d'écriture silencieuse : on garde en local (IndexedDB) et on propose le partage.
   etat.prixChanges = st;
   await kvSet('prixChanges', st);
-  try { await ecrireJSON(SOB + 'prix-changes.json', st, message || `Prix changés : faits (${userName()})`, 1); } catch (e) { if (e && e.sansCle) avisEcritureSansCle(); else console.warn('prix-changes hors ligne', e); }
+  marquerChangement('prix');
+}
+
+/** Partage réel des « fait » (racine du dépôt). Fusion par date avec ce que les autres ont déjà partagé. */
+async function partagerPrix() {
+  const local = etat.prixChanges; if (!local) return { saute: 'rien' };
+  let saute = null;
+  const obj = await ecrireFusion(SOB_PART + 'prix-changes.json', (distant) => {
+    if (distant && distant.importId !== local.importId) {
+      saute = { raison: 'bottin', local: local.dateEffective, depot: distant.dateEffective };
+      return undefined; // jamais d'écrasement : un autre bottin est déjà au dépôt
+    }
+    return distant ? { ...local, faits: fusionnerFaits(distant, local).faits } : local;
+  }, `Prix changés : faits (${userName()})`, 1);
+  if (obj) { etat.prixChanges = obj; await kvSet('prixChanges', obj); }
+  return saute ? { saute: saute.raison, ...saute } : { ok: true };
 }
 
 function cleOuLigne(cle) {
@@ -1037,8 +1205,9 @@ const filtresTagsSel = new Set();
 function storeTags() { return etat.tags || storeVide(); }
 
 async function synchroniserTags() {
+  await _cachePret;
   let distant = null;
-  try { distant = await lireJSON(SOB + 'tags.json'); } catch (e) {}
+  try { distant = await lireJSON(SOB_PART + 'tags.json'); } catch (e) {}
   const local = storeTags();
   etat.tags = distant ? fusionnerTags(distant, local) : local;
   await kvSet('tags', etat.tags);
@@ -1046,13 +1215,18 @@ async function synchroniserTags() {
 }
 
 async function enregistrerTags(st, message) {
-  try {
-    const distant = await lireJSON(SOB + 'tags.json');
-    if (distant) st = fusionnerTags(distant, st);
-  } catch (e) {}
+  // Plus d'écriture silencieuse : copie locale (IndexedDB) + proposition de partage.
   etat.tags = st;
   await kvSet('tags', st);
-  try { await ecrireJSON(SOB + 'tags.json', st, message || `Tags (${userName()})`, 1); } catch (e) { if (e && e.sansCle) avisEcritureSansCle(); else console.warn('tags hors ligne', e); }
+  renderTags();
+  rafraichirBadgesVisibles();
+  marquerChangement('tags');
+}
+
+/** Partage réel des tags (racine du dépôt) : relit le distant, fusionne (historique compris), écrit ; conflit → réessai. */
+async function partagerTags() {
+  const obj = await ecrireFusion(SOB_PART + 'tags.json', (distant) => (distant ? fusionnerTags(distant, storeTags()) : storeTags()), `Tags (${userName()})`, 1);
+  if (obj) { etat.tags = obj; await kvSet('tags', obj); }
   renderTags();
   rafraichirBadgesVisibles();
 }
@@ -1331,6 +1505,8 @@ function brancherUi() {
   if ($('sobTagsVue')) $('sobTagsVue').addEventListener('change', () => renderTags());
   if ($('sobTagsScanB')) $('sobTagsScanB').onclick = () => ouvrirScanneur();
   if ($('sobTagsGererB')) $('sobTagsGererB').onclick = () => ouvrirGererTags();
+  for (const id of ['sobPartMaintenantTagsB', 'sobPartMaintenantSetB', 'sobPartBandeau']) if ($(id)) $(id).onclick = () => partagerMaintenant();
+  majCompteursPartage();
   if ($('sobTagSelFermerB')) $('sobTagSelFermerB').onclick = () => fermerSelecteurTags();
   if ($('sobTagGererFermerB')) $('sobTagGererFermerB').onclick = () => fermerGererTags();
   hookRenderList();

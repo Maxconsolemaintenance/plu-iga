@@ -97,6 +97,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 .sob-prix-filtres{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex-shrink:0}
 .sob-prix-filtres input,.sob-prix-filtres select{flex:1 1 120px;min-width:0}
 .sob-prix-bar{padding:6px 10px;flex-shrink:0}
+.sob-part{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;z-index:10010;padding:16px}
+.sob-part[hidden]{display:none}
+.sob-part-card{background:#222;color:#eee;border-radius:14px;width:100%;max-width:380px;padding:18px;text-align:center}
+.sob-part-card h3{margin:0 0 10px;font-size:19px}
+.sob-part-card p{margin:0 0 14px;font-size:15px;line-height:1.35}
+.sob-part-card .btn{display:block;width:100%;margin:10px 0 0;min-height:56px;font-size:17px;font-weight:800;white-space:normal}
+.sob-part-bandeau{background:#e65100;color:#fff;font-size:13px;font-weight:800;text-align:center;padding:7px 8px;cursor:pointer}
+.sob-part-bandeau[hidden],.sob-part-compteur[hidden]{display:none}
+.sob-part-compteur{color:#ffb74d;font-size:13px;font-weight:700;padding:6px 0}
 .sob-prix-ligne{display:flex;flex-direction:column;gap:4px}
 .sob-fleche-up-cout{color:#e53935;font-weight:700}
 .sob-fleche-dn-cout{color:#43a047;font-weight:700}
@@ -287,6 +296,7 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <div id="s" class="screen active">
 <div class="sob-test">PLU IGA — version web. Pas besoin de clé d'accès pour consulter et utiliser sur cet appareil. (Dossier test-sobeys : la vraie app à la racine n'est pas touchée.)</div>
 <div class="home-sticky">
+<div id="sobPartBandeau" class="sob-part-bandeau" role="button" tabindex="0" hidden></div>
 <div class="mode-tabs" role="tablist" aria-label="Sections">
 <button type="button" class="mode-tab on" data-mode="search" role="tab" aria-selected="true" aria-label="Recherche" title="Recherche"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg></span><span class="mode-lab">Recherche</span></button>
 <button type="button" class="mode-tab" data-mode="speciaux" role="tab" aria-selected="false" aria-label="Spéciaux" title="Spéciaux"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M13 2L3.8 13.6h7.1L9 22l11.4-13.6H13.2L13 2z"/></svg></span><span class="mode-lab">Spéciaux</span></button>
@@ -394,6 +404,9 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <label style="font-size:.85em;color:#aaa">Ton nom (apparaît dans le journal)</label>
 <input type="text" id="setName" placeholder="Ex. : Max">
 <button class="btn p" id="setNameB">Enregistrer le nom</button>
+<h3>📤 Partage avec les autres</h3>
+<div id="sobPartCompteurSet" style="font-size:.9em;color:#ccc;margin-bottom:8px"></div>
+<button class="btn p" id="sobPartMaintenantSetB" type="button">Partager maintenant</button>
 <h3>🔑 Token GitHub</h3>
 <div id="setTok" style="font-size:.9em;color:#ccc;margin-bottom:8px"></div>
 <button class="btn" id="setTokB">Entrer / changer le token</button>
@@ -534,6 +547,8 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <div id="sobTagsInfo" class="inv-hint"></div>
 <div class="sob-prix-bar">
 <button class="btn" type="button" id="sobTagsGererB">Gérer les tags</button>
+<div id="sobPartCompteurTags" class="sob-part-compteur" hidden></div>
+<button class="btn p" type="button" id="sobPartMaintenantTagsB" hidden>Partager maintenant</button>
 </div>
 <div class="results sob-scroll" id="sobTagsList"></div>
 </div>
@@ -545,6 +560,7 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
   <div class="sob-scan-top"><button class="btn" type="button" id="sobTagGererFermerB">Fermer</button><div>Gérer les tags</div></div>
   <div id="sobTagGererBody" class="sob-scroll" style="padding:12px;background:#111;color:#eee"></div>
 </div>
+<div id="sobPart" class="sob-part" hidden role="dialog" aria-modal="true"><div id="sobPartCard" class="sob-part-card"></div></div>
 <div id="sobProg" class="sob-prog" hidden><div class="sob-prog-card"><div id="sobProgTxt">Lecture…</div><div class="sob-prog-out"><div id="sobProgBar"></div></div></div></div>
 <div id="sobScan" class="sob-scan-ov" hidden>
   <div class="sob-scan-top"><button class="btn" type="button" id="sobScanAnnulerB">Annuler</button><div id="sobScanTitre">📷 Scanner un code-barres</div></div>
@@ -1851,7 +1867,7 @@ document.getElementById("catPickOk").onclick = ()=>{
   applyBulkCategory(cat);
 };
 document.getElementById("catMgmtB").onclick = manageCategories;
-document.getElementById("githubSaveB").onclick = saveToGitHub;
+document.getElementById("githubSaveB").onclick = ()=>{ if(window.SobeysUI && SobeysUI.partagerMaintenant) SobeysUI.partagerMaintenant(); else saveToGitHub(); };
 document.getElementById("setB").onclick = openSettings;
 document.getElementById("logB").onclick = openLog;
 document.getElementById("logQ").oninput = renderLog;
@@ -2310,6 +2326,7 @@ function logChange(action, oldP, newP){
   const p=newP||oldP;
   const e={ id:newId(), d:new Date().toISOString(), u:userName(), a:action, pid:p._id, plu:p.p||"", n:p.n||"", ch };
   const pend=getJSON("plu_log_pending",[]); pend.push(e); setJSON("plu_log_pending", pend.slice(-LOG_MAX));
+  try{ if(window.SobeysUI && SobeysUI.marquerChangement) SobeysUI.marquerChangement("produits"); }catch(err){}
 }
 function mergeLog(a,b){
   const m=new Map(); (a||[]).concat(b||[]).forEach(e=>{ if(e&&e.id) m.set(e.id,e); });
@@ -2474,9 +2491,12 @@ async function fetchFile(name){
   return {data, sha:entry.sha};
 }
 
-async function saveToGitHub() {
+async function saveToGitHub(opts) {
+  const quiet = !!(opts && opts.quiet === true); // quiet : appelé depuis l'invite de partage (pas d'alert ; renvoie true/false)
+  window.__erreurPartage = null;
   const token = getGitHubToken();
   if (!token) {
+    if (quiet) { window.__erreurPartage = { status: "nokey", msg: "Clé d'accès requise" }; return false; }
     alert("Pour envoyer tes changements aux autres, il faut une clé d'accès GitHub.\n\nTu peux tout consulter et travailler sur cet appareil : tes changements restent ici.\n\nSi tu as une clé, ouvre ⚙️ Paramètres → « Entrer / changer le token ».");
     return;
   }
@@ -2485,7 +2505,7 @@ async function saveToGitHub() {
   btn.textContent = "⏳"; btn.disabled = true;
   try {
     let lastErr=null;
-    for(let attempt=0; attempt<2; attempt++){
+    for(let attempt=0; attempt<3; attempt++){
       setStatus("🔄 Récupération de la dernière version sur GitHub…");
       const remote=await fetchRemote();
       let merged=P, stats={localWins:0,remoteNew:0};
@@ -2508,7 +2528,7 @@ async function saveToGitHub() {
         try{ if(window.SobeysUI){ const nn=await SobeysUI.pousserNotes(); if(nn) extra+=`\n📝 Notes : ${nn} rangée(s) par code (PLU / code-barres).`; } }
         catch(e){ extra+="\n⚠️ Notes non rangées ("+e.message+") — réessaie 💾."; }
         const msg=`✅ Sauvegardé sur GitHub (${fmtTime()}).`+(stats.remoteNew?`\n${stats.remoteNew} changement(s) faits par les autres ont été récupérés.`:"")+extra;
-        setStatus(msg.replace("\n"," ")); alert(msg); return;
+        setStatus(msg.replace("\n"," ")); if(!quiet) alert(msg); return true;
       }
       const err = await putRes.json().catch(() => ({}));
       lastErr = new Error(err.message || putRes.statusText);
@@ -2519,6 +2539,7 @@ async function saveToGitHub() {
     throw lastErr;
   } catch (e) {
     console.error(e);
+    if(quiet){ window.__erreurPartage = { status: e.status || 0, msg: e.message || "Échec" }; return false; }
     if(e.status===409||e.status===422){
       setStatus("⚠️ Conflit : réessaie 💾 dans quelques secondes.");
       alert("⚠️ Quelqu'un d'autre sauvegarde en même temps. Rien n'est perdu : réessaie 💾 dans quelques secondes.");

@@ -63,5 +63,251 @@
     "utilise"
    ]
   }
+ },
+ {
+  "id": "j_mx96fyqq_1rerdk",
+  "d": "2026-12-04T16:07:25.346Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur HAMPTFRM ARACHIDES JUMBO NATURES 12/907G ; Étiquette par défaut du produit CUP 008186400145",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_9czziv"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_9czziv",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "regulier",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-04T16:07:25.344Z",
+       "cleProduit": "cup:008186400145",
+       "instanceId": "a_20261204160725ajfx",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-04T16:07:25.344Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur HAMPTFRM ARACHIDES JUMBO NATURES 12/907G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:008186400145"
+    ],
+    "k": "+",
+    "n": {
+     "regulier": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-04T16:07:25.344Z"
+     },
+     "dernierType": "regulier",
+     "par": "Max",
+     "le": "2026-12-04T16:07:25.344Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 008186400145"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur HAMPTFRM ARACHIDES JUMBO NATURES 12/907G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 008186400145": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mx96gboy_237qz9",
+  "d": "2026-12-04T16:07:42.130Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur HAMPTFRM ARACHIDES JUMBO SALEES 12/907G ; Étiquette par défaut du produit CUP 008186400144",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_uk6ott"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_uk6ott",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "regulier",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-04T16:07:42.128Z",
+       "cleProduit": "cup:008186400144",
+       "instanceId": "a_202612041607426wy3",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-04T16:07:42.128Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur HAMPTFRM ARACHIDES JUMBO SALEES 12/907G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:008186400144"
+    ],
+    "k": "+",
+    "n": {
+     "regulier": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-04T16:07:42.128Z"
+     },
+     "dernierType": "regulier",
+     "par": "Max",
+     "le": "2026-12-04T16:07:42.128Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 008186400144"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur HAMPTFRM ARACHIDES JUMBO SALEES 12/907G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 008186400144": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mx97zmzk_153p4o",
+  "d": "2026-12-04T16:50:42.848Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur GRENADE 9/11 10/1UN ; Étiquette par défaut du produit PLU 4445",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_afwvaf"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_afwvaf",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-04T16:50:42.844Z",
+       "cleProduit": "plu:4445",
+       "instanceId": "a_202612041650426p2c",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-04T16:50:42.844Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur GRENADE 9/11 10/1UN"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:4445"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-04T16:50:42.844Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-04T16:50:42.844Z"
+    },
+    "l": "Étiquette par défaut du produit PLU 4445"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur GRENADE 9/11 10/1UN": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit PLU 4445": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mx98lo2b_2jsq2s",
+  "d": "2026-12-04T17:07:50.675Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur BROCOLI 14/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1wanyfl"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1wanyfl",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-04T17:07:50.671Z",
+       "cleProduit": "plu:4060",
+       "instanceId": "a_2026120417075064m5",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-04T17:07:50.671Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur BROCOLI 14/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur BROCOLI 14/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

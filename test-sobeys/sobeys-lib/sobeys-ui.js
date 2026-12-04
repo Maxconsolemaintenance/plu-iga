@@ -6,8 +6,9 @@ import { parseBottin, extrairePages } from './bottin-core.js';
 import { preparerImport, majNotesDepuisP, clesProduit } from './bottin-import.js';
 import { proposer, listeSpeciaux, trierEtFiltrerPropositions } from './bottin-propositions.js';
 import { filtrerPrixChanges, estFait, signatureLigne, fusionnerFaits, trierFaits } from './bottin-prix-changes.js';
-import { storeVide, fusionnerTags, appliquerTag, retirerTag, cocherFaitTag, creerTagPerso, modifierTagPerso, supprimerTagPerso, listerLignes, filtrerLignes, compteur, badgesProduit, tagsActifsDuProduit, cleAffectation, definitionsActives } from './bottin-tags.js';
-import { creerFile, normaliserPend, total as totalPend, libelle as libellePend, texteInvite } from './bottin-partage.js';
+import { storeVide, versStockage, ICONE_CUPPING, fusionnerTags, appliquerTag, retirerTag, cocherFaitTag, creerTagPerso, modifierTagPerso, supprimerTagPerso, listerLignes, filtrerLignes, compteur, badgesProduit, tagsActifsDuProduit, cleAffectation, definitionsActives } from './bottin-tags.js';
+import { creerFile, normaliserPend, total as totalPend, libelle as libellePend } from './bottin-partage.js';
+import { cupDepuisScan } from './decoder-codes.js';
 import { decoderMsiImageData, dessinerMsiSurCanvas, creerDetecteurNatif, detecterSurCanvas, imageDataDepuisCanvas, encoderMsiModules, decoderMsiLigne, mod10Msi } from './decoder-codes.js';
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.min.js', import.meta.url).href;
 const TEST = !!(window.SOBEYS_TEST && SOBEYS_TEST.actif);
@@ -57,7 +58,23 @@ async function kvSet(k, v) { const d = await db(); return new Promise((res, rej)
 const etat = { catalogue: null, meta: null, notes: null, index: null, rapport: null, prixChanges: null, tags: null, enCours: null };
 let _periTab = null, _saisonTab = null, _grosTab = null, _propCache = null;
 // La synchro de l'app hôte peut appeler SobeysUI avant la fin de chargerCache() : sans cette barrière, un état vide écraserait les données locales (tags gardés sur le téléphone).
+let _assoc = null; // scan non reconnu : { code, attend }
 let _cachePretOk; const _cachePret = new Promise((r) => { _cachePretOk = r; });
+// Icône du tag système « cupping » : barquette de plastique transparente (nervures, film au-dessus), lisible sur fond clair ou foncé (double trait).
+const SVG_CUPPING = (() => {
+  // Barquette de plastique grise à nervures, couvercle transparent entrouvert (soulevé à droite) ; contour bleu-gris foncé, remplissage gris clair.
+  const trait = '#37474f';
+  return `<svg class="sob-ico-cup" viewBox="0 0 24 24" width="20" height="20" role="img" aria-label="cupping" focusable="false">`
+    + `<g stroke-linejoin="round" stroke-linecap="round">`
+    + `<path d="M3.2 12.4 L20.6 5.2 L22 8.2 L5 14.6 Z" fill="#e3edf2" fill-opacity=".55" stroke="${trait}" stroke-width="1.3"/>` // couvercle incliné
+    + `<path d="M3 13.2 H21 L19 21 H5 Z" fill="#cfd8dc" stroke="${trait}" stroke-width="1.5"/>` // cuve
+    + `<path d="M2.2 13.2 H21.8" fill="none" stroke="${trait}" stroke-width="1.9"/>` // rebord
+    + `<path d="M8.2 15.2 L8.8 19.6 M12 15.2 V19.8 M15.8 15.2 L15.2 19.6" fill="none" stroke="${trait}" stroke-width="1.15"/>` // nervures
+    + `</g></svg>`;
+})();
+/** Texte de libellé → HTML sûr ; le marqueur du tag cupping devient l'icône SVG (les tags perso gardent leur emoji). */
+const htmlIcone = (t) => esc(t).split(ICONE_CUPPING).join(SVG_CUPPING);
+
 async function chargerCache() {
   for (const k of ['catalogue', 'meta', 'notes', 'index', 'rapport', 'prixChanges', 'tags']) etat[k] = await kvGet(k);
   if (!etat.tags) etat.tags = storeVide();
@@ -158,31 +175,37 @@ async function ecrireFusion(path, fusionner, message, indent) {
 }
 
 
-// ---------- PARTAGE : après chaque changement de donnée partagée, on demande quoi faire (jamais d'écriture silencieuse)
+// ---------- PARTAGE (2.9) : les changements s'accumulent sur l'appareil ; la disquette 💾 permanente les envoie (un tap),
+// et l'APK propose de partager avant de quitter. Plus d'invite après chaque changement.
 const PEND_KEY = 'sobeys_a_partager';
 function lirePend() { try { return normaliserPend(JSON.parse(LS.getItem(PEND_KEY) || '{}')); } catch (e) { return normaliserPend(null); } }
 const filePartage = creerFile(lirePend());
-let _minuteurInvite = null, _modePartage = null, _msgErreur = '', _msgsOk = [], _partageEnCours = false;
+let _modePartage = null, _msgErreur = '', _msgsOk = [], _partageEnCours = false, _apresPartage = null, _depuisSortie = false;
 function sauverPend() { try { LS.setItem(PEND_KEY, JSON.stringify(filePartage.pend())); } catch (e) { console.warn(e); } majCompteursPartage(); }
 function heureCourte() { return new Date().toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Toronto' }); }
+const estApk = () => !!(window.AndroidApp && window.AndroidApp.quitter);
+let _toastT = null;
+function toast(msg) {
+  const t = $('sobToast'); if (!t) { setStatus(msg); return; }
+  t.textContent = msg; t.hidden = false; clearTimeout(_toastT); _toastT = setTimeout(() => { t.hidden = true; }, 2600);
+}
 
-/** Appelé après chaque modification locale de donnée partagée ('tags' | 'prix' | 'produits'). Regroupe en une seule invite. */
-function marquerChangement(genre) {
-  const r = filePartage.marquer(genre); sauverPend();
-  if (r === 'planifier') { clearTimeout(_minuteurInvite); _minuteurInvite = setTimeout(ouvrirInvite, 350); }
-  else if (r === 'maj') rendreInvite();
-}
-function ouvrirInvite() {
-  const e = filePartage.ouvrir(); if (!e) return;
-  _modePartage = 'question'; rendreInvite();
-}
-function fermerInvite() { const ov = $('sobPart'); if (ov) ov.hidden = true; _modePartage = null; }
+/** Appelé après chaque modification locale de donnée partagée ('tags' | 'prix' | 'produits'). Ne demande rien : ça s'accumule. */
+function marquerChangement(genre) { filePartage.marquer(genre); sauverPend(); }
+function fermerInvite() { const ov = $('sobPart'); if (ov) ov.hidden = true; _modePartage = null; _apresPartage = null; _depuisSortie = false; }
 function majCompteursPartage() {
   const e = filePartage.etat(), n = e.total;
   const txt = n ? `📤 ${n} changement${n > 1 ? 's' : ''} à partager (${libellePend(e.pend)})` : '';
   for (const id of ['sobPartBandeau', 'sobPartCompteurTags']) { const el = $(id); if (el) { el.textContent = txt; el.hidden = !n; } }
   const cs = $('sobPartCompteurSet'); if (cs) cs.textContent = n ? txt : 'Rien en attente : tout est partagé.';
   for (const id of ['sobPartMaintenantTagsB']) { const b = $(id); if (b) b.hidden = !n; }
+  const d = $('sobDisque');
+  if (d) {
+    d.classList.toggle('on', n > 0);
+    d.title = n ? `Partager ${n} changement${n > 1 ? 's' : ''} avec tout le monde` : 'Rien à partager';
+    d.setAttribute('aria-label', d.title);
+    const bd = $('sobDisqueBadge'); if (bd) { bd.textContent = n > 99 ? '99+' : String(n); bd.hidden = !n; }
+  }
   const g = $('githubSaveB'); if (g) g.title = n ? `Partager maintenant (${n} à partager)` : 'Partager maintenant';
 }
 function erreurDepuis(info) {
@@ -193,37 +216,39 @@ function erreurDepuis(info) {
 function texteErreur(e) {
   const st = e && e.status;
   if (st === 409 || st === 422) return "Quelqu'un d'autre a partagé en même temps. Rien n'est perdu : réessaie dans quelques secondes.";
-  if (st === 401 || st === 403) return "GitHub refuse la clé (expirée, ou sans permission d'écriture). Vérifie-la dans ⚙️ Paramètres. Ton changement reste sur ton téléphone.";
-  if (st === 404) return "Dépôt ou fichier introuvable avec cette clé. Vérifie la clé dans ⚙️ Paramètres. Ton changement reste sur ton téléphone.";
-  return `Pas de connexion à GitHub (${(e && e.message) || 'réseau'}). Ton changement reste sur ton téléphone ; tu pourras le partager avec « Partager maintenant ».`;
+  if (st === 401 || st === 403) return "GitHub refuse la clé (expirée, ou sans permission d'écriture). Vérifie-la dans ⚙️ Paramètres. Tes changements restent sur ton téléphone.";
+  if (st === 404) return "Dépôt ou fichier introuvable avec cette clé. Vérifie la clé dans ⚙️ Paramètres. Tes changements restent sur ton téléphone.";
+  return `Pas de connexion à GitHub (${(e && e.message) || 'réseau'}). Tes changements restent sur ton téléphone ; touche 💾 pour réessayer.`;
 }
 function rendreInvite() {
   const ov = $('sobPart'), card = $('sobPartCard'); if (!ov || !card || !_modePartage) return;
   const e = filePartage.etat();
   const gros = (id, cls, txt) => `<button type="button" class="btn ${cls} sob-gros" id="${id}">${txt}</button>`;
-  if (_modePartage === 'question') {
-    const t = texteInvite(e);
-    card.innerHTML = `<h3>${esc(t.titre)}</h3><p>${esc(t.detail)}</p>${gros('sobPartOui', 'p', 'Partager avec tout le monde')}${gros('sobPartNon', '', 'Garder seulement sur mon téléphone')}`;
+  const sortie = _depuisSortie ? gros('sobQuitSansB', '', 'Quitter sans partager') + gros('sobQuitResterB', '', 'Rester') : gros('sobPartFermerB', '', 'Fermer (tout reste sur mon téléphone)');
+  if (_modePartage === 'quitter') {
+    card.innerHTML = `<h3>Partager avant de quitter ?</h3><p>${esc(e.total === 1 ? '1 changement' : e.total + ' changements')} à partager (${esc(libellePend(e.pend))}). Si tu quittes sans partager, tout reste sur ton téléphone, rien n'est perdu.</p>${gros('sobQuitPartagerB', 'p', 'Partager et quitter')}${gros('sobQuitSansB', '', 'Quitter sans partager')}${gros('sobQuitResterB', '', 'Rester')}`;
   } else if (_modePartage === 'envoi') {
     card.innerHTML = '<h3>⏳ Envoi en cours…</h3><p class="sob-muted">Ne ferme pas l\'app.</p>';
   } else if (_modePartage === 'ok') {
     card.innerHTML = `<h3>Partagé ✅</h3>${_msgsOk.map((m) => `<p class="sob-muted">${esc(m)}</p>`).join('')}`;
   } else if (_modePartage === 'cle') {
-    card.innerHTML = `<h3>Il faut une clé d'accès</h3><p>Pour partager avec tout le monde, une clé d'accès GitHub est requise. Ton changement est gardé sur ton téléphone (« à partager »). Tu peux continuer à tout consulter et utiliser ici.</p>${gros('sobPartParamB', 'p', 'Ouvrir les paramètres')}${gros('sobPartNon', '', 'Garder seulement sur mon téléphone')}`;
+    card.innerHTML = `<h3>Il faut une clé d'accès</h3><p>Pour partager avec tout le monde, une clé d'accès GitHub est requise. Tes changements sont gardés sur ton téléphone (« à partager »). Tu peux continuer à tout consulter et utiliser ici.</p>${gros('sobPartParamB', 'p', 'Ouvrir les paramètres')}${sortie}`;
   } else {
-    card.innerHTML = `<h3>Pas partagé</h3><p>${esc(_msgErreur)}</p>${gros('sobPartOui', 'p', 'Réessayer')}${gros('sobPartNon', '', 'Garder seulement sur mon téléphone')}`;
+    card.innerHTML = `<h3>Pas partagé</h3><p>${esc(_msgErreur)}</p>${gros('sobPartOui', 'p', 'Réessayer')}${sortie}`;
   }
   ov.hidden = false;
-  if ($('sobPartOui')) $('sobPartOui').onclick = () => executerPartage(false);
-  if ($('sobPartNon')) $('sobPartNon').onclick = () => {
-    filePartage.garderLocal(); fermerInvite(); sauverPend();
-    setStatus(`📱 Gardé sur ton téléphone — ${filePartage.etat().total} à partager.`);
-  };
-  if ($('sobPartParamB')) $('sobPartParamB').onclick = () => { filePartage.garderLocal(); fermerInvite(); if ($('setB')) $('setB').click(); };
+  const clic = (id, f) => { const b = $(id); if (b) b.onclick = f; };
+  clic('sobPartOui', () => executerPartage({ quitter: _depuisSortie }));
+  clic('sobPartFermerB', () => { fermerInvite(); setStatus(`📱 Gardé sur ton téléphone — ${filePartage.etat().total} à partager.`); });
+  clic('sobPartParamB', () => { fermerInvite(); if ($('setB')) $('setB').click(); });
+  clic('sobQuitPartagerB', () => { _depuisSortie = true; toucherDisquette({ quitter: true }); });
+  clic('sobQuitSansB', () => { fermerInvite(); quitterApp(); });
+  clic('sobQuitResterB', () => { fermerInvite(); });
 }
-/** « Partager avec tout le monde » : envoie à la racine du dépôt tout ce qui est en attente. `force` : envoie aussi les produits même sans changement noté (bouton 💾). */
-async function executerPartage(force) {
+/** Envoie à la racine du dépôt tout ce qui est en attente. `quitter` : ferme l'app après un envoi réussi. */
+async function executerPartage(opts = {}) {
   if (_partageEnCours) return;
+  if (opts.quitter) _depuisSortie = true;
   if (!LS.getItem('github_token')) { _modePartage = 'cle'; rendreInvite(); return; }
   _partageEnCours = true;
   const snap = filePartage.demarrer(); _modePartage = 'envoi'; rendreInvite();
@@ -235,15 +260,16 @@ async function executerPartage(force) {
       if (r.saute === 'bottin') _msgsOk.push(`Les « j'ai changé le prix » restent sur ton téléphone : le bottin de cette page (${dateFr(r.local)}) n'est pas le même que celui du dépôt (${dateFr(r.depot)}).`);
       filePartage.genreReussi('prix', snap); sauverPend();
     }
-    if (snap.produits || force) {
+    if (snap.produits) {
       window.__erreurPartage = null;
       const ok = typeof saveToGitHub === 'function' ? await saveToGitHub({ quiet: true }) : true;
       if (!ok) throw erreurDepuis(window.__erreurPartage);
       filePartage.genreReussi('produits', snap); sauverPend();
     }
-    const fin = filePartage.terminer(); sauverPend();
+    filePartage.terminer(); sauverPend();
     _modePartage = 'ok'; setStatus(`Partagé ✅ (${heureCourte()})`); rendreInvite();
-    setTimeout(() => { if (_modePartage === 'ok') fermerInvite(); if (fin === 'replanifier') setTimeout(ouvrirInvite, 200); }, _msgsOk.length ? 4500 : 1400);
+    const quitter = !!opts.quitter;
+    setTimeout(() => { if (_modePartage === 'ok') { fermerInvite(); if (quitter) quitterApp(); } }, quitter ? 700 : (_msgsOk.length ? 4500 : 1400));
   } catch (e) {
     console.warn('partage', e);
     filePartage.echec(); sauverPend();
@@ -252,11 +278,36 @@ async function executerPartage(force) {
     rendreInvite();
   } finally { _partageEnCours = false; }
 }
-/** Bouton « Partager maintenant » (Tags, Paramètres, 💾) : envoie tout ce qui est en attente d'un coup. */
-function partagerMaintenant() {
-  filePartage.ouvrir(); // marque l'invite ouverte si des nouveautés existent (évite une 2e invite)
-  executerPartage(true);
+/** La disquette 💾 (un tap) : partage immédiat avec tout le monde ; « Rien à partager » s'il n'y a rien en attente. */
+function toucherDisquette(opts = {}) {
+  if (_partageEnCours) return;
+  const n = filePartage.etat().total;
+  if (!n) { if (opts.quitter) { quitterApp(); return; } toast('Rien à partager'); return; }
+  executerPartage(opts);
 }
+const partagerMaintenant = () => toucherDisquette();
+
+// ----- Sortie de l'app (APK) : retour à l'accueil + changements en attente → « Partager avant de quitter ? »
+function quitterApp() { if (estApk()) { try { window.AndroidApp.quitter(); } catch (e) { console.warn(e); } } }
+/** true si la fenêtre « Partager avant de quitter ? » est (ou vient d'être) affichée ; false s'il n'y a rien en attente. */
+function demanderQuitter() {
+  if (!filePartage.etat().total) return false;
+  if (_modePartage === 'quitter') return true;
+  _depuisSortie = true; _modePartage = 'quitter'; rendreInvite();
+  return true;
+}
+/** Hook appelé par le bouton retour Android (MainActivity.onBackPressed). true = géré par la page ; false = Android quitte / revient comme avant. */
+function retourAndroid() {
+  const ov = $('sobPart');
+  if (ov && !ov.hidden) { if (_modePartage === 'envoi') return true; fermerInvite(); return true; } // « Rester »
+  const sc = $('sobScan'); if (sc && !sc.hidden) { fermerScanneur(); return true; }
+  if (typeof handleAppBack === 'function' && handleAppBack()) return true; // sous-écran / onglet : comportement habituel
+  return demanderQuitter(); // accueil : demande seulement s'il y a des changements
+}
+window.retourAndroid = retourAndroid;
+window.addEventListener('beforeunload', (ev) => { // Safari / navigateur : avertissement natif, best-effort seulement
+  if (!estApk() && filePartage.etat().total) { ev.preventDefault(); ev.returnValue = ''; return ''; }
+});
 
 // ---------- appelé par l'app pendant la synchro : un nouveau bottin a-t-il été importé par quelqu'un d'autre ?
 async function chargerDepuisPublic() {
@@ -675,9 +726,9 @@ $('sobImportB').onclick = lancerImport;
 $('sobFile').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) lireFichier(f); }; // vider : permet de choisir le même PDF une 2e fois
 $('sobHistB').onclick = () => pushNav({ screen: 'sobhist' });
 $('sobRapB').onclick = () => { etat.enCours = null; pushNav({ screen: 'sobrap' }); };
-window.SobeysUI = { verifierMeta, pousserNotes, afficher, fiche, etat, lireFichier, trouverParCode, lignesDe, codeUnite, ouvrirScanneur, fermerScanneur, fermerRapport, appliquerCodeLu, decoderDepuisCanvas, dessinerMsiSurCanvas, decoderMsiImageData, decoderMsiLigne, encoderMsiModules, mod10Msi, renderPrixChanges, cocherFait, toutDecocher, filtresPrix, renderTags, ouvrirSelecteurTags, fermerSelecteurTags, synchroniserTags, synchroniserPrixFaits, marquerChangement, partagerMaintenant, etatPartage: () => filePartage.etat() };
+window.SobeysUI = { verifierMeta, pousserNotes, afficher, fiche, etat, lireFichier, trouverParCode, lignesDe, codeUnite, ouvrirScanneur, fermerScanneur, fermerRapport, appliquerCodeLu, decoderDepuisCanvas, dessinerMsiSurCanvas, decoderMsiImageData, decoderMsiLigne, encoderMsiModules, mod10Msi, renderPrixChanges, cocherFait, toutDecocher, filtresPrix, renderTags, ouvrirSelecteurTags, fermerSelecteurTags, synchroniserTags, synchroniserPrixFaits, marquerChangement, partagerMaintenant, toucherDisquette, demanderQuitter, retourAndroid, etatPartage: () => filePartage.etat(), remplirChampCode, afficherNonReconnu, etatAssoc: () => _assoc, onCodeLu };
 try { await chargerCache(); } finally { _cachePretOk(); }
-hookRenderList();
+hookRenderList(); hookShowAssociation();
 try { await chargerDepuisPublic(); } catch (e) { console.warn(e); }
 try { await synchroniserPrixFaits(); } catch (e) { console.warn(e); }
 try { await assurerBottinDansP(); } catch (e) {}
@@ -918,8 +969,10 @@ function bipEtVibre() {
 
 function msgScan(t) { const el = $('sobScanMsg'); if (el) el.textContent = t; }
 
-async function ouvrirScanneur() {
-  const ov = $('sobScan'); if (!ov) { if (typeof scanFromPhoto === 'function') scanFromPhoto(null); return; }
+async function ouvrirScanneur(opts) {
+  const ov = $('sobScan'); if (!ov) { if (typeof scanFromPhoto === 'function') scanFromPhoto(opts && opts.cible || null); return; }
+  _scan.cible = (opts && typeof opts.cible === 'string') ? opts.cible : null;
+  const titre = $('sobScanTitre'); if (titre) titre.textContent = _scan.cible ? '📷 Scanner le code-barres du produit' : '📷 Scanner un code-barres';
   _scan.lu = false;
   ov.hidden = false;
   $('sobScanPhotoB').hidden = true;
@@ -972,7 +1025,7 @@ async function ouvrirScanneur() {
 }
 
 function fermerScanneur() {
-  _scan.actif = false; _scan.lu = true;
+  _scan.actif = false; _scan.lu = true; _scan.cible = null;
   if (_scan.timer) { clearTimeout(_scan.timer); _scan.timer = null; }
   try { if (_scan.zxing && _scan.zxing.reset) _scan.zxing.reset(); } catch (e) {}
   _scan.zxing = null;
@@ -987,9 +1040,68 @@ async function onCodeLu(texte) {
   const code = String(texte || '').trim();
   if (!code) return;
   _scan.lu = true;
+  const cible = _scan.cible;
   bipEtVibre();
   fermerScanneur();
+  if (cible) { remplirChampCode(cible, code); return; }
   appliquerCodeLu(code);
+}
+
+// ---------- Scan depuis la fiche « Modifier le produit » : remplit le champ code-barres / CUP, sans toucher aux autres champs
+function remplirChampCode(cible, code) {
+  const champ = $(cible); if (!champ) return null;
+  const r = cupDepuisScan(code);
+  champ.value = r.valeur;
+  try { champ.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+  let msg = r.cup ? `Code lu ${r.chiffres} (${r.type}) → CUP ${r.cup}.` : `Code lu : ${r.valeur}.`;
+  if (r.controleOk === false) msg += ' ⚠️ Chiffre de contrôle invalide : code gardé tel quel, vérifie-le.';
+  const autre = trouverParCode(code).find((h) => h.p && h.p !== (typeof editIdx === 'number' && editIdx >= 0 ? P[editIdx] : null));
+  if (autre) msg += ` ⚠️ Ce code correspond déjà à : ${autre.p.n}.`;
+  msg += ' Touche « Sauver » pour confirmer.';
+  const h = $('sobFcHint'); if (h) { h.textContent = msg; h.hidden = false; }
+  toast('Code rempli');
+  return r;
+}
+
+// ---------- Scan non reconnu → « Associer à un produit » (code gardé en mémoire, on cherche le produit, sa fiche s'ouvre avec le code inséré)
+function afficherNonReconnu(code) {
+  _assoc = { code: String(code), attend: false };
+  rendreNonReconnu();
+}
+function effacerNonReconnu() { _assoc = null; rendreNonReconnu(); }
+function rendreNonReconnu() {
+  const b = $('sobNonRec'); if (!b) return;
+  if (!_assoc) { b.hidden = true; b.innerHTML = ''; return; }
+  const c = esc(_assoc.code);
+  b.innerHTML = _assoc.attend
+    ? `<div><b>Associer le code ${c}</b> : cherche le produit à la main ou à la voix, puis touche-le.</div><div class="sob-nonrec-b"><button type="button" class="btn" id="sobAssocAnnulerB">Annuler</button></div>`
+    : `<div><b>Code non reconnu : ${c}</b></div><div class="sob-nonrec-b"><button type="button" class="btn p" id="sobAssocB">Associer à un produit</button><button type="button" class="btn" id="sobAssocRetryB">📷 Réessayer</button><button type="button" class="btn" id="sobAssocCopieB">Copier ce code</button><button type="button" class="btn" id="sobAssocFermerB" aria-label="Fermer">✕</button></div>`;
+  b.hidden = false;
+  const clic = (id, f) => { const e = $(id); if (e) e.onclick = f; };
+  clic('sobAssocB', () => { _assoc.attend = true; q = ''; const qe = $('q'); if (qe) qe.value = ''; if (typeof renderMain === 'function') renderMain(); rendreNonReconnu(); toast('Cherche le produit (texte ou 🎤)'); });
+  clic('sobAssocRetryB', () => { effacerNonReconnu(); ouvrirScanneur(); });
+  clic('sobAssocCopieB', async () => { try { await navigator.clipboard.writeText(_assoc.code); toast('Code copié'); } catch (e) { const qe = $('q'); if (qe) { qe.value = _assoc.code; } toast('Code remis dans la recherche'); } });
+  clic('sobAssocFermerB', effacerNonReconnu);
+  clic('sobAssocAnnulerB', effacerNonReconnu);
+}
+/** Le produit choisi pendant une association : ouvre « Modifier le produit » avec le code scanné déjà dans le champ code-barres. */
+function ouvrirFormAvecCode(p) {
+  const a = _assoc; _assoc = null; rendreNonReconnu();
+  const idx = P.indexOf(p);
+  openForm(p, idx);
+  const ancien = p.c || '';
+  const r = remplirChampCode('fc', a.code);
+  const h = $('sobFcHint');
+  if (h && r) h.textContent = `Code scanné ${r.cup ? `${r.chiffres} → CUP ${r.cup}` : r.valeur} inséré${ancien ? ` (ancien code : ${ancien})` : ''}. Touche « Sauver » pour confirmer.`;
+  return r;
+}
+function hookShowAssociation() {
+  if (typeof window.show !== 'function' || window.__sobShowHook) return;
+  const orig = window.show; window.__sobShowHook = true;
+  // L'index des codes (PLU, CUP) garde les anciens objets produit : après une modification (formulaire, scan associé), on le refait
+  if (typeof window.saveLocal === 'function') { const sl = window.saveLocal; window.saveLocal = function () { indexCodes = null; return sl.apply(this, arguments); }; }
+  if (typeof window.openForm === 'function') { const of = window.openForm; window.openForm = function () { const r = of.apply(this, arguments); const h = $('sobFcHint'); if (h) { h.hidden = true; h.textContent = ''; } return r; }; }
+  window.show = function (p) { if (_assoc && _assoc.attend && p) { ouvrirFormAvecCode(p); return; } return orig.apply(this, arguments); };
 }
 
 function appliquerCodeLu(code) {
@@ -1013,6 +1125,8 @@ function appliquerCodeLu(code) {
   const qEl = $('q'); if (qEl) qEl.value = q;
   if (typeof renderMain === 'function') renderMain();
   const hits = trouverParCode(code);
+  if (!hits.length && /^[\d\s\-<>*]+$/.test(String(code).trim()) && chiffres(code).length >= 4) afficherNonReconnu(code);
+  else effacerNonReconnu();
   if (hits.length === 1 && typeof show === 'function') show(hits[0].p);
   return hits;
 }
@@ -1225,7 +1339,7 @@ async function enregistrerTags(st, message) {
 
 /** Partage réel des tags (racine du dépôt) : relit le distant, fusionne (historique compris), écrit ; conflit → réessai. */
 async function partagerTags() {
-  const obj = await ecrireFusion(SOB_PART + 'tags.json', (distant) => (distant ? fusionnerTags(distant, storeTags()) : storeTags()), `Tags (${userName()})`, 1);
+  const obj = await ecrireFusion(SOB_PART + 'tags.json', (distant) => versStockage(distant ? fusionnerTags(distant, storeTags()) : storeTags()), `Tags (${userName()})`, 1);
   if (obj) { etat.tags = obj; await kvSet('tags', obj); }
   renderTags();
   rafraichirBadgesVisibles();
@@ -1234,7 +1348,7 @@ async function partagerTags() {
 function htmlBadges(_id) {
   if (!_id) return '';
   const bs = badgesProduit(storeTags(), _id);
-  const pills = bs.map((b) => `<span class="sob-tag-badge${b.fait ? ' sob-tag-fait' : ''}" style="background:${esc(b.couleur)}">${esc(b.libelle)}</span>`).join('');
+  const pills = bs.map((b) => `<span class="sob-tag-badge${b.fait ? ' sob-tag-fait' : ''}" style="background:${esc(b.couleur)}">${htmlIcone(b.libelle)}</span>`).join('');
   return `<div class="sob-tag-badges">${pills}</div>`;
 }
 
@@ -1313,7 +1427,7 @@ function dessinerChipsTags() {
   const box = $('sobTagsChips'); if (!box) return;
   box.innerHTML = definitionsActives(storeTags()).map((d) => {
     const on = filtresTagsSel.has(d.id) ? ' on' : '';
-    return `<button type="button" class="sob-chip${on}" data-filtre="${esc(d.id)}">${esc(d.emoji || '')} ${esc(d.nom)}</button>`;
+    return `<button type="button" class="sob-chip${on}" data-filtre="${esc(d.id)}">${htmlIcone(d.emoji || '')} ${esc(d.nom)}</button>`;
   }).join('');
   box.querySelectorAll('[data-filtre]').forEach((b) => {
     b.onclick = () => { const k = b.getAttribute('data-filtre'); if (filtresTagsSel.has(k)) filtresTagsSel.delete(k); else filtresTagsSel.add(k); renderTags(); };
@@ -1351,7 +1465,7 @@ function renderTags() {
     <h4>${esc(it.nom)}${it.disparu ? ' <span class="sob-muted">(disparu)</span>' : ''}</h4>
     ${htmlBadges(it._id)}
     <div class="sob-muted">${it.plu ? 'PLU ' + esc(it.plu) : ''} ${it.cat ? ' · ' + esc(it.cat) : ''}</div>
-    <div><span class="sob-tag-badge" style="background:${esc((it.def && it.def.couleur) || '#37474f')}">${esc(it.libelle)}</span></div>
+    <div><span class="sob-tag-badge" style="background:${esc((it.def && it.def.couleur) || '#37474f')}">${htmlIcone(it.libelle)}</span></div>
     ${it.note ? `<div class="sob-muted">📝 ${esc(it.note)}</div>` : ''}
     ${metaFait}
     <label class="sob-fait-lab"><input type="checkbox" data-fait-tag="${esc(it._id)}" data-cle="${esc(it.cle)}" ${it.fait ? 'checked' : ''}> Fait</label>
@@ -1406,7 +1520,7 @@ function ouvrirSelecteurTags(p) {
       </div>` : '';
       const note = on ? (parId.get(d.id).note || '') : '';
       return `<label class="sob-tag-opt"><input type="checkbox" data-tag-id="${esc(d.id)}" ${on ? 'checked' : ''}>
-        <span class="sob-tag-badge" style="background:${esc(d.couleur)}">${esc(d.emoji || '')} ${esc(d.nom)}</span></label>
+        <span class="sob-tag-badge" style="background:${esc(d.couleur)}">${htmlIcone(d.emoji || '')} ${esc(d.nom)}</span></label>
         ${extra}
         <input type="text" class="sob-tag-note" data-note-for="${esc(d.id)}" placeholder="Note (optionnelle)" value="${esc(note)}">`;
     }).join('')}
@@ -1447,7 +1561,7 @@ function ouvrirGererTags() {
   const perso = definitionsActives(storeTags()).filter((d) => !d.systeme);
   box.innerHTML = `<p class="sob-muted">Les trois tags de base (inventaire, étiquette, cupping) restent. Tu peux en créer d'autres, les renommer ou les supprimer.</p>
     ${perso.map((d) => `<div class="sob-al" data-def="${esc(d.id)}">
-      <span class="sob-tag-badge" style="background:${esc(d.couleur)}">${esc(d.emoji || '')} ${esc(d.nom)}</span>
+      <span class="sob-tag-badge" style="background:${esc(d.couleur)}">${htmlIcone(d.emoji || '')} ${esc(d.nom)}</span>
       <button type="button" class="btn sob-mini" data-renommer="${esc(d.id)}">Renommer</button>
       <button type="button" class="btn sob-mini" data-supprimer="${esc(d.id)}">Supprimer</button>
     </div>`).join('') || '<p class="sob-muted">Pas encore de tag perso.</p>'}
@@ -1506,6 +1620,7 @@ function brancherUi() {
   if ($('sobTagsScanB')) $('sobTagsScanB').onclick = () => ouvrirScanneur();
   if ($('sobTagsGererB')) $('sobTagsGererB').onclick = () => ouvrirGererTags();
   for (const id of ['sobPartMaintenantTagsB', 'sobPartMaintenantSetB', 'sobPartBandeau']) if ($(id)) $(id).onclick = () => partagerMaintenant();
+  if ($('sobDisque')) $('sobDisque').onclick = () => toucherDisquette();
   majCompteursPartage();
   if ($('sobTagSelFermerB')) $('sobTagSelFermerB').onclick = () => fermerSelecteurTags();
   if ($('sobTagGererFermerB')) $('sobTagGererFermerB').onclick = () => fermerGererTags();

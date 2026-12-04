@@ -2,11 +2,13 @@
 // Fichier séparé sobeys/tags.json : un import de bottin ne les efface pas.
 // Fusion par date (majLe) pour la synchro entre collègues.
 
+// Icône du tag système « cupping » (barquette de plastique transparente) : dessinée en SVG par l'interface ; ce marqueur la remplace dans les libellés.
+export const ICONE_CUPPING = '⟦cupping⟧';
 export const TAGS_SYSTEME = [
   { id: 'inventaire', nom: "Vérifier l'inventaire", emoji: '📦', couleur: '#1565c0', systeme: true },
   { id: 'etiquette', nom: 'Étiquette à remplacer', emoji: '🏷️', couleur: '#e65100', systeme: true,
     sousOptions: { taille: ['grosse', 'petite'], type: ['regulier', 'special'] } },
-  { id: 'cupping', nom: 'Emballé en cupping', emoji: '🧁', couleur: '#6a1b9a', systeme: true },
+  { id: 'cupping', nom: 'Emballé en cupping', emoji: ICONE_CUPPING, couleur: '#6a1b9a', systeme: true },
 ];
 
 export const LIBELLES_SOUS = { grosse: 'Grosse', petite: 'Petite', regulier: 'Régulier', special: 'Spécial' };
@@ -24,7 +26,7 @@ export function normaliserStore(st) {
   for (const d of st.definitions || []) {
     if (!d || !d.id) continue;
     const sys = TAGS_SYSTEME.find((x) => x.id === d.id);
-    if (sys) vues.set(d.id, { ...sys, ...d, id: sys.id, systeme: true, supprime: false, sousOptions: sys.sousOptions });
+    if (sys) vues.set(d.id, { ...sys, ...d, id: sys.id, systeme: true, supprime: false, sousOptions: sys.sousOptions, ...(sys.id === 'cupping' ? { emoji: sys.emoji } : {}) }); // migration à l'affichage : ancien 🧁 / 🍱 stocké → icône barquette (tag système seulement)
     else vues.set(d.id, { ...d, systeme: false });
   }
   out.definitions = [...vues.values()];
@@ -38,8 +40,15 @@ export function normaliserStore(st) {
 }
 
 
+// Dans le fichier partagé, l'icône du tag système reste un emoji (🍱) : les anciennes versions de l'app l'affichent normalement. Le marqueur ne sert qu'à l'affichage.
+export function versStockage(store) {
+  if (!store || !Array.isArray(store.definitions)) return store;
+  return { ...store, definitions: store.definitions.map((d) => (d && d.id === 'cupping' ? { ...d, emoji: '🍱' } : d)) };
+}
+
 export function definitionDe(store, id) {
-  return ((store && store.definitions) || []).find((d) => d.id === id && !d.supprime) || TAGS_SYSTEME.find((d) => d.id === id) || null;
+  const d = ((store && store.definitions) || []).find((x) => x.id === id && !x.supprime) || TAGS_SYSTEME.find((x) => x.id === id) || null;
+  return d && d.id === 'cupping' && d.emoji !== ICONE_CUPPING ? { ...d, emoji: ICONE_CUPPING } : d; // migration d'affichage (tag système seulement)
 }
 
 export function definitionsActives(store) {

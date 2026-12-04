@@ -125,3 +125,26 @@ export async function detecterSurCanvas(detecteur, canvas) {
   } catch (e) {}
   return null;
 }
+
+// ---------- Code-barres lu → valeur du champ « CUP / code-barres » du formulaire produit
+// Le bottin écrit le CUP sur 12 chiffres SANS chiffre de contrôle (ex. 07-15756-30009). Le code-barres sur l'emballage = CUP + contrôle :
+// UPC-A (12 chiffres : on remet le 0 du début) ou EAN-13 (13 chiffres). Même logique que la recherche par scan (codeUnite / gtinOk).
+export function gtinValide(d) { // d = chiffres avec le contrôle à la fin
+  if (!/^\d{8,14}$/.test(d)) return false;
+  let t = 0; const n = d.length;
+  for (let i = 0; i < n - 1; i++) t += Number(d[n - 2 - i]) * (i % 2 === 0 ? 3 : 1);
+  return (10 - (t % 10)) % 10 === Number(d[n - 1]);
+}
+export function formaterCup(d12) { return /^\d{12}$/.test(d12) ? `${d12.slice(0, 2)}-${d12.slice(2, 7)}-${d12.slice(7)}` : d12; }
+export function cupDepuisScan(texte) {
+  const brut = String(texte ?? '').trim();
+  const d = brut.replace(/\D/g, '');
+  if (!d || /[^\d\s\-<>*]/.test(brut)) return { brut, chiffres: d, type: 'texte', controleOk: null, cup: null, valeur: brut };
+  if (d.length === 12 || d.length === 13) {
+    const ok = gtinValide(d);
+    const type = d.length === 12 ? 'UPC-A' : 'EAN-13';
+    if (ok) { const c12 = d.length === 12 ? '0' + d.slice(0, 11) : d.slice(0, 12); return { brut, chiffres: d, type, controleOk: true, cup: formaterCup(c12), valeur: formaterCup(c12) }; }
+    return { brut, chiffres: d, type, controleOk: false, cup: null, valeur: d };
+  }
+  return { brut, chiffres: d, type: d.length === 8 ? 'EAN-8' : 'autre', controleOk: d.length === 8 ? gtinValide(d) : null, cup: null, valeur: d };
+}

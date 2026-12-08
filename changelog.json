@@ -1503,5 +1503,799 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxf50oz5_1swgin",
+  "d": "2026-12-08T20:14:10.289Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur BOK CHOY MINI 4.54KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1yg2r9v"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1yg2r9v",
+     "tags": [
+      {
+       "tagId": "cupping",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:14:07.870Z",
+       "cleProduit": "plu:4544",
+       "instanceId": "a_20261208201407naue",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:14:07.870Z"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur BOK CHOY MINI 4.54KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur BOK CHOY MINI 4.54KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf50vpt_217d04",
+  "d": "2026-12-08T20:14:19.025Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur BOK CHOY TIP 4.536KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_uymkba"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_uymkba",
+     "tags": [
+      {
+       "tagId": "cupping",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:14:19.022Z",
+       "cleProduit": "plu:4830",
+       "instanceId": "a_20261208201419yz98",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:14:19.022Z"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur BOK CHOY TIP 4.536KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur BOK CHOY TIP 4.536KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf513te_390fuq",
+  "d": "2026-12-08T20:14:29.522Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur CAROTTES NANTAISES QUEBEC 4.54/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_18tjuvm"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_18tjuvm",
+     "tags": [
+      {
+       "tagId": "cupping",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:14:29.519Z",
+       "cleProduit": "plu:4562",
+       "instanceId": "a_20261208201429xytz",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:14:29.519Z"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur CAROTTES NANTAISES QUEBEC 4.54/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur CAROTTES NANTAISES QUEBEC 4.54/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf51bl1_41c396",
+  "d": "2026-12-08T20:14:39.589Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur CAROTTES COULEUR 4.54KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_1422556"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_1422556",
+     "tags": [
+      {
+       "tagId": "cupping",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:14:39.588Z",
+       "cleProduit": "plu:4466",
+       "instanceId": "a_20261208201439sdw4",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:14:39.588Z"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur CAROTTES COULEUR 4.54KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur CAROTTES COULEUR 4.54KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf51kdj_5utdnr",
+  "d": "2026-12-08T20:14:50.983Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur CHOUX BRUXELLE 11.34KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1gezu5a",
+     "tags",
+     "[instanceId=a_20261208201450b9he]"
+    ],
+    "k": "+",
+    "n": {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:14:50.980Z",
+     "cleProduit": "plu:4550",
+     "instanceId": "a_20261208201450b9he",
+     "creePar": "Max"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur CHOUX BRUXELLE 11.34KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur CHOUX BRUXELLE 11.34KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf52oks_64wh3a",
+  "d": "2026-12-08T20:15:43.084Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur COURGE ZUCCHINI 9.07KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1hj3idt",
+     "tags",
+     "[instanceId=a_20261208201543a0y9]"
+    ],
+    "k": "+",
+    "n": {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:15:43.080Z",
+     "cleProduit": "plu:4067",
+     "instanceId": "a_20261208201543a0y9",
+     "creePar": "Max"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur COURGE ZUCCHINI 9.07KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur COURGE ZUCCHINI 9.07KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf52xv5_7hbmj8",
+  "d": "2026-12-08T20:15:55.121Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur ENDIVE 4.54KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_wn1e74"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_wn1e74",
+     "tags": [
+      {
+       "tagId": "cupping",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:15:55.118Z",
+       "cleProduit": "plu:4543",
+       "instanceId": "a_20261208201555egid",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:15:55.118Z"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur ENDIVE 4.54KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur ENDIVE 4.54KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf53981_8bklgh",
+  "d": "2026-12-08T20:16:09.841Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur FEVES GERMEES VRAC 6.349KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_eav2vu",
+     "tags",
+     "[instanceId=a_202612082016091ghs]"
+    ],
+    "k": "+",
+    "n": {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:16:09.838Z",
+     "cleProduit": "plu:4536",
+     "instanceId": "a_202612082016091ghs",
+     "creePar": "Max"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur FEVES GERMEES VRAC 6.349KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur FEVES GERMEES VRAC 6.349KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf53hrb_9sjhps",
+  "d": "2026-12-08T20:16:20.903Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur HARICOTS JAUNES 6.8KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_c9nf9g"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_c9nf9g",
+     "tags": [
+      {
+       "tagId": "cupping",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:16:20.901Z",
+       "cleProduit": "plu:4533",
+       "instanceId": "a_2026120820162099zf",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:16:20.901Z"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur HARICOTS JAUNES 6.8KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur HARICOTS JAUNES 6.8KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf53r0g_annelo",
+  "d": "2026-12-08T20:16:32.896Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur HARICOT VERT 11.34KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1gwbw80"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1gwbw80",
+     "tags": [
+      {
+       "tagId": "cupping",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:16:32.892Z",
+       "cleProduit": "plu:4066",
+       "instanceId": "a_20261208201632m7wa",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:16:32.892Z"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur HARICOT VERT 11.34KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur HARICOT VERT 11.34KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf54jj7_bh71sb",
+  "d": "2026-12-08T20:17:09.859Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur PATATE GRELOT BL QUE 9.072KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_611637"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_611637",
+     "tags": [
+      {
+       "tagId": "cupping",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:17:09.857Z",
+       "cleProduit": "plu:4724",
+       "instanceId": "a_20261208201709c056",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:17:09.857Z"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur PATATE GRELOT BL QUE 9.072KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur PATATE GRELOT BL QUE 9.072KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf54vcr_cklmfe",
+  "d": "2026-12-08T20:17:25.179Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur PATATE GRELOT JAUNE QUE 9.072KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_611635"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_611635",
+     "tags": [
+      {
+       "tagId": "cupping",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:17:25.178Z",
+       "cleProduit": "plu:4730",
+       "instanceId": "a_20261208201725y6im",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:17:25.178Z"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur PATATE GRELOT JAUNE QUE 9.072KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur PATATE GRELOT JAUNE QUE 9.072KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf551ve_dlhdum",
+  "d": "2026-12-08T20:17:33.626Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur PATATE GRELOT ROUGE QUE 9.072KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_611636"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_611636",
+     "tags": [
+      {
+       "tagId": "cupping",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:17:33.624Z",
+       "cleProduit": "plu:4723",
+       "instanceId": "a_20261208201733d2wm",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:17:33.624Z"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur PATATE GRELOT ROUGE QUE 9.072KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur PATATE GRELOT ROUGE QUE 9.072KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf559wf_et6t18",
+  "d": "2026-12-08T20:17:44.031Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur PIMENT FORT CUBANELLE 2.27/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1a0x9p6"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1a0x9p6",
+     "tags": [
+      {
+       "tagId": "cupping",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:17:44.028Z",
+       "cleProduit": "plu:4687",
+       "instanceId": "a_2026120820174465ed",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:17:44.028Z"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur PIMENT FORT CUBANELLE 2.27/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur PIMENT FORT CUBANELLE 2.27/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf55h52_fc6h17",
+  "d": "2026-12-08T20:17:53.414Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur PIMENT FORT JALAPENO E.U. 2.2/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_wydc2e"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_wydc2e",
+     "tags": [
+      {
+       "tagId": "cupping",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:17:53.411Z",
+       "cleProduit": "plu:4693",
+       "instanceId": "a_20261208201753dz1p",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:17:53.411Z"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur PIMENT FORT JALAPENO E.U. 2.2/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur PIMENT FORT JALAPENO E.U. 2.2/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf55r35_g7z4id",
+  "d": "2026-12-08T20:18:06.305Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur POIS MANGE TOUT 4.54KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1m5xpou",
+     "tags",
+     "[instanceId=a_20261208201806ywwb]"
+    ],
+    "k": "+",
+    "n": {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:18:06.301Z",
+     "cleProduit": "plu:4092",
+     "instanceId": "a_20261208201806ywwb",
+     "creePar": "Max"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur POIS MANGE TOUT 4.54KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur POIS MANGE TOUT 4.54KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf55y5h_h3vbzq",
+  "d": "2026-12-08T20:18:15.461Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur POIS SUCRES 4.54KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_e64siq"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_e64siq",
+     "tags": [
+      {
+       "tagId": "cupping",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:18:15.458Z",
+       "cleProduit": "plu:4675",
+       "instanceId": "a_202612082018152chh",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:18:15.458Z"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur POIS SUCRES 4.54KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur POIS SUCRES 4.54KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf566vj_ic0t1f",
+  "d": "2026-12-08T20:18:26.767Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🍱 Emballé en cupping » sur RABIOLES 11.34KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1suwt0u"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1suwt0u",
+     "tags": [
+      {
+       "tagId": "cupping",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:18:26.766Z",
+       "cleProduit": "plu:4812",
+       "instanceId": "a_202612082018263956",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:18:26.766Z"
+    },
+    "l": "Tag « 🍱 Emballé en cupping » sur RABIOLES 11.34KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🍱 Emballé en cupping » sur RABIOLES 11.34KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

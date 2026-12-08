@@ -63,5 +63,1310 @@
     "utilise"
    ]
   }
+ },
+ {
+  "id": "j_mxf1izx9_10nc1y",
+  "d": "2026-12-08T18:36:25.821Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur ANANAS GR6 6/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_e3tfsz"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_e3tfsz",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:36:20.656Z",
+       "cleProduit": "plu:4433",
+       "instanceId": "a_2026120818362088d9",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:36:20.656Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur ANANAS GR6 6/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur ANANAS GR6 6/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1jqq9_27bv3h",
+  "d": "2026-12-08T18:37:00.561Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur ASPERGES 15/325G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_15dvb17"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_15dvb17",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:37:00.560Z",
+       "cleProduit": "plu:4526",
+       "instanceId": "a_20261208183700e9df",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:37:00.560Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur ASPERGES 15/325G"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur ASPERGES 15/325G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1k2wa_3axhsh",
+  "d": "2026-12-08T18:37:16.330Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur BROCOLI 14/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1wanyfl"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1wanyfl",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:37:16.329Z",
+       "cleProduit": "plu:4060",
+       "instanceId": "a_20261208183716sufe",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:37:16.329Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur BROCOLI 14/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur BROCOLI 14/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1kiyq_4bsjxj",
+  "d": "2026-12-08T18:37:37.154Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur COURGE BUTTERNUT 1/15.88KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_w488q0"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_w488q0",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:37:37.153Z",
+       "cleProduit": "plu:4759",
+       "instanceId": "a_202612081837377j2o",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:37:37.153Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur COURGE BUTTERNUT 1/15.88KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur COURGE BUTTERNUT 1/15.88KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1l0rs_5cgidx",
+  "d": "2026-12-08T18:38:00.232Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur CANTALOUP GROS 9/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1eue5a9"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1eue5a9",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:38:00.230Z",
+       "cleProduit": "plu:4050",
+       "instanceId": "a_20261208183800x515",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:38:00.230Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur CANTALOUP GROS 9/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur CANTALOUP GROS 9/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1m0w7_6f2r6o",
+  "d": "2026-12-08T18:38:47.047Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur CELERI CELLO 24/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_rzv66a"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_rzv66a",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:38:47.044Z",
+       "cleProduit": "plu:4583",
+       "instanceId": "a_20261208183847hbgi",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:38:47.044Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur CELERI CELLO 24/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur CELERI CELLO 24/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1mm2j_7eq4wo",
+  "d": "2026-12-08T18:39:14.491Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur CHOUX BRUXELLE 11.34KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1gezu5a"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1gezu5a",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:39:14.490Z",
+       "cleProduit": "plu:4550",
+       "instanceId": "a_2026120818391466gm",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:39:14.490Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur CHOUX BRUXELLE 11.34KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur CHOUX BRUXELLE 11.34KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1n1ev_8iz81d",
+  "d": "2026-12-08T18:39:34.375Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur CHOU-FLEUR PETIT 12/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1dul4oh"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1dul4oh",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:39:34.372Z",
+       "cleProduit": "plu:4079",
+       "instanceId": "a_202612081839349z95",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:39:34.372Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur CHOU-FLEUR PETIT 12/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur CHOU-FLEUR PETIT 12/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1nf6r_98c980",
+  "d": "2026-12-08T18:39:52.227Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur CITRON 75-88 75/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1bqqtuu"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1bqqtuu",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:39:52.226Z",
+       "cleProduit": "plu:4053",
+       "instanceId": "a_20261208183952w3zj",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:39:52.226Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur CITRON 75-88 75/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur CITRON 75-88 75/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1pfws_a089fn",
+  "d": "2026-12-08T18:41:26.476Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur CONCOMBRES ANGLAIS SANS PEPIN 12/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_vnrvlw"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_vnrvlw",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:41:26.473Z",
+       "cleProduit": "plu:4593",
+       "instanceId": "a_202612081841263ujz",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:41:26.473Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur CONCOMBRES ANGLAIS SANS PEPIN 12/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur CONCOMBRES ANGLAIS SANS PEPIN 12/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1qkpr_b6ynu8",
+  "d": "2026-12-08T18:42:19.359Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur FEVES GERMEES VRAC 6.349KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_eav2vu"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_eav2vu",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:42:19.358Z",
+       "cleProduit": "plu:4536",
+       "instanceId": "a_202612081842196420",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:42:19.358Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur FEVES GERMEES VRAC 6.349KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur FEVES GERMEES VRAC 6.349KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1qy9t_c0qipg",
+  "d": "2026-12-08T18:42:36.929Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur KIWIS GR 27 84/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_usllec"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_usllec",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:42:36.927Z",
+       "cleProduit": "plu:4030",
+       "instanceId": "a_20261208184236dkf9",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:42:36.927Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur KIWIS GR 27 84/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur KIWIS GR 27 84/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1r8ff_d61coi",
+  "d": "2026-12-08T18:42:50.091Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur LAITUE ROMAINE 24/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_13nhoxm"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_13nhoxm",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:42:50.090Z",
+       "cleProduit": "plu:4640",
+       "instanceId": "a_20261208184250uvig",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:42:50.090Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur LAITUE ROMAINE 24/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur LAITUE ROMAINE 24/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1rjhu_ebm7uh",
+  "d": "2026-12-08T18:43:04.434Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur MELON MIEL 1X13KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_15z86lh"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_15z86lh",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:43:04.433Z",
+       "cleProduit": "plu:4329",
+       "instanceId": "a_20261208184304hxxn",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:43:04.433Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur MELON MIEL 1X13KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur MELON MIEL 1X13KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1ruoj_f31c6m",
+  "d": "2026-12-08T18:43:18.931Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur OIGNON BLANC VRAC 11.35KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_rqb8ul"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_rqb8ul",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:43:18.928Z",
+       "cleProduit": "plu:4663",
+       "instanceId": "a_2026120818431829kt",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:43:18.928Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur OIGNON BLANC VRAC 11.35KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur OIGNON BLANC VRAC 11.35KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1s3l6_gc659c",
+  "d": "2026-12-08T18:43:30.474Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur OIGNON ESPAGNOL GROS 22.68KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_3ko8c8"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_3ko8c8",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:43:30.473Z",
+       "cleProduit": "plu:4093",
+       "instanceId": "a_20261208184330ezx1",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:43:30.473Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur OIGNON ESPAGNOL GROS 22.68KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur OIGNON ESPAGNOL GROS 22.68KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1sadl_hrk54n",
+  "d": "2026-12-08T18:43:39.273Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur OIGNON ROUGE 11.35KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1a1sw3u"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1a1sw3u",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:43:39.272Z",
+       "cleProduit": "plu:4082",
+       "instanceId": "a_20261208184339mji8",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:43:39.272Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur OIGNON ROUGE 11.35KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur OIGNON ROUGE 11.35KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1shgv_iw7r7w",
+  "d": "2026-12-08T18:43:48.463Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur OIGNONS VERTS 48/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_100orxc"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_100orxc",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:43:48.461Z",
+       "cleProduit": "plu:4068",
+       "instanceId": "a_20261208184348rc9f",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:43:48.461Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur OIGNONS VERTS 48/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur OIGNONS VERTS 48/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1tx0d_jnxnng",
+  "d": "2026-12-08T18:44:55.261Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur PATATES SUCREES 18.14KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_38ydyk"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_38ydyk",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:44:55.260Z",
+       "cleProduit": "plu:4816",
+       "instanceId": "a_202612081844559yex",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:44:55.260Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur PATATES SUCREES 18.14KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur PATATES SUCREES 18.14KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf1uobz_kk9og2",
+  "d": "2026-12-08T18:45:30.671Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur POIVRONS JAUNES DE SERRE 1/5KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_ekjy3c"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_ekjy3c",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T18:45:30.669Z",
+       "cleProduit": "plu:4689",
+       "instanceId": "a_20261208184530a8hz",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T18:45:30.669Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur POIVRONS JAUNES DE SERRE 1/5KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur POIVRONS JAUNES DE SERRE 1/5KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf4r3o8_1kgaky",
+  "d": "2026-12-08T20:06:42.776Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur POIVRONS ORANGES DE SERRE 1/5KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1ofrmod"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1ofrmod",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:06:38.884Z",
+       "cleProduit": "plu:3121",
+       "instanceId": "a_20261208200638hvfd",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:06:38.884Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur POIVRONS ORANGES DE SERRE 1/5KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur POIVRONS ORANGES DE SERRE 1/5KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf4rckd_2916np",
+  "d": "2026-12-08T20:06:54.301Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur POIVRONS ROUGES DE SERRE 1/5KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_8662"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_8662",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:06:54.299Z",
+       "cleProduit": "plu:4688",
+       "instanceId": "a_20261208200654nxqp",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:06:54.299Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur POIVRONS ROUGES DE SERRE 1/5KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur POIVRONS ROUGES DE SERRE 1/5KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf4rlpg_3fy4gb",
+  "d": "2026-12-08T20:07:06.148Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur POIREAUX 4/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1hnn5k7"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1hnn5k7",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:07:06.146Z",
+       "cleProduit": "plu:4629",
+       "instanceId": "a_20261208200706kau9",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:07:06.146Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur POIREAUX 4/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur POIREAUX 4/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf4rsst_4t8lse",
+  "d": "2026-12-08T20:07:15.341Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur POIS MANGE TOUT 4.54KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1m5xpou"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1m5xpou",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:07:15.340Z",
+       "cleProduit": "plu:4092",
+       "instanceId": "a_20261208200715os9a",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:07:15.340Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur POIS MANGE TOUT 4.54KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur POIS MANGE TOUT 4.54KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf4s2k8_571ras",
+  "d": "2026-12-08T20:07:27.992Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur RADIS FEUILLE 24/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1yp8heo"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1yp8heo",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:07:27.990Z",
+       "cleProduit": "plu:4089",
+       "instanceId": "a_20261208200727s3nf",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:07:27.990Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur RADIS FEUILLE 24/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur RADIS FEUILLE 24/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf4sjta_6q3eig",
+  "d": "2026-12-08T20:07:50.350Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur RAISINS ROUGE SANS PEPINS 8.17KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1x2m7mx"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1x2m7mx",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:07:50.349Z",
+       "cleProduit": "plu:4023",
+       "instanceId": "a_202612082007507cih",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:07:50.349Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur RAISINS ROUGE SANS PEPINS 8.17KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur RAISINS ROUGE SANS PEPINS 8.17KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf4snnr_7va0xk",
+  "d": "2026-12-08T20:07:55.335Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur RAISINS VERTS SANS PEPINS 8.16KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_wntpif"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_wntpif",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:07:55.332Z",
+       "cleProduit": "plu:4022",
+       "instanceId": "a_202612082007553s22",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:07:55.332Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur RAISINS VERTS SANS PEPINS 8.16KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur RAISINS VERTS SANS PEPINS 8.16KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf4t0ef_8gav6l",
+  "d": "2026-12-08T20:08:11.847Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur RUTABAGAS (NAVET) 22.68KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_10ewzyj"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_10ewzyj",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:08:11.845Z",
+       "cleProduit": "plu:4747",
+       "instanceId": "a_20261208200811ggye",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:08:11.845Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur RUTABAGAS (NAVET) 22.68KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur RUTABAGAS (NAVET) 22.68KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf4t9bu_9mtmmx",
+  "d": "2026-12-08T20:08:23.418Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur COURGE ZUCCHINI 9.07KG/1KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1hj3idt"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1hj3idt",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:08:23.416Z",
+       "cleProduit": "plu:4067",
+       "instanceId": "a_20261208200823skjx",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:08:23.416Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur COURGE ZUCCHINI 9.07KG/1KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur COURGE ZUCCHINI 9.07KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

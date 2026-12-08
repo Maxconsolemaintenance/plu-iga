@@ -636,6 +636,66 @@
     }
    ],
    "majLe": "2026-12-08T20:08:23.416Z"
+  },
+  "h_tcd4h5": {
+   "_id": "h_tcd4h5",
+   "tags": [
+    {
+     "tagId": "filles",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:11:48.083Z",
+     "cleProduit": "cup:088804800028",
+     "instanceId": "a_20261208201148ts4j",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:11:48.083Z"
+  },
+  "p_1349027": {
+   "_id": "p_1349027",
+   "tags": [
+    {
+     "tagId": "filles",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:12:29.376Z",
+     "cleProduit": "cup:083460700026",
+     "instanceId": "a_20261208201229uam2",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:12:29.376Z"
+  },
+  "p_1348983": {
+   "_id": "p_1348983",
+   "tags": [
+    {
+     "tagId": "filles",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:12:58.634Z",
+     "cleProduit": "cup:083460700027",
+     "instanceId": "a_20261208201258eli6",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:12:58.634Z"
   }
  },
  "defautsEtiquette": {

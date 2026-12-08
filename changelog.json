@@ -1368,5 +1368,140 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxf4xps1_1jpi77",
+  "d": "2026-12-08T20:11:51.361Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur ATTITUDE SALADE BEBE EPINARD 9/312G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_tcd4h5"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_tcd4h5",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:11:48.083Z",
+       "cleProduit": "cup:088804800028",
+       "instanceId": "a_20261208201148ts4j",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:11:48.083Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur ATTITUDE SALADE BEBE EPINARD 9/312G"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur ATTITUDE SALADE BEBE EPINARD 9/312G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf4yj43_2u63e7",
+  "d": "2026-12-08T20:12:29.379Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur BEBE CAROTTES 40/340G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_1349027"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_1349027",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:12:29.376Z",
+       "cleProduit": "cup:083460700026",
+       "instanceId": "a_20261208201229uam2",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:12:29.376Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur BEBE CAROTTES 40/340G"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur BEBE CAROTTES 40/340G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxf4z5ou_3o5y3b",
+  "d": "2026-12-08T20:12:58.638Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur BEBE CAROTTES 15/907G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_1348983"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_1348983",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-08T20:12:58.634Z",
+       "cleProduit": "cup:083460700027",
+       "instanceId": "a_20261208201258eli6",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-08T20:12:58.634Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur BEBE CAROTTES 15/907G"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur BEBE CAROTTES 15/907G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

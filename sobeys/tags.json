@@ -189,13 +189,27 @@
      "faitLe": null,
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-08T18:39:14.490Z",
+     "majLe": "2026-12-08T20:14:50.981Z",
      "cleProduit": "plu:4550",
      "instanceId": "a_2026120818391466gm",
      "creePar": "Max"
+    },
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:14:50.980Z",
+     "cleProduit": "plu:4550",
+     "instanceId": "a_20261208201450b9he",
+     "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-08T18:39:14.490Z"
+   "majLe": "2026-12-08T20:14:50.981Z"
   },
   "h_1dul4oh": {
    "_id": "h_1dul4oh",
@@ -269,13 +283,27 @@
      "faitLe": null,
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-08T18:42:19.358Z",
+     "majLe": "2026-12-08T20:16:09.840Z",
      "cleProduit": "plu:4536",
      "instanceId": "a_202612081842196420",
      "creePar": "Max"
+    },
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:16:09.838Z",
+     "cleProduit": "plu:4536",
+     "instanceId": "a_202612082016091ghs",
+     "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-08T18:42:19.358Z"
+   "majLe": "2026-12-08T20:16:09.840Z"
   },
   "h_usllec": {
    "_id": "h_usllec",
@@ -529,13 +557,27 @@
      "faitLe": null,
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-08T20:07:15.340Z",
+     "majLe": "2026-12-08T20:18:06.303Z",
      "cleProduit": "plu:4092",
      "instanceId": "a_20261208200715os9a",
      "creePar": "Max"
+    },
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:18:06.301Z",
+     "cleProduit": "plu:4092",
+     "instanceId": "a_20261208201806ywwb",
+     "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-08T20:07:15.340Z"
+   "majLe": "2026-12-08T20:18:06.303Z"
   },
   "h_1yp8heo": {
    "_id": "h_1yp8heo",
@@ -629,13 +671,27 @@
      "faitLe": null,
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-08T20:08:23.416Z",
+     "majLe": "2026-12-08T20:15:43.083Z",
      "cleProduit": "plu:4067",
      "instanceId": "a_20261208200823skjx",
      "creePar": "Max"
+    },
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:15:43.080Z",
+     "cleProduit": "plu:4067",
+     "instanceId": "a_20261208201543a0y9",
+     "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-08T20:08:23.416Z"
+   "majLe": "2026-12-08T20:15:43.083Z"
   },
   "h_tcd4h5": {
    "_id": "h_tcd4h5",
@@ -696,6 +752,286 @@
     }
    ],
    "majLe": "2026-12-08T20:12:58.634Z"
+  },
+  "h_1yg2r9v": {
+   "_id": "h_1yg2r9v",
+   "tags": [
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:14:07.870Z",
+     "cleProduit": "plu:4544",
+     "instanceId": "a_20261208201407naue",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:14:07.870Z"
+  },
+  "h_uymkba": {
+   "_id": "h_uymkba",
+   "tags": [
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:14:19.022Z",
+     "cleProduit": "plu:4830",
+     "instanceId": "a_20261208201419yz98",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:14:19.022Z"
+  },
+  "h_18tjuvm": {
+   "_id": "h_18tjuvm",
+   "tags": [
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:14:29.519Z",
+     "cleProduit": "plu:4562",
+     "instanceId": "a_20261208201429xytz",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:14:29.519Z"
+  },
+  "p_1422556": {
+   "_id": "p_1422556",
+   "tags": [
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:14:39.588Z",
+     "cleProduit": "plu:4466",
+     "instanceId": "a_20261208201439sdw4",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:14:39.588Z"
+  },
+  "h_wn1e74": {
+   "_id": "h_wn1e74",
+   "tags": [
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:15:55.118Z",
+     "cleProduit": "plu:4543",
+     "instanceId": "a_20261208201555egid",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:15:55.118Z"
+  },
+  "h_c9nf9g": {
+   "_id": "h_c9nf9g",
+   "tags": [
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:16:20.901Z",
+     "cleProduit": "plu:4533",
+     "instanceId": "a_2026120820162099zf",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:16:20.901Z"
+  },
+  "h_1gwbw80": {
+   "_id": "h_1gwbw80",
+   "tags": [
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:16:32.892Z",
+     "cleProduit": "plu:4066",
+     "instanceId": "a_20261208201632m7wa",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:16:32.892Z"
+  },
+  "p_611637": {
+   "_id": "p_611637",
+   "tags": [
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:17:09.857Z",
+     "cleProduit": "plu:4724",
+     "instanceId": "a_20261208201709c056",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:17:09.857Z"
+  },
+  "p_611635": {
+   "_id": "p_611635",
+   "tags": [
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:17:25.178Z",
+     "cleProduit": "plu:4730",
+     "instanceId": "a_20261208201725y6im",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:17:25.178Z"
+  },
+  "p_611636": {
+   "_id": "p_611636",
+   "tags": [
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:17:33.624Z",
+     "cleProduit": "plu:4723",
+     "instanceId": "a_20261208201733d2wm",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:17:33.624Z"
+  },
+  "h_1a0x9p6": {
+   "_id": "h_1a0x9p6",
+   "tags": [
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:17:44.028Z",
+     "cleProduit": "plu:4687",
+     "instanceId": "a_2026120820174465ed",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:17:44.028Z"
+  },
+  "h_wydc2e": {
+   "_id": "h_wydc2e",
+   "tags": [
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:17:53.411Z",
+     "cleProduit": "plu:4693",
+     "instanceId": "a_20261208201753dz1p",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:17:53.411Z"
+  },
+  "h_e64siq": {
+   "_id": "h_e64siq",
+   "tags": [
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:18:15.458Z",
+     "cleProduit": "plu:4675",
+     "instanceId": "a_202612082018152chh",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:18:15.458Z"
+  },
+  "h_1suwt0u": {
+   "_id": "h_1suwt0u",
+   "tags": [
+    {
+     "tagId": "cupping",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-08T20:18:26.766Z",
+     "cleProduit": "plu:4812",
+     "instanceId": "a_202612082018263956",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-08T20:18:26.766Z"
   }
  },
  "defautsEtiquette": {

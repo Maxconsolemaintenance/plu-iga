@@ -77,6 +77,32 @@
     "photosAvant": 34,
     "comparaisonPrix": true
    }
+  },
+  {
+   "importId": "2026-12-07T08:33:00-08296",
+   "dateEffective": "2026-12-10",
+   "importeLe": "2026-12-09T23:44:55.086Z",
+   "importePar": "Max",
+   "fichier": "2026-12-10-2026-12-07T083300-08296.json",
+   "resume": {
+    "produitsAvant": 1152,
+    "produitsApres": 1148,
+    "nouveaux": 4,
+    "disparus": 9,
+    "fusionnes": 0,
+    "revenus": 1,
+    "modifies": 0,
+    "lignesNouvelles": 5,
+    "lignesDisparues": 10,
+    "lignesChangees": 261,
+    "prixChanges": 28,
+    "notesMigrees": 0,
+    "notesActives": 0,
+    "notesOrphelines": 0,
+    "photosGardees": 28,
+    "photosAvant": 30,
+    "comparaisonPrix": true
+   }
   }
  ],
  "disparusActifs": [
@@ -531,24 +557,6 @@
    "importId": "2026-11-30T08:14:14-08296"
   },
   {
-   "_id": "p_883754",
-   "nom": "POIVRONS MINI DOUX 12/454G",
-   "plu": "4715",
-   "cup": "02-04715-00000",
-   "cat": "Poivrons",
-   "cles": [
-    "plu:4715",
-    "cup:02-04715-00000",
-    "cup:06-84924-05016",
-    "cmd:883754"
-   ],
-   "photo": null,
-   "stock": null,
-   "notes": [],
-   "depuis": "2026-12-03",
-   "importId": "2026-11-30T08:14:14-08296"
-  },
-  {
    "_id": "p_608574",
    "nom": "COMP PATATES BLC SAC 5LB QUE 10/2.27KG",
    "plu": null,
@@ -597,6 +605,157 @@
    "notes": [],
    "depuis": "2026-12-03",
    "importId": "2026-11-30T08:14:14-08296"
+  },
+  {
+   "_id": "p_130727",
+   "nom": "ORANGES SP GR.48-56 1/15KG",
+   "plu": null,
+   "cup": null,
+   "cat": "Agrumes",
+   "cles": [
+    "cmd:130727"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-10",
+   "importId": "2026-12-07T08:33:00-08296"
+  },
+  {
+   "_id": "h_1ibcq6t",
+   "nom": "PRUNES NOIRES 9.07KG/1KG",
+   "plu": "4040",
+   "cup": "02-04040-00000",
+   "cat": "Fruits à noyau",
+   "cles": [
+    "plu:4040",
+    "cup:02-04040-00000",
+    "cmd:335927"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-10",
+   "importId": "2026-12-07T08:33:00-08296"
+  },
+  {
+   "_id": "h_1nyewaf",
+   "nom": "KIWI 3LBS 6/1.36KG",
+   "plu": null,
+   "cup": "00-55117-00213",
+   "cat": "Fruits Tropicaux",
+   "cles": [
+    "cup:00-55117-00213",
+    "cup:04-61968-83803",
+    "cmd:661148"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-10",
+   "importId": "2026-12-07T08:33:00-08296"
+  },
+  {
+   "_id": "h_71dfb7",
+   "nom": "ASPERGE BIO 5KG/1KG",
+   "plu": "94080",
+   "cup": "02-94080-00000",
+   "cat": "Légumes Cuisson",
+   "cles": [
+    "plu:94080",
+    "cup:02-94080-00000",
+    "cmd:1546908"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-10",
+   "importId": "2026-12-07T08:33:00-08296"
+  },
+  {
+   "_id": "h_1wanyfl",
+   "nom": "BROCOLI 14/1UN",
+   "plu": "4060",
+   "cup": "02-04060-00000",
+   "cat": "Légumes Cuisson",
+   "cles": [
+    "plu:4060",
+    "cup:02-04060-00000",
+    "cmd:260414"
+   ],
+   "photo": "images/h_1wanyfl.jpg",
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-10",
+   "importId": "2026-12-07T08:33:00-08296"
+  },
+  {
+   "_id": "p_10118",
+   "nom": "OIGNONS PERLES 10/1KG",
+   "plu": null,
+   "cup": "00-55117-00202",
+   "cat": "Légumes Racine",
+   "cles": [
+    "cup:00-55117-00202",
+    "cup:00-64818-01000",
+    "cmd:10118"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-10",
+   "importId": "2026-12-07T08:33:00-08296"
+  },
+  {
+   "_id": "h_pc08vn",
+   "nom": "TOMATES ROSES DE SERRE 1/6.80KG",
+   "plu": "4807",
+   "cup": "02-04807-00000",
+   "cat": "Tomates",
+   "cles": [
+    "plu:4807",
+    "cup:02-04807-00000",
+    "cmd:600233"
+   ],
+   "photo": "images/h_pc08vn.jpg",
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-10",
+   "importId": "2026-12-07T08:33:00-08296"
+  },
+  {
+   "_id": "h_1knvch9",
+   "nom": "COMP MINI CAROTTES 40/340G",
+   "plu": null,
+   "cup": "06-05806-12404",
+   "cat": "Fruits & Légumes V. Ajout",
+   "cles": [
+    "cup:06-05806-12404",
+    "cup:00-68820-10001",
+    "cmd:452210"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-10",
+   "importId": "2026-12-07T08:33:00-08296"
+  },
+  {
+   "_id": "h_as8e4a",
+   "nom": "COMP MINI CAROTTES SAC 2LB 15/907G",
+   "plu": null,
+   "cup": "06-91529-06441",
+   "cat": "Fruits & Légumes V. Ajout",
+   "cles": [
+    "cup:06-91529-06441",
+    "cup:00-68820-10003",
+    "cmd:452206"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-10",
+   "importId": "2026-12-07T08:33:00-08296"
   }
  ]
 }

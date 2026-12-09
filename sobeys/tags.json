@@ -1192,26 +1192,6 @@
     }
    ],
    "majLe": "2026-12-09T18:03:24.496Z"
-  },
-  "h_u198hc": {
-   "_id": "h_u198hc",
-   "tags": [
-    {
-     "tagId": "inventaire",
-     "taille": null,
-     "type": null,
-     "note": "",
-     "fait": false,
-     "faitLe": null,
-     "retire": false,
-     "auteur": "Max",
-     "majLe": "2026-12-09T21:35:54.967Z",
-     "cleProduit": "plu:4257",
-     "instanceId": "a_20261209213554leqy",
-     "creePar": "Max"
-    }
-   ],
-   "majLe": "2026-12-09T21:35:54.967Z"
   }
  },
  "defautsEtiquette": {

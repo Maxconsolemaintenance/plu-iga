@@ -3259,5 +3259,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxgndo49_1ex8pv",
+  "d": "2026-12-09T21:35:54.969Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur CHERIMOLE 1/4KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_u198hc"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_u198hc",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-09T21:35:54.967Z",
+       "cleProduit": "plu:4257",
+       "instanceId": "a_20261209213554leqy",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-09T21:35:54.967Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur CHERIMOLE 1/4KG"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur CHERIMOLE 1/4KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

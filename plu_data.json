@@ -44,8 +44,8 @@
         "06-85750-09147"
       ],
       "unite": "unité",
-      "prixReg": 599,
-      "prixSpecial": 297,
+      "prixReg": 399,
+      "prixSpecial": null,
       "formats": [
         "16/454G"
       ]
@@ -72,7 +72,7 @@
       ],
       "unite": "unité",
       "prixReg": 899,
-      "prixSpecial": 499,
+      "prixSpecial": 699,
       "formats": [
         "1/1UN"
       ]
@@ -199,8 +199,7 @@
     "sobeys": {
       "venteId": "plu:49511",
       "cmd": [
-        "995408",
-        "17862"
+        "995408"
       ],
       "codes": [
         "02-49511-00000",
@@ -210,8 +209,7 @@
       "prixReg": 699,
       "prixSpecial": 499,
       "formats": [
-        "10/1.36KG",
-        "9/1.36KG"
+        "10/1.36KG"
       ]
     },
     "stock": "utilise"
@@ -296,6 +294,32 @@
     "stock": "utilise"
   },
   {
+    "n": "ORANGE NAVEL 8LB 3X3.63KG",
+    "p": "4392",
+    "c": "02-04392-00000",
+    "cat": "Agrumes",
+    "tags": [],
+    "notes": "",
+    "img": "",
+    "_id": "p_1322409",
+    "sobeys": {
+      "venteId": "plu:4392",
+      "cmd": [
+        "1322409"
+      ],
+      "codes": [
+        "02-04392-00000",
+        "00-33383-11196"
+      ],
+      "unite": "unité",
+      "prixReg": 1100,
+      "prixSpecial": 1000,
+      "formats": [
+        "3X3.63KG"
+      ]
+    }
+  },
+  {
     "n": "ORANGE NAVEL CALIFORNIE 10LBS 1/4.54KG",
     "p": "58695",
     "c": "02-58695-00000",
@@ -342,7 +366,7 @@
       ],
       "unite": "kg",
       "prixReg": 659,
-      "prixSpecial": 439,
+      "prixSpecial": 549,
       "formats": [
         "1/345KG",
         "18.14KG/1KG"
@@ -427,7 +451,7 @@
       ],
       "unite": "unité",
       "prixReg": 699,
-      "prixSpecial": null,
+      "prixSpecial": 599,
       "formats": [
         "15/907G"
       ]
@@ -457,30 +481,6 @@
       "prixSpecial": null,
       "formats": [
         "15/907G"
-      ]
-    },
-    "stock": "utilise"
-  },
-  {
-    "n": "ORANGES SP GR.48-56 1/15KG",
-    "p": "",
-    "c": "",
-    "cat": "Agrumes",
-    "tags": [],
-    "notes": "",
-    "img": "",
-    "_id": "p_130727",
-    "sobeys": {
-      "venteId": "cmd:130727",
-      "cmd": [
-        "130727"
-      ],
-      "codes": [],
-      "unite": "kg",
-      "prixReg": 659,
-      "prixSpecial": 439,
-      "formats": [
-        "1/15KG"
       ]
     },
     "stock": "utilise"
@@ -639,7 +639,7 @@
       ],
       "unite": "unité",
       "prixReg": 349,
-      "prixSpecial": 299,
+      "prixSpecial": 292,
       "formats": [
         "24/340G"
       ]
@@ -666,7 +666,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "18/227G"
       ]
@@ -745,7 +745,7 @@
         "00-33383-20027"
       ],
       "unite": "unité",
-      "prixReg": 899,
+      "prixReg": 799,
       "prixSpecial": null,
       "formats": [
         "8/454G"
@@ -773,7 +773,7 @@
       ],
       "unite": "unité",
       "prixReg": 799,
-      "prixSpecial": null,
+      "prixSpecial": 699,
       "formats": [
         "10/1UN"
       ]
@@ -799,8 +799,8 @@
         "07-15756-10003"
       ],
       "unite": "unité",
-      "prixReg": 998,
-      "prixSpecial": 499,
+      "prixReg": 1198,
+      "prixSpecial": null,
       "formats": [
         "6/340G"
       ]
@@ -853,8 +853,8 @@
         "00-33383-21026"
       ],
       "unite": "unité",
-      "prixReg": 499,
-      "prixSpecial": 288,
+      "prixReg": 599,
+      "prixSpecial": 499,
       "formats": [
         "12/170G"
       ]
@@ -880,7 +880,7 @@
         "07-15756-10022"
       ],
       "unite": "unité",
-      "prixReg": 599,
+      "prixReg": 699,
       "prixSpecial": null,
       "formats": [
         "12/170G"
@@ -907,7 +907,7 @@
       ],
       "unite": "unité",
       "prixReg": 599,
-      "prixSpecial": 399,
+      "prixSpecial": 292,
       "formats": [
         "12/170G"
       ]
@@ -991,6 +991,31 @@
       ]
     },
     "stock": "utilise"
+  },
+  {
+    "n": "CERISES 1X5KG",
+    "p": "4045",
+    "c": "02-04045-00000",
+    "cat": "Cerises",
+    "tags": [],
+    "notes": "",
+    "img": "",
+    "_id": "p_132992",
+    "sobeys": {
+      "venteId": "plu:4045",
+      "cmd": [
+        "132992"
+      ],
+      "codes": [
+        "02-04045-00000"
+      ],
+      "unite": "kg",
+      "prixReg": 1981,
+      "prixSpecial": 1761,
+      "formats": [
+        "1X5KG"
+      ]
+    }
   },
   {
     "n": "BACS D'AFFICHAGE FRUIT A NOYAU 1X1EA",
@@ -1098,32 +1123,6 @@
     "stock": "utilise"
   },
   {
-    "n": "PRUNES NOIRES 9.07KG/1KG",
-    "p": "4040",
-    "c": "02-04040-00000",
-    "cat": "Fruits à noyau",
-    "tags": [],
-    "notes": "",
-    "img": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSIjMzQ5OGRiIiByeD0iNiIvPjx0ZXh0IHg9IjI0IiB5PSIzMiIgZm9udC1zaXplPSIyMiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCI+RzwvdGV4dD48L3N2Zz4=",
-    "_id": "h_1ibcq6t",
-    "sobeys": {
-      "venteId": "plu:4040",
-      "cmd": [
-        "335927"
-      ],
-      "codes": [
-        "02-04040-00000"
-      ],
-      "unite": "kg",
-      "prixReg": 1100,
-      "prixSpecial": null,
-      "formats": [
-        "9.07KG/1KG"
-      ]
-    },
-    "stock": "utilise"
-  },
-  {
     "n": "PRUNES PLUOT 12/908G",
     "p": "",
     "c": "06-83953-00117",
@@ -1197,7 +1196,7 @@
       ],
       "unite": "unité",
       "prixReg": 549,
-      "prixSpecial": null,
+      "prixSpecial": 499,
       "formats": [
         "9/170G"
       ]
@@ -1276,7 +1275,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": 349,
+      "prixSpecial": null,
       "formats": [
         "10X1EA"
       ]
@@ -1388,6 +1387,32 @@
       ]
     },
     "stock": "utilise"
+  },
+  {
+    "n": "LICHI 12/227G",
+    "p": "",
+    "c": "00-56719-00101",
+    "cat": "Fruits Ethniques",
+    "tags": [],
+    "notes": "",
+    "img": "",
+    "_id": "p_304178",
+    "sobeys": {
+      "venteId": "cup:00-56719-00101",
+      "cmd": [
+        "304178"
+      ],
+      "codes": [
+        "00-56719-00101",
+        "08-01994-00110"
+      ],
+      "unite": "unité",
+      "prixReg": 699,
+      "prixSpecial": 599,
+      "formats": [
+        "12/227G"
+      ]
+    }
   },
   {
     "n": "LONGAN 4/500G",
@@ -1514,7 +1539,7 @@
       ],
       "unite": "kg",
       "prixReg": 439,
-      "prixSpecial": null,
+      "prixSpecial": 395,
       "formats": [
         "10KG/1KG"
       ]
@@ -1568,7 +1593,7 @@
       ],
       "unite": "unité",
       "prixReg": 899,
-      "prixSpecial": null,
+      "prixSpecial": 799,
       "formats": [
         "8/1KG"
       ]
@@ -1595,7 +1620,7 @@
       ],
       "unite": "unité",
       "prixReg": 899,
-      "prixSpecial": null,
+      "prixSpecial": 799,
       "formats": [
         "8X1KG"
       ]
@@ -1621,7 +1646,7 @@
       ],
       "unite": "unité",
       "prixReg": 299,
-      "prixSpecial": null,
+      "prixSpecial": 249,
       "formats": [
         "14/1UN"
       ]
@@ -1655,6 +1680,31 @@
     "stock": "utilise"
   },
   {
+    "n": "ARILLE DE GRENADE POUR FETES 6/4UN",
+    "p": "",
+    "c": "06-28451-43999",
+    "cat": "Fruits Saisonniers",
+    "tags": [],
+    "notes": "",
+    "img": "",
+    "_id": "p_1602837",
+    "sobeys": {
+      "venteId": "cup:06-28451-43999",
+      "cmd": [
+        "1602837"
+      ],
+      "codes": [
+        "06-28451-43999"
+      ],
+      "unite": "unité",
+      "prixReg": 1600,
+      "prixSpecial": 1400,
+      "formats": [
+        "6/4UN"
+      ]
+    }
+  },
+  {
     "n": "ARILS DE GRENADE 6/113G",
     "p": "",
     "c": "06-28451-43949",
@@ -1673,7 +1723,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 449,
+      "prixSpecial": 399,
       "formats": [
         "6/113G"
       ]
@@ -1700,7 +1750,7 @@
       ],
       "unite": "unité",
       "prixReg": 1600,
-      "prixSpecial": 1400,
+      "prixSpecial": 1000,
       "formats": [
         "10X908G"
       ]
@@ -1726,7 +1776,7 @@
       ],
       "unite": "kg",
       "prixReg": 1761,
-      "prixSpecial": 1541,
+      "prixSpecial": 1321,
       "formats": [
         "11.34KG/1KG"
       ]
@@ -1806,7 +1856,7 @@
       ],
       "unite": "unité",
       "prixReg": 1300,
-      "prixSpecial": 1000,
+      "prixSpecial": 800,
       "formats": [
         "1/1UN"
       ]
@@ -1833,7 +1883,7 @@
       ],
       "unite": "unité",
       "prixReg": 1300,
-      "prixSpecial": 1000,
+      "prixSpecial": 800,
       "formats": [
         "1/1UN"
       ]
@@ -1912,7 +1962,7 @@
       ],
       "unite": "unité",
       "prixReg": 599,
-      "prixSpecial": 499,
+      "prixSpecial": 399,
       "formats": [
         "6/1UN"
       ]
@@ -1938,7 +1988,7 @@
         "08-09145-99199"
       ],
       "unite": "unité",
-      "prixReg": 399,
+      "prixReg": 449,
       "prixSpecial": null,
       "formats": [
         "8/3UN"
@@ -2018,7 +2068,7 @@
       ],
       "unite": "unité",
       "prixReg": 199,
-      "prixSpecial": 150,
+      "prixSpecial": null,
       "formats": [
         "48/1UN"
       ]
@@ -2098,7 +2148,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "17/5UN"
       ]
@@ -2124,37 +2174,10 @@
         "00-33383-01075"
       ],
       "unite": "unité",
-      "prixReg": 699,
-      "prixSpecial": null,
+      "prixReg": 599,
+      "prixSpecial": 499,
       "formats": [
         "10/600G"
-      ]
-    },
-    "stock": "utilise"
-  },
-  {
-    "n": "KIWI 3LBS 6/1.36KG",
-    "p": "",
-    "c": "00-55117-00213",
-    "cat": "Fruits Tropicaux",
-    "tags": [],
-    "notes": "",
-    "img": "",
-    "_id": "h_1nyewaf",
-    "sobeys": {
-      "venteId": "cup:00-55117-00213",
-      "cmd": [
-        "661148"
-      ],
-      "codes": [
-        "00-55117-00213",
-        "04-61968-83803"
-      ],
-      "unite": "unité",
-      "prixReg": 1300,
-      "prixSpecial": null,
-      "formats": [
-        "6/1.36KG"
       ]
     },
     "stock": "utilise"
@@ -2179,7 +2202,7 @@
       ],
       "unite": "unité",
       "prixReg": 899,
-      "prixSpecial": null,
+      "prixSpecial": 497,
       "formats": [
         "8/1UN"
       ]
@@ -2392,7 +2415,7 @@
       ],
       "unite": "unité",
       "prixReg": 299,
-      "prixSpecial": 249,
+      "prixSpecial": null,
       "formats": [
         "8/1UN",
         "8/1UN"
@@ -2419,7 +2442,7 @@
         "07-50302-00491"
       ],
       "unite": "unité",
-      "prixReg": 1000,
+      "prixReg": 1100,
       "prixSpecial": null,
       "formats": [
         "4/2KG"
@@ -2628,7 +2651,7 @@
       ],
       "unite": "kg",
       "prixReg": 439,
-      "prixSpecial": 373,
+      "prixSpecial": 328,
       "formats": [
         "1X10KG"
       ]
@@ -2654,7 +2677,7 @@
       ],
       "unite": "kg",
       "prixReg": 439,
-      "prixSpecial": 373,
+      "prixSpecial": 328,
       "formats": [
         "1X10KG"
       ]
@@ -2679,7 +2702,7 @@
         "02-04409-00000"
       ],
       "unite": "kg",
-      "prixReg": 659,
+      "prixReg": 880,
       "prixSpecial": null,
       "formats": [
         "18.14KG/1KG"
@@ -2731,7 +2754,7 @@
         "02-04024-00000"
       ],
       "unite": "kg",
-      "prixReg": 659,
+      "prixReg": 880,
       "prixSpecial": null,
       "formats": [
         "18.14KG/1KG"
@@ -2837,7 +2860,7 @@
       ],
       "unite": "unité",
       "prixReg": 799,
-      "prixSpecial": 599,
+      "prixSpecial": null,
       "formats": [
         "10/1UN"
       ]
@@ -3768,7 +3791,7 @@
         "02-04021-00000"
       ],
       "unite": "kg",
-      "prixReg": 659,
+      "prixReg": 769,
       "prixSpecial": null,
       "formats": [
         "18.14KG/1KG"
@@ -3951,7 +3974,7 @@
       ],
       "unite": "unité",
       "prixReg": 1200,
-      "prixSpecial": 600,
+      "prixSpecial": 900,
       "formats": [
         "5/1UN"
       ]
@@ -4165,7 +4188,7 @@
       ],
       "unite": "kg",
       "prixReg": 769,
-      "prixSpecial": null,
+      "prixSpecial": 659,
       "formats": [
         "18.14KG/1KG"
       ]
@@ -4192,7 +4215,7 @@
       ],
       "unite": "unité",
       "prixReg": 699,
-      "prixSpecial": null,
+      "prixSpecial": 599,
       "formats": [
         "12/907G"
       ]
@@ -4298,7 +4321,7 @@
       ],
       "unite": "kg",
       "prixReg": 1321,
-      "prixSpecial": 1100,
+      "prixSpecial": 990,
       "formats": [
         "8.17KG/1KG"
       ]
@@ -4378,7 +4401,7 @@
       ],
       "unite": "kg",
       "prixReg": 1321,
-      "prixSpecial": 1100,
+      "prixSpecial": 990,
       "formats": [
         "8.16KG/1KG"
       ]
@@ -4409,7 +4432,7 @@
       ],
       "unite": "unité",
       "prixReg": 799,
-      "prixSpecial": null,
+      "prixSpecial": 599,
       "formats": [
         "6/200G"
       ]
@@ -4489,7 +4512,7 @@
       ],
       "unite": "unité",
       "prixReg": 799,
-      "prixSpecial": null,
+      "prixSpecial": 599,
       "formats": [
         "6/200G"
       ]
@@ -4621,7 +4644,7 @@
       ],
       "unite": "unité",
       "prixReg": 299,
-      "prixSpecial": 249,
+      "prixSpecial": null,
       "formats": [
         "12/227G"
       ]
@@ -4648,7 +4671,7 @@
       ],
       "unite": "unité",
       "prixReg": 299,
-      "prixSpecial": 249,
+      "prixSpecial": null,
       "formats": [
         "12/227G"
       ]
@@ -4857,7 +4880,7 @@
       ],
       "unite": "unité",
       "prixReg": 799,
-      "prixSpecial": null,
+      "prixSpecial": 599,
       "formats": [
         "6X200G"
       ]
@@ -4938,7 +4961,7 @@
         "02-04062-00000"
       ],
       "unite": "unité",
-      "prixReg": 249,
+      "prixReg": 199,
       "prixSpecial": null,
       "formats": [
         "24/1UN"
@@ -4993,7 +5016,7 @@
       ],
       "unite": "unité",
       "prixReg": 700,
-      "prixSpecial": null,
+      "prixSpecial": 500,
       "formats": [
         "8/908G"
       ]
@@ -5816,7 +5839,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": null,
+      "prixSpecial": 299,
       "formats": [
         "6/42G"
       ]
@@ -5869,7 +5892,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": null,
+      "prixSpecial": 299,
       "formats": [
         "6/42G"
       ]
@@ -6049,7 +6072,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": null,
+      "prixSpecial": 299,
       "formats": [
         "6/42G"
       ]
@@ -6075,7 +6098,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": null,
+      "prixSpecial": 299,
       "formats": [
         "6/42G"
       ]
@@ -6101,7 +6124,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": null,
+      "prixSpecial": 299,
       "formats": [
         "6/42G"
       ]
@@ -6127,7 +6150,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": null,
+      "prixSpecial": 299,
       "formats": [
         "6/42G"
       ]
@@ -6153,7 +6176,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": null,
+      "prixSpecial": 299,
       "formats": [
         "6/1UN"
       ]
@@ -6288,7 +6311,7 @@
         "02-94554-00000"
       ],
       "unite": "kg",
-      "prixReg": 328,
+      "prixReg": 439,
       "prixSpecial": null,
       "formats": [
         "18.181KG/1KG"
@@ -6444,7 +6467,7 @@
         "02-94759-00000"
       ],
       "unite": "kg",
-      "prixReg": 439,
+      "prixReg": 659,
       "prixSpecial": null,
       "formats": [
         "15.88KG/1KG"
@@ -6522,7 +6545,7 @@
         "02-94776-00000"
       ],
       "unite": "kg",
-      "prixReg": 439,
+      "prixReg": 659,
       "prixSpecial": null,
       "formats": [
         "15.87KG/1KG"
@@ -6685,7 +6708,7 @@
         "06-27855-00034"
       ],
       "unite": "unité",
-      "prixReg": 699,
+      "prixReg": 499,
       "prixSpecial": null,
       "formats": [
         "12X2EA"
@@ -6711,7 +6734,7 @@
         "02-94067-00000"
       ],
       "unite": "kg",
-      "prixReg": 1100,
+      "prixReg": 880,
       "prixSpecial": null,
       "formats": [
         "9KG/1KG"
@@ -6743,7 +6766,7 @@
       ],
       "unite": "unité",
       "prixReg": 449,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "26/1UN"
       ]
@@ -6773,35 +6796,9 @@
       ],
       "unite": "unité",
       "prixReg": 449,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "24/1UN"
-      ]
-    },
-    "stock": "utilise"
-  },
-  {
-    "n": "ASPERGE BIO 5KG/1KG",
-    "p": "94080",
-    "c": "02-94080-00000",
-    "cat": "Légumes Cuisson",
-    "tags": [],
-    "notes": "",
-    "img": "",
-    "_id": "h_71dfb7",
-    "sobeys": {
-      "venteId": "plu:94080",
-      "cmd": [
-        "1546908"
-      ],
-      "codes": [
-        "02-94080-00000"
-      ],
-      "unite": "kg",
-      "prixReg": 1760,
-      "prixSpecial": null,
-      "formats": [
-        "5KG/1KG"
       ]
     },
     "stock": "utilise"
@@ -6912,36 +6909,6 @@
     "stock": "utilise"
   },
   {
-    "n": "BROCOLI 14/1UN",
-    "p": "4060",
-    "c": "02-04060-00000",
-    "cat": "Légumes Cuisson",
-    "tags": [],
-    "notes": "",
-    "img": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSIjZjM5YzEyIiByeD0iNiIvPjx0ZXh0IHg9IjI0IiB5PSIzMiIgZm9udC1zaXplPSIyMiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCI+QjwvdGV4dD48L3N2Zz4=",
-    "_id": "h_1wanyfl",
-    "sobeys": {
-      "venteId": "plu:4060",
-      "cmd": [
-        "260414"
-      ],
-      "codes": [
-        "02-04060-00000"
-      ],
-      "unite": "unité",
-      "prixReg": 499,
-      "prixSpecial": null,
-      "formats": [
-        "14/1UN"
-      ]
-    },
-    "photo": {
-      "path": "images/h_1wanyfl.jpg",
-      "v": 1792749721908
-    },
-    "stock": "utilise"
-  },
-  {
     "n": "BROCOLI BIO 14/1UN",
     "p": "94060",
     "c": "02-94060-00000",
@@ -6959,7 +6926,7 @@
         "02-94060-00000"
       ],
       "unite": "unité",
-      "prixReg": 499,
+      "prixReg": 599,
       "prixSpecial": null,
       "formats": [
         "14/1UN"
@@ -6987,7 +6954,7 @@
       ],
       "unite": "unité",
       "prixReg": 299,
-      "prixSpecial": null,
+      "prixSpecial": 200,
       "formats": [
         "28/1UN"
       ]
@@ -7199,7 +7166,7 @@
         "02-04614-00000"
       ],
       "unite": "unité",
-      "prixReg": 449,
+      "prixReg": 499,
       "prixSpecial": null,
       "formats": [
         "12/1UN"
@@ -7252,7 +7219,7 @@
       ],
       "unite": "unité",
       "prixReg": 249,
-      "prixSpecial": 125,
+      "prixSpecial": null,
       "formats": [
         "4/1UN"
       ]
@@ -7282,7 +7249,7 @@
         "06-61999-09122"
       ],
       "unite": "unité",
-      "prixReg": 599,
+      "prixReg": 499,
       "prixSpecial": null,
       "formats": [
         "12/1UN"
@@ -7363,7 +7330,7 @@
       ],
       "unite": "unité",
       "prixReg": 599,
-      "prixSpecial": 499,
+      "prixSpecial": null,
       "formats": [
         "24/150G"
       ]
@@ -7761,7 +7728,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 399,
+      "prixSpecial": null,
       "formats": [
         "6/227G"
       ]
@@ -8103,7 +8070,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 399,
+      "prixSpecial": 449,
       "formats": [
         "10/1UN"
       ]
@@ -8129,7 +8096,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 399,
+      "prixSpecial": null,
       "formats": [
         "6/227G"
       ]
@@ -8155,7 +8122,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 399,
+      "prixSpecial": null,
       "formats": [
         "6/1UN"
       ]
@@ -8181,7 +8148,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 399,
+      "prixSpecial": null,
       "formats": [
         "6/227G"
       ]
@@ -8316,7 +8283,7 @@
       ],
       "unite": "unité",
       "prixReg": 800,
-      "prixSpecial": null,
+      "prixSpecial": 700,
       "formats": [
         "6/750G"
       ]
@@ -8395,7 +8362,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": 247,
+      "prixSpecial": null,
       "formats": [
         "12/907G"
       ]
@@ -8505,7 +8472,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": null,
+      "prixSpecial": 247,
       "formats": [
         "24/908G"
       ]
@@ -8642,7 +8609,7 @@
       ],
       "unite": "unité",
       "prixReg": 799,
-      "prixSpecial": 400,
+      "prixSpecial": 699,
       "formats": [
         "1/4.54KG"
       ]
@@ -8773,7 +8740,7 @@
       ],
       "unite": "unité",
       "prixReg": 299,
-      "prixSpecial": 249,
+      "prixSpecial": null,
       "formats": [
         "16/1.36KG"
       ]
@@ -8957,7 +8924,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "10/908G"
       ]
@@ -8984,7 +8951,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "10/908G"
       ]
@@ -9011,7 +8978,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "10/908G"
       ]
@@ -9037,7 +9004,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 247,
       "formats": [
         "12/907G"
       ]
@@ -9064,36 +9031,9 @@
       ],
       "unite": "unité",
       "prixReg": 799,
-      "prixSpecial": 400,
+      "prixSpecial": 699,
       "formats": [
         "1/4.54KG"
-      ]
-    },
-    "stock": "utilise"
-  },
-  {
-    "n": "OIGNONS PERLES 10/1KG",
-    "p": "",
-    "c": "00-55117-00202",
-    "cat": "Légumes Racine",
-    "tags": [],
-    "notes": "",
-    "img": "",
-    "_id": "p_10118",
-    "sobeys": {
-      "venteId": "cup:00-55117-00202",
-      "cmd": [
-        "10118"
-      ],
-      "codes": [
-        "00-55117-00202",
-        "00-64818-01000"
-      ],
-      "unite": "unité",
-      "prixReg": 1000,
-      "prixSpecial": null,
-      "formats": [
-        "10/1KG"
       ]
     },
     "stock": "utilise"
@@ -9302,7 +9242,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 449,
+      "prixSpecial": null,
       "formats": [
         "10/2.27KG"
       ]
@@ -9436,7 +9376,7 @@
         "00-32601-03120"
       ],
       "unite": "unité",
-      "prixReg": 599,
+      "prixReg": 549,
       "prixSpecial": null,
       "formats": [
         "18/1UN"
@@ -9464,7 +9404,7 @@
       ],
       "unite": "unité",
       "prixReg": 699,
-      "prixSpecial": 599,
+      "prixSpecial": null,
       "formats": [
         "12/3UN"
       ]
@@ -9490,8 +9430,8 @@
         "00-33383-90433"
       ],
       "unite": "unité",
-      "prixReg": 799,
-      "prixSpecial": null,
+      "prixReg": 699,
+      "prixSpecial": 397,
       "formats": [
         "12/340G"
       ]
@@ -9516,7 +9456,7 @@
         "02-94068-00000"
       ],
       "unite": "unité",
-      "prixReg": 249,
+      "prixReg": 199,
       "prixSpecial": null,
       "formats": [
         "48/1UN"
@@ -9574,7 +9514,7 @@
       ],
       "unite": "unité",
       "prixReg": 799,
-      "prixSpecial": null,
+      "prixSpecial": 699,
       "formats": [
         "10X1EA"
       ]
@@ -9601,7 +9541,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "6/2UN"
       ]
@@ -9628,7 +9568,7 @@
       ],
       "unite": "unité",
       "prixReg": 349,
-      "prixSpecial": 299,
+      "prixSpecial": null,
       "formats": [
         "12/1UN"
       ]
@@ -9654,7 +9594,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "6/2UN"
       ]
@@ -9758,7 +9698,7 @@
         "02-04075-00000"
       ],
       "unite": "unité",
-      "prixReg": 399,
+      "prixReg": 299,
       "prixSpecial": null,
       "formats": [
         "24/1UN"
@@ -9788,7 +9728,7 @@
         "02-04076-00000"
       ],
       "unite": "unité",
-      "prixReg": 399,
+      "prixReg": 299,
       "prixSpecial": null,
       "formats": [
         "24/1UN"
@@ -9818,8 +9758,8 @@
         "02-04061-00000"
       ],
       "unite": "unité",
-      "prixReg": 349,
-      "prixSpecial": null,
+      "prixReg": 299,
+      "prixSpecial": 200,
       "formats": [
         "24/1UN"
       ]
@@ -9848,8 +9788,8 @@
         "02-94061-00000"
       ],
       "unite": "unité",
-      "prixReg": 799,
-      "prixSpecial": 297,
+      "prixReg": 699,
+      "prixSpecial": null,
       "formats": [
         "12/1UN"
       ]
@@ -9874,7 +9814,7 @@
         "02-04640-00000"
       ],
       "unite": "unité",
-      "prixReg": 399,
+      "prixReg": 349,
       "prixSpecial": null,
       "formats": [
         "24/1UN"
@@ -9931,7 +9871,7 @@
       ],
       "unite": "kg",
       "prixReg": 1760,
-      "prixSpecial": null,
+      "prixSpecial": 1540,
       "formats": [
         "3KG/1KG"
       ]
@@ -9958,7 +9898,7 @@
       ],
       "unite": "unité",
       "prixReg": 700,
-      "prixSpecial": null,
+      "prixSpecial": 500,
       "formats": [
         "6/680G"
       ]
@@ -10037,7 +9977,7 @@
       ],
       "unite": "unité",
       "prixReg": 700,
-      "prixSpecial": null,
+      "prixSpecial": 500,
       "formats": [
         "6/680G"
       ]
@@ -10548,6 +10488,32 @@
     "stock": "utilise"
   },
   {
+    "n": "POIVRONS MINI DOUX 12/454G",
+    "p": "4715",
+    "c": "02-04715-00000",
+    "cat": "Poivrons",
+    "tags": [],
+    "notes": "",
+    "img": "",
+    "_id": "p_883754",
+    "sobeys": {
+      "venteId": "plu:4715",
+      "cmd": [
+        "883754"
+      ],
+      "codes": [
+        "02-04715-00000",
+        "06-84924-05016"
+      ],
+      "unite": "unité",
+      "prixReg": 799,
+      "prixSpecial": null,
+      "formats": [
+        "12/454G"
+      ]
+    }
+  },
+  {
     "n": "POIVRONS ORANGES BIO 1/5KG",
     "p": "94682",
     "c": "02-94682-00000",
@@ -10777,7 +10743,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 499,
       "formats": [
         "20/907G"
       ]
@@ -10803,7 +10769,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 499,
       "formats": [
         "20/907G"
       ]
@@ -11388,7 +11354,7 @@
       ],
       "unite": "kg",
       "prixReg": 549,
-      "prixSpecial": null,
+      "prixSpecial": 214,
       "formats": [
         "18.14KG/1KG"
       ]
@@ -11942,7 +11908,7 @@
       ],
       "unite": "unité",
       "prixReg": 799,
-      "prixSpecial": null,
+      "prixSpecial": 699,
       "formats": [
         "14/454G"
       ]
@@ -12046,7 +12012,7 @@
       ],
       "unite": "kg",
       "prixReg": 1100,
-      "prixSpecial": null,
+      "prixSpecial": 880,
       "formats": [
         "1/6.80KG"
       ]
@@ -12072,7 +12038,7 @@
       ],
       "unite": "kg",
       "prixReg": 1100,
-      "prixSpecial": null,
+      "prixSpecial": 880,
       "formats": [
         "1/5KG"
       ]
@@ -12297,7 +12263,7 @@
       ],
       "unite": "kg",
       "prixReg": 1321,
-      "prixSpecial": 1100,
+      "prixSpecial": null,
       "formats": [
         "1/11.34KG"
       ]
@@ -12440,36 +12406,6 @@
       "formats": [
         "6/80G"
       ]
-    },
-    "stock": "utilise"
-  },
-  {
-    "n": "TOMATES ROSES DE SERRE 1/6.80KG",
-    "p": "4807",
-    "c": "02-04807-00000",
-    "cat": "Tomates",
-    "tags": [],
-    "notes": "",
-    "img": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSIjMWFiYzljIiByeD0iNiIvPjx0ZXh0IHg9IjI0IiB5PSIzMiIgZm9udC1zaXplPSIyMiIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCI+UjwvdGV4dD48L3N2Zz4=",
-    "_id": "h_pc08vn",
-    "sobeys": {
-      "venteId": "plu:4807",
-      "cmd": [
-        "600233"
-      ],
-      "codes": [
-        "02-04807-00000"
-      ],
-      "unite": "kg",
-      "prixReg": 1321,
-      "prixSpecial": null,
-      "formats": [
-        "1/6.80KG"
-      ]
-    },
-    "photo": {
-      "path": "images/h_pc08vn.jpg",
-      "v": 1792717145001
     },
     "stock": "utilise"
   },
@@ -12999,7 +12935,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "15/907G"
       ]
@@ -13213,60 +13149,6 @@
       "prixSpecial": null,
       "formats": [
         "30/454G"
-      ]
-    },
-    "stock": "utilise"
-  },
-  {
-    "n": "COMP MINI CAROTTES 40/340G",
-    "p": "",
-    "c": "06-05806-12404",
-    "cat": "Fruits & Légumes V. Ajout",
-    "tags": [],
-    "notes": "",
-    "img": "",
-    "_id": "h_1knvch9",
-    "sobeys": {
-      "venteId": "cup:06-05806-12404",
-      "cmd": [
-        "452210"
-      ],
-      "codes": [
-        "06-05806-12404",
-        "00-68820-10001"
-      ],
-      "unite": "unité",
-      "prixReg": 249,
-      "prixSpecial": null,
-      "formats": [
-        "40/340G"
-      ]
-    },
-    "stock": "utilise"
-  },
-  {
-    "n": "COMP MINI CAROTTES SAC 2LB 15/907G",
-    "p": "",
-    "c": "06-91529-06441",
-    "cat": "Fruits & Légumes V. Ajout",
-    "tags": [],
-    "notes": "",
-    "img": "",
-    "_id": "h_as8e4a",
-    "sobeys": {
-      "venteId": "cup:06-91529-06441",
-      "cmd": [
-        "452206"
-      ],
-      "codes": [
-        "06-91529-06441",
-        "00-68820-10003"
-      ],
-      "unite": "unité",
-      "prixReg": 549,
-      "prixSpecial": null,
-      "formats": [
-        "15/907G"
       ]
     },
     "stock": "utilise"
@@ -13502,7 +13384,7 @@
       ],
       "unite": "unité",
       "prixReg": 599,
-      "prixSpecial": null,
+      "prixSpecial": 499,
       "formats": [
         "6/624g"
       ]
@@ -13528,7 +13410,7 @@
       ],
       "unite": "unité",
       "prixReg": 599,
-      "prixSpecial": null,
+      "prixSpecial": 499,
       "formats": [
         "6/624G"
       ]
@@ -13554,7 +13436,7 @@
       ],
       "unite": "unité",
       "prixReg": 599,
-      "prixSpecial": null,
+      "prixSpecial": 499,
       "formats": [
         "6/624g"
       ]
@@ -13658,7 +13540,7 @@
       ],
       "unite": "unité",
       "prixReg": 699,
-      "prixSpecial": null,
+      "prixSpecial": 599,
       "formats": [
         "6/946ML"
       ]
@@ -13684,7 +13566,7 @@
       ],
       "unite": "unité",
       "prixReg": 799,
-      "prixSpecial": null,
+      "prixSpecial": 699,
       "formats": [
         "6/946ML"
       ]
@@ -13710,7 +13592,7 @@
       ],
       "unite": "unité",
       "prixReg": 699,
-      "prixSpecial": null,
+      "prixSpecial": 599,
       "formats": [
         "6/946ML"
       ]
@@ -13736,7 +13618,7 @@
       ],
       "unite": "unité",
       "prixReg": 799,
-      "prixSpecial": null,
+      "prixSpecial": 699,
       "formats": [
         "6/946ML"
       ]
@@ -13788,7 +13670,7 @@
       ],
       "unite": "unité",
       "prixReg": 699,
-      "prixSpecial": null,
+      "prixSpecial": 599,
       "formats": [
         "6/946ML"
       ]
@@ -13893,7 +13775,7 @@
       ],
       "unite": "unité",
       "prixReg": 699,
-      "prixSpecial": null,
+      "prixSpecial": 599,
       "formats": [
         "6/946ML"
       ]
@@ -13945,7 +13827,7 @@
       ],
       "unite": "unité",
       "prixReg": 799,
-      "prixSpecial": null,
+      "prixSpecial": 699,
       "formats": [
         "6/946ML"
       ]
@@ -13971,7 +13853,7 @@
       ],
       "unite": "unité",
       "prixReg": 699,
-      "prixSpecial": null,
+      "prixSpecial": 599,
       "formats": [
         "6/946ML"
       ]
@@ -13997,7 +13879,7 @@
       ],
       "unite": "unité",
       "prixReg": 699,
-      "prixSpecial": null,
+      "prixSpecial": 599,
       "formats": [
         "6/946ML"
       ]
@@ -14023,7 +13905,7 @@
       ],
       "unite": "unité",
       "prixReg": 699,
-      "prixSpecial": null,
+      "prixSpecial": 599,
       "formats": [
         "6/946ML"
       ]
@@ -14049,7 +13931,7 @@
       ],
       "unite": "unité",
       "prixReg": 699,
-      "prixSpecial": null,
+      "prixSpecial": 599,
       "formats": [
         "6/946ML"
       ]
@@ -14257,7 +14139,7 @@
       ],
       "unite": "unité",
       "prixReg": 1299,
-      "prixSpecial": null,
+      "prixSpecial": 1299,
       "formats": [
         "12/200G"
       ]
@@ -14309,7 +14191,7 @@
       ],
       "unite": "unité",
       "prixReg": 1299,
-      "prixSpecial": null,
+      "prixSpecial": 1299,
       "formats": [
         "12/21"
       ]
@@ -14335,7 +14217,7 @@
       ],
       "unite": "unité",
       "prixReg": 1299,
-      "prixSpecial": null,
+      "prixSpecial": 1299,
       "formats": [
         "12/215G"
       ]
@@ -14387,7 +14269,7 @@
       ],
       "unite": "unité",
       "prixReg": 1299,
-      "prixSpecial": null,
+      "prixSpecial": 1299,
       "formats": [
         "12/215G"
       ]
@@ -14439,7 +14321,7 @@
       ],
       "unite": "unité",
       "prixReg": 1299,
-      "prixSpecial": null,
+      "prixSpecial": 1299,
       "formats": [
         "12/215G"
       ]
@@ -14517,7 +14399,7 @@
       ],
       "unite": "unité",
       "prixReg": 1299,
-      "prixSpecial": null,
+      "prixSpecial": 1299,
       "formats": [
         "12/200G"
       ]
@@ -14543,7 +14425,7 @@
       ],
       "unite": "unité",
       "prixReg": 1299,
-      "prixSpecial": null,
+      "prixSpecial": 1299,
       "formats": [
         "12/215G"
       ]
@@ -14595,7 +14477,7 @@
       ],
       "unite": "unité",
       "prixReg": 1299,
-      "prixSpecial": null,
+      "prixSpecial": 1299,
       "formats": [
         "12/215G"
       ]
@@ -14725,7 +14607,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 549,
+      "prixSpecial": null,
       "formats": [
         "8/310G"
       ]
@@ -14751,7 +14633,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 549,
+      "prixSpecial": null,
       "formats": [
         "8/310G"
       ]
@@ -14777,7 +14659,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 549,
+      "prixSpecial": null,
       "formats": [
         "8/310G"
       ]
@@ -14803,7 +14685,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 549,
+      "prixSpecial": null,
       "formats": [
         "8/310G"
       ]
@@ -14829,7 +14711,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 549,
+      "prixSpecial": null,
       "formats": [
         "8/310G"
       ]
@@ -16234,7 +16116,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 449,
+      "prixSpecial": null,
       "formats": [
         "8/280G"
       ]
@@ -16261,7 +16143,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 449,
+      "prixSpecial": null,
       "formats": [
         "8/280G"
       ]
@@ -16287,7 +16169,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 449,
+      "prixSpecial": null,
       "formats": [
         "8/280G"
       ]
@@ -16313,7 +16195,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 449,
+      "prixSpecial": null,
       "formats": [
         "8/280G"
       ]
@@ -16340,7 +16222,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 449,
+      "prixSpecial": null,
       "formats": [
         "8/280G"
       ]
@@ -16367,7 +16249,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": 449,
+      "prixSpecial": null,
       "formats": [
         "8/280G"
       ]
@@ -17282,7 +17164,7 @@
       ],
       "unite": "unité",
       "prixReg": 2399,
-      "prixSpecial": 1999,
+      "prixSpecial": null,
       "formats": [
         "4/1.25L"
       ]
@@ -18322,7 +18204,7 @@
       ],
       "unite": "unité",
       "prixReg": 599,
-      "prixSpecial": null,
+      "prixSpecial": 499,
       "formats": [
         "6/340G"
       ]
@@ -18348,7 +18230,7 @@
       ],
       "unite": "unité",
       "prixReg": 599,
-      "prixSpecial": null,
+      "prixSpecial": 499,
       "formats": [
         "6/340G"
       ]
@@ -18374,7 +18256,7 @@
       ],
       "unite": "unité",
       "prixReg": 599,
-      "prixSpecial": null,
+      "prixSpecial": 499,
       "formats": [
         "6/340G"
       ]
@@ -18400,7 +18282,7 @@
       ],
       "unite": "unité",
       "prixReg": 599,
-      "prixSpecial": null,
+      "prixSpecial": 499,
       "formats": [
         "12/340G"
       ]
@@ -21138,7 +21020,7 @@
       ],
       "unite": "unité",
       "prixReg": 249,
-      "prixSpecial": null,
+      "prixSpecial": 200,
       "formats": [
         "8/300ML"
       ]
@@ -21506,7 +21388,7 @@
       ],
       "unite": "unité",
       "prixReg": 599,
-      "prixSpecial": null,
+      "prixSpecial": 499,
       "formats": [
         "12/132G"
       ]
@@ -21985,7 +21867,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "8X113G"
       ]
@@ -22011,7 +21893,7 @@
       ],
       "unite": "unité",
       "prixReg": 349,
-      "prixSpecial": 299,
+      "prixSpecial": null,
       "formats": [
         "6/75G"
       ]
@@ -22688,7 +22570,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": 349,
+      "prixSpecial": null,
       "formats": [
         "6/75G"
       ]
@@ -22714,7 +22596,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": 349,
+      "prixSpecial": null,
       "formats": [
         "6/75G"
       ]
@@ -22741,7 +22623,7 @@
       ],
       "unite": "unité",
       "prixReg": 349,
-      "prixSpecial": 299,
+      "prixSpecial": null,
       "formats": [
         "6/75G"
       ]
@@ -22794,7 +22676,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "8X113G"
       ]
@@ -22820,7 +22702,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "8/50G"
       ]
@@ -22847,7 +22729,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "8/113G"
       ]
@@ -22873,7 +22755,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "8X113G"
       ]
@@ -22900,7 +22782,7 @@
       ],
       "unite": "unité",
       "prixReg": 499,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "8X113G"
       ]
@@ -22926,7 +22808,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "6X50G"
       ]
@@ -22952,7 +22834,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": null,
+      "prixSpecial": 399,
       "formats": [
         "6/50G"
       ]
@@ -22979,7 +22861,7 @@
       ],
       "unite": "unité",
       "prixReg": 549,
-      "prixSpecial": null,
+      "prixSpecial": 499,
       "formats": [
         "8/142G"
       ]
@@ -23005,7 +22887,7 @@
       ],
       "unite": "unité",
       "prixReg": 549,
-      "prixSpecial": null,
+      "prixSpecial": 499,
       "formats": [
         "8/142G"
       ]
@@ -23086,7 +22968,7 @@
       ],
       "unite": "unité",
       "prixReg": 399,
-      "prixSpecial": 349,
+      "prixSpecial": null,
       "formats": [
         "6/75G"
       ]
@@ -23692,7 +23574,7 @@
       ],
       "unite": "unité",
       "prixReg": 999,
-      "prixSpecial": null,
+      "prixSpecial": 899,
       "formats": [
         "8/240G"
       ]
@@ -23718,7 +23600,7 @@
       ],
       "unite": "unité",
       "prixReg": 999,
-      "prixSpecial": null,
+      "prixSpecial": 899,
       "formats": [
         "8/240G"
       ]
@@ -25148,7 +25030,7 @@
       ],
       "unite": "unité",
       "prixReg": 249,
-      "prixSpecial": null,
+      "prixSpecial": 175,
       "formats": [
         "12/300G"
       ]
@@ -25174,7 +25056,7 @@
       ],
       "unite": "unité",
       "prixReg": 249,
-      "prixSpecial": null,
+      "prixSpecial": 175,
       "formats": [
         "12/300G"
       ]
@@ -25226,7 +25108,7 @@
       ],
       "unite": "unité",
       "prixReg": 249,
-      "prixSpecial": null,
+      "prixSpecial": 175,
       "formats": [
         "12/300G"
       ]
@@ -25252,7 +25134,7 @@
       ],
       "unite": "unité",
       "prixReg": 249,
-      "prixSpecial": null,
+      "prixSpecial": 175,
       "formats": [
         "12/300G"
       ]
@@ -25278,7 +25160,7 @@
       ],
       "unite": "unité",
       "prixReg": 249,
-      "prixSpecial": null,
+      "prixSpecial": 175,
       "formats": [
         "12/2X150G"
       ]
@@ -25382,7 +25264,7 @@
       ],
       "unite": "unité",
       "prixReg": 199,
-      "prixSpecial": null,
+      "prixSpecial": 175,
       "formats": [
         "12/300G"
       ]
@@ -27441,7 +27323,7 @@
       ],
       "unite": "kg",
       "prixReg": 880,
-      "prixSpecial": 769,
+      "prixSpecial": 659,
       "formats": [
         "22.7KG/1KG"
       ]
@@ -27651,7 +27533,7 @@
       ],
       "unite": "unité",
       "prixReg": 1099,
-      "prixSpecial": 999,
+      "prixSpecial": null,
       "formats": [
         "12/240G"
       ]
@@ -29006,7 +28888,7 @@
       ],
       "unite": "unité",
       "prixReg": 899,
-      "prixSpecial": null,
+      "prixSpecial": 799,
       "formats": [
         "12/200G"
       ]
@@ -29269,7 +29151,7 @@
       ],
       "unite": "unité",
       "prixReg": 899,
-      "prixSpecial": null,
+      "prixSpecial": 799,
       "formats": [
         "24/225G"
       ]
@@ -29297,7 +29179,7 @@
       ],
       "unite": "unité",
       "prixReg": 899,
-      "prixSpecial": null,
+      "prixSpecial": 799,
       "formats": [
         "340/1UN",
         "24X225G"
@@ -29402,7 +29284,7 @@
       ],
       "unite": "unité",
       "prixReg": 305660,
-      "prixSpecial": null,
+      "prixSpecial": 295630,
       "formats": [
         "340/1UN"
       ]
@@ -29429,7 +29311,7 @@
       ],
       "unite": "unité",
       "prixReg": 899,
-      "prixSpecial": null,
+      "prixSpecial": 799,
       "formats": [
         "12/200G"
       ]
@@ -30168,7 +30050,7 @@
       ],
       "unite": "unité",
       "prixReg": 1700,
-      "prixSpecial": null,
+      "prixSpecial": 999,
       "formats": [
         "12/907G"
       ]

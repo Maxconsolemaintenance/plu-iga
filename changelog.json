@@ -2297,5 +2297,967 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxgffczm_1brixc",
+  "d": "2026-12-09T17:53:16.930Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur BLEUETS 12/170G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1qn53rb"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1qn53rb",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-09T17:53:11.249Z",
+       "cleProduit": "plu:4240",
+       "instanceId": "a_20261209175311roq5",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-09T17:53:11.249Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur BLEUETS 12/170G"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur BLEUETS 12/170G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxgffurm_24wh4s",
+  "d": "2026-12-09T17:53:39.970Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur POIVRON VERT DOUX 1/11.34KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_j9kg2i"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_j9kg2i",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-09T17:53:39.965Z",
+       "cleProduit": "plu:4065",
+       "instanceId": "a_202612091753395rgf",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-09T17:53:39.965Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur POIVRON VERT DOUX 1/11.34KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur POIVRON VERT DOUX 1/11.34KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxgfg0cw_3x5jtt",
+  "d": "2026-12-09T17:53:47.216Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur FRAISES 1LB 8/454G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1s84ym6"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1s84ym6",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-09T17:53:47.214Z",
+       "cleProduit": "plu:41333",
+       "instanceId": "a_20261209175347qqlg",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-09T17:53:47.214Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur FRAISES 1LB 8/454G"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur FRAISES 1LB 8/454G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxgfg9xf_4fp5go",
+  "d": "2026-12-09T17:53:59.619Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur FRAMBOISES ROUGES DEMI PINTE 12/170G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1hevbkx"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1hevbkx",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-09T17:53:59.616Z",
+       "cleProduit": "plu:4054",
+       "instanceId": "a_20261209175359871f",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-09T17:53:59.616Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur FRAMBOISES ROUGES DEMI PINTE 12/170G"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur FRAMBOISES ROUGES DEMI PINTE 12/170G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxgfgdbl_57kn5v",
+  "d": "2026-12-09T17:54:04.017Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur MURES 12/170G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_xl024t"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_xl024t",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-09T17:54:04.015Z",
+       "cleProduit": "plu:4239",
+       "instanceId": "a_20261209175404powc",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-09T17:54:04.015Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur MURES 12/170G"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur MURES 12/170G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxgfhx68_6twgd8",
+  "d": "2026-12-09T17:55:16.400Z",
+  "u": "Max",
+  "a": "lot",
+  "f": "plu_data.json",
+  "t": "produits",
+  "r": "Tout cocher : 246 produits",
+  "det": [
+   {
+    "c": [
+     "h_8dp4fr",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "Ail Local Vrac 1X13.61KG › Stock"
+   },
+   {
+    "c": [
+     "h_e3tfsz",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "ANANAS GR6 6/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_1ifodg5",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "ANDYBOY RAPPINI 26/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_1v6j08z",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "Aneth (Short Dill) 24X1UN › Stock"
+   },
+   {
+    "c": [
+     "h_6n45sm",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "ANETH A MARINADE 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_qyf8ed",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "Apples Envy 1X18.14KG › Stock"
+   },
+   {
+    "c": [
+     "h_w2ho2d",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "ARTICHAUT GROS 24/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_71dfb7",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "ASPERGE BIO 5KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_15dvb17",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "ASPERGES 15/325G › Stock"
+   },
+   {
+    "c": [
+     "h_1aimd8c",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "AUBERGINE 10KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_172i4bp",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "AVOCAT HASS MURI 48/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_10bn1fa",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "AVOCAT LARGE PEAU VERTE 24/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_ifgh0b",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "BANANE 18.14KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_wsrrox",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "BANANE PLANTAIN 22.68KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_zhq2pa",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "BETTE A CARDE ARC-EN-CIEL 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_ya3wqx",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "BETTE A CARDE ROUGE 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_1nw0p8n",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "BETTE CARDE VERTE 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_16j3d8j",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "BETTRAVES FEUILLES PAQUET 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_1yg2r9v",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "BOK CHOY MINI 4.54KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_uymkba",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "BOK CHOY TIP 4.536KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_1wanyfl",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "BROCOLI 14/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_1hh8pwk",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "BROCOLI BIO 14/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_1eue5a9",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CANTALOUP GROS 9/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_yoaiwr",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CANTALOUPE BIO 12CT 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "p_1422556",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CAROTTES COULEUR 4.54KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_q5ama9",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CAROTTES EN FEUILLES 24/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_18tjuvm",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CAROTTES NANTAISES QUEBEC 4.54/1KG › Stock"
+   },
+   {
+    "c": [
+     "p_139327",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CAROTTES SAC 10LB 1/4.54KG › Stock"
+   },
+   {
+    "c": [
+     "h_my6dge",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CERISE DE TERRE NON PELEE 12/100G › Stock"
+   },
+   {
+    "c": [
+     "h_1r42jys",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHATAIGNES 11.34KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_u198hc",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHERIMOLE 1/4KG › Stock"
+   },
+   {
+    "c": [
+     "h_14xfa5l",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "Chou Chinois Napa 1X20.41KG › Stock"
+   },
+   {
+    "c": [
+     "h_1ug84vr",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHOU FLEUR PETIT BIO 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_q0d60s",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHOU FRISE 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_1wb230s",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHOU FRISE VERT BIO 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "p_692324",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHOU PLAT 1/20.41KG › Stock"
+   },
+   {
+    "c": [
+     "h_15yuna8",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHOU ROUGE 18.14KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_1mcnylv",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHOU ROUGE BIO 18.181KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_bwro5c",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHOU VERT 18.144KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_1dul4oh",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHOU-FLEUR PETIT 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_1gezu5a",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHOUX BRUXELLE 11.34KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_2zj1lp",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHOUX BRUXELLES SUR TIGE 9/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_1oh11em",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHOUX SAVOIE 15.88KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_16ou017",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHOUX VERT BIO 18.14KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_1bqqtuu",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CITRON 75-88 75/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_ywwfyh",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CLEMENTINE 4LB 1/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_se5smp",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CLEMENTINE AVEC FEUILLE 1/7KG › Stock"
+   },
+   {
+    "c": [
+     "h_me73bl",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "COLLARD CAVALIER 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_178ow2f",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "COMP CITRONS 2LB 14/907G › Stock"
+   },
+   {
+    "c": [
+     "h_1cqwdp4",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "Comp Clementines/Mandarins 2lb 15X907G › Stock"
+   },
+   {
+    "c": [
+     "h_rbxtrw",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "COMP OIGN. JAU 3LB 16/1.36KG › Stock"
+   },
+   {
+    "c": [
+     "h_1n1cujl",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "COMP ORANGES 3LB 10/1.36KG › Stock"
+   },
+   {
+    "c": [
+     "h_3vb7x8",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CONCOMBRES ANGLAIS BIO 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_vnrvlw",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CONCOMBRES ANGLAIS SANS PEPIN 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_1g7przf",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CONCOMBRES GREEN RIDGE 24/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_1ad7up0",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CORIANDRE BIO 30/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_4nniw",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "Courge Buttercup 1X15.87KG › Stock"
+   },
+   {
+    "c": [
+     "h_w488q0",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "COURGE BUTTERNUT 1/15.88KG › Stock"
+   },
+   {
+    "c": [
+     "h_ox6pa3",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "COURGE BUTTERNUT BIO 15.88KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "h_15f2a1m",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "COURGE POIVREE 1X15.88KG › Stock"
+   }
+  ],
+  "nd": 246,
+  "ch": {
+   "Ail Local Vrac 1X13.61KG › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "ANANAS GR6 6/1UN › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "ANDYBOY RAPPINI 26/1UN › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "Aneth (Short Dill) 24X1UN › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "ANETH A MARINADE 12/1UN › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "Apples Envy 1X18.14KG › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "ARTICHAUT GROS 24/1UN › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "ASPERGE BIO 5KG/1KG › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "ASPERGES 15/325G › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "AUBERGINE 10KG/1KG › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "AVOCAT HASS MURI 48/1UN › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "AVOCAT LARGE PEAU VERTE 24/1UN › Stock": [
+    "∅",
+    "utilise"
+   ]
+  }
+ },
+ {
+  "id": "j_mxgfmp40_7b8i6m",
+  "d": "2026-12-09T17:58:59.232Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur FRAMBOISES 6/340G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_gqnek8"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_gqnek8",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-09T17:58:59.227Z",
+       "cleProduit": "cup:002113120360",
+       "instanceId": "a_20261209175859bbi4",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-09T17:58:59.227Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur FRAMBOISES 6/340G"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur FRAMBOISES 6/340G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxgfnw0y_8212uy",
+  "d": "2026-12-09T17:59:54.850Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur COMP CHAMPIGNONS BLANCS 8OZ 12/227G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_p1y2dr"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_p1y2dr",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-09T17:59:54.848Z",
+       "cleProduit": "cup:006882010089",
+       "instanceId": "a_202612091759543xw0",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-09T17:59:54.848Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur COMP CHAMPIGNONS BLANCS 8OZ 12/227G"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur COMP CHAMPIGNONS BLANCS 8OZ 12/227G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxgfsdsj_9db7u9",
+  "d": "2026-12-09T18:03:24.499Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur AVOCAT HASS MURI 48/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_172i4bp"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_172i4bp",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-09T18:03:24.496Z",
+       "cleProduit": "plu:4225",
+       "instanceId": "a_20261209180324mnjk",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-09T18:03:24.496Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur AVOCAT HASS MURI 48/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur AVOCAT HASS MURI 48/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

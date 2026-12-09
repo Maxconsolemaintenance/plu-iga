@@ -3259,5 +3259,14 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxgs0425_1d3ton",
+  "d": "2026-12-09T23:45:20.525Z",
+  "u": "Max",
+  "a": "import",
+  "f": "plu_data.json",
+  "t": "produits",
+  "r": "Import bottin du 10/12/2026 : 1148 produits, 28 prix changés"
  }
 ]

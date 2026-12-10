@@ -3599,5 +3599,83 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxi615l6_1sx909",
+  "d": "2026-12-10T23:05:49.962Z",
+  "u": "Max",
+  "a": "lot",
+  "f": "plu_data.json",
+  "t": "produits",
+  "r": "Tout cocher : 5 produits",
+  "det": [
+   {
+    "c": [
+     "p_1602837",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "ARILLE DE GRENADE POUR FETES 6/4UN › Stock"
+   },
+   {
+    "c": [
+     "p_132992",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CERISES 1X5KG › Stock"
+   },
+   {
+    "c": [
+     "p_304178",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "LICHI 12/227G › Stock"
+   },
+   {
+    "c": [
+     "p_1322409",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "ORANGE NAVEL 8LB 3X3.63KG › Stock"
+   },
+   {
+    "c": [
+     "p_883754",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "POIVRONS MINI DOUX 12/454G › Stock"
+   }
+  ],
+  "ch": {
+   "ARILLE DE GRENADE POUR FETES 6/4UN › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "CERISES 1X5KG › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "LICHI 12/227G › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "ORANGE NAVEL 8LB 3X3.63KG › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "POIVRONS MINI DOUX 12/454G › Stock": [
+    "∅",
+    "utilise"
+   ]
+  }
  }
 ]

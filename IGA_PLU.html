@@ -20,6 +20,352 @@
   window.SpeechRecognition=NativeSR;window.webkitSpeechRecognition=NativeSR;
 })();
 </script>
+<script>
+/* Bottin Sobeys — version de production : mêmes fichiers et mêmes clés que l'app (plu_data.json, changelog.json, sobeys/ à la racine) */
+window.SOBEYS_TEST = { actif: false, dossier: "", prefixe: "" };
+window.LS = window.localStorage;
+
+  // Lien personnel #cle=… : enregistrer la clé (et le nom) AVANT toute synchro. Ne pas retirer le fragment (icône écran d'accueil). Ne pas journaliser.
+  (function(){
+    try {
+      var h = location.hash;
+      if (!h || h.indexOf('cle=') < 0) return;
+      var p = new URLSearchParams(h.charAt(0) === '#' ? h.slice(1) : h);
+      var cle = (p.get('cle') || '').trim();
+      if (!cle) return;
+      var store = window.LS || localStorage;
+      if ((store.getItem('github_token') || '') !== cle) store.setItem('github_token', cle); // journal: clé d'accès (secret, jamais journalisée)
+      var nom = p.get('nom');
+      if (nom != null && String(nom).trim()) {
+        nom = String(nom).trim();
+        if ((store.getItem('plu_user_name') || '') !== nom) store.setItem('plu_user_name', nom); // journal: réglage personnel
+        store.setItem('plu_user_asked', '1'); // journal: réglage personnel
+      }
+    } catch (e) {}
+  })();
+</script>
+<script>
+/* Journal universel 3.0 (copie de js/journal.mjs) */
+window.Journal = (function(){
+// Journal universel des modifications (3.0) — logique pure, sans DOM.
+// Toute donnée enregistrée passe par enregistrerDonnees(fichier, avant, apres, action) (dans l'app), qui appelle creerEntree() ici :
+// diff JSON générique profond → un nouveau fichier ou un nouveau champ est journalisé sans code supplémentaire.
+// Ce fichier est aussi injecté tel quel (sans « export ») dans la page, sous window.Journal.
+
+const LOG_JOURS = 30;          // purge automatique fixe
+const LOG_MAX = 2000;          // plafond de sécurité
+const ANNULER_JOURS = 3;       // « Annuler » possible sur les entrées de moins de 3 jours
+const FRAIS_JOURS = 7;         // pastille « modifié récemment »
+const SUPPR_JOURNAL_JOURS = 30;  // liste de suppression : ids du journal (l'entrée elle-même est purgée à 30 jours)
+const SUPPR_TAGS_JOURS = 180;    // liste de suppression : tags supprimés (plus long : un vieil appareil pourrait les renvoyer)
+const DETAILS_MAX = 60;
+
+const JOUR = 86400000;
+// Métadonnées techniques ignorées partout (le reste, même un champ jamais vu, est journalisé).
+const BRUIT = /^(sha|_sha|ts|_ts|.*_ts|majLe|modifieLe|synchroLe|syncedAt|_cache.*|cache|compteur|_vu|_tmp.*)$/i;
+function estBruit(cle) { return BRUIT.test(String(cle)); }
+
+const CHAMPS_PRODUIT = { n: 'Nom', p: 'PLU', c: 'CUP', cat: 'Catégorie', tags: 'Tags', notes: 'Notes', photo: 'Photo', stock: 'Stock', img: 'Image' };
+const ACTIONS = { ajout: '➕ Ajout', modif: '✏️ Modification', suppr: '🗑️ Suppression', lot: '📦 Changement en lot', tags: '🏷️ Tags', prix: '💲 Prix changés', import: '📥 Import bottin', annulation: '↩️ Annulation' };
+function libelleAction(a) { return ACTIONS[a] || a || ''; }
+
+const estObjet = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+function vide(v) {
+  if (v === undefined || v === null || v === '') return true;
+  if (Array.isArray(v)) return v.length === 0;
+  if (estObjet(v)) return Object.keys(v).length === 0;
+  return false;
+}
+const egal = (a, b) => (vide(a) && vide(b)) || JSON.stringify(a) === JSON.stringify(b);
+const CLES_ID = ['_id', 'instanceId', 'id', 'signature', 'cmd', 'cle'];
+function cleIdentite(a, b) {
+  const tous = [...(a || []), ...(b || [])];
+  if (!tous.length || !tous.every(estObjet)) return null;
+  for (const k of CLES_ID) {
+    if (!tous.every((x) => x[k] != null && x[k] !== '')) continue;
+    const uniq = (l) => new Set(l.map((x) => String(x[k]))).size === l.length;
+    if (uniq(a || []) && uniq(b || [])) return k;
+  }
+  return null;
+}
+const segElem = (k, v) => `[${k}=${v}]`;
+const lireSeg = (s) => { const m = /^\[([^=\]]+)=(.*)\]$/.exec(String(s)); return m ? { k: m[1], v: m[2] } : null; };
+
+/** Valeur gardée dans le journal : brute si petite (pour « Annuler »), sinon résumé non réversible. */
+function garder(v) {
+  if (typeof v === 'string' && (v.startsWith('data:') || v.length > 400)) return { v: v.startsWith('data:') ? '(image)' : v.slice(0, 120) + '…', x: 1 };
+  if (v !== null && typeof v === 'object') { const j = JSON.stringify(v); if (j.length > 4000) return { v: `(${Array.isArray(v) ? 'liste' : 'objet'} de ${j.length} car.)`, x: 1 }; }
+  return { v };
+}
+
+/** Diff profond générique : [{ c: [chemin], k: '+'|'~'|'-', o, n }]. */
+function diffProfond(avant, apres, chemin = [], out = []) {
+  if (egal(avant, apres)) return out;
+  if (estObjet(avant) && estObjet(apres)) {
+    for (const k of new Set([...Object.keys(avant), ...Object.keys(apres)])) {
+      if (estBruit(k)) continue;
+      diffProfond(avant[k], apres[k], [...chemin, k], out);
+    }
+    return out;
+  }
+  if (Array.isArray(avant) && Array.isArray(apres)) {
+    const id = cleIdentite(avant, apres);
+    if (id) {
+      const ma = new Map(avant.map((x) => [String(x[id]), x])), mb = new Map(apres.map((x) => [String(x[id]), x]));
+      for (const [v, x] of ma) diffProfond(x, mb.get(v), [...chemin, segElem(id, v)], out);
+      for (const [v, x] of mb) if (!ma.has(v)) diffProfond(undefined, x, [...chemin, segElem(id, v)], out);
+      return out;
+    }
+  }
+  if (vide(avant) && estObjet(apres) && Object.keys(apres).some((k) => !estBruit(k) && !vide(apres[k]))) {
+    // élément ajouté : un seul détail (l'objet entier, sans le bruit)
+    out.push({ c: chemin, k: '+', ...enc('n', sansBruit(apres)) });
+    return out;
+  }
+  if (vide(apres) && estObjet(avant) && Object.keys(avant).some((k) => !estBruit(k) && !vide(avant[k]))) {
+    out.push({ c: chemin, k: '-', ...enc('o', avant) });
+    return out;
+  }
+  const k = vide(avant) ? '+' : vide(apres) ? '-' : '~';
+  const d = { c: chemin, k };
+  if (!vide(avant)) Object.assign(d, enc('o', avant));
+  if (!vide(apres)) Object.assign(d, enc('n', apres));
+  out.push(d);
+  return out;
+}
+function enc(champ, v) { const g = garder(v); return g.x ? { [champ]: g.v, x: 1 } : { [champ]: g.v }; }
+function sansBruit(o) { const r = {}; for (const k of Object.keys(o)) if (!estBruit(k) || k === 'majLe') r[k] = o[k]; return r; }
+
+function lireChemin(racine, chemin) {
+  let cur = racine;
+  for (const s of chemin) {
+    if (cur == null) return undefined;
+    const e = lireSeg(s);
+    cur = e && Array.isArray(cur) ? cur.find((x) => x && String(x[e.k]) === e.v) : cur[s];
+  }
+  return cur;
+}
+function fmt(v) {
+  if (v === undefined || v === null || v === '') return '∅';
+  if (typeof v === 'boolean') return v ? 'oui' : 'non';
+  if (Array.isArray(v)) return v.every((x) => x === null || typeof x !== 'object') ? v.join(', ') || '∅' : `${v.length} élément(s)`;
+  if (typeof v === 'object') { const j = JSON.stringify(v); return j.length > 80 ? j.slice(0, 80) + '…' : j; }
+  return String(v);
+}
+
+/** Libellé lisible d'un chemin (produit par nom, tag par nom, ligne de prix par nom), sinon chemin brut. */
+function libelleChemin(fichier, chemin, { avant, apres, ctx = {}, pid } = {}) {
+  const f = String(fichier || '');
+  const brut = chemin.map((s) => { const e = lireSeg(s); return e ? e.v : s; }).join(' › ');
+  const nomProd = (id) => { const r = ctx.produit && ctx.produit(id); return r && typeof r === 'object' ? (r.n || r.p || null) : (r || null); };
+  if (/plu_data\.json$/.test(f)) {
+    let ch = chemin, prefixe = '';
+    if (!pid && ch.length && nomProd(ch[0])) { prefixe = nomProd(ch[0]) + ' › '; ch = ch.slice(1); }
+    if (!ch.length) return prefixe.replace(/ › $/, '') || brut;
+    return prefixe + [CHAMPS_PRODUIT[ch[0]] || ch[0], ...ch.slice(1)].join(' › ');
+  }
+  if (/tags\.json$/.test(f)) {
+    if (chemin[0] === 'items' && chemin.length >= 2 && chemin.length < 4) {
+      const it = lireChemin(apres, chemin.slice(0, 2)) || lireChemin(avant, chemin.slice(0, 2)) || {};
+      const noms = [...new Set((Array.isArray(it.tags) ? it.tags : []).map((a) => (ctx.libelleTag && ctx.libelleTag(a)) || (a && a.tagId) || 'tag'))];
+      return `Tag${noms.length > 1 ? 's' : ''} « ${noms.join(', ') || 'tag'} » sur ${nomProd(chemin[1]) || chemin[1]}`;
+    }
+    if (chemin[0] === 'items' && chemin.length >= 4) {
+      const aff = lireChemin(apres, chemin.slice(0, 4)) || lireChemin(avant, chemin.slice(0, 4)) || {};
+      const nomTag = (ctx.libelleTag && ctx.libelleTag(aff)) || aff.tagId || 'tag';
+      const champ = chemin[4] ? ' : ' + ({ fait: 'fait', retire: 'retiré', note: 'note', auteur: 'auteur', faitLe: 'fait le' }[chemin[4]] || chemin.slice(4).join(' › ')) : '';
+      return `Tag « ${nomTag} » sur ${nomProd(chemin[1]) || chemin[1]}${champ}`;
+    }
+    if (chemin[0] === 'defautsEtiquette' && chemin.length >= 2) {
+      const k = String(chemin[1]).replace(/^plu:/, 'PLU ').replace(/^cup:/, 'CUP ');
+      const T = { regulier: 'régulier', special: 'spécial', dernierType: 'dernier type', taille: 'taille', par: 'auteur', le: 'date' };
+      return `Étiquette par défaut du produit ${k}${chemin.length > 2 ? ' : ' + chemin.slice(2).map((x) => T[x] || x).join(' › ') : ''}`;
+    }
+    if (chemin[0] === 'codesSupplementaires' && chemin.length >= 2) {
+      const k = String(chemin[1]).replace(/^plu:/, 'PLU ').replace(/^cup:/, 'CUP ');
+      return `Code supplémentaire du produit ${k}${chemin.length > 2 ? ' : ' + chemin.slice(2).join(' › ') : ''}`;
+    }
+    if (chemin[0] === 'definitions' && chemin.length >= 2) {
+      const d = lireChemin(apres, chemin.slice(0, 2)) || lireChemin(avant, chemin.slice(0, 2)) || {};
+      return `Tag « ${d.nom || (lireSeg(chemin[1]) || {}).v} »${chemin[2] ? ' : ' + chemin.slice(2).join(' › ') : ''}`;
+    }
+  }
+  if (/prix-changes\.json$/.test(f) && chemin[0] === 'faits' && chemin.length >= 2) {
+    const nom = (ctx.ligne && ctx.ligne(chemin[1])) || chemin[1];
+    return `Prix changé ${nom}${chemin[2] ? ' : ' + chemin.slice(2).join(' › ') : ''}`;
+  }
+  return brut || f;
+}
+
+function typeDeFichier(f, det) {
+  f = String(f || '');
+  if (/tags\.json$/.test(f)) return 'tags';
+  if (/notes\.json$/.test(f)) return 'notes';
+  if (/prix-changes\.json$/.test(f)) return 'prix';
+  if (/plu_data\.json$/.test(f) || !f) {
+    if (det && det.length && det.every((d) => d.c[d.c.length - 1] === 'notes' || d.c[0] === 'notes')) return 'notes';
+    return 'produits';
+  }
+  return 'autres';
+}
+const TYPES = { produits: 'Produits', tags: 'Tags / étiquettes', notes: 'Notes', prix: 'Prix changés', autres: 'Autres' };
+/** Type d'une entrée, y compris les anciennes (format produit 2.x : { pid, ch }). */
+function typeEntree(e) {
+  if (!e) return 'autres';
+  if (e.t) return e.t;
+  if (e.ch && Object.keys(e.ch).length && Object.keys(e.ch).every((k) => k === 'notes')) return 'notes';
+  return e.f ? typeDeFichier(e.f, e.det) : 'produits';
+}
+
+let _seq = 0;
+function nouvelId(quand) { return 'j_' + quand.getTime().toString(36) + '_' + (++_seq).toString(36) + Math.random().toString(36).slice(2, 7); }
+
+/**
+ * Crée une entrée de journal, ou null si rien n'a changé.
+ * opts : { fichier, action, avant, apres, auteur, maintenant, ctx, resume, pid, plu, n, force }
+ */
+function creerEntree(opts = {}) {
+  const { fichier = '', action = 'modif', avant, apres, auteur = 'Inconnu', ctx = {}, pid, plu, n, force } = opts;
+  const quand = opts.maintenant ? new Date(opts.maintenant) : new Date();
+  const tous = opts.sansDetails ? [] : diffProfond(avant, apres);
+  if (!tous.length && !force) return null;
+  const det = tous.slice(0, DETAILS_MAX).map((d) => ({ ...d, l: libelleChemin(fichier, d.c, { avant, apres, ctx, pid }) }));
+  const e = { id: nouvelId(quand), d: quand.toISOString(), u: auteur || 'Inconnu', a: action, f: fichier, t: typeDeFichier(fichier, tous) };
+  if (pid) { e.pid = pid; e.plu = plu || ''; e.n = n || ''; }
+  e.r = opts.resume || resumer(e, det, tous.length);
+  if (det.length) e.det = det;
+  if (tous.length > det.length) e.nd = tous.length;
+  // Compatibilité avec les versions 2.x (affichage « champ : avant → après ») : clé de champ produit quand le chemin a 1 niveau.
+  const ch = {};
+  const resumeVal = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? '(ajouté)' : fmt(v));
+  for (const d of det.slice(0, 12)) ch[d.c.length === 1 && pid ? d.c[0] : d.l] = [d.k === '+' ? '∅' : resumeVal(d.o).replace('ajouté', 'élément'), d.k === '-' ? '∅' : resumeVal(d.n)];
+  if (Object.keys(ch).length) e.ch = ch;
+  return e;
+}
+function resumer(e, det, total) {
+  const qui = e.n ? e.n + ' : ' : '';
+  if (!det.length) return qui + libelleAction(e.a);
+  const noms = [...new Set(det.map((d) => d.l))];
+  const tete = noms.slice(0, 3).join(' ; ');
+  return qui + tete + (noms.length > 3 || total > det.length ? ` (+${Math.max(noms.length - 3, total - 3)})` : '');
+}
+
+/** Lignes de détail lisibles d'une entrée (nouveau format ou ancien). */
+function lignesDetail(e, champs = CHAMPS_PRODUIT) {
+  if (e && Array.isArray(e.det)) {
+    const obj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+    const l = e.det.map((d) => {
+      const nom = d.l || d.c.join(' › ');
+      if (d.k === '+' && obj(d.n)) return `${nom} : ajouté`;
+      if (d.k === '-' && obj(d.o)) return `${nom} : retiré`;
+      return `${nom} : ${d.k === '+' ? '∅' : fmt(d.o)} → ${d.k === '-' ? '∅' : fmt(d.n)}`;
+    });
+    if (e.nd) l.push(`… ${e.nd - e.det.length} autre(s) changement(s)`);
+    return l;
+  }
+  return Object.entries((e && e.ch) || {}).map(([k, v]) => `${champs[k] || k} : ${v[0]} → ${v[1]}`);
+}
+
+/** Texte cherchable (filtre de l'écran journal). */
+function texteEntree(e) {
+  return [e.u, e.n, e.plu, e.r, libelleAction(e.a), e.f, ...lignesDetail(e)].filter(Boolean).join(' ');
+}
+
+/** Purge : 30 jours fixes + plafond LOG_MAX + ids supprimés (jamais réaffichés). */
+function purger(entries, { jours = LOG_JOURS, max = LOG_MAX, maintenant = Date.now(), supprimes = null } = {}) {
+  const lim = new Date(+new Date(maintenant) - jours * JOUR).toISOString();
+  const supp = supprimes ? (supprimes instanceof Set ? supprimes : new Set(Object.keys(supprimes))) : null;
+  return (entries || []).filter((e) => e && e.id && (!e.d || e.d >= lim) && !(supp && supp.has(e.id)))
+    .sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : 0)).slice(-max);
+}
+function fusionnerJournal(a, b, opts = {}) {
+  const m = new Map();
+  for (const e of [...(a || []), ...(b || [])]) if (e && e.id) m.set(e.id, e);
+  return purger([...m.values()], opts);
+}
+
+// ---------- « Annuler » (moins de 3 jours)
+const FICHIERS_ANNULABLES = /(plu_data\.json|tags\.json|prix-changes\.json)$/;
+function annulable(e, maintenant = Date.now(), jours = ANNULER_JOURS) {
+  if (!e || !e.d || !e.f || e.a === 'import' || !FICHIERS_ANNULABLES.test(e.f)) return false;
+  if (+new Date(maintenant) - Date.parse(e.d) > jours * JOUR) return false;
+  return Array.isArray(e.det) && e.det.some((d) => !d.x) && !e.nd;
+}
+function poser(racine, chemin, valeur, retirer) {
+  let cur = racine;
+  for (let i = 0; i < chemin.length; i++) {
+    const s = chemin[i], dernier = i === chemin.length - 1, e = lireSeg(s);
+    if (e && Array.isArray(cur)) {
+      const j = cur.findIndex((x) => x && String(x[e.k]) === e.v);
+      if (dernier) {
+        if (retirer) { if (j >= 0) cur.splice(j, 1); }
+        else if (j >= 0) cur[j] = valeur; else cur.push(valeur);
+        return;
+      }
+      if (j < 0) { if (retirer) return; cur.push({ [e.k]: e.v }); cur = cur[cur.length - 1]; } else cur = cur[j];
+    } else {
+      if (dernier) { if (retirer) delete cur[s]; else cur[s] = valeur; return; }
+      if (cur[s] == null) { if (retirer) return; cur[s] = lireSeg(chemin[i + 1]) ? [] : {}; }
+      cur = cur[s];
+    }
+  }
+}
+/** Remet les valeurs d'avant (sur une copie). `quand` : met à jour les majLe rencontrés pour que la fusion retienne l'annulation. */
+function inverser(racine, det, quand = new Date().toISOString()) {
+  const out = JSON.parse(JSON.stringify(racine));
+  for (const d of [...(det || [])].reverse()) {
+    if (d.x) continue;
+    if (d.k === '+') poser(out, d.c, undefined, true);
+    else poser(out, d.c, JSON.parse(JSON.stringify(d.o)), false);
+    // horodatage de modification : sur chaque niveau du chemin qui en a un
+    let cur = out;
+    for (const s of d.c) {
+      if (cur == null) break;
+      if (estObjet(cur) && 'majLe' in cur) cur.majLe = quand;
+      const e = lireSeg(s); cur = e && Array.isArray(cur) ? cur.find((x) => x && String(x[e.k]) === e.v) : cur[s];
+    }
+    if (estObjet(cur) && 'majLe' in cur) cur.majLe = quand;
+  }
+  return out;
+}
+
+// ---------- Liste de suppression partagée (ids seulement, jamais affichée)
+function supprimesVide() { return { version: 1, journal: {}, tags: {} }; }
+function normaliserSupprimes(s) {
+  const o = supprimesVide();
+  if (s && typeof s === 'object') for (const k of ['journal', 'tags']) if (s[k] && typeof s[k] === 'object') for (const [id, d] of Object.entries(s[k])) if (id) o[k][id] = String(d || '');
+  return o;
+}
+function fusionnerSupprimes(a, b) {
+  const x = normaliserSupprimes(a), y = normaliserSupprimes(b);
+  for (const k of ['journal', 'tags']) for (const [id, d] of Object.entries(y[k])) if (!x[k][id] || d < x[k][id]) x[k][id] = d;
+  return x;
+}
+function purgerSupprimes(s, maintenant = Date.now()) {
+  const o = normaliserSupprimes(s), t = +new Date(maintenant);
+  const lim = (j) => new Date(t - j * JOUR).toISOString();
+  for (const [k, j] of [['journal', SUPPR_JOURNAL_JOURS], ['tags', SUPPR_TAGS_JOURS]]) for (const [id, d] of Object.entries(o[k])) if (d && d < lim(j)) delete o[k][id];
+  return o;
+}
+
+// ---------- Fraîcheur : produits modifiés dans les 7 derniers jours (d'après le journal)
+function datesFraicheur(entries, maintenant = Date.now(), jours = FRAIS_JOURS) {
+  const lim = new Date(+new Date(maintenant) - jours * JOUR).toISOString();
+  const m = new Map();
+  const noter = (id, d) => { if (id && d >= lim && (!m.has(id) || m.get(id) < d)) m.set(id, d); };
+  for (const e of entries || []) {
+    if (!e || !e.d || e.d < lim) continue;
+    const t = typeEntree(e);
+    if (t !== 'produits' && t !== 'notes') continue;
+    if (e.pid) noter(e.pid, e.d);
+    else for (const d of e.det || []) noter(d.c[0], e.d);
+  }
+  return m;
+}
+
+return { LOG_JOURS, LOG_MAX, ANNULER_JOURS, FRAIS_JOURS, SUPPR_JOURNAL_JOURS, SUPPR_TAGS_JOURS, DETAILS_MAX, estBruit, libelleAction, diffProfond, lireChemin, fmt, libelleChemin, typeDeFichier, TYPES, typeEntree, creerEntree, lignesDetail, texteEntree, purger, fusionnerJournal, annulable, inverser, supprimesVide, normaliserSupprimes, fusionnerSupprimes, purgerSupprimes, datesFraicheur };
+})();
+</script>
 <script src="JsBarcode.all.min.js"></script>
 <script src="zxing.min.js"></script>
 <style>
@@ -57,6 +403,143 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 .search-inline{padding:8px;background:#1a1a1a;border-top:1px solid #333;display:flex;gap:6px;align-items:center}
 .search-inline input{flex:1;padding:10px;border-radius:8px;border:none;background:#222;color:#fff;font-size:15px}
 #camInput{display:none}
+.sob-test{background:#6a1b9a;color:#fff;font-size:12px;padding:5px 8px;text-align:center}
+.sob-gros{font-size:15px;padding:13px 14px;margin:4px 0;width:100%}
+.sob-badge{color:#fff;font-weight:800;padding:10px;border-radius:10px;text-align:center;margin:6px 0 10px;font-size:15px}
+.sob-t{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:8px}.sob-t td{padding:5px 4px;border-bottom:1px solid #2a2a2a}.sob-t td:last-child{text-align:right}
+.sob-muted{color:#888;font-size:12px}
+.sob-q{background:#2a2410;border-left:3px solid #e6b422;padding:7px 9px;margin:6px 0;font-size:13px;border-radius:4px}
+.sob-det{background:#1a1a1a;border-radius:8px;margin:6px 0;padding:8px}.sob-det summary{cursor:pointer;font-size:14px}
+.sob-al{border-bottom:1px solid #2a2a2a;padding:6px 2px;font-size:13px}.sob-pg{background:#333;border-radius:6px;padding:1px 6px;font-size:11px;margin-right:6px}
+.sob-actions{position:relative;z-index:40;pointer-events:auto;background:#111;padding:10px 12px calc(16px + env(safe-area-inset-bottom, 0px));display:flex;flex-direction:column;gap:6px;flex-shrink:0;border-top:1px solid #333}
+.sob-flex.screen.active{display:flex;flex-direction:column;height:100%;max-height:100dvh;overflow:hidden;padding-bottom:0}
+.sob-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px))}
+.sob-rap-top{display:flex;gap:8px;align-items:center;padding-top:calc(8px + env(safe-area-inset-top, 0px));flex-shrink:0}
+.sob-rap-top .btn{margin:0}
+.mode-tabs{display:flex;flex-wrap:nowrap;align-items:stretch;overflow:hidden;background:#1b5e20;border-bottom:none;flex-shrink:0}
+.mode-tab{flex:1 1 0;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px 4px;background:transparent;color:#fff;border:none;border-bottom:4px solid transparent;font-size:10px;font-weight:800;line-height:1.1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mode-tab .mode-ico{display:flex;align-items:center;justify-content:center;width:28px;height:26px;flex:0 0 auto}
+.mode-tab .mode-svg{display:block;width:24px;height:24px}
+.mode-tab[data-mode="prix"] .mode-svg{width:32px}
+.mode-tab .mode-lab{display:none;max-width:100%;padding:0 1px;color:#fff;font-size:10px;font-weight:800;line-height:1.15;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mode-tab.on{color:#fff;background:#143c18;border-bottom-color:#81c784}
+.mode-tab.on .mode-lab{display:block}
+.mode-tab:active{background:#0f2f12}
+#perte{display:none!important}
+.sob-prop-filtres{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex-shrink:0;padding:8px 0}
+.sob-prop-filtres select,.sob-prop-filtres input{flex:1 1 140px;min-width:0}
+.sob-prop-lab{display:flex;flex-direction:column;gap:2px;font-size:11px;color:#bbb;flex:1 1 140px;min-width:0}
+
+
+.sob-prix-filtres{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex-shrink:0}
+.sob-prix-filtres input,.sob-prix-filtres select{flex:1 1 120px;min-width:0}
+.sob-prix-bar{padding:6px 10px;flex-shrink:0}
+.sob-part{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;z-index:10100;padding:16px}
+.sob-part[hidden]{display:none}
+.sob-part-card{background:#222;color:#eee;border-radius:14px;width:100%;max-width:380px;padding:18px;text-align:center}
+.sob-part-card h3{margin:0 0 10px;font-size:19px}
+.sob-part-card p{margin:0 0 14px;font-size:15px;line-height:1.35}
+.sob-part-card .btn{display:block;width:100%;margin:10px 0 0;min-height:56px;font-size:17px;font-weight:800;white-space:normal}
+.sob-ico-cup{display:inline-block;vertical-align:-4px;margin-right:1px}
+.sob-disque{position:fixed;right:10px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:2px solid #555;background:#2a2a2a;color:#fff;font-size:22px;line-height:1;padding:0;z-index:10060;opacity:.72;box-shadow:0 2px 8px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.sob-disque.on{background:#e65100;border-color:#ffb74d;opacity:1;box-shadow:0 0 0 3px rgba(255,183,77,.35),0 2px 10px rgba(0,0,0,.6)}
+.sob-disque-badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#d32f2f;color:#fff;font-size:12px;font-weight:800;line-height:20px;text-align:center;padding:0 4px;border:2px solid #111}
+.sob-disque-badge[hidden]{display:none}
+.sob-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));background:#333;color:#fff;border-radius:18px;padding:9px 16px;font-size:14px;z-index:10070;box-shadow:0 2px 10px rgba(0,0,0,.6);max-width:86%;text-align:center}
+.sob-toast[hidden]{display:none}
+.sob-nonrec{background:#3e2723;border-bottom:2px solid #ff8a65;color:#fff;font-size:14px;padding:8px 10px}
+.sob-nonrec[hidden]{display:none}
+.sob-nonrec-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sob-nonrec-b .btn{margin:0;padding:8px 10px}
+.sob-fchint{background:#1b2a1b;border-left:3px solid #66bb6a;color:#cfe8cf;font-size:13px;padding:7px 9px;margin:0 0 8px;border-radius:4px}
+.sob-fchint[hidden]{display:none}
+.sob-part-bandeau{background:#e65100;color:#fff;font-size:13px;font-weight:800;text-align:center;padding:7px 8px;cursor:pointer}
+.sob-part-bandeau[hidden],.sob-part-compteur[hidden]{display:none}
+.sob-part-compteur{color:#ffb74d;font-size:13px;font-weight:700;padding:6px 0}
+.sob-prix-ligne{display:flex;flex-direction:column;gap:4px}
+.sob-fleche-up-cout{color:#e53935;font-weight:700}
+.sob-fleche-dn-cout{color:#43a047;font-weight:700}
+.sob-fleche-up-vend{color:#fb8c00;font-weight:700}
+.sob-fleche-dn-vend{color:#039be5;font-weight:700}
+.sob-fait{opacity:.55}
+.sob-fait h4,.sob-fait .sob-prix-ligne,.sob-fait .sob-muted{text-decoration:line-through}
+.sob-fait-lab{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:6px}
+.sob-hist{background:#161616}
+.sob-tags-sec{font-size:15px;margin:14px 8px 8px;color:#eee}
+.sob-tags-filtres{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex-shrink:0;padding-bottom:8px}
+.sob-tags-filtres input,.sob-tags-filtres select{flex:1 1 130px;min-width:0}
+.sob-tags-lab{flex:1 0 100%;font-size:12px;color:#bbb;margin-top:4px}
+.sob-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1 0 100%}
+.sob-chip{background:#2a2a2a;color:#eee;border:1px solid #555;border-radius:16px;padding:6px 10px;font-size:12px}
+.sob-chip.on{background:#1565c0;border-color:#90caf9;color:#fff;font-weight:700}
+.sob-tag-badge{display:inline-block;color:#fff;border-radius:10px;padding:2px 7px;font-size:11px;margin:2px 3px 2px 0}
+.sob-tag-fait{opacity:.6;text-decoration:line-through}
+.sob-tag-badges{margin:4px 0}
+.sob-ident{margin:4px 0;font-size:12px}
+.sob-pastille-id{background:rgba(255,255,255,.08)!important;color:#eee!important;border:1.5px solid var(--c,#888);border-radius:12px;padding:2px 9px;font-weight:600}
+.sob-sel-sec{font-size:12px;margin:12px 0 4px;color:#aaa;text-transform:uppercase;letter-spacing:.04em}
+.sob-hist-det>summary{cursor:pointer;list-style:none}
+.sob-hist-det>summary::before{content:'▸ ';}
+.sob-hist-det[open]>summary::before{content:'▾ ';}
+.sob-prod-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.btn.sob-mini{font-size:12px;padding:6px 8px;margin:0;width:auto}
+.sob-fiche-tags,.sob-tags-inline{margin:6px 0}
+.sob-tag-opt{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}
+.sob-tag-note{width:100%;margin:0 0 10px;padding:6px 8px;background:#1a1a1a;color:#eee;border:1px solid #444;border-radius:6px}
+.sob-etq-opts{margin:0 0 8px 24px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+
+.sob-peri-lib{font-size:11px;color:#ccc;margin-right:4px}
+.sob-approx{font-size:11px;color:#999}
+
+.sob-peri{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.sob-peri-1{background:#2e7d32}.sob-peri-2{background:#f9a825}.sob-peri-3{background:#c62828}
+.sob-pill{display:inline-block;border-radius:8px;padding:1px 6px;font-size:11px;margin-right:4px}
+.sob-pill-sai{background:#1b5e20;color:#c8e6c9}.sob-pill-app{background:#0d47a1;color:#bbdefb}
+.sob-card{background:#1a1a1a;border-radius:12px;padding:10px;margin:0 0 8px;cursor:pointer}
+.sob-card h4{margin:0 0 4px;font-size:15px}
+.sob-aide{font-size:12px;color:#aaa;background:#161616;border-radius:8px;padding:8px;margin:8px 0}
+.sob-scan-ov{position:fixed;inset:0;background:#000;z-index:10050;display:flex;flex-direction:column;color:#fff}
+.sob-scan-ov[hidden]{display:none}
+.sob-scan-top{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top, 0px)) 10px 8px;background:#111}
+#sobScanVideo{flex:1;width:100%;object-fit:cover;background:#000}
+.sob-scan-msg{padding:10px 12px calc(16px + env(safe-area-inset-bottom, 0px));text-align:center;font-size:14px}
+#sobScanPhotoB{margin:0 12px calc(16px + env(safe-area-inset-bottom, 0px))}
+
+.sob-cat{background:#222;color:#ccc;font-weight:700;padding:6px 8px;margin:10px 0 4px;border-radius:6px;font-size:13px}
+.sob-row{background:#1a1a1a;border-radius:10px;padding:9px;margin-bottom:6px;cursor:pointer}.sob-row.open{outline:1px solid #6a1b9a}
+.sob-nm{font-weight:600;font-size:14px}.sob-mt{font-size:12px;color:#999;margin-top:2px}
+.sob-px{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:4px}
+.sob-spe{background:#c62828;color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;vertical-align:middle}
+.sob-spx{color:#ff6b6b}.sob-fl{background:#555;border-radius:4px;padding:0 4px;font-size:11px}
+.sob-ex{margin-top:8px;text-align:center}.sob-ex .btn{margin-top:6px}
+.sob-chk{font-size:13px;color:#ddd;display:flex;align-items:center;gap:4px}
+.sob-format{border-top:1px solid #333;padding-top:8px;margin-top:8px}.sob-format:first-of-type{border-top:none}
+.sob-bbox{max-width:300px;margin:6px auto}
+.sob-code{background:#fff;color:#111;border-radius:10px;padding:8px;margin:8px auto;max-width:340px;text-align:center}.sob-code svg{max-width:100%;height:auto}
+.sob-incertain{color:#b35900;font-size:12px;margin-top:4px}
+.sob-code-t{font-weight:800;font-size:14px;margin-bottom:4px}.sob-scan{font-size:15px;margin-top:2px}.sob-code .sob-muted{color:#555;font-size:11px}
+.sob-note{background:#1f2a1f;border-left:3px solid #4caf50;padding:6px 8px;margin:6px 0;font-size:13px;border-radius:4px}
+.sob-fiche{margin:10px auto;max-width:360px;text-align:left;background:#1a1a1a;border-radius:10px;padding:8px}
+.sob-prog{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:10000}
+.sob-prog[hidden]{display:none}.sob-prog-card{background:#222;padding:18px;border-radius:12px;width:80%;max-width:360px;text-align:center}
+.sob-prog-out{background:#444;height:10px;border-radius:5px;margin-top:12px;overflow:hidden}#sobProgBar{background:#2e7d32;height:100%;width:0}
+.sob-dlg{z-index:10120}.sob-dlg input[type=password],.sob-dlg input[type=text],.sob-dlg input[type=search]{width:100%;margin:6px 0;padding:10px;border-radius:8px;border:1px solid #555;background:#1a1a1a;color:#eee;font-size:1.1em}
+.sob-dlg .sob-err{color:#ff8a80;min-height:1.2em;font-size:.9em}
+.sob-cat-list{max-height:45vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #333;border-radius:8px;margin:6px 0}
+.sob-cat-list button{display:block;width:100%;text-align:left;padding:12px;background:#222;color:#eee;border:0;border-bottom:1px solid #333;font-size:1em}
+.sob-cat-list button.on{background:#1b5e20}
+.sob-admin-cache{display:none!important}
+.log-filtres{display:flex;gap:6px;margin:6px 0}.log-filtres select{flex:1;min-width:0}
+.log-admin{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.logrow .log-sel{float:right;padding:4px 6px}.logrow .log-sel input{width:20px;height:20px}
+#invEtat{flex:1 0 100%;width:100%}
+.inv-lot{display:flex;gap:6px;flex-wrap:wrap;flex:1 0 100%}.inv-lot .btn{flex:1;min-width:0;padding:8px 6px;font-size:.85em}
+.inv-ck,.item .tick{touch-action:none}
+.multi-bar{flex-wrap:wrap}
+.sob-frais{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:9px;background:#0d47a1;color:#fff;font-size:.72em;font-weight:600;vertical-align:middle;white-space:nowrap}
+.sob-suppr-tag{background:#5d4037!important}
+.sob-sel-tag{display:inline-flex;align-items:center;gap:4px;margin-left:10px}
+
 
 .btn.voice{background:#1565c0;padding:16px 20px;font-size:22px;min-width:60px;min-height:52px}
 #micBar{
@@ -184,17 +667,21 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 
 <div id="s" class="screen active">
 <div class="home-sticky">
+<div id="sobPartBandeau" class="sob-part-bandeau" role="button" tabindex="0" hidden></div>
+<div id="sobNonRec" class="sob-nonrec" hidden></div>
 <div class="mode-tabs" role="tablist" aria-label="Sections">
-<button type="button" class="mode-tab on" data-mode="search" role="tab" aria-selected="true">Recherche</button>
-<button type="button" class="mode-tab" data-mode="perte" role="tab" aria-selected="false">Perte</button>
+<button type="button" class="mode-tab on" data-mode="search" role="tab" aria-selected="true" aria-label="Recherche" title="Recherche"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg></span><span class="mode-lab">Recherche</span></button>
+<button type="button" class="mode-tab" data-mode="speciaux" role="tab" aria-selected="false" aria-label="Spéciaux" title="Spéciaux"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M13 2L3.8 13.6h7.1L9 22l11.4-13.6H13.2L13 2z"/></svg></span><span class="mode-lab">Spéciaux</span></button>
+<button type="button" class="mode-tab" data-mode="prix" role="tab" aria-selected="false" aria-label="Prix changés" title="Prix changés"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15"/><path d="M4.2 8.2c0-1.7 1.5-2.5 3.1-2.5s3.1.8 3.1 2.4-1.5 2.1-3.1 2.6-3.2 1.1-3.2 2.8 1.6 2.6 3.4 2.6 3.4-1 3.4-2.6"/><path d="M14.5 12h6.2"/><path d="M18.4 9.2L22.2 12l-3.8 2.8"/><path d="M25 4.5v15"/><path d="M22.2 8.2c0-1.7 1.5-2.5 3.1-2.5s3.1.8 3.1 2.4-1.5 2.1-3.1 2.6-3.2 1.1-3.2 2.8 1.6 2.6 3.4 2.6 3.4-1 3.4-2.6"/></svg></span><span class="mode-lab">Prix changés</span></button>
+<button type="button" class="mode-tab" data-mode="prop" role="tab" aria-selected="false" aria-label="Propositions" title="Propositions"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M8 14.2C6.2 12.6 5 10.6 5 8a7 7 0 0 1 14 0c0 2.6-1.2 4.6-3 6.2"/><path d="M9 14h6"/></svg></span><span class="mode-lab">Propositions</span></button>
+<button type="button" class="mode-tab" data-mode="tags" role="tab" aria-selected="false" aria-label="Tags" title="Tags"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3.5H12l9 9-8.5 8.5L3 12z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg></span><span class="mode-lab">Tags</span></button>
 </div>
 <div class="header">
 <input type="text" id="q" placeholder="Rechercher dans le stock utilisé...">
 <select id="catF"><option value="">Toutes catégories</option><option value="Agrumes">Agrumes</option><option value="Baies">Baies</option><option value="Bananes">Bananes</option><option value="Cerises">Cerises</option><option value="Champignons">Champignons</option><option value="Concombres">Concombres</option><option value="FLORAL ORCHIDEES">FLORAL ORCHIDEES</option><option value="FLORAL PLANTES">FLORAL PLANTES</option><option value="FLORAL ROSES">FLORAL ROSES</option><option value="Floral">Floral</option><option value="Fruits & Légumes V. Ajout">Fruits & Légumes V. Ajout</option><option value="Fruits Ethniques">Fruits Ethniques</option><option value="Fruits Saisonniers">Fruits Saisonniers</option><option value="Fruits Tropicaux">Fruits Tropicaux</option><option value="Fruits à noyau">Fruits à noyau</option><option value="GRAINES OISEAUX">GRAINES OISEAUX</option><option value="Herbes">Herbes</option><option value="Ingrédients">Ingrédients</option><option value="Jus, Vinaigrettes & Trempettes Réfrigérés">Jus, Vinaigrettes & Trempettes Réfrigérés</option><option value="Légumes Champ">Légumes Champ</option><option value="Légumes Cuisson">Légumes Cuisson</option><option value="Légumes Ethniques">Légumes Ethniques</option><option value="Légumes Racine">Légumes Racine</option><option value="Légumes Salade">Légumes Salade</option><option value="MULTICULT VRAC">MULTICULT VRAC</option><option value="Melons">Melons</option><option value="NE PAS UTILISER">NE PAS UTILISER</option><option value="PANIERS SUSPENDUS">PANIERS SUSPENDUS</option><option value="PLANTES EN FLEURS">PLANTES EN FLEURS</option><option value="Poires">Poires</option><option value="Poivrons">Poivrons</option><option value="Pommes">Pommes</option><option value="Pommes de terre">Pommes de terre</option><option value="Produits Secs V. Ajout">Produits Secs V. Ajout</option><option value="Raisins">Raisins</option><option value="Salades Emballées V. Ajout">Salades Emballées V. Ajout</option><option value="Standard">Standard</option><option value="Substituts Viande">Substituts Viande</option><option value="Tomates">Tomates</option><option value="VENTE CENTR. JARDIN">VENTE CENTR. JARDIN</option><option value="VENTE FLEURS">VENTE FLEURS</option><option value="VENTE FR. ET LEG.">VENTE FR. ET LEG.</option><option value="VIVACES">VIVACES</option><option value="Vrac Valeur Ajoutée">Vrac Valeur Ajoutée</option></select>
 <select id="tagF"><option value="">Tous tags</option></select>
 
-<button class="btn" id="scanB">📷</button>
-<button class="btn" id="catMgmtB" title="Gérer catégories" style="background:#455a64">📁</button>
+<button class="btn" id="scanB" title="Scanner un code-barres avec la caméra">📷 Scanner</button>
 <button class="btn" id="multiB" type="button" aria-pressed="false" title="Sélectionner plusieurs produits">Multi-sélection</button>
 <button class="btn" id="githubLoadB" title="Charger depuis GitHub" style="background:#1565c0">🔄 Charger</button>
 <button class="btn" id="githubSaveB" title="Sauvegarder sur GitHub" style="background:#2e7d32">💾 GitHub</button>
@@ -203,6 +690,8 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 </div>
 <div id="multiBar" class="multi-bar" hidden>
 <span id="multiCount">Touchez les produits à modifier.</span>
+<button type="button" class="btn" id="multiToutB">Tout sélectionner</button>
+<button type="button" class="btn" id="multiRienB">Rien</button>
 <button type="button" class="btn p" id="multiCatB" hidden>Modifier catégorie</button>
 <button type="button" class="btn" id="multiDoneB">Terminé</button>
 </div>
@@ -218,6 +707,7 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <div id="demoji" style="font-size:48px;margin-bottom:8px"></div>
 <div id="dphoto" style="margin-bottom:10px;text-align:center"></div>
 <div class="dname" id="dn"></div>
+<div id="sobFiche"></div>
 <div class="dcat" id="dc"></div>
 <div class="bbox" id="pluBox" style="display:none">
   <div style="font-size:.7em;color:#666;margin-bottom:4px">PLU</div>
@@ -251,7 +741,8 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <h3 id="ftitle" style="margin-bottom:10px">Nouveau produit</h3>
 <input type="text" id="fn" placeholder="Nom du produit">
 <input type="text" id="fp" placeholder="PLU">
-<input type="text" id="fc" placeholder="CUP / code-barres">
+<div style="display:flex;gap:6px;align-items:stretch"><input type="text" id="fc" placeholder="CUP / code-barres" style="flex:1;min-width:0"><button class="btn" type="button" id="fscanFcB" style="margin-bottom:8px;white-space:nowrap">📷 Scanner</button></div>
+<div id="sobFcHint" class="sob-fchint" hidden></div>
 <select id="fcat" style="width:100%;padding:11px;margin-bottom:8px;border:1px solid #444;border-radius:8px;background:#222;color:#fff;font-size:15px">
   <option value="">-- Catégorie --</option>
   <option value="__new__">+ Créer une nouvelle...</option>
@@ -287,16 +778,31 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <label style="font-size:.85em;color:#aaa">Ton nom (apparaît dans le journal)</label>
 <input type="text" id="setName" placeholder="Ex. : Max">
 <button class="btn p" id="setNameB">Enregistrer le nom</button>
+<button class="btn sob-libre" id="sobNipB" type="button">🔒 Déverrouiller (NIP)</button>
+<h3>🛡️ Administrateur</h3>
+<div id="sobNipInfo" style="font-size:.85em;color:#aaa;margin-bottom:8px"></div>
+<button class="btn" id="sobNipChangerB" type="button">🔑 Voir / changer le NIP</button>
+<button class="btn" id="sobNipVerrouB" type="button">🔒 Verrouiller maintenant</button>
+<h3>📤 Partage avec les autres</h3>
+<div id="sobPartCompteurSet" style="font-size:.9em;color:#ccc;margin-bottom:8px"></div>
+<button class="btn p" id="sobPartMaintenantSetB" type="button">Partager maintenant</button>
 <h3>🔑 Token GitHub</h3>
 <div id="setTok" style="font-size:.9em;color:#ccc;margin-bottom:8px"></div>
 <button class="btn" id="setTokB">Entrer / changer le token</button>
 <button class="btn" id="clrTokB" style="background:#c62828">Effacer le token</button>
+<button class="btn" id="setLienPersoB" type="button">🔗 Créer un lien personnel</button>
 <h3>📜 Journal</h3>
 <button class="btn" id="logB" style="background:#1565c0">Journal des modifications</button>
+<h3>📥 Bottin Sobeys</h3>
+<div id="sobInfo" style="font-size:.85em;color:#aaa;margin-bottom:8px"></div>
+<button class="btn p sob-gros" id="sobImportB" type="button">📥 Nouvelle base de données (PDF Sobeys)</button>
+<input type="file" id="sobFile" accept="application/pdf,.pdf" hidden>
+<button class="btn" id="sobHistB" type="button" style="background:#455a64">🗂️ Disparus / historique</button>
+<button class="btn" id="sobRapB" type="button" style="background:#455a64">📋 Dernier rapport</button>
 <h3>Inventaire — fruits et légumes</h3>
 <p style="font-size:.85em;color:#aaa;line-height:1.35;margin-bottom:8px">La recherche principale affiche seulement le stock utilisé. L'inventaire complet liste tous les fruits et légumes : cochez pour les ajouter au stock utilisé, décochez pour les en retirer.</p>
 <button class="btn p" id="invOpenB" type="button">Inventaire complet</button>
-<div style="font-size:.75em;color:#666;margin-top:18px">PLU IGA v1.2</div>
+<div style="font-size:.75em;color:#666;margin-top:18px">PLU IGA 3.0.3 — bottin Sobeys (APK)</div>
 </div>
 </div>
 
@@ -305,6 +811,13 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <button class="btn back" id="invBackB" type="button">Retour</button>
 <input type="text" id="invQ" placeholder="Rechercher un produit..." autocomplete="off">
 <select id="invCat" aria-label="Catégorie"><option value="">Toutes catégories</option></select>
+<select id="invEtat" aria-label="État"><option value="">Tous</option><option value="on">Sélectionnés (cochés)</option><option value="off">Désélectionnés</option></select>
+<div class="inv-lot">
+<button type="button" class="btn" id="invToutB">Tout cocher</button>
+<button type="button" class="btn" id="invRienB">Tout décocher</button>
+<button type="button" class="btn" id="invInverserB">Inverser</button>
+<button type="button" class="btn" id="invRemettreB">Tout remettre</button>
+</div>
 </div>
 <div id="invHint" class="inv-hint"></div>
 <div class="results" id="invList"></div>
@@ -314,7 +827,15 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <button class="btn back" id="logBackB" type="button">Retour</button>
 <div class="setp">
 <h3 id="logTitle">📜 Journal des modifications</h3>
-<input type="text" id="logQ" placeholder="Filtrer (nom, produit, PLU)…">
+<input type="text" id="logQ" placeholder="Rechercher (nom, produit, PLU, tag, auteur)…">
+<div class="log-filtres">
+<select id="logType" aria-label="Type"><option value="">Tous les types</option><option value="produits">Produits</option><option value="tags">Tags / étiquettes</option><option value="notes">Notes</option><option value="prix">Prix changés</option><option value="autres">Autres</option></select>
+<select id="logAuteur" aria-label="Auteur"><option value="">Tous les auteurs</option></select>
+</div>
+<div class="log-admin">
+<button type="button" class="btn" id="logSupprB" disabled>🗑️ Supprimer la sélection</button>
+<button type="button" class="btn" id="logViderB" style="background:#c62828">Vider le journal</button>
+</div>
 <div id="logInfo" style="font-size:.75em;color:#888;margin-bottom:8px"></div>
 <div id="logList"></div>
 </div>
@@ -323,8 +844,11 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <div id="perte" class="screen">
 <div class="topbar">
 <div class="mode-tabs" role="tablist" aria-label="Sections">
-<button type="button" class="mode-tab" data-mode="search" role="tab" aria-selected="false">Recherche</button>
-<button type="button" class="mode-tab on" data-mode="perte" role="tab" aria-selected="true">Perte</button>
+<button type="button" class="mode-tab on" data-mode="search" role="tab" aria-selected="true" aria-label="Recherche" title="Recherche"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg></span><span class="mode-lab">Recherche</span></button>
+<button type="button" class="mode-tab" data-mode="speciaux" role="tab" aria-selected="false" aria-label="Spéciaux" title="Spéciaux"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M13 2L3.8 13.6h7.1L9 22l11.4-13.6H13.2L13 2z"/></svg></span><span class="mode-lab">Spéciaux</span></button>
+<button type="button" class="mode-tab" data-mode="prix" role="tab" aria-selected="false" aria-label="Prix changés" title="Prix changés"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15"/><path d="M4.2 8.2c0-1.7 1.5-2.5 3.1-2.5s3.1.8 3.1 2.4-1.5 2.1-3.1 2.6-3.2 1.1-3.2 2.8 1.6 2.6 3.4 2.6 3.4-1 3.4-2.6"/><path d="M14.5 12h6.2"/><path d="M18.4 9.2L22.2 12l-3.8 2.8"/><path d="M25 4.5v15"/><path d="M22.2 8.2c0-1.7 1.5-2.5 3.1-2.5s3.1.8 3.1 2.4-1.5 2.1-3.1 2.6-3.2 1.1-3.2 2.8 1.6 2.6 3.4 2.6 3.4-1 3.4-2.6"/></svg></span><span class="mode-lab">Prix changés</span></button>
+<button type="button" class="mode-tab" data-mode="prop" role="tab" aria-selected="false" aria-label="Propositions" title="Propositions"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M8 14.2C6.2 12.6 5 10.6 5 8a7 7 0 0 1 14 0c0 2.6-1.2 4.6-3 6.2"/><path d="M9 14h6"/></svg></span><span class="mode-lab">Propositions</span></button>
+<button type="button" class="mode-tab" data-mode="tags" role="tab" aria-selected="false" aria-label="Tags" title="Tags"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3.5H12l9 9-8.5 8.5L3 12z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg></span><span class="mode-lab">Tags</span></button>
 </div>
 <div class="perte-navline">
 <button class="btn back" id="perteBackB" type="button">Retour</button>
@@ -338,6 +862,110 @@ body.mic-on #s .results{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0
 <div class="results" id="perteBody"></div>
 </div>
 
+
+<div id="sobrap" class="screen sob-flex">
+<div class="header sob-rap-top">
+<button class="btn back" type="button" id="sobRapRetourB">Retour</button>
+<button class="btn" type="button" id="sobRapFermerHautB">Fermer</button>
+</div>
+<div class="setp sob-scroll" id="sobRapScroll"><h3>📋 Rapport de lecture du bottin</h3><div id="sobRapBody"></div></div>
+<div id="sobRapActions" class="sob-actions"></div>
+</div>
+<div id="sobhist" class="screen sob-flex">
+<button class="btn back" type="button" onclick="handleAppBack()">Retour</button>
+<div class="setp sob-scroll"><h3>🗂️ Disparus et historique des bottins</h3><div id="sobHistBody"></div></div>
+</div>
+<div id="sobspe" class="screen sob-flex">
+<div class="mode-tabs" role="tablist" aria-label="Sections">
+<button type="button" class="mode-tab" data-mode="search" role="tab" aria-selected="false" aria-label="Recherche" title="Recherche"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg></span><span class="mode-lab">Recherche</span></button>
+<button type="button" class="mode-tab on" data-mode="speciaux" role="tab" aria-selected="true" aria-label="Spéciaux" title="Spéciaux"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M13 2L3.8 13.6h7.1L9 22l11.4-13.6H13.2L13 2z"/></svg></span><span class="mode-lab">Spéciaux</span></button>
+<button type="button" class="mode-tab" data-mode="prix" role="tab" aria-selected="false" aria-label="Prix changés" title="Prix changés"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15"/><path d="M4.2 8.2c0-1.7 1.5-2.5 3.1-2.5s3.1.8 3.1 2.4-1.5 2.1-3.1 2.6-3.2 1.1-3.2 2.8 1.6 2.6 3.4 2.6 3.4-1 3.4-2.6"/><path d="M14.5 12h6.2"/><path d="M18.4 9.2L22.2 12l-3.8 2.8"/><path d="M25 4.5v15"/><path d="M22.2 8.2c0-1.7 1.5-2.5 3.1-2.5s3.1.8 3.1 2.4-1.5 2.1-3.1 2.6-3.2 1.1-3.2 2.8 1.6 2.6 3.4 2.6 3.4-1 3.4-2.6"/></svg></span><span class="mode-lab">Prix changés</span></button>
+<button type="button" class="mode-tab" data-mode="prop" role="tab" aria-selected="false" aria-label="Propositions" title="Propositions"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M8 14.2C6.2 12.6 5 10.6 5 8a7 7 0 0 1 14 0c0 2.6-1.2 4.6-3 6.2"/><path d="M9 14h6"/></svg></span><span class="mode-lab">Propositions</span></button>
+<button type="button" class="mode-tab" data-mode="tags" role="tab" aria-selected="false" aria-label="Tags" title="Tags"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3.5H12l9 9-8.5 8.5L3 12z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg></span><span class="mode-lab">Tags</span></button>
+</div>
+<div class="header"><input type="text" id="sobSpeQ" placeholder="Rechercher un spécial…" autocomplete="off"><select id="sobSpeCat"><option value="">Toutes catégories</option></select></div>
+<div id="sobSpeInfo" class="inv-hint"></div>
+<div class="results sob-scroll" id="sobSpeList"></div>
+</div>
+<div id="sobprop" class="screen sob-flex">
+<div class="mode-tabs" role="tablist" aria-label="Sections">
+<button type="button" class="mode-tab" data-mode="search" role="tab" aria-selected="false" aria-label="Recherche" title="Recherche"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg></span><span class="mode-lab">Recherche</span></button>
+<button type="button" class="mode-tab" data-mode="speciaux" role="tab" aria-selected="false" aria-label="Spéciaux" title="Spéciaux"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M13 2L3.8 13.6h7.1L9 22l11.4-13.6H13.2L13 2z"/></svg></span><span class="mode-lab">Spéciaux</span></button>
+<button type="button" class="mode-tab" data-mode="prix" role="tab" aria-selected="false" aria-label="Prix changés" title="Prix changés"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15"/><path d="M4.2 8.2c0-1.7 1.5-2.5 3.1-2.5s3.1.8 3.1 2.4-1.5 2.1-3.1 2.6-3.2 1.1-3.2 2.8 1.6 2.6 3.4 2.6 3.4-1 3.4-2.6"/><path d="M14.5 12h6.2"/><path d="M18.4 9.2L22.2 12l-3.8 2.8"/><path d="M25 4.5v15"/><path d="M22.2 8.2c0-1.7 1.5-2.5 3.1-2.5s3.1.8 3.1 2.4-1.5 2.1-3.1 2.6-3.2 1.1-3.2 2.8 1.6 2.6 3.4 2.6 3.4-1 3.4-2.6"/></svg></span><span class="mode-lab">Prix changés</span></button>
+<button type="button" class="mode-tab on" data-mode="prop" role="tab" aria-selected="true" aria-label="Propositions" title="Propositions"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M8 14.2C6.2 12.6 5 10.6 5 8a7 7 0 0 1 14 0c0 2.6-1.2 4.6-3 6.2"/><path d="M9 14h6"/></svg></span><span class="mode-lab">Propositions</span></button>
+<button type="button" class="mode-tab" data-mode="tags" role="tab" aria-selected="false" aria-label="Tags" title="Tags"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3.5H12l9 9-8.5 8.5L3 12z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg></span><span class="mode-lab">Tags</span></button>
+</div>
+<div class="setp sob-scroll" id="sobPropBody"></div>
+</div>
+<div id="sobprix" class="screen sob-flex">
+<div class="mode-tabs" role="tablist" aria-label="Sections">
+<button type="button" class="mode-tab" data-mode="search" role="tab" aria-selected="false" aria-label="Recherche" title="Recherche"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg></span><span class="mode-lab">Recherche</span></button>
+<button type="button" class="mode-tab" data-mode="speciaux" role="tab" aria-selected="false" aria-label="Spéciaux" title="Spéciaux"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M13 2L3.8 13.6h7.1L9 22l11.4-13.6H13.2L13 2z"/></svg></span><span class="mode-lab">Spéciaux</span></button>
+<button type="button" class="mode-tab on" data-mode="prix" role="tab" aria-selected="true" aria-label="Prix changés" title="Prix changés"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15"/><path d="M4.2 8.2c0-1.7 1.5-2.5 3.1-2.5s3.1.8 3.1 2.4-1.5 2.1-3.1 2.6-3.2 1.1-3.2 2.8 1.6 2.6 3.4 2.6 3.4-1 3.4-2.6"/><path d="M14.5 12h6.2"/><path d="M18.4 9.2L22.2 12l-3.8 2.8"/><path d="M25 4.5v15"/><path d="M22.2 8.2c0-1.7 1.5-2.5 3.1-2.5s3.1.8 3.1 2.4-1.5 2.1-3.1 2.6-3.2 1.1-3.2 2.8 1.6 2.6 3.4 2.6 3.4-1 3.4-2.6"/></svg></span><span class="mode-lab">Prix changés</span></button>
+<button type="button" class="mode-tab" data-mode="prop" role="tab" aria-selected="false" aria-label="Propositions" title="Propositions"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M8 14.2C6.2 12.6 5 10.6 5 8a7 7 0 0 1 14 0c0 2.6-1.2 4.6-3 6.2"/><path d="M9 14h6"/></svg></span><span class="mode-lab">Propositions</span></button>
+<button type="button" class="mode-tab" data-mode="tags" role="tab" aria-selected="false" aria-label="Tags" title="Tags"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3.5H12l9 9-8.5 8.5L3 12z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg></span><span class="mode-lab">Tags</span></button>
+</div>
+<div class="header sob-prix-filtres">
+<input type="text" id="sobPrixQ" placeholder="Nom, PLU ou code…" autocomplete="off">
+<button class="btn" type="button" id="sobPrixScanB" title="Scanner un code-barres">📷</button>
+<select id="sobPrixSens"><option value="">Hausses et baisses</option><option value="hausse">Hausses seulement</option><option value="baisse">Baisses seulement</option></select>
+<select id="sobPrixCat"><option value="">Toutes catégories</option></select>
+<select id="sobPrixSeuil"><option value="0">Tout écart</option><option value="5">≥ 5 %</option><option value="10">≥ 10 %</option></select>
+<select id="sobPrixVue"><option value="afaire">À faire</option><option value="faits">Faits</option><option value="tous">Tous</option></select>
+</div>
+<div id="sobPrixInfo" class="inv-hint"></div>
+<div class="sob-prix-bar"><button class="btn" type="button" id="sobPrixToutDecocherB">Tout décocher</button></div>
+<div class="results sob-scroll" id="sobPrixList"></div>
+</div>
+<div id="sobtags" class="screen sob-flex">
+<div class="mode-tabs" role="tablist" aria-label="Sections">
+<button type="button" class="mode-tab" data-mode="search" role="tab" aria-selected="false" aria-label="Recherche" title="Recherche"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg></span><span class="mode-lab">Recherche</span></button>
+<button type="button" class="mode-tab" data-mode="speciaux" role="tab" aria-selected="false" aria-label="Spéciaux" title="Spéciaux"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M13 2L3.8 13.6h7.1L9 22l11.4-13.6H13.2L13 2z"/></svg></span><span class="mode-lab">Spéciaux</span></button>
+<button type="button" class="mode-tab" data-mode="prix" role="tab" aria-selected="false" aria-label="Prix changés" title="Prix changés"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15"/><path d="M4.2 8.2c0-1.7 1.5-2.5 3.1-2.5s3.1.8 3.1 2.4-1.5 2.1-3.1 2.6-3.2 1.1-3.2 2.8 1.6 2.6 3.4 2.6 3.4-1 3.4-2.6"/><path d="M14.5 12h6.2"/><path d="M18.4 9.2L22.2 12l-3.8 2.8"/><path d="M25 4.5v15"/><path d="M22.2 8.2c0-1.7 1.5-2.5 3.1-2.5s3.1.8 3.1 2.4-1.5 2.1-3.1 2.6-3.2 1.1-3.2 2.8 1.6 2.6 3.4 2.6 3.4-1 3.4-2.6"/></svg></span><span class="mode-lab">Prix changés</span></button>
+<button type="button" class="mode-tab" data-mode="prop" role="tab" aria-selected="false" aria-label="Propositions" title="Propositions"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M8 14.2C6.2 12.6 5 10.6 5 8a7 7 0 0 1 14 0c0 2.6-1.2 4.6-3 6.2"/><path d="M9 14h6"/></svg></span><span class="mode-lab">Propositions</span></button>
+<button type="button" class="mode-tab on" data-mode="tags" role="tab" aria-selected="true" aria-label="Tags" title="Tags"><span class="mode-ico" aria-hidden="true"><svg class="mode-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3.5H12l9 9-8.5 8.5L3 12z"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/></svg></span><span class="mode-lab">Tags</span></button>
+</div>
+<div class="header sob-tags-filtres">
+<input type="text" id="sobTagsQ" placeholder="Nom, PLU, note ou tag…" autocomplete="off">
+<button class="btn" type="button" id="sobTagsScanB" title="Scanner un code-barres">📷</button>
+<select id="sobTagsVue"><option value="tous">À faire et historique</option><option value="afaire">À faire</option><option value="faits">Historique : étiquettes faites</option></select>
+<div class="sob-tags-lab">Filtrer par tag (plusieurs à la fois)</div>
+<div id="sobTagsChips" class="sob-chips"></div>
+<div class="sob-tags-lab">Sous-filtres de « Étiquette à remplacer » : la taille d'abord, le type ensuite (ET entre les deux)</div>
+<div id="sobTagsSous" class="sob-chips">
+<button type="button" class="sob-chip" data-filtre="taille:grosse">Grosse</button>
+<button type="button" class="sob-chip" data-filtre="taille:petite">Petite</button>
+<button type="button" class="sob-chip" data-filtre="type:regulier">Régulier</button>
+<button type="button" class="sob-chip" data-filtre="type:special">Spécial</button>
+</div>
+</div>
+<div id="sobTagsInfo" class="inv-hint"></div>
+<div class="sob-prix-bar">
+<button class="btn" type="button" id="sobTagsGererB">Gérer les tags</button>
+<div id="sobPartCompteurTags" class="sob-part-compteur" hidden></div>
+<button class="btn p" type="button" id="sobPartMaintenantTagsB" hidden>Partager maintenant</button>
+</div>
+<div class="results sob-scroll" id="sobTagsList"></div>
+</div>
+<div id="sobTagSel" class="sob-scan-ov" hidden>
+  <div class="sob-scan-top"><button class="btn" type="button" id="sobTagSelFermerB">Fermer</button><div id="sobTagSelTitre">🏷️ Tags</div></div>
+  <div id="sobTagSelBody" class="sob-scroll" style="padding:12px;background:#111;color:#eee"></div>
+</div>
+<div id="sobTagGerer" class="sob-scan-ov" hidden>
+  <div class="sob-scan-top"><button class="btn" type="button" id="sobTagGererFermerB">Fermer</button><div>Gérer les tags</div></div>
+  <div id="sobTagGererBody" class="sob-scroll" style="padding:12px;background:#111;color:#eee"></div>
+</div>
+<div id="sobPart" class="sob-part" hidden role="dialog" aria-modal="true"><div id="sobPartCard" class="sob-part-card"></div></div>
+<div id="sobDlg" class="sob-part sob-dlg" hidden role="dialog" aria-modal="true"><div id="sobDlgCard" class="sob-part-card"></div></div>
+<button type="button" id="sobDisque" class="sob-disque" title="Rien à partager" aria-label="Rien à partager">💾<span id="sobDisqueBadge" class="sob-disque-badge" hidden></span></button>
+<div id="sobToast" class="sob-toast" role="status" hidden></div>
+<div id="sobProg" class="sob-prog" hidden><div class="sob-prog-card"><div id="sobProgTxt">Lecture…</div><div class="sob-prog-out"><div id="sobProgBar"></div></div></div></div>
+<div id="sobScan" class="sob-scan-ov" hidden>
+  <div class="sob-scan-top"><button class="btn" type="button" id="sobScanAnnulerB">Annuler</button><div id="sobScanTitre">📷 Scanner un code-barres</div></div>
+  <video id="sobScanVideo" autoplay playsinline muted></video>
+  <div id="sobScanMsg" class="sob-scan-msg">Pointe la caméra vers le code-barres (caisse, emballage ou PLU).</div>
+  <button class="btn" type="button" id="sobScanPhotoB" hidden>Choisir une photo à la place</button>
+</div>
 <input type="file" id="camInput" accept="image/*" capture="environment">
 <div id="catPick" class="cat-pick" hidden>
 <div class="cat-pick-card" role="dialog" aria-modal="true" aria-labelledby="catPickTitle">
@@ -395,53 +1023,18 @@ function updateCatFilter(){
   if(cats.includes(current)) sel.value = current;
 }
 
-function manageCategories(){
-  const cats = getCategories();
-  if(!cats.length){ alert("Aucune catégorie."); return; }
-  let msg = "Catégories actuelles:\n" + cats.map((c,i)=>`${i+1}. ${c}`).join("\n");
-  msg += "\n\nEntrez le numéro à supprimer, ou un nouveau nom pour en ajouter, ou 'renommer' pour renommer.";
-  const input = prompt(msg);
-  if(!input) return;
-  const num = parseInt(input);
-  if(!isNaN(num) && num >= 1 && num <= cats.length){
-    const toDelete = cats[num-1];
-    if(confirm(`Supprimer la catégorie "${toDelete}" ?\nLes produits seront déplacés vers "Standard".`)){
-      P.forEach(p => { if(p.cat === toDelete) p.cat = "Standard"; });
-      saveLocal();
-      updateCatFilter();
-      updateTagFilter();
-      renderMain();
-      alert(`Catégorie "${toDelete}" supprimée.`);
-    }
-  } else if(input.toLowerCase() === "renommer"){
-    const oldName = prompt("Nom actuel de la catégorie à renommer:");
-    if(!oldName || !cats.includes(oldName)){ alert("Catégorie introuvable."); return; }
-    const newName = prompt("Nouveau nom:");
-    if(!newName || !newName.trim()) return;
-    P.forEach(p => { if(p.cat === oldName) p.cat = newName.trim(); });
-    saveLocal();
-    updateCatFilter();
-    renderMain();
-    alert(`Renommée en "${newName.trim()}".`);
-  } else {
-    // Ajouter une nouvelle catégorie
-    const newCat = input.trim();
-    if(cats.includes(newCat)){ alert("Cette catégorie existe déjà."); return; }
-    // On l'ajoute simplement en créant un produit temporaire ou on la laisse disponible via le formulaire
-    alert(`Catégorie "${newCat}" disponible. Assignez-la à un produit via le formulaire pour qu'elle apparaisse.`);
-  }
-}
 
 
 function saveLocal() {
+  // journal: persistance de P (copie locale) ; chaque appelant journalise via enregistrerDonnees/logChange (vérifié par le garde-fou)
   try {
-    localStorage.setItem("plu_data_local", JSON.stringify(P));
-    localStorage.setItem("plu_data_local_ts", Date.now().toString());
+    LS.setItem("plu_data_local", JSON.stringify(P));
+    LS.setItem("plu_data_local_ts", Date.now().toString());
   } catch(e) { console.log("Save local failed", e); }
 }
 
 function getUsage(){
-  try { return JSON.parse(localStorage.getItem("plu_usage") || "{}"); }
+  try { return JSON.parse(LS.getItem("plu_usage") || "{}"); }
   catch(e) { return {}; }
 }
 function trackUsage(name){
@@ -451,7 +1044,7 @@ function trackUsage(name){
   // Plafond à 10000 : au-delà, c'est déjà clairement prioritaire
   if (current < 10000) {
     u[name] = current + 1;
-    try { localStorage.setItem("plu_usage", JSON.stringify(u)); } catch(e) {}
+    try { LS.setItem("plu_usage", JSON.stringify(u)); } catch(e) {} // journal: statistiques d'usage locales (bruit)
   }
 }
 
@@ -513,11 +1106,14 @@ function renderInventoryScreen(){
   const query=(qEl && qEl.value || "").trim();
   const nq=norm(query);
   const cat=(catEl && catEl.value || "").trim();
+  const etatF=((document.getElementById("invEtat")||{}).value||"");
   const items=[];
   for(let i=0;i<P.length;i++){
     const p=P[i];
     if(!isFruitsLegumes(p)) continue;
     if(cat && (p.cat||"").trim() !== cat) continue;
+    if(etatF==="on" && !isStockUsed(p)) continue;
+    if(etatF==="off" && isStockUsed(p)) continue;
     if(nq && !norm(p.n).includes(nq) && !String(p.p||"").includes(query) && !String(p.c||"").includes(query)) continue;
     items.push(i);
   }
@@ -575,6 +1171,8 @@ function syncFormStock(){
   row.style.display = isFruitsLegumes({cat:formCatValue()}) ? "flex" : "none";
 }
 function filterList(query){
+  // Bottin Sobeys : un code scanné ou tapé trouve le produit, même s'il n'est pas dans le « stock utilisé »
+  try{ if(window.SobeysUI){ const _t=SobeysUI.trouverParCode(query,'caisse'); if(_t.length) return _t.map(x=>x.p); } }catch(e){ console.warn(e); }
   const nq = norm(query);
   const cat = document.getElementById("catF").value;
   const tag = document.getElementById("tagF").value;
@@ -794,6 +1392,7 @@ function renderDetail(p){
   document.getElementById("qd").value = "";
   document.getElementById("resd").innerHTML = "";
   paintStock(p);
+  if(window.SobeysUI) SobeysUI.fiche(p);
 }
 
 function goMain(){
@@ -1011,6 +1610,8 @@ function perteScopeProducts(entry){
 function perteFilter(items, query){
   const raw = (query || "").trim();
   if(!raw) return items;
+  // Bottin Sobeys : code unité (CUP/UPC de l'emballage), PLU ou code caisse scanné
+  try{ if(window.SobeysUI){ const _t=SobeysUI.trouverParCode(raw,'unite').map(x=>x.p); if(_t.length){ const dans=_t.filter(p=>items.includes(p)); return dans.length?dans:_t; } } }catch(e){ console.warn(e); }
   const nq = norm(raw);
   const digits = raw.replace(/\D/g, "");
   const words = nq.split(/\s+/).filter(w => w.length > 1);
@@ -1084,7 +1685,7 @@ function goRecherche(){
   if(nav.length === 1 && nav[0].screen === "s") return;
   resetToRoot();
 }
-function openPerteHome(){
+function openPerteHome(){ if(typeof goRecherche==='function'){ goRecherche(); return; }
   const top = nav[nav.length - 1];
   if(top && top.screen === "perte" && (top.level || "dept") === "dept") return;
   const idx = nav.findIndex(e => e.screen === "perte" && (e.level || "dept") === "dept");
@@ -1260,7 +1861,12 @@ function bindPerteUi(){
   const tabs = document.querySelectorAll("[data-mode]");
   for(let i=0;i<tabs.length;i++){
     tabs[i].onclick = function(){
-      if(this.getAttribute("data-mode") === "perte") openPerteHome();
+      const _m=this.getAttribute("data-mode");
+      if(_m==="perte") goRecherche();
+      else if(_m==="speciaux") pushNav({screen:"sobspe"});
+      else if(_m==="prop") pushNav({screen:"sobprop"});
+      else if(_m==="prix") pushNav({screen:"sobprix"});
+      else if(_m==="tags") pushNav({screen:"sobtags"});
       else goRecherche();
     };
   }
@@ -1322,6 +1928,19 @@ function navState(){
   })};
 }
 function navHash(){
+  // Conserver #cle=… (lien personnel) : l'icône « écran d'accueil » doit garder la clé. La pile d'écrans est dans history.state.
+  try {
+    const raw = location.hash || '';
+    const corps = raw.charAt(0) === '#' ? raw.slice(1) : raw;
+    const p = new URLSearchParams(corps);
+    const cle = (p.get('cle') || '').trim();
+    if (cle) {
+      let h = '#cle=' + encodeURIComponent(cle);
+      const nom = p.get('nom');
+      if (nom != null && String(nom).trim()) h += '&nom=' + encodeURIComponent(String(nom).trim());
+      return h;
+    }
+  } catch(e) {}
   const top=nav[nav.length-1]||{screen:"s"};
   return "#/"+top.screen+"/"+nav.length;
 }
@@ -1353,7 +1972,7 @@ function applyNav(entry){
     if(typeof entry.editIdx==="number") editIdx=entry.editIdx;
   } else if(entry.screen==="set"){
     const nameEl=document.getElementById("setName");
-    if(nameEl) nameEl.value=localStorage.getItem("plu_user_name")||"";
+    if(nameEl) nameEl.value=LS.getItem("plu_user_name")||"";
     refreshTokUI();
   } else if(entry.screen==="logs"){
     logUser=entry.user ? entry.user : null;
@@ -1361,7 +1980,13 @@ function applyNav(entry){
   } else if(entry.screen==="inv"){
     renderInventoryScreen();
   } else if(entry.screen==="perte"){
-    renderPerte(entry);
+    entry.screen="s";
+    if(nav && nav.length) nav[nav.length-1]={screen:"s"};
+    showScreen("s");
+    if(typeof goRecherche==="function") goRecherche();
+    else { const qEl=document.getElementById("q"); if(qEl) qEl.value=q; renderMain(); }
+  } else if(String(entry.screen).startsWith("sob")){
+    if(window.SobeysUI) SobeysUI.afficher(entry.screen);
   }
   if(entry.screen!=="perte" && !nav.some(function(e){ return e.screen==="perte"; })){
     perteQuery = "";
@@ -1422,6 +2047,7 @@ function extractPluFromBarcode(code) {
 // Find product by barcode - only trust extracted PLU if it exists in the database
 function findByCode(code) {
   if (!code) return null;
+  try{ if(window.SobeysUI){ const _t=SobeysUI.trouverParCode(code); if(_t.length) return _t[0].p; } }catch(e){}
   const clean = code.replace(/[^0-9]/g, '');
   
   // 1. Exact CUP / barcode match (safest)
@@ -1509,7 +2135,7 @@ function updateMultiChrome(){
     label.textContent = n === 0 ? "Touchez les produits à modifier."
       : (n === 1 ? "1 produit sélectionné." : n + " produits sélectionnés.");
   }
-  if(catB) catB.hidden = n < 2;
+  if(catB) catB.hidden = n < 1;
 }
 function exitMultiQuiet(){
   multiOn = false;
@@ -1551,7 +2177,7 @@ function closeCatPick(){
   return true;
 }
 function openCatPick(){
-  if(multiSel.size < 2) return;
+  if(multiSel.size < 1) return;
   const cats = getCategories();
   if(!cats.length){ alert("Aucune catégorie."); return; }
   const sel = document.getElementById("catPickSel");
@@ -1565,15 +2191,19 @@ function openCatPick(){
 function applyBulkCategory(cat){
   const idSet = new Set(multiSel);
   let changed = 0;
+  const avLot = {}, apLot = {};
   for(let i=0;i<P.length;i++){
     const p = P[i];
     if(!p || !idSet.has(p._id)) continue;
     if((p.cat || "") === cat) continue;
-    const before = {};
-    for(const k in p) before[k] = p[k];
+    avLot[p._id] = { cat: p.cat || "" };
     p.cat = cat;
-    logChange("modif", before, p);
+    apLot[p._id] = { cat };
     changed++;
+  }
+  if(changed){
+    enregistrerDonnees(GITHUB_FILE, avLot, apLot, "lot", { resume: "Catégorie « "+cat+" » : "+changed+" produit"+(changed>1?"s":"") });
+    try{ if(window.SobeysUI && SobeysUI.marquerChangement) SobeysUI.marquerChangement("produits"); }catch(err){}
   }
   saveLocal();
   updateCatFilter();
@@ -1588,6 +2218,12 @@ function applyBulkCategory(cat){
 
 // Main search
 document.getElementById("q").oninput = e=>{ q = e.target.value; renderMain(); };
+// Scanneur (clavier) : il tape le code puis « Entrée » → si un seul produit correspond, on ouvre sa fiche
+document.getElementById("q").addEventListener("keydown", e=>{
+  if(e.key!=="Enter") return;
+  q = e.target.value; const it = filterList(q);
+  if(it.length===1){ e.preventDefault(); show(it[0]); }
+});
 document.getElementById("catF").onchange = renderMain;
 document.getElementById("tagF").onchange = renderMain;
 
@@ -1604,25 +2240,32 @@ document.getElementById("qd").oninput = e=>{
 document.getElementById("addB").onclick = ()=>openForm(null, -1);
 document.getElementById("multiB").onclick = ()=>setMulti(!multiOn);
 document.getElementById("multiDoneB").onclick = ()=>setMulti(false);
+document.getElementById("multiToutB").onclick = ()=>{ filterList(q).forEach(p=>{ if(!p._id) p._id=newId(); multiSel.add(p._id); }); renderMain(); };
+document.getElementById("multiRienB").onclick = ()=>{ multiSel.clear(); renderMain(); };
 document.getElementById("multiCatB").onclick = ()=>openCatPick();
 document.getElementById("catPickCancel").onclick = ()=>closeCatPick();
 document.getElementById("catPick").addEventListener("click", e=>{ if(e.target && e.target.id==="catPick") closeCatPick(); });
 document.getElementById("catPickOk").onclick = ()=>{
   const cat = (document.getElementById("catPickSel").value || "").trim();
-  if(!cat || multiSel.size < 2) return;
+  if(!cat || multiSel.size < 1) return;
   closeCatPick();
   applyBulkCategory(cat);
 };
-document.getElementById("catMgmtB").onclick = manageCategories;
-document.getElementById("githubSaveB").onclick = saveToGitHub;
+document.getElementById("githubSaveB").onclick = ()=>{ if(window.SobeysUI && SobeysUI.partagerMaintenant) SobeysUI.partagerMaintenant(); else saveToGitHub(); };
 document.getElementById("setB").onclick = openSettings;
 document.getElementById("logB").onclick = openLog;
 document.getElementById("logQ").oninput = renderLog;
-document.getElementById("setNameB").onclick = ()=>{ const v=document.getElementById("setName").value.trim(); localStorage.setItem("plu_user_name", v); alert(v?("✅ Nom enregistré : "+v):"Nom effacé."); };
+document.getElementById("logType").onchange = renderLog;
+document.getElementById("logAuteur").onchange = ()=>{ logUser=null; renderLog(); };
+document.getElementById("logSupprB").onclick = async ()=>{ const ids=logSelection(); if(ids.length && window.SobeysUI && SobeysUI.supprimerEntreesJournal){ await SobeysUI.supprimerEntreesJournal(ids); recalculerLogAll(); renderLog(); } };
+document.getElementById("logViderB").onclick = async ()=>{ if(window.SobeysUI && SobeysUI.viderJournal){ await SobeysUI.viderJournal(); recalculerLogAll(); renderLog(); } };
+// journal: nom de l'utilisateur (réglage personnel de cet appareil)
+document.getElementById("setNameB").onclick = ()=>{ const v=document.getElementById("setName").value.trim(); LS.setItem("plu_user_name", v); alert(v?("✅ Nom enregistré : "+v):"Nom effacé."); };
 document.getElementById("invOpenB").onclick = ()=>pushNav({screen:"inv"});
 let invFilterTimer=0;
 document.getElementById("invQ").oninput = ()=>{ clearTimeout(invFilterTimer); invFilterTimer=setTimeout(()=>renderInventoryScreen(), 120); };
 document.getElementById("invCat").onchange = ()=>renderInventoryScreen();
+document.getElementById("invEtat").onchange = ()=>renderInventoryScreen();
 document.getElementById("invList").addEventListener("change", onInvToggle);
 document.getElementById("invList").addEventListener("click", (e)=>{
   if(e.target && e.target.closest && e.target.closest("input[data-stock-i], .inv-ck")) return;
@@ -1631,8 +2274,9 @@ document.getElementById("invList").addEventListener("click", (e)=>{
   const p=P[parseInt(row.getAttribute("data-i"),10)];
   if(p) show(p);
 });
-document.getElementById("setTokB").onclick = ()=>{ const t=prompt("Colle ton token GitHub (fine-grained, Contents: Read and write sur plu-iga) :"); if(t&&t.trim()){ localStorage.setItem("github_token", t.trim()); refreshTokUI(); alert("✅ Token enregistré."); } };
-document.getElementById("clrTokB").onclick = ()=>{ if(confirm("Effacer le token de ce téléphone ?")){ localStorage.removeItem("github_token"); refreshTokUI(); } };
+// journal: clé d'accès (secret, jamais journalisée)
+document.getElementById("setTokB").onclick = ()=>{ const t=prompt("Colle ton token GitHub (fine-grained, Contents: Read and write sur plu-iga) :"); if(t&&t.trim()){ LS.setItem("github_token", t.trim()); refreshTokUI(); alert("✅ Token enregistré."); } };
+document.getElementById("clrTokB").onclick = ()=>{ if(confirm("Effacer le token de ce téléphone ?")){ LS.removeItem("github_token"); refreshTokUI(); } };
 document.getElementById("fphotoB").onclick = ()=>document.getElementById("fphotoIn").click();
 document.getElementById("fphotoDelB").onclick = ()=>{ formPhoto={action:"remove"}; renderFormPhoto(null); };
 document.getElementById("fphotoIn").onchange = async (e)=>{
@@ -1938,25 +2582,18 @@ function handleMicClick(e) {
 }
 
 // Photo barcode scan
-document.getElementById("scanB").onclick = ()=>scanFromPhoto(null);
-document.getElementById("fscanB").onclick = ()=>scanFromPhoto("fc");
+document.getElementById("scanB").onclick = ()=>{ if(window.SobeysUI&&SobeysUI.ouvrirScanneur) SobeysUI.ouvrirScanneur(); else scanFromPhoto(null); };
+document.getElementById("fscanB").onclick = ()=>{ if(window.SobeysUI&&SobeysUI.ouvrirScanneur) SobeysUI.ouvrirScanneur({cible:"fc"}); else scanFromPhoto("fc"); };
+document.getElementById("fscanFcB").onclick = document.getElementById("fscanB").onclick;
 
 
 // ===== Sauvegarde GitHub =====
 const GITHUB_OWNER = "maxconsolemaintenance";
 const GITHUB_REPO = "plu-iga";
-const GITHUB_FILE = "plu_data.json";
+const GITHUB_FILE = SOBEYS_TEST.dossier + "plu_data.json";
 
 function getGitHubToken() {
-  let token = localStorage.getItem("github_token");
-  if (!token) {
-    token = prompt("Entre ton GitHub Personal Access Token (avec permission contents:write sur le repo):\n\nTu peux en créer un ici : https://github.com/settings/tokens\n(Choisis Fine-grained, repo plu-iga, Contents: Read and write)");
-    if (token) {
-      token = token.trim();
-      localStorage.setItem("github_token", token);
-    }
-  }
-  return token;
+  return LS.getItem("github_token");
 }
 
 
@@ -1975,16 +2612,28 @@ function ensureIds(arr){
 }
 function ser(p){ return p ? JSON.stringify(p) : null; }
 function toMap(arr){ const m=new Map(); (arr||[]).forEach(p=>m.set(p._id,p)); return m; }
-function getBase(){ try{ const b=localStorage.getItem("plu_sync_base"); return b?JSON.parse(b):null; }catch(e){ return null; } }
+function getBase(){ try{ const b=LS.getItem("plu_sync_base"); return b?JSON.parse(b):null; }catch(e){ return null; } }
 function setBase(arr,sha){
-  try{ localStorage.setItem("plu_sync_base", JSON.stringify(arr)); if(sha) localStorage.setItem("plu_sync_sha", sha);
-       localStorage.setItem("plu_sync_time", Date.now().toString()); }catch(e){ console.warn("base non sauvegardée",e); }
+  // journal: base de synchro (métadonnée technique)
+  try{ LS.setItem("plu_sync_base", JSON.stringify(arr)); if(sha) LS.setItem("plu_sync_sha", sha);
+       LS.setItem("plu_sync_time", Date.now().toString()); }catch(e){ console.warn("base non sauvegardée",e); }
 }
 function hasLocalChanges(){
   const base=getBase(); if(!base) return true;
   if(base.length!==P.length) return true;
   const bm=toMap(base); return P.some(p=>ser(bm.get(p._id))!==ser(p));
 }
+// Bottin Sobeys : produits retirés (disparus ou regroupés) par le dernier import — ne pas les renvoyer
+function sobeysFiltreRetires(data, remote, base){
+  const rids=new Set((remote||[]).map(p=>p._id));
+  // 1re synchro d'un téléphone (pas de base) alors qu'un bottin a été importé : la liste de GitHub fait foi
+  if(!base && LS.getItem("sobeys_import_id")) return data.filter(p=>rids.has(p._id));
+  let ret=[]; try{ ret=JSON.parse(LS.getItem("sobeys_retires")||"[]"); }catch(e){}
+  if(!ret.length) return data;
+  const R=new Set(ret);
+  return data.filter(p=>!R.has(p._id) || rids.has(p._id));
+}
+function sobeysMerge(base, local, remote){ const m=mergeData(base, local, remote); m.data=sobeysFiltreRetires(m.data, remote, base); return m; }
 // Fusion : modifications locales (depuis la dernière synchro) gagnent ; tout le reste vient de GitHub
 function mergeData(base, local, remote){
   const B=toMap(base||[]), L=toMap(local), R=toMap(remote);
@@ -2013,9 +2662,11 @@ async function syncFromGitHub(manual){
   setStatus("🔄 Vérification de GitHub…");
   try{
     const remote=await fetchRemote();
+    try{ if(window.SobeysUI) await SobeysUI.verifierMeta(); }catch(e){ console.warn("bottin", e); }
     if(!remote.data){ setStatus("Aucun fichier sur GitHub pour l'instant."); return false; }
     const pending=hasLocalChanges() && getBase();
-    const m=mergeData(getBase(), P, remote.data);
+    const m=sobeysMerge(getBase(), P, remote.data);
+    // journal: synchro entrante (changements des autres, déjà journalisés par eux)
     P=m.data; setBase(remote.data, remote.sha); saveLocal(); refreshUI();
     const msg = pending ? `✅ À jour avec GitHub (${fmtTime()}). Tes modifications locales sont gardées — appuie sur 💾 pour les envoyer.`
                         : `✅ À jour avec GitHub (${fmtTime()}) — ${P.length} produits.`;
@@ -2023,65 +2674,78 @@ async function syncFromGitHub(manual){
     return true;
   }catch(e){
     console.warn(e);
-    const msg="📴 Hors ligne ou GitHub inaccessible — copie du téléphone utilisée.";
-    setStatus(msg); if(manual) alert(msg+"\n("+e.message+")");
+    const sansCle=!LS.getItem("github_token");
+    const msg=sansCle
+      ? "Catalogue chargé sur cet appareil. Sans clé d'accès, tes changements restent ici (ils ne sont pas envoyés aux autres)."
+      : "📴 Hors ligne ou GitHub inaccessible — copie du téléphone utilisée.";
+    setStatus(msg); if(manual) alert(msg+(sansCle?"":"\n("+e.message+")"));
     return false;
   }finally{ if(manual){ btn.disabled=false; btn.textContent="🔄 Charger"; } }
 }
 
 
 // ===== UTILISATEUR / PARAMÈTRES =====
-function userName(){ return localStorage.getItem("plu_user_name") || "Inconnu"; }
+function userName(){ return LS.getItem("plu_user_name") || "Inconnu"; }
 function maskTok(t){ return t ? (t.slice(0,4)+"…"+t.slice(-4)) : ""; }
-function refreshTokUI(){ const t=localStorage.getItem("github_token"); document.getElementById("setTok").textContent = t ? ("Token enregistré : "+maskTok(t)) : "Aucun token enregistré (lecture seule)."; }
+function refreshTokUI(){ const t=LS.getItem("github_token"); document.getElementById("setTok").textContent = t ? ("Token enregistré : "+maskTok(t)) : "Aucune clé enregistrée. Tu peux tout consulter et travailler ici sans clé ; pour partager avec les autres, entre une clé ci-dessous."; }
 function showScreen(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); document.getElementById(id).classList.add("active"); }
-function openSettings(){ document.getElementById("setName").value = localStorage.getItem("plu_user_name")||""; refreshTokUI(); pushNav({screen:"set"}); }
+function openSettings(){ document.getElementById("setName").value = LS.getItem("plu_user_name")||""; refreshTokUI(); pushNav({screen:"set"}); }
 function askNameOnce(){
-  if(localStorage.getItem("plu_user_name") || localStorage.getItem("plu_user_asked")) return;
-  localStorage.setItem("plu_user_asked","1");
+  if(LS.getItem("plu_user_name") || LS.getItem("plu_user_asked")) return;
+  LS.setItem("plu_user_asked","1"); // journal: réglage personnel
   const v=prompt("Bienvenue ! Quel est ton nom ? (sert au journal des modifications)\nTu peux laisser vide et le changer plus tard dans ⚙️ Paramètres.");
-  if(v && v.trim()) localStorage.setItem("plu_user_name", v.trim());
+  if(v && v.trim()) LS.setItem("plu_user_name", v.trim()); // journal: réglage personnel
 }
 
-// ===== JOURNAL DES MODIFICATIONS =====
-const LOG_FILE="changelog.json", LOG_MAX=2000;
+// ===== JOURNAL DES MODIFICATIONS (3.0 : journal universel) =====
+// RÈGLE : toute donnée enregistrée passe par enregistrerDonnees(fichier, avant, apres, action) — un seul point.
+// Diff générique profond (window.Journal = js/journal.mjs) : un nouveau fichier ou un nouveau champ est journalisé sans code en plus.
+const LOG_FILE=SOBEYS_TEST.dossier+"changelog.json", LOG_MAX=(window.Journal?Journal.LOG_MAX:2000);
 const LOG_FIELDS={n:"Nom",p:"PLU",c:"CUP",cat:"Catégorie",tags:"Tags",notes:"Notes",photo:"Photo",stock:"Stock"};
-function fmtVal(k,v){ if(k==="photo") return v?"oui":"non"; if(k==="stock") return v==="utilise"?"utilisé":(v==="non"?"non utilisé":"∅"); if(Array.isArray(v)) return v.join(", "); return (v===undefined||v===null||v==="")?"∅":String(v); }
-function diffProduct(a,b){
-  const ch={};
-  for(const k in LOG_FIELDS){
-    const o=a?fmtVal(k,a[k]):undefined, n=b?fmtVal(k,b[k]):undefined;
-    if(!a){ if(n!=="∅" && n!=="non") ch[k]=["∅",n]; }
-    else if(!b){ if(o!=="∅" && o!=="non") ch[k]=[o,"∅"]; }
-    else if(o!==n) ch[k]=[o,n];
-    else if(k==="photo" && a.photo && b.photo && a.photo.v!==b.photo.v) ch[k]=["oui","nouvelle photo"];
-  }
-  return ch;
+function getJSON(k,d){ try{ const v=LS.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function setJSON(k,v){ try{ LS.setItem(k, JSON.stringify(v)); }catch(e){ console.warn(e); } } // journal: écriture brute ; les appelants de données passent par enregistrerDonnees
+function supprimesLocaux(){ return Journal.normaliserSupprimes(getJSON("sobeys_supprimes",null)); }
+function optsPurge(){ return { supprimes: supprimesLocaux().journal }; }
+function journalCtx(){
+  return {
+    produit: id=>{ const p=P.find(x=>x._id===id); return p ? (p.n||p.p||id) : null; },
+    libelleTag: a=>{ try{ return (window.SobeysUI && SobeysUI.libelleTag) ? SobeysUI.libelleTag(a) : (a&&a.tagId); }catch(e){ return a&&a.tagId; } },
+    ligne: sig=>{ try{ return (window.SobeysUI && SobeysUI.nomLignePrix) ? SobeysUI.nomLignePrix(sig) : null; }catch(e){ return null; } }
+  };
 }
-function getJSON(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
-function setJSON(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ console.warn(e); } }
+/** LE point unique du journal. Renvoie l'entrée ajoutée (ou null si rien n'a changé). */
+function enregistrerDonnees(fichier, avant, apres, action, opts){
+  if(!window.Journal) return null;
+  opts=opts||{};
+  const e=Journal.creerEntree(Object.assign({}, opts, { fichier, action, avant, apres, auteur:userName(), ctx:journalCtx() }));
+  if(!e) return null;
+  const pend=getJSON("plu_log_pending",[]); pend.push(e);
+  setJSON("plu_log_pending", Journal.purger(pend, optsPurge())); // journal: le journal lui-même
+  try{ if(window.SobeysUI && SobeysUI.apresJournal) SobeysUI.apresJournal(e); }catch(err){}
+  return e;
+}
+window.enregistrerDonnees=enregistrerDonnees;
+/** Produits (plu_data.json) : une entrée par fiche ; même point unique. */
 function logChange(action, oldP, newP){
-  const ch=diffProduct(oldP,newP);
-  if(action==="modif" && !Object.keys(ch).length) return;
-  const p=newP||oldP;
-  const e={ id:newId(), d:new Date().toISOString(), u:userName(), a:action, pid:p._id, plu:p.p||"", n:p.n||"", ch };
-  const pend=getJSON("plu_log_pending",[]); pend.push(e); setJSON("plu_log_pending", pend.slice(-LOG_MAX));
+  const p=newP||oldP; if(!p) return;
+  const e=enregistrerDonnees(GITHUB_FILE, oldP, newP, action, { pid:p._id, plu:p.p||"", n:p.n||"" });
+  if(!e) return;
+  try{ if(window.SobeysUI && SobeysUI.marquerChangement) SobeysUI.marquerChangement("produits"); }catch(err){}
 }
-function mergeLog(a,b){
-  const m=new Map(); (a||[]).concat(b||[]).forEach(e=>{ if(e&&e.id) m.set(e.id,e); });
-  return Array.from(m.values()).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0).slice(-LOG_MAX);
-}
+function mergeLog(a,b){ return Journal.fusionnerJournal(a,b,optsPurge()); }
 let logUser=null, logAll=[];
+function recalculerLogAll(){ logAll=mergeLog(getJSON("plu_log_cache",[]), getJSON("plu_log_pending",[])); return logAll; }
 async function openLog(){
+  if(window.SobeysUI && SobeysUI.exigerNip){ const ok=await SobeysUI.exigerNip("journal"); if(!ok) return; }
   logUser=null; document.getElementById("logQ").value="";
-  logAll=mergeLog(getJSON("plu_log_cache",[]), getJSON("plu_log_pending",[]));
+  recalculerLogAll();
   pushNav({screen:"logs", user:""});
   const info=document.getElementById("logInfo");
   info.textContent="Chargement depuis GitHub…";
   try{
     const r=await fetchFile(LOG_FILE);
-    if(r.data){ setJSON("plu_log_cache", r.data); logAll=mergeLog(r.data, getJSON("plu_log_pending",[])); }
-    if(nav[nav.length-1].screen==="logs") info.textContent="✅ Journal à jour.";
+    if(r.data){ setJSON("plu_log_cache", mergeLog(r.data, [])); recalculerLogAll(); } // journal: copie locale du journal partagé (entrant)
+    if(nav[nav.length-1].screen==="logs") info.textContent="✅ Journal à jour. Gardé 30 jours.";
   }catch(e){ if(nav[nav.length-1].screen==="logs") info.textContent="📴 Hors ligne — journal du téléphone seulement."; }
   if(nav[nav.length-1].screen==="logs") renderLog();
 }
@@ -2093,27 +2757,38 @@ function groupLogByUser(entries){
   entries.forEach(e=>{ const u=e.u||"Inconnu"; if(!g[u]) g[u]={u, count:0, last:""}; g[u].count++; if(e.d>g[u].last) g[u].last=e.d; });
   return Object.values(g).sort((a,b)=>a.last<b.last?1:-1);
 }
+function logSelection(){ return [...document.querySelectorAll('#logList input[data-log-sel]:checked')].map(x=>x.getAttribute("data-log-sel")); }
+function majBoutonsLog(){ const n=logSelection().length; const b=document.getElementById("logSupprB"); if(b){ b.disabled=!n; b.textContent=n?("🗑️ Supprimer la sélection ("+n+")"):"🗑️ Supprimer la sélection"; } }
 function renderLog(){
   const fq=norm(document.getElementById("logQ").value.trim());
+  const ft=(document.getElementById("logType")||{}).value||"";
+  const selA=document.getElementById("logAuteur");
+  if(selA){
+    const cur=selA.value||logUser||"";
+    const us=[...new Set(logAll.map(e=>e.u||"Inconnu"))].sort((a,b)=>a.localeCompare(b,"fr"));
+    selA.innerHTML='<option value="">Tous les auteurs</option>'+us.map(u=>'<option value="'+esc(u)+'">'+esc(u)+'</option>').join("");
+    if(us.includes(cur)) selA.value=cur;
+  }
+  const fa=(selA&&selA.value)||"";
   const pending=new Set(getJSON("plu_log_pending",[]).map(e=>e.id));
   const list=document.getElementById("logList");
-  const match=e=>!fq || norm([e.u,e.n,e.plu,e.a,JSON.stringify(e.ch)].join(" ")).includes(fq);
-  if(logUser===null){
-    document.getElementById("logTitle").textContent="📜 Journal des modifications";
-    const groups=groupLogByUser(logAll.filter(match));
-    list.innerHTML = groups.length ? groups.map(g=>`<div class="logrow" data-u="${esc(g.u)}" style="cursor:pointer"><b>👤 ${esc(g.u)}</b> — ${g.count} modification${g.count>1?"s":""}<div class="lc">Dernière : ${fmtDate(g.last)}</div></div>`).join("") : '<div class="empty">Aucune modification.</div>';
-    list.querySelectorAll(".logrow").forEach(el=>el.onclick=()=>{ pushNav({screen:"logs", user:el.dataset.u||""}); });
-  } else {
-    document.getElementById("logTitle").textContent="👤 "+logUser;
-    const items=logAll.filter(e=>(e.u||"Inconnu")===logUser && match(e)).reverse();
-    list.innerHTML = items.length ? items.map(e=>`<div class="logrow"><b>${ACT[e.a]||e.a}</b> · ${esc(e.n)}${e.plu?' <span class="plu">PLU '+esc(e.plu)+'</span>':''}${pending.has(e.id)?' <span style="color:#ff9800">(pas encore envoyé)</span>':''}
-<div class="lc">${fmtDate(e.d)}\n${Object.entries(e.ch||{}).map(([k,v])=>`${LOG_FIELDS[k]||k} : ${esc(v[0])} → ${esc(v[1])}`).join("\n")}</div></div>`).join("") : '<div class="empty">Aucune modification.</div>';
-  }
+  document.getElementById("logTitle").textContent="📜 Journal des modifications";
+  const items=logAll.filter(e=>(!ft||Journal.typeEntree(e)===ft) && (!fa||(e.u||"Inconnu")===fa) && (!fq||norm(Journal.texteEntree(e)).includes(fq))).reverse();
+  list.innerHTML = items.length ? items.map(e=>{
+    const titre = e.r || [e.n, e.plu?("PLU "+e.plu):""].filter(Boolean).join(" ");
+    return '<div class="logrow" data-id="'+esc(e.id)+'"><label class="log-sel"><input type="checkbox" data-log-sel="'+esc(e.id)+'" aria-label="Sélectionner"></label>'
+      +'<b>'+esc(Journal.libelleAction(e.a))+'</b> · '+esc(titre)+(e.plu&&e.r&&e.r.indexOf(e.plu)<0?' <span class="plu">PLU '+esc(e.plu)+'</span>':'')+(pending.has(e.id)?' <span style="color:#ff9800">(pas encore envoyé)</span>':'')
+      +'<div class="lc">'+fmtDate(e.d)+' · 👤 '+esc(e.u||"Inconnu")+' · '+esc(Journal.TYPES[Journal.typeEntree(e)]||"")+"\n"+Journal.lignesDetail(e, LOG_FIELDS).map(esc).join("\n")+'</div>'
+      +(Journal.annulable(e)?'<button type="button" class="btn sob-mini" data-log-annuler="'+esc(e.id)+'">↩️ Annuler</button>':'')+'</div>';
+  }).join("") : '<div class="empty">Aucune modification.</div>';
+  list.querySelectorAll("input[data-log-sel]").forEach(x=>x.onchange=majBoutonsLog);
+  list.querySelectorAll("[data-log-annuler]").forEach(b=>b.onclick=async ()=>{ if(window.SobeysUI && SobeysUI.annulerEntree){ await SobeysUI.annulerEntree(b.getAttribute("data-log-annuler")); recalculerLogAll(); renderLog(); } });
+  majBoutonsLog();
 }
 
 // ===== PHOTOS (IndexedDB + images/<id>.jpg sur GitHub) =====
 let _db=null;
-function idb(){ if(_db) return _db; _db=new Promise((res,rej)=>{ const r=indexedDB.open("plu_photos",1); r.onupgradeneeded=()=>r.result.createObjectStore("img"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); return _db; }
+function idb(){ if(_db) return _db; _db=new Promise((res,rej)=>{ const r=indexedDB.open(SOBEYS_TEST.prefixe+"plu_photos",1); r.onupgradeneeded=()=>r.result.createObjectStore("img"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); return _db; }
 async function idbOp(mode, fn){ const db=await idb(); return new Promise((res,rej)=>{ const tx=db.transaction("img",mode); const st=tx.objectStore("img"); const r=fn(st); tx.oncomplete=()=>res(r&&r.result); tx.onerror=()=>rej(tx.error); }); }
 const photoGet=id=>idbOp("readonly",st=>st.get(id)).catch(()=>null);
 const photoPut=(id,v)=>idbOp("readwrite",st=>st.put(v,id));
@@ -2145,11 +2820,13 @@ async function initFormPhoto(p){
   formPhoto={action:"keep"}; renderFormPhoto(null);
   if(p && p.photo){ const d=await loadPhoto(p); if(formPhoto.action==="keep") renderFormPhoto(d || null); if(!d) document.getElementById("fphotoDelB").style.display="inline-block"; }
 }
+// journal: file technique des photos (le changement de photo est journalisé avec la fiche)
 function markPhotoDelete(id){ const l=getJSON("plu_img_del",[]); if(!l.includes(id)) l.push(id); setJSON("plu_img_del",l); photoDel(id); }
 function applyFormPhoto(obj){
   if(formPhoto.action==="set"){
     const v=Date.now(); obj.photo={path:photoPath(obj._id), v};
     photoPut(obj._id,{data:formPhoto.data, v, pending:true});
+    // journal: file technique des photos (journalisé avec la fiche)
     setJSON("plu_img_del", getJSON("plu_img_del",[]).filter(x=>x!==obj._id));
   } else if(formPhoto.action==="remove"){
     if(obj.photo) markPhotoDelete(obj._id);
@@ -2174,7 +2851,7 @@ async function showPhotoInto(el, p){
   el.innerHTML=`<img src="${d}" class="ph-thumb" alt="Photo">`;
   const im=el.querySelector("img"); im.onclick=()=>im.classList.toggle("ph-big");
 }
-function ghHeaders(json){ const t=localStorage.getItem("github_token"); const h={"Accept":"application/vnd.github+json"}; if(t) h["Authorization"]=`Bearer ${t}`; if(json) h["Content-Type"]="application/json"; return h; }
+function ghHeaders(json){ const t=LS.getItem("github_token"); const h={"Accept":"application/vnd.github+json"}; if(t) h["Authorization"]=`Bearer ${t}`; if(json) h["Content-Type"]="application/json"; return h; }
 async function listDir(dir){
   const r=await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${dir}?ref=main&t=${Date.now()}`,{headers:ghHeaders(),cache:"no-store"});
   if(r.status===404) return [];
@@ -2182,6 +2859,7 @@ async function listDir(dir){
   return r.json();
 }
 async function pushPhotos(){
+  if(window.SOBEYS_TEST && SOBEYS_TEST.actif) return {up:0,del:0,fail:0}; // mode test : les photos restent dans le téléphone
   const all=await photoAll(); const keys=await idbOp("readonly",st=>st.getAllKeys()).catch(()=>[]);
   const pend=[]; all.forEach((v,i)=>{ if(v && v.pending) pend.push([keys[i],v]); });
   const dels=getJSON("plu_img_del",[]);
@@ -2191,35 +2869,39 @@ async function pushPhotos(){
   for(const [id,v] of pend){
     const body={message:"Photo produit "+id, content:v.data.split(",")[1], branch:"main"};
     if(shas[id+".jpg"]) body.sha=shas[id+".jpg"];
+    // journal: envoi des photos (journalisées avec la fiche)
     const r=await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${photoPath(id)}`,{method:"PUT",headers:ghHeaders(true),body:JSON.stringify(body)});
     if(r.ok){ const j=await r.json().catch(()=>({})); v.pending=false; v.sha=j.content&&j.content.sha; await photoPut(id,v); up++; } else fail++;
   }
   const left=[];
   for(const id of dels){
     const sha=shas[id+".jpg"]; if(!sha){ del++; continue; }
+    // journal: suppression de photo sur GitHub (journalisée avec la fiche)
     const r=await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${photoPath(id)}`,{method:"DELETE",headers:ghHeaders(true),body:JSON.stringify({message:"Suppression photo "+id, sha, branch:"main"})});
     if(r.ok||r.status===404) del++; else { fail++; left.push(id); }
   }
-  setJSON("plu_img_del",left);
+  setJSON("plu_img_del",left); // journal: file technique des photos
   return {up,del,fail};
 }
 async function pushLog(){
   const pend=getJSON("plu_log_pending",[]);
-  if(!pend.length) return 0;
+  const nettoyer=!!getJSON("sobeys_journal_a_nettoyer",false);
+  if(!pend.length && !nettoyer) return 0;
   for(let attempt=0; attempt<2; attempt++){
     const r=await fetchFile(LOG_FILE);
     const merged=mergeLog(r.data||[], pend);
     const body={message:"Journal des modifications ("+userName()+")", content:btoa(unescape(encodeURIComponent(JSON.stringify(merged,null,1)))), branch:"main"};
     if(r.sha) body.sha=r.sha;
+    // journal: envoi du journal lui-même (purgé : 30 jours, LOG_MAX, entrées supprimées)
     const res=await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${LOG_FILE}`,{method:"PUT",headers:ghHeaders(true),body:JSON.stringify(body)});
-    if(res.ok){ setJSON("plu_log_cache",merged); const sent=new Set(pend.map(e=>e.id)); setJSON("plu_log_pending", getJSON("plu_log_pending",[]).filter(e=>!sent.has(e.id))); return pend.length; }
+    if(res.ok){ setJSON("plu_log_cache",merged); const sent=new Set(pend.map(e=>e.id)); setJSON("plu_log_pending", getJSON("plu_log_pending",[]).filter(e=>!sent.has(e.id))); if(nettoyer) setJSON("sobeys_journal_a_nettoyer", false); return pend.length || (nettoyer?1:0); }
     if(res.status!==409 && res.status!==422) throw new Error("journal : GitHub "+res.status);
   }
   throw new Error("journal : conflit, réessaie 💾");
 }
 // Lit un fichier JSON à la racine du repo (SHA via la liste du dossier, contenu en brut : marche au-delà de 1 Mo)
 async function fetchFile(name){
-  const entry=(await listDir("")).find(e=>e.name===name);
+  const _i=name.lastIndexOf("/"); const entry=(await listDir(_i>=0?name.slice(0,_i):"")).find(e=>e.name===name.slice(_i+1));
   if(!entry) return {data:null, sha:null};
   const h=ghHeaders(); h["Accept"]="application/vnd.github.raw";
   const res=await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${name}?ref=main&t=${Date.now()}`,{headers:h,cache:"no-store"});
@@ -2229,36 +2911,46 @@ async function fetchFile(name){
   return {data, sha:entry.sha};
 }
 
-async function saveToGitHub() {
+async function saveToGitHub(opts) {
+  const quiet = !!(opts && opts.quiet === true); // quiet : appelé depuis l'invite de partage (pas d'alert ; renvoie true/false)
+  window.__erreurPartage = null;
   const token = getGitHubToken();
-  if (!token) { alert("Token requis pour sauvegarder sur GitHub."); return; }
+  if (!token) {
+    if (quiet) { window.__erreurPartage = { status: "nokey", msg: "Clé d'accès requise" }; return false; }
+    alert("Pour envoyer tes changements aux autres, il faut une clé d'accès GitHub.\n\nTu peux tout consulter et travailler sur cet appareil : tes changements restent ici.\n\nSi tu as une clé, ouvre ⚙️ Paramètres → « Entrer / changer le token ».");
+    return;
+  }
   const btn = document.getElementById("githubSaveB");
   const original = btn.textContent;
   btn.textContent = "⏳"; btn.disabled = true;
   try {
     let lastErr=null;
-    for(let attempt=0; attempt<2; attempt++){
+    for(let attempt=0; attempt<3; attempt++){
       setStatus("🔄 Récupération de la dernière version sur GitHub…");
       const remote=await fetchRemote();
       let merged=P, stats={localWins:0,remoteNew:0};
-      if(remote.data){ const m=mergeData(getBase(), P, remote.data); merged=m.data; stats=m; }
+      if(remote.data){ const m=sobeysMerge(getBase(), P, remote.data); merged=m.data; stats=m; }
       setStatus("⬆️ Envoi sur GitHub…");
       const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(merged, null, 2))));
       const putBody = { message: "Mise à jour des données PLU depuis l'app", content: contentB64, branch: "main" };
       if (remote.sha) putBody.sha = remote.sha;
+      // journal: envoi de changements déjà journalisés
       const putRes = await fetch(API_URL, { method: "PUT",
         headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
         body: JSON.stringify(putBody) });
       if (putRes.ok) {
         const r=await putRes.json().catch(()=>({}));
+        // journal: fusion après envoi (les changements locaux sont déjà journalisés)
         P=merged; setBase(merged, r.content && r.content.sha); saveLocal(); refreshUI();
         let extra="";
         try{ setStatus("⬆️ Envoi des photos…"); const ph=await pushPhotos(); if(ph.up||ph.del) extra+=`\n📷 Photos : ${ph.up} envoyée(s), ${ph.del} retirée(s).`; if(ph.fail) extra+=`\n⚠️ ${ph.fail} photo(s) non envoyée(s) — réessaie 💾.`; }
         catch(e){ extra+="\n⚠️ Photos non envoyées ("+e.message+") — réessaie 💾."; }
         try{ setStatus("⬆️ Envoi du journal…"); const n=await pushLog(); if(n) extra+=`\n📜 Journal : ${n} entrée(s) ajoutée(s).`; }
         catch(e){ extra+="\n⚠️ Journal non envoyé ("+e.message+") — réessaie 💾."; }
+        try{ if(window.SobeysUI){ const nn=await SobeysUI.pousserNotes(); if(nn) extra+=`\n📝 Notes : ${nn} rangée(s) par code (PLU / code-barres).`; } }
+        catch(e){ extra+="\n⚠️ Notes non rangées ("+e.message+") — réessaie 💾."; }
         const msg=`✅ Sauvegardé sur GitHub (${fmtTime()}).`+(stats.remoteNew?`\n${stats.remoteNew} changement(s) faits par les autres ont été récupérés.`:"")+extra;
-        setStatus(msg.replace("\n"," ")); alert(msg); return;
+        setStatus(msg.replace("\n"," ")); if(!quiet) alert(msg); return true;
       }
       const err = await putRes.json().catch(() => ({}));
       lastErr = new Error(err.message || putRes.statusText);
@@ -2269,13 +2961,14 @@ async function saveToGitHub() {
     throw lastErr;
   } catch (e) {
     console.error(e);
+    if(quiet){ window.__erreurPartage = { status: e.status || 0, msg: e.message || "Échec" }; return false; }
     if(e.status===409||e.status===422){
       setStatus("⚠️ Conflit : réessaie 💾 dans quelques secondes.");
       alert("⚠️ Quelqu'un d'autre sauvegarde en même temps. Rien n'est perdu : réessaie 💾 dans quelques secondes.");
     } else if(e.status===401||e.status===403||e.status===404){
       setStatus("❌ Erreur GitHub : "+e.message);
       alert("❌ Erreur GitHub : " + e.message + "\n\nVérifie le token et les permissions.");
-      if (confirm("Effacer le token sauvegardé et réessayer ?")) localStorage.removeItem("github_token");
+      if (confirm("Effacer le token sauvegardé et réessayer ?")) LS.removeItem("github_token");
     } else {
       setStatus("📴 Pas de connexion — tes modifications restent dans le téléphone.");
       alert("📴 Impossible de joindre GitHub (" + e.message + ").\nTes modifications sont gardées dans le téléphone ; réessaie 💾 quand tu auras du réseau.");
@@ -2287,7 +2980,7 @@ async function saveToGitHub() {
 async function loadExternalData() {
   let ok=false;
   try {
-    const local = localStorage.getItem("plu_data_local");
+    const local = LS.getItem("plu_data_local");
     if (local) { const data = JSON.parse(local); if (Array.isArray(data) && data.length > 0) { P = data; ok=true; } }
   } catch(e) {}
   if(!ok){
@@ -2296,6 +2989,7 @@ async function loadExternalData() {
       if (res.ok) { const data = await res.json(); if (Array.isArray(data) && data.length > 0) { P = data; ok=true; } }
     } catch (e) { console.log("Pas de plu_data.json externe"); }
   }
+  // journal: chargement au démarrage
   ensureIds(P); saveLocal();
   return ok;
 }
@@ -2364,7 +3058,7 @@ function installEdgeSwipe(){
     const start=swipe; swipe=null;
     if(!t) return;
     const dx=t.clientX-start.x, dy=t.clientY-start.y;
-    if(dx<=-64 && Math.abs(dx)>Math.abs(dy)*1.2) handleAppBack();
+    if(dx<=-64 && Math.abs(dx)>Math.abs(dy)*1.2){ if(!handleAppBack() && window.AndroidApp && window.SobeysUI && SobeysUI.demanderQuitter) SobeysUI.demanderQuitter(); }
   }, {passive:true});
   document.addEventListener("touchcancel",()=>{ swipe=null; }, {passive:true});
 }
@@ -2386,5 +3080,6 @@ function initHistory(){
 }
 initHistory();
 </script>
+<script type="module" src="sobeys-lib/sobeys-ui.js"></script>
 </body>
 </html>

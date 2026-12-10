@@ -1,0 +1,1495 @@
+{
+  "source": {
+    "titre": "Calendrier des disponibilités des fruits et légumes du Québec",
+    "editeur": "Mangez Québec (Association des producteurs maraîchers du Québec), marque Aliments du Québec",
+    "urlPage": "https://mangezquebec.com/info/calendrier-des-disponibilites-des-fruits-et-legumes-du-quebec/",
+    "urlPdf": "https://mangezquebec.com/wp-content/uploads/sites/2/2025/08/calendrier-arrivages.pdf",
+    "copieLocale": "donnees/calendrier-arrivages-mangez-quebec.pdf",
+    "consulteLe": "2026-12-03",
+    "note": "Les mois ont été lus sur le PDF officiel : une case colorée (début, mi ou fin de mois) compte comme « disponible ce mois-ci ». Aucune période n'a été inventée. Les fruits et légumes absents de ce calendrier (banane, avocat, agrumes, ananas, etc.) sont marqués « saison inconnue »."
+  },
+  "produits": [
+    {
+      "nomCalendrier": "AIL",
+      "mots": [
+        "ail"
+      ],
+      "mois": [
+        1,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "ARTICHAUT",
+      "mots": [
+        "artichaut"
+      ],
+      "mois": [
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "ASPERGE",
+      "mots": [
+        "asperge"
+      ],
+      "mois": [
+        5,
+        6
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "AUBERGINE",
+      "mots": [
+        "aubergine"
+      ],
+      "mois": [
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "BETTE À CARDE",
+      "mots": [
+        "bette a carde",
+        "bette-a-carde",
+        "blette",
+        "bette"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "BETTERAVE",
+      "mots": [
+        "betterave",
+        "bettrave",
+        "betteraves",
+        "bettraves"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "BLEUET",
+      "mots": [
+        "bleuet",
+        "myrtille"
+      ],
+      "mois": [
+        7,
+        8
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "BROCOLI",
+      "mots": [
+        "brocoli",
+        "broccoli"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CAMERISE",
+      "mots": [
+        "camerise",
+        "haskap"
+      ],
+      "mois": [
+        6,
+        7
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CANNEBERGE",
+      "mots": [
+        "canneberge",
+        "atoca"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CAROTTE DE COULEUR EN FEUILLES",
+      "mots": [
+        "carotte de couleur"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CAROTTE EN FEUILLES",
+      "mots": [
+        "carotte en feuilles"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CAROTTE JUMBO/CELLO",
+      "mots": [
+        "carotte jumbo",
+        "carotte cello"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CAROTTE NANTAISE",
+      "mots": [
+        "carotte nantaise"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CÉLERI",
+      "mots": [
+        "celeri"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CÉLERI-RAVE",
+      "mots": [
+        "celeri-rave",
+        "celeri rave",
+        "celeri rave"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CERISE DE TERRE",
+      "mots": [
+        "cerise de terre",
+        "alkekenge"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CHAMPIGNON",
+      "mots": [
+        "champignon",
+        "cremini",
+        "portobello",
+        "portobello",
+        "pleurote",
+        "enoki",
+        "shiitake",
+        "morille",
+        "maitake"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CHICORÉE",
+      "mots": [
+        "chicoree"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CHOU BOK CHOY",
+      "mots": [
+        "bok choy",
+        "bok choy",
+        "pak choi"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CHOU CHINOIS",
+      "mots": [
+        "chou chinois"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CHOU DE BRUXELLES",
+      "mots": [
+        "chou de bruxelles",
+        "choux de bruxelles"
+      ],
+      "mois": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CHOU DE SAVOIE",
+      "mots": [
+        "chou de savoie",
+        "chou savoie"
+      ],
+      "mois": [
+        1,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CHOU-FLEUR",
+      "mots": [
+        "chou-fleur",
+        "chou fleur"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CHOU-FLEUR DE COULEUR",
+      "mots": [
+        "chou-fleur de couleur",
+        "chou fleur orange",
+        "chou-fleur orange"
+      ],
+      "mois": [
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CHOU FRISÉ (KALE)",
+      "mots": [
+        "chou frise",
+        "kale",
+        "chou kale"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CHOU NAPPA",
+      "mots": [
+        "chou nappa",
+        "nappa"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CHOU-RAVE",
+      "mots": [
+        "chou-rave",
+        "chou rave"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CHOU ROUGE",
+      "mots": [
+        "chou rouge"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CHOU VERT",
+      "mots": [
+        "chou vert",
+        "chou blanc"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CITROUILLE",
+      "mots": [
+        "citrouille"
+      ],
+      "mois": [
+        9,
+        10,
+        11
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CONCOMBRE DE CHAMP",
+      "mots": [
+        "concombre de champ"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "CONCOMBRE DE SERRE",
+      "mots": [
+        "concombre de serre"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": true
+    },
+    {
+      "nomCalendrier": "CORNICHON FRAIS",
+      "mots": [
+        "cornichon"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "COURGE (VARIÉTÉ)",
+      "mots": [
+        "courge",
+        "butternut",
+        "spaghetti",
+        "giraumon"
+      ],
+      "mois": [
+        1,
+        2,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "COURGETTE (ZUCCHINI)",
+      "mots": [
+        "courgette",
+        "zucchini"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "ÉCHALOTE FRANÇAISE",
+      "mots": [
+        "echalote"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "ENDIVE",
+      "mots": [
+        "endive"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "ÉPINARD",
+      "mots": [
+        "epinard"
+      ],
+      "mois": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "FENOUIL",
+      "mots": [
+        "fenouil"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "FINES HERBES",
+      "mots": [
+        "fines herbes",
+        "persil",
+        "coriandre",
+        "basilic",
+        "thym",
+        "aneth",
+        "ciboulette",
+        "romarin",
+        "menthe",
+        "origan",
+        "sauge",
+        "estragon",
+        "cerfeuil",
+        "marjolaine",
+        "melisse",
+        "oseille",
+        "sarriette"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "FLEUR D'AIL",
+      "mots": [
+        "fleur d'ail",
+        "fleur d ail"
+      ],
+      "mois": [
+        6,
+        7,
+        8
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "FRAISE",
+      "mots": [
+        "fraise"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "FRAISE DE SERRE",
+      "mots": [
+        "fraise de serre"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        12
+      ],
+      "serre": true
+    },
+    {
+      "nomCalendrier": "FRAMBOISE",
+      "mots": [
+        "framboise"
+      ],
+      "mois": [
+        7,
+        8,
+        9
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "HARICOTS JAUNES ET VERTS",
+      "mots": [
+        "haricot"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "LAITUE BOSTON",
+      "mots": [
+        "laitue boston"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "LAITUE BOSTON HYDROPONIQUE",
+      "mots": [
+        "laitue boston hydroponique",
+        "laitue hydroponique"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": true
+    },
+    {
+      "nomCalendrier": "LAITUE EN FEUILLES",
+      "mots": [
+        "laitue en feuilles",
+        "laitue feuille"
+      ],
+      "mois": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "LAITUE POMMÉE",
+      "mots": [
+        "laitue pommee",
+        "laitue iceberg",
+        "iceberg"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "LAITUE ROMAINE",
+      "mots": [
+        "laitue romaine",
+        "romaine"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "MAÏS SUCRÉ",
+      "mots": [
+        "mais sucre",
+        "mais",
+        "ble d'inde",
+        "ble d inde"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "MELON CANTALOUP",
+      "mots": [
+        "cantaloup",
+        "cantaloupe"
+      ],
+      "mois": [
+        7,
+        8,
+        9
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "MELON D'EAU",
+      "mots": [
+        "melon d'eau",
+        "melon d eau",
+        "pasteque"
+      ],
+      "mois": [
+        7,
+        8,
+        9
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "MÛRES",
+      "mots": [
+        "mure"
+      ],
+      "mois": [
+        8,
+        9
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "OIGNON ESPAGNOL",
+      "mots": [
+        "oignon espagnol"
+      ],
+      "mois": [
+        1,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "OIGNON JAUNE",
+      "mots": [
+        "oignon jaune"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "OIGNON ROUGE",
+      "mots": [
+        "oignon rouge"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "OIGNON VERT",
+      "mots": [
+        "oignon vert"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "PANAIS",
+      "mots": [
+        "panais"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "PATATE SUCRÉE",
+      "mots": [
+        "patate sucree",
+        "patate douce"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "PIMENT FORT",
+      "mots": [
+        "piment fort",
+        "piment",
+        "jalapeno",
+        "jalapeño"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "POIREAU",
+      "mots": [
+        "poireau"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "POIVRON DE SERRE",
+      "mots": [
+        "poivron de serre"
+      ],
+      "mois": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": true
+    },
+    {
+      "nomCalendrier": "POIVRON JAUNE, ORANGE ET ROUGE",
+      "mots": [
+        "poivron jaune",
+        "poivron orange",
+        "poivron rouge"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "POIVRON VERT",
+      "mots": [
+        "poivron vert"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "POMME DE TERRE",
+      "mots": [
+        "pomme de terre",
+        "patate"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "POMME DE TERRE BLEUE",
+      "mots": [
+        "pomme de terre bleue",
+        "patate bleue"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "POMME",
+      "mots": [
+        "pomme",
+        "apples",
+        "apple"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "RABIOLE",
+      "mots": [
+        "rabiole",
+        "navet"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "RADICCHIO",
+      "mots": [
+        "radicchio"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "RADIS CHINOIS (LO BOK)",
+      "mots": [
+        "radis chinois",
+        "lo bok",
+        "daikon"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "RADIS CELLO",
+      "mots": [
+        "radis cello"
+      ],
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "RADIS EN FEUILLES",
+      "mots": [
+        "radis en feuilles"
+      ],
+      "mois": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "RHUBARBE",
+      "mots": [
+        "rhubarbe"
+      ],
+      "mois": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "RUTABAGA",
+      "mots": [
+        "rutabaga"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "SCAROLE",
+      "mots": [
+        "scarole",
+        "escarole"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "TOMATE DE CHAMP",
+      "mots": [
+        "tomate de champ"
+      ],
+      "mois": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "serre": false
+    },
+    {
+      "nomCalendrier": "TOMATE DE SERRE",
+      "mots": [
+        "tomate de serre"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": true
+    }
+  ],
+  "groupesGeneriques": [
+    {
+      "nomCalendrier": "CAROTTE (toutes)",
+      "mots": [
+        "carotte"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false,
+      "groupe": true
+    },
+    {
+      "nomCalendrier": "CHOU (tous)",
+      "mots": [
+        "chou"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false,
+      "groupe": true
+    },
+    {
+      "nomCalendrier": "LAITUE (toutes)",
+      "mots": [
+        "laitue"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false,
+      "groupe": true
+    },
+    {
+      "nomCalendrier": "OIGNON (tous)",
+      "mots": [
+        "oignon"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false,
+      "groupe": true
+    },
+    {
+      "nomCalendrier": "POIVRON (tous)",
+      "mots": [
+        "poivron"
+      ],
+      "mois": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false,
+      "groupe": true
+    },
+    {
+      "nomCalendrier": "RADIS (tous)",
+      "mots": [
+        "radis"
+      ],
+      "mois": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false,
+      "groupe": true
+    },
+    {
+      "nomCalendrier": "TOMATE (champ ou serre)",
+      "mots": [
+        "tomate"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false,
+      "groupe": true
+    },
+    {
+      "nomCalendrier": "CONCOMBRE (champ ou serre)",
+      "mots": [
+        "concombre"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "serre": false,
+      "groupe": true
+    },
+    {
+      "nomCalendrier": "FRAISE (champ ou serre)",
+      "mots": [
+        "fraise"
+      ],
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12
+      ],
+      "serre": false,
+      "groupe": true
+    }
+  ]
+}

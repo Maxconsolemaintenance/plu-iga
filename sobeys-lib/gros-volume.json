@@ -1,0 +1,154 @@
+{
+  "description": "Familles de fruits et légumes souvent vendues en gros volume, pour la section « Gros spéciaux ». Aucun chiffre de ventes n'est inventé : on n'a pas ces données. La famille « petits fruits / baies » est considérée comme sûre (ceux qu'on vend en tonnes). Les autres familles sont des suggestions, à confirmer. Fichier éditable : tu peux ajouter une famille, un mot ou un code de catégorie.",
+  "excluMots": [
+    "jus",
+    "vinaigrette",
+    "trempette",
+    "collation",
+    "smoothie",
+    "limonade",
+    "limon",
+    "soda",
+    "glacage",
+    "salade",
+    "vinaigr"
+  ],
+  "familles": [
+    {
+      "id": "petits-fruits",
+      "nom": "Petits fruits (baies)",
+      "sur": true,
+      "categories": [
+        "500103"
+      ],
+      "nomsCategories": [
+        "Baies"
+      ],
+      "mots": [
+        "fraise",
+        "framboise",
+        "bleuet",
+        "mure",
+        "camerise"
+      ],
+      "note": "Famille à gros volume (sûre) : fraises, framboises, bleuets, mûres — ceux qu'on vend en tonnes. Seuls les noms qui parlent de fraise, framboise, bleuet, mûre ou camerise sont retenus (les canneberges de la même catégorie « Baies » ne sont pas ajoutées automatiquement).",
+      "exigerMot": true
+    },
+    {
+      "id": "bananes",
+      "nom": "Bananes",
+      "suggestion": true,
+      "categories": [
+        "500108"
+      ],
+      "nomsCategories": [
+        "Bananes"
+      ],
+      "mots": [
+        "banane"
+      ],
+      "note": "Suggestion (pas de données de ventes) — à confirmer."
+    },
+    {
+      "id": "pommes",
+      "nom": "Pommes",
+      "suggestion": true,
+      "categories": [
+        "500101"
+      ],
+      "nomsCategories": [
+        "Pommes"
+      ],
+      "mots": [
+        "pomme"
+      ],
+      "note": "Suggestion (pas de données de ventes) — à confirmer. « Pomme de terre » n'est pas une pomme."
+    },
+    {
+      "id": "tomates",
+      "nom": "Tomates",
+      "suggestion": true,
+      "categories": [
+        "500521"
+      ],
+      "nomsCategories": [
+        "Tomates"
+      ],
+      "mots": [
+        "tomate"
+      ],
+      "note": "Suggestion (pas de données de ventes) — à confirmer."
+    },
+    {
+      "id": "patates",
+      "nom": "Pommes de terre",
+      "suggestion": true,
+      "categories": [
+        "500518"
+      ],
+      "nomsCategories": [
+        "Pommes de terre"
+      ],
+      "mots": [
+        "pomme de terre",
+        "patate"
+      ],
+      "note": "Suggestion (pas de données de ventes) — à confirmer."
+    },
+    {
+      "id": "laitues",
+      "nom": "Laitues et verdures",
+      "suggestion": true,
+      "categories": [
+        "500520"
+      ],
+      "nomsCategories": [
+        "Légumes Salade"
+      ],
+      "mots": [
+        "laitue",
+        "romaine",
+        "iceberg",
+        "mesclun"
+      ],
+      "note": "Suggestion (pas de données de ventes) — à confirmer."
+    },
+    {
+      "id": "raisins",
+      "nom": "Raisins",
+      "suggestion": true,
+      "categories": [
+        "500106"
+      ],
+      "nomsCategories": [
+        "Raisins"
+      ],
+      "mots": [
+        "raisin"
+      ],
+      "note": "Suggestion (pas de données de ventes) — à confirmer."
+    },
+    {
+      "id": "oignons",
+      "nom": "Oignons",
+      "suggestion": true,
+      "categories": [],
+      "nomsCategories": [],
+      "mots": [
+        "oignon"
+      ],
+      "note": "Suggestion (pas de données de ventes) — à confirmer."
+    },
+    {
+      "id": "carottes",
+      "nom": "Carottes",
+      "suggestion": true,
+      "categories": [],
+      "nomsCategories": [],
+      "mots": [
+        "carotte"
+      ],
+      "note": "Suggestion (pas de données de ventes) — à confirmer."
+    }
+  ]
+}

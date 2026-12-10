@@ -1145,13 +1145,27 @@
      "faitLe": null,
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-09T17:58:59.227Z",
+     "majLe": "2026-12-10T18:39:19.624Z",
      "cleProduit": "cup:002113120360",
      "instanceId": "a_20261209175859bbi4",
      "creePar": "Max"
+    },
+    {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "In-store",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-10T18:39:19.623Z",
+     "cleProduit": "cup:002113120360",
+     "instanceId": "a_202612101839192a5m",
+     "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-09T17:58:59.227Z"
+   "majLe": "2026-12-10T18:39:19.624Z"
   },
   "h_p1y2dr": {
    "_id": "h_p1y2dr",
@@ -1192,6 +1206,66 @@
     }
    ],
    "majLe": "2026-12-09T18:03:24.496Z"
+  },
+  "h_72fu1a": {
+   "_id": "h_72fu1a",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-10T18:51:01.184Z",
+     "cleProduit": "cup:005671910020",
+     "instanceId": "a_20261210185101m4m0",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-10T18:51:01.184Z"
+  },
+  "h_22d9i0": {
+   "_id": "h_22d9i0",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-10T18:51:31.363Z",
+     "cleProduit": "cup:001284230000",
+     "instanceId": "a_202612101851313d96",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-10T18:51:31.363Z"
+  },
+  "p_1470975": {
+   "_id": "p_1470975",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-10T18:52:33.917Z",
+     "cleProduit": "cup:062755700017",
+     "instanceId": "a_2026121018523397m2",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-10T18:52:33.917Z"
   }
  },
  "defautsEtiquette": {
@@ -1224,6 +1298,46 @@
    "dernierType": "special",
    "par": "Max",
    "le": "2026-12-04T16:50:42.844Z"
+  },
+  "cup:002113120360": {
+   "special": {
+    "taille": "grosse",
+    "par": "Max",
+    "le": "2026-12-10T18:39:19.623Z"
+   },
+   "dernierType": "special",
+   "par": "Max",
+   "le": "2026-12-10T18:39:19.623Z"
+  },
+  "cup:005671910020": {
+   "special": {
+    "taille": "grosse",
+    "par": "Max",
+    "le": "2026-12-10T18:51:01.184Z"
+   },
+   "dernierType": "special",
+   "par": "Max",
+   "le": "2026-12-10T18:51:01.184Z"
+  },
+  "cup:001284230000": {
+   "special": {
+    "taille": "grosse",
+    "par": "Max",
+    "le": "2026-12-10T18:51:31.363Z"
+   },
+   "dernierType": "special",
+   "par": "Max",
+   "le": "2026-12-10T18:51:31.363Z"
+  },
+  "cup:062755700017": {
+   "special": {
+    "taille": "grosse",
+    "par": "Max",
+    "le": "2026-12-10T18:52:33.917Z"
+   },
+   "dernierType": "special",
+   "par": "Max",
+   "le": "2026-12-10T18:52:33.917Z"
   }
  },
  "codesSupplementaires": {

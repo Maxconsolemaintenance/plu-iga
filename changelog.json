@@ -3268,5 +3268,269 @@
   "f": "plu_data.json",
   "t": "produits",
   "r": "Import bottin du 10/12/2026 : 1148 produits, 28 prix changés"
+ },
+ {
+  "id": "j_mxhwifd8_1agz7f",
+  "d": "2026-12-10T18:39:19.628Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur FRAMBOISES 6/340G ; Étiquette par défaut du produit CUP 002113120360",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_gqnek8",
+     "tags",
+     "[instanceId=a_202612101839192a5m]"
+    ],
+    "k": "+",
+    "n": {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "In-store",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-10T18:39:19.623Z",
+     "cleProduit": "cup:002113120360",
+     "instanceId": "a_202612101839192a5m",
+     "creePar": "Max"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur FRAMBOISES 6/340G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:002113120360"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-10T18:39:19.623Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-10T18:39:19.623Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 002113120360"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur FRAMBOISES 6/340G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 002113120360": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxhwxgoz_182i1x",
+  "d": "2026-12-10T18:51:01.187Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur KIWI DORE BIOLOGIQUE 8/1UN ; Étiquette par défaut du produit CUP 005671910020",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_72fu1a"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_72fu1a",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-10T18:51:01.184Z",
+       "cleProduit": "cup:005671910020",
+       "instanceId": "a_20261210185101m4m0",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-10T18:51:01.184Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur KIWI DORE BIOLOGIQUE 8/1UN"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:005671910020"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-10T18:51:01.184Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-10T18:51:01.184Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 005671910020"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur KIWI DORE BIOLOGIQUE 8/1UN": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 005671910020": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxhwy3zb_2cld15",
+  "d": "2026-12-10T18:51:31.367Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur COEURS LAITT ROMAINES BIOLOGIQUE 12/340G ; Étiquette par défaut du produit CUP 001284230000",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_22d9i0"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_22d9i0",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-10T18:51:31.363Z",
+       "cleProduit": "cup:001284230000",
+       "instanceId": "a_202612101851313d96",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-10T18:51:31.363Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur COEURS LAITT ROMAINES BIOLOGIQUE 12/340G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:001284230000"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-10T18:51:31.363Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-10T18:51:31.363Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 001284230000"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur COEURS LAITT ROMAINES BIOLOGIQUE 12/340G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 001284230000": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxhwzg8v_35x0mz",
+  "d": "2026-12-10T18:52:33.919Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur OIGNONS JAUNES BIO 2LB 12/907G ; Étiquette par défaut du produit CUP 062755700017",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_1470975"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_1470975",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-10T18:52:33.917Z",
+       "cleProduit": "cup:062755700017",
+       "instanceId": "a_2026121018523397m2",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-10T18:52:33.917Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur OIGNONS JAUNES BIO 2LB 12/907G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:062755700017"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-10T18:52:33.917Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-10T18:52:33.917Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 062755700017"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur OIGNONS JAUNES BIO 2LB 12/907G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 062755700017": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

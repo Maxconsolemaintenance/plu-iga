@@ -6,7 +6,7 @@ import { parseBottin, extrairePages } from './bottin-core.js';
 import { preparerImport, majNotesDepuisP, clesProduit } from './bottin-import.js';
 import { proposer, listeSpeciaux, trierEtFiltrerPropositions } from './bottin-propositions.js';
 import { filtrerPrixChanges, estFait, signatureLigne, fusionnerFaits, trierFaits } from './bottin-prix-changes.js';
-import { changementIdentifications, reancrerParCle, codesSuppDuProduit, ajouterCodeSupp, retirerCodeSupp, LIBELLES_SOUS, storeVide, versStockage, ICONE_CUPPING, fusionnerTags, appliquerTag, retirerTag, cocherFaitTag, creerTagPerso, modifierTagPerso, supprimerTagPerso, listerLignes, filtrerLignes, compteur, badgesProduit, tagsActifsDuProduit, cleAffectation, definitionsActives } from './bottin-tags.js';
+import { changementIdentifications, estTacheHistorique, estIdentificationInfo, reancrerParCle, codesSuppDuProduit, ajouterCodeSupp, retirerCodeSupp, LIBELLES_SOUS, storeVide, versStockage, ICONE_CUPPING, fusionnerTags, appliquerTag, retirerTag, cocherFaitTag, creerTagPerso, modifierTagPerso, supprimerTagPerso, listerLignes, filtrerLignes, compteur, badgesProduit, tagsActifsDuProduit, cleAffectation, definitionsActives } from './bottin-tags.js';
 import { creerFile, normaliserPend, total as totalPend, libelle as libellePend } from './bottin-partage.js';
 import { cupDepuisScan } from './decoder-codes.js';
 import { lireFragment, appliquerFragment, construireLien, masquerLien, LIEN_BASE } from './lien-personnel.js';
@@ -65,6 +65,7 @@ const etat = { catalogue: null, meta: null, notes: null, index: null, rapport: n
 let _periTab = null, _saisonTab = null, _grosTab = null, _propCache = null;
 // La synchro de l'app hôte peut appeler SobeysUI avant la fin de chargerCache() : sans cette barrière, un état vide écraserait les données locales (tags gardés sur le téléphone).
 let _assoc = null; // scan non reconnu : { code, attend }
+let _histOuvert = false; // 3.0.3 : historique des tâches replié par défaut
 let _cachePretOk; const _cachePret = new Promise((r) => { _cachePretOk = r; });
 // 3.0 : journal universel, NIP administrateur, sélection en lot (déclarés ici : utilisables dès le début, pas de TDZ)
 const J = window.Journal;
@@ -1451,13 +1452,28 @@ async function partagerTags() {
   rafraichirBadgesVisibles();
 }
 
-function htmlBadges(_id) {
+function htmlBadges(_id, opts = {}) {
   if (!_id) return '';
-  const bs = badgesProduit(storeTags(), _id);
+  const bs = badgesProduit(storeTags(), _id).filter((b) => !(opts.sansInfo && estIdentificationInfo(b.tagId))); // 3.0.3 : l'historique n'affiche pas cupping / filles
   const pills = bs.map((b) => `<span class="sob-tag-badge${b.fait ? ' sob-tag-fait' : ''}" style="background:${esc(b.couleur)}">${htmlIcone(b.libelle)}</span>`).join('');
   return `<div class="sob-tag-badges">${pills}</div>`;
 }
 
+/** 3.0.3 (fiche) : tâches à part ; cupping et filles = pastilles d'identification (information, sans case ni « fait »). */
+function htmlBadgesFiche(_id) {
+  if (!_id) return '';
+  const st = storeTags();
+  const taches = badgesProduit(st, _id).filter((b) => !estIdentificationInfo(b.tagId))
+    .map((b) => `<span class="sob-tag-badge${b.fait ? ' sob-tag-fait' : ''}" style="background:${esc(b.couleur)}">${htmlIcone(b.libelle)}</span>`).join('');
+  const item = (st.items || {})[_id];
+  const vus = new Map();
+  for (const a of ((item && item.tags) || [])) if (!a.retire && estIdentificationInfo(a.tagId) && !vus.has(a.tagId)) vus.set(a.tagId, a);
+  const idents = [...vus.values()].map((a) => {
+    const d = definitionsActives(st).find((x) => x.id === a.tagId) || {};
+    return `<span class="sob-tag-badge sob-pastille-id" data-ident="${esc(a.tagId)}" style="--c:${esc(d.couleur || '#37474f')}" title="Identification du produit">${htmlIcone(libelleAffectation(a, st))}</span>`;
+  }).join('');
+  return `<div class="sob-tag-badges">${taches}</div>${idents ? `<div class="sob-ident"><span class="sob-muted">Identification :</span> ${idents}</div>` : ''}`;
+}
 function htmlBoutonsProduit(_id, opts = {}) {
   if (!_id) return '';
   return `<div class="sob-prod-actions">
@@ -1474,7 +1490,7 @@ function brancherBoutonsProduit(racine) {
 
 function injecterTagsFiche(p) {
   if (!p) return;
-  const bloc = `<div class="sob-fiche-tags">${htmlFrais(p._id)}${htmlBadges(p._id)}${htmlBoutonsProduit(p._id)}</div>`;
+  const bloc = `<div class="sob-fiche-tags">${htmlFrais(p._id)}${htmlBadgesFiche(p._id)}${htmlBoutonsProduit(p._id)}</div>`;
   const dt = $('dt');
   if (dt) {
     let box = $('sobTagsFiche');
@@ -1560,7 +1576,8 @@ function renderTags() {
   const q = ($('sobTagsQ') && $('sobTagsQ').value) || '';
   const L = filtrerLignes(toutes, { tags: [...filtresTagsSel], vue, q });
   const c = compteur(toutes);
-  if (info) info.innerHTML = `<b>${c.faits} / ${c.total} faits</b> dans l'historique · ${c.afaire} à faire. Affichés : ${L.length}. Cocher « fait » envoie le tag dans l'historique (date et auteur), sans l'effacer. Tu peux le décocher si c'est une erreur, ou en remettre un nouveau sur le même produit : l'ancien reste dans l'historique. Les tags restent accrochés au produit (même après un nouveau bottin).`;
+  const nHist = toutes.filter((x) => x.fait && !x.permanent && !x.info && estTacheHistorique(x.tagId)).length; // 3.0.3 : l'historique ne montre que les deux tâches
+  if (info) info.innerHTML = `<b>${nHist} dans l'historique</b> · ${c.afaire} à faire. Affichés : ${L.length}. Cocher « fait » envoie le tag dans l'historique (date et auteur), sans l'effacer. Tu peux le décocher si c'est une erreur, ou en remettre un nouveau sur le même produit : l'ancien reste dans l'historique. Les tags restent accrochés au produit (même après un nouveau bottin).`;
   if (!toutes.length) {
     box.innerHTML = '<p class="sob-muted" style="padding:16px">Aucun produit taggé pour l\'instant. Ouvre une fiche (ou une ligne de Spéciaux, Propositions, Prix changés) et appuie sur « 🏷️ Tags ».</p>';
     return;
@@ -1573,19 +1590,19 @@ function renderTags() {
     const metaFait = it.fait ? `<div class="sob-muted">Faite${quand ? ' le ' + esc(quand) : ''}${it.auteur ? ' · ' + esc(it.auteur) : ''}</div>` : '';
     return `<div class="sob-card ${it.fait ? 'sob-hist' : ''}" data-id="${esc(it._id)}" data-cle="${esc(it.cle)}">
     <h4>${esc(it.nom)}${it.disparu ? ' <span class="sob-muted">(disparu)</span>' : ''}</h4>
-    ${htmlBadges(it._id)}
+    ${htmlBadges(it._id, { sansInfo: it.fait })}
     <div class="sob-muted">${it.plu ? 'PLU ' + esc(it.plu) : ''} ${it.cat ? ' · ' + esc(it.cat) : ''}</div>
     <div><span class="sob-tag-badge" style="background:${esc((it.def && it.def.couleur) || '#37474f')}">${htmlIcone(it.libelle)}</span></div>
     ${it.note ? `<div class="sob-muted">📝 ${esc(it.note)}</div>` : ''}
     ${metaFait}
-    ${it.permanent ? '<div class="sob-muted">Permanent : reste sur le produit jusqu\'à ce que tu le retires (fiche › 🏷️ Tags).</div>' : `<label class="sob-fait-lab"><input type="checkbox" data-fait-tag="${esc(it._id)}" data-cle="${esc(it.cle)}" ${it.fait ? 'checked' : ''}> Fait</label>`}
+    ${(it.permanent || it.info) ? '<div class="sob-muted">Permanent : reste sur le produit jusqu\'à ce que tu le retires (fiche › 🏷️ Tags).</div>' : `<label class="sob-fait-lab"><input type="checkbox" data-fait-tag="${esc(it._id)}" data-cle="${esc(it.cle)}" ${it.fait ? 'checked' : ''}> Fait</label>`}
     ${peut ? `<button type="button" class="btn sob-mini sob-suppr-tag" data-suppr-tag="${esc(it._id)}" data-cle="${esc(it.cle)}">🗑️ Supprimer</button>` : ''}
     ${admin ? `<label class="sob-sel-tag"><input type="checkbox" data-sel-tag="${esc(it._id)}" data-cle="${esc(it.cle)}"> Sélection</label>` : ''}
   </div>`;
   };
-  const perm = L.filter((x) => x.permanent);
-  const aFaire = L.filter((x) => !x.fait && !x.permanent);
-  const faits = L.filter((x) => x.fait && !x.permanent).slice().sort((a, b) => String(b.faitLe || b.majLe || '').localeCompare(String(a.faitLe || a.majLe || '')));
+  const perm = L.filter((x) => x.permanent || x.info);
+  const aFaire = L.filter((x) => !x.fait && !x.permanent && !x.info);
+  const faits = L.filter((x) => x.fait && !x.permanent && !x.info && estTacheHistorique(x.tagId)).slice().sort((a, b) => String(b.faitLe || b.majLe || '').localeCompare(String(a.faitLe || a.majLe || '')));
   let html = '';
   if (vue !== 'faits') {
     if (vue === 'tous') html += '<h3 class="sob-tags-sec">À faire</h3>';
@@ -1593,11 +1610,14 @@ function renderTags() {
   }
   if (perm.length && vue !== 'faits') html += '<h3 class="sob-tags-sec">Permanents</h3>' + perm.map(carte).join('');
   if (vue !== 'afaire') {
-    html += '<h3 class="sob-tags-sec">Historique : étiquettes faites</h3>';
-    html += faits.length ? faits.map(carte).join('') : '<p class="sob-muted" style="padding:8px 16px">Aucun tag dans l\'historique.</p>';
+    // 3.0.3 : historique replié par défaut (on appuie pour le voir) ; ouvert seulement si on choisit la vue « Historique »
+    const ouvert = _histOuvert || vue === 'faits';
+    html += `<details class="sob-hist-det" id="sobHistDet"${ouvert ? ' open' : ''}><summary class="sob-tags-sec">Historique : étiquettes faites (${faits.length})</summary>`
+      + (faits.length ? faits.map(carte).join('') : '<p class="sob-muted" style="padding:8px 16px">Aucun tag dans l\'historique.</p>') + '</details>';
   }
   if (admin) html = `<div class="sob-tags-admin" style="padding:6px 12px"><button type="button" class="btn" id="sobTagsSupprSelB" disabled>🗑️ Supprimer la sélection</button> <span class="sob-muted">NIP : tu peux supprimer n'importe quel tag ou historique.</span></div>` + html;
   box.innerHTML = html;
+  const det = $('sobHistDet'); if (det) det.addEventListener('toggle', () => { if (vue !== 'faits') _histOuvert = det.open; });
   const parCle = new Map(L.map((x) => [x._id + '|' + x.cle, x]));
   box.querySelectorAll('[data-suppr-tag]').forEach((b) => {
     b.onclick = async (e) => { e.stopPropagation(); const l = parCle.get(b.getAttribute('data-suppr-tag') + '|' + b.getAttribute('data-cle')); if (l) await supprimerTagsLignes([l]); };
@@ -1637,7 +1657,8 @@ function ouvrirSelecteurTags(p) {
   $('sobTagSelTitre').textContent = '🏷️ Tags — ' + (p.n || 'Produit');
   const body = $('sobTagSelBody');
   body.innerHTML = `<div class="sob-muted" style="padding:0 0 8px">${esc(p.n || '')}${p.p ? ' · PLU ' + esc(p.p) : ''}. Les tags déjà faits restent dans l'historique ; en cocher un ici en ajoute un nouveau, sans effacer l'ancien.</div>
-    ${defs.map((d) => {
+    ${[...defs.filter((d) => !estIdentificationInfo(d.id)), ...defs.filter((d) => estIdentificationInfo(d.id))].map((d, i, tous) => {
+      const enTete = i === 0 ? '<h4 class="sob-sel-sec">Tâches à faire</h4>' : (estIdentificationInfo(d.id) && !estIdentificationInfo(tous[i - 1].id) ? '<h4 class="sob-sel-sec">Identification du produit (information)</h4>' : '');
       const on = parId.has(d.id);
       const extra = d.id === 'etiquette' ? `<div class="sob-etq-opts" data-etq-opts>
         ${defautE ? `<div class="sob-muted sob-etq-defaut">Retenu pour ce produit : ${['regulier', 'special'].filter((t) => defautE[t]).map((t) => `${esc(LIBELLES_SOUS[t])} → ${esc(LIBELLES_SOUS[defautE[t].taille])}`).join(' · ')} (tu peux changer)</div>` : ''}
@@ -1647,7 +1668,7 @@ function ouvrirSelecteurTags(p) {
         <label><input type="radio" name="sobEtqType" value="special" ${etq.type === 'special' ? 'checked' : ''}> Spécial</label></div>
       </div>` : '';
       const note = on ? (parId.get(d.id).note || '') : '';
-      return `<label class="sob-tag-opt"><input type="checkbox" data-tag-id="${esc(d.id)}" ${on ? 'checked' : ''}>
+      return `${enTete}<label class="sob-tag-opt"><input type="checkbox" data-tag-id="${esc(d.id)}" ${on ? 'checked' : ''}>
         <span class="sob-tag-badge" style="background:${esc(d.couleur)}">${htmlIcone(d.emoji || '')} ${esc(d.nom)}</span></label>
         ${extra}
         <input type="text" class="sob-tag-note" data-note-for="${esc(d.id)}" placeholder="Note (optionnelle)" value="${esc(note)}">`;

@@ -1,8 +1,14 @@
-# PLU IGA — version web (Safari / iPhone) — 3.0.2
+# PLU IGA — version web (Safari / iPhone) — 3.0.3
 
 À publier dans le dépôt `maxconsolemaintenance/plu-iga`, branche `main`, dossier `test-sobeys/`.
 
 Lien : https://maxconsolemaintenance.github.io/plu-iga/test-sobeys/
+
+## Ce qui change en 3.0.3
+- **Historique** (onglet Tags › « Historique : étiquettes faites ») : il ne montre plus que les deux tâches **« Vérifier l'inventaire »** et **« Étiquette à remplacer »**. Cupping, « Produits pour les filles », tags perso, prix et codes n'y apparaissent plus. Affichage seulement : rien n'est supprimé (le journal reste complet).
+- **Historique replié** : on appuie sur « Historique » pour le voir ; il ne s'affiche plus en permanence.
+- **Fiche produit** : Cupping et « Produits pour les filles » sont des pastilles d'information « Identification » (sans case ni « fait »). Inventaire et Étiquette à remplacer gardent leur case de tâche.
+- Rien d'autre ne change : règles de NIP de la 3.0.2, codes scannés supplémentaires, données.
 
 ## Ce qui change en 3.0.2
 - **Étiquette à remplacer** : tout le monde peut l'ajouter et la retirer **sans NIP**. Cupping et « Produits pour les filles » : le NIP reste requis pour ajouter et pour retirer. Supprimer l'historique (étiquettes ou journal) exige toujours le NIP.

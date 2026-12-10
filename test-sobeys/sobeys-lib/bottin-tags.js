@@ -394,6 +394,13 @@ export function produitDe(_id, P = [], disparus = []) {
   return { _id, nom: 'Produit', plu: null, cup: null, cat: null, disparu: false, p: null };
 }
 
+// ---------- 3.0.3 : tâches (historique) et identifications d'information
+// Seules deux tâches à faire alimentent l'historique ; cupping et filles sont des identifications du produit (pastilles d'info, jamais « faites »).
+export const TACHES_HISTORIQUE = ['inventaire', 'etiquette'];
+export const IDENTIFICATIONS_INFO = ['cupping', 'filles'];
+export const estTacheHistorique = (tagId) => TACHES_HISTORIQUE.includes(tagId);
+export const estIdentificationInfo = (tagId) => IDENTIFICATIONS_INFO.includes(tagId);
+
 export function listerLignes(store, P = [], disparus = []) {
   const st = normaliserStore(store);
   const lignes = [];
@@ -403,6 +410,7 @@ export function listerLignes(store, P = [], disparus = []) {
       if (a.retire) continue;
       const def = definitionDe(st, a.tagId);
       if (!def) continue;
+      const info = estIdentificationInfo(a.tagId);
       lignes.push({
         _id: item._id,
         cle: cleAffectation(a),
@@ -410,8 +418,9 @@ export function listerLignes(store, P = [], disparus = []) {
         taille: a.taille || null,
         type: a.type || null,
         note: a.note || '',
-        fait: def.permanent ? false : !!a.fait,
+        fait: (def.permanent || info) ? false : !!a.fait,
         permanent: !!def.permanent,
+        info,
         identification: !!def.identification,
         cleProduit: a.cleProduit || null,
         faitLe: a.faitLe || null,
@@ -458,7 +467,7 @@ export function filtrerLignes(lignes, { tags = [], vue = 'afaire', q = '' } = {}
 }
 
 export function compteur(lignes) {
-  const util = (lignes || []).filter((x) => !x.permanent);
+  const util = (lignes || []).filter((x) => !x.permanent && !x.info);
   const total = util.length;
   const faits = util.filter((x) => x.fait).length;
   return { total, faits, afaire: total - faits };

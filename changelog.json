@@ -2086,5 +2086,72 @@
     "utilise"
    ]
   }
+ },
+ {
+  "id": "j_mxjdb2a6_18ek9s",
+  "d": "2026-12-11T19:17:15.726Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur BLEUETS 12/170G ; Étiquette par défaut du produit PLU 4240",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1qn53rb"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1qn53rb",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-11T19:17:15.724Z",
+       "cleProduit": "plu:4240",
+       "instanceId": "a_20261211191715ytcx",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-11T19:17:15.724Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur BLEUETS 12/170G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:4240"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-11T19:17:15.724Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-11T19:17:15.724Z"
+    },
+    "l": "Étiquette par défaut du produit PLU 4240"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur BLEUETS 12/170G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit PLU 4240": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

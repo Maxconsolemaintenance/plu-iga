@@ -2153,5 +2153,41 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxjdc83h_2x7qvx",
+  "d": "2026-12-11T19:18:09.917Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1r27lkm",
+  "plu": "",
+  "n": "TRADITIN LIMO PETILL FRAMBOISE 6/750ML",
+  "r": "TRADITIN LIMO PETILL FRAMBOISE 6/750ML : prixManuel",
+  "det": [
+   {
+    "c": [
+     "prixManuel"
+    ],
+    "k": "+",
+    "n": {
+     "inStore": true,
+     "prixSpecial": 3.99,
+     "unite": "un",
+     "regulier": null,
+     "uniteReg": null,
+     "auteur": "Max",
+     "semaine": "2026-12-10"
+    },
+    "l": "prixManuel"
+   }
+  ],
+  "ch": {
+   "prixManuel": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

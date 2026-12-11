@@ -12,6 +12,16 @@
    "pdfSha256": "e2667f62446fc1ff305bf5042b8af6da24c07d6b113dd10b6e90fb917515c085"
   },
   {
+   "jeudi": "2026-11-26",
+   "dateEffective": "2026-11-26",
+   "importId": "2026-11-23T08:31:09-08296",
+   "importeLe": "2026-12-11T11:31:49.163Z",
+   "importePar": "Max",
+   "magasin": "08296",
+   "fichier": "semaines/2026-11-26.json",
+   "pdfSha256": "1cd3ccb4860d8b56bd9884802f542726e793ddea959c9973616aad50eaec689c"
+  },
+  {
    "jeudi": "2026-11-19",
    "dateEffective": "2026-11-19",
    "importId": "2026-11-16T08:35:07-08296",

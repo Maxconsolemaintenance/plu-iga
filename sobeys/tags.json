@@ -605,17 +605,17 @@
      "taille": "grosse",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-11T20:30:38.098Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-11T19:20:39.330Z",
+     "majLe": "2026-12-11T20:30:38.098Z",
      "cleProduit": "plu:4547",
      "instanceId": "a_20261211192039smx8",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-11T19:20:39.330Z"
+   "majLe": "2026-12-11T20:30:38.098Z"
   }
  },
  "defautsEtiquette": {

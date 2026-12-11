@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "semaines": [
+  {
+   "jeudi": "2026-12-03",
+   "dateEffective": "2026-12-03",
+   "importId": "2026-11-30T08:14:14-08296",
+   "importeLe": "2026-12-11T11:30:55.694Z",
+   "importePar": "Max",
+   "magasin": "08296",
+   "fichier": "semaines/2026-12-03.json",
+   "pdfSha256": "e2667f62446fc1ff305bf5042b8af6da24c07d6b113dd10b6e90fb917515c085"
+  }
+ ]
+}

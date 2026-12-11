@@ -2226,5 +2226,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxjdffdw_479j3b",
+  "d": "2026-12-11T19:20:39.332Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur ANDYBOY RAPPINI 26/1UN ; Étiquette par défaut du produit PLU 4547",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1ifodg5"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1ifodg5",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "regulier",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-11T19:20:39.330Z",
+       "cleProduit": "plu:4547",
+       "instanceId": "a_20261211192039smx8",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-11T19:20:39.330Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur ANDYBOY RAPPINI 26/1UN"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:4547"
+    ],
+    "k": "+",
+    "n": {
+     "regulier": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-11T19:20:39.330Z"
+     },
+     "dernierType": "regulier",
+     "par": "Max",
+     "le": "2026-12-11T19:20:39.330Z"
+    },
+    "l": "Étiquette par défaut du produit PLU 4547"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur ANDYBOY RAPPINI 26/1UN": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit PLU 4547": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

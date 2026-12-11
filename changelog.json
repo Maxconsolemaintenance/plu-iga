@@ -2189,5 +2189,42 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxjdcp9s_3ct9he",
+  "d": "2026-12-11T19:18:32.176Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Code supplémentaire du produit PLU 4240",
+  "det": [
+   {
+    "c": [
+     "codesSupplementaires",
+     "plu:4240"
+    ],
+    "k": "+",
+    "n": {
+     "codes": [
+      {
+       "code": "08-50019-19404",
+       "chiffres": "850019194043",
+       "par": "Max",
+       "le": "2026-12-11T19:18:32.171Z",
+       "retire": false
+      }
+     ],
+     "majLe": "2026-12-11T19:18:32.171Z"
+    },
+    "l": "Code supplémentaire du produit PLU 4240"
+   }
+  ],
+  "ch": {
+   "Code supplémentaire du produit PLU 4240": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

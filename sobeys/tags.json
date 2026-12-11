@@ -585,17 +585,17 @@
      "taille": "grosse",
      "type": "special",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-11T20:31:30.112Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-11T19:17:15.724Z",
+     "majLe": "2026-12-11T20:31:30.112Z",
      "cleProduit": "plu:4240",
      "instanceId": "a_20261211191715ytcx",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-11T19:17:15.724Z"
+   "majLe": "2026-12-11T20:31:30.112Z"
   },
   "h_1ifodg5": {
    "_id": "h_1ifodg5",

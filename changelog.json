@@ -2548,5 +2548,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxki53zf_2cewzv",
+  "d": "2026-12-12T14:20:22.251Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FOLIA LAITUES BOUQUET CROQUANT 8/113g ; Étiquette par défaut du produit CUP 088804830042",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_iw07ej"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_iw07ej",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "petite",
+       "type": "regulier",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-12T14:20:22.249Z",
+       "cleProduit": "cup:088804830042",
+       "instanceId": "a_20261212142022ycv5",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-12T14:20:22.249Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FOLIA LAITUES BOUQUET CROQUANT 8/113g"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:088804830042"
+    ],
+    "k": "+",
+    "n": {
+     "regulier": {
+      "taille": "petite",
+      "par": "Max",
+      "le": "2026-12-12T14:20:22.249Z"
+     },
+     "dernierType": "regulier",
+     "par": "Max",
+     "le": "2026-12-12T14:20:22.249Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 088804830042"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FOLIA LAITUES BOUQUET CROQUANT 8/113g": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 088804830042": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

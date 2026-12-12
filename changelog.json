@@ -2467,5 +2467,41 @@
     "∅"
    ]
   }
+ },
+ {
+  "id": "j_mxke9c68_22suf3",
+  "d": "2026-12-12T12:31:41.024Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_gqnek8",
+  "plu": "",
+  "n": "FRAMBOISES 6/340G",
+  "r": "FRAMBOISES 6/340G : prixManuel",
+  "det": [
+   {
+    "c": [
+     "prixManuel"
+    ],
+    "k": "+",
+    "n": {
+     "inStore": true,
+     "prixSpecial": 3.99,
+     "unite": "un",
+     "regulier": null,
+     "uniteReg": null,
+     "auteur": "Max",
+     "semaine": "2026-12-10"
+    },
+    "l": "prixManuel"
+   }
+  ],
+  "ch": {
+   "prixManuel": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -636,6 +636,26 @@
     }
    ],
    "majLe": "2026-12-11T21:24:58.591Z"
+  },
+  "h_1f4fwdp": {
+   "_id": "h_1f4fwdp",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-12T14:19:13.137Z",
+     "cleProduit": "cup:088804830041",
+     "instanceId": "a_2026121214191360o4",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-12T14:19:13.137Z"
   }
  },
  "defautsEtiquette": {

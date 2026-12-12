@@ -806,7 +806,17 @@
         "6/340G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "prixManuel": {
+      "inStore": true,
+      "prixSpecial": 3.99,
+      "unite": "un",
+      "regulier": null,
+      "uniteReg": null,
+      "modifieLe": "2026-12-12T12:31:41.022Z",
+      "auteur": "Max",
+      "semaine": "2026-12-10"
+    }
   },
   {
     "n": "FRAMBOISES BIO DEMI CHOP 12/170G",

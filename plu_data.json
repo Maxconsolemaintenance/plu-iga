@@ -19830,17 +19830,7 @@
         "6/750ML"
       ]
     },
-    "stock": "utilise",
-    "prixManuel": {
-      "inStore": true,
-      "prixSpecial": 3.99,
-      "unite": "un",
-      "regulier": null,
-      "uniteReg": null,
-      "modifieLe": "2026-12-11T19:18:09.915Z",
-      "auteur": "Max",
-      "semaine": "2026-12-10"
-    }
+    "stock": "utilise"
   },
   {
     "n": "TRADITIN LIMONADE PETILLANTE BIO 6/750ML",

@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "semaines": [
+  {
+   "jeudi": "2026-12-10",
+   "dateEffective": "2026-12-10",
+   "importId": "2026-12-07T08:33:00-08296",
+   "importeLe": "2026-12-13T13:31:30.985Z",
+   "importePar": "Salman",
+   "magasin": "08296",
+   "fichier": "semaines/2026-12-10.json",
+   "pdfSha256": "8544a582f392e9b1f38c2545dbc718b770e504727b9ddd38aea46ddb7ee9e0ad"
+  }
+ ]
+}

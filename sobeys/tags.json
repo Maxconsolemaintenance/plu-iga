@@ -699,17 +699,17 @@
      "taille": "petite",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-13T19:15:59.376Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-13T19:12:34.492Z",
+     "majLe": "2026-12-13T19:15:59.376Z",
      "cleProduit": "plu:40630",
      "instanceId": "a_20261213191234xe2j",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-13T19:12:34.492Z"
+   "majLe": "2026-12-13T19:15:59.376Z"
   },
   "p_336795": {
    "_id": "p_336795",

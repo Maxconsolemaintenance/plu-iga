@@ -719,17 +719,17 @@
      "taille": "grosse",
      "type": "special",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-13T19:14:46.483Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-13T16:24:57.792Z",
+     "majLe": "2026-12-13T19:14:46.483Z",
      "cleProduit": "cup:062806936008",
      "instanceId": "a_20261213162457ow43",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-13T16:24:57.792Z"
+   "majLe": "2026-12-13T19:14:46.483Z"
   }
  },
  "defautsEtiquette": {

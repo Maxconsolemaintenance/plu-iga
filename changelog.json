@@ -2719,5 +2719,56 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxlv3ij2_1o5b43",
+  "d": "2026-12-13T13:10:48.974Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Code supplémentaire du produit PLU 4526 : codes",
+  "det": [
+   {
+    "c": [
+     "codesSupplementaires",
+     "plu:4526",
+     "codes"
+    ],
+    "k": "~",
+    "o": [
+     {
+      "code": "00-33186-67029",
+      "chiffres": "033186670293",
+      "par": "Max",
+      "le": "2026-12-13T13:09:45.289Z",
+      "retire": false
+     }
+    ],
+    "n": [
+     {
+      "code": "00-33186-67029",
+      "chiffres": "033186670293",
+      "par": "Max",
+      "le": "2026-12-13T13:09:45.289Z",
+      "retire": false
+     },
+     {
+      "code": "50-45084-70293",
+      "chiffres": "5045084702933",
+      "par": "Max",
+      "le": "2026-12-13T13:10:48.973Z",
+      "retire": false
+     }
+    ],
+    "l": "Code supplémentaire du produit PLU 4526 : codes"
+   }
+  ],
+  "ch": {
+   "Code supplémentaire du produit PLU 4526 : codes": [
+    "1 élément(s)",
+    "2 élément(s)"
+   ]
+  }
  }
 ]

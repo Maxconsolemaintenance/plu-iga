@@ -2942,5 +2942,51 @@
     "2026-12-13T19:12:34.492Z"
    ]
   }
+ },
+ {
+  "id": "j_mxm83kgn_2i0xnx",
+  "d": "2026-12-13T19:14:46.487Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur FRAISES DE SERRE 10/1UN : fait ; Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur FRAISES DE SERRE 10/1UN : fait le",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_336795",
+     "tags",
+     "[instanceId=a_20261213162457ow43]",
+     "fait"
+    ],
+    "k": "~",
+    "o": false,
+    "n": true,
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur FRAISES DE SERRE 10/1UN : fait"
+   },
+   {
+    "c": [
+     "items",
+     "p_336795",
+     "tags",
+     "[instanceId=a_20261213162457ow43]",
+     "faitLe"
+    ],
+    "k": "+",
+    "n": "2026-12-13T19:14:46.483Z",
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur FRAISES DE SERRE 10/1UN : fait le"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur FRAISES DE SERRE 10/1UN : fait": [
+    "non",
+    "oui"
+   ],
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur FRAISES DE SERRE 10/1UN : fait le": [
+    "∅",
+    "2026-12-13T19:14:46.483Z"
+   ]
+  }
  }
 ]

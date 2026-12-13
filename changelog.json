@@ -2988,5 +2988,51 @@
     "2026-12-13T19:14:46.483Z"
    ]
   }
+ },
+ {
+  "id": "j_mxm84alj_3ptzck",
+  "d": "2026-12-13T19:15:20.359Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FOLIA LAITUES CROQUANTES 8/113G : fait ; Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FOLIA LAITUES CROQUANTES 8/113G : fait le",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1f4fwdp",
+     "tags",
+     "[instanceId=a_2026121214191360o4]",
+     "fait"
+    ],
+    "k": "~",
+    "o": false,
+    "n": true,
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FOLIA LAITUES CROQUANTES 8/113G : fait"
+   },
+   {
+    "c": [
+     "items",
+     "h_1f4fwdp",
+     "tags",
+     "[instanceId=a_2026121214191360o4]",
+     "faitLe"
+    ],
+    "k": "+",
+    "n": "2026-12-13T19:15:20.358Z",
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FOLIA LAITUES CROQUANTES 8/113G : fait le"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FOLIA LAITUES CROQUANTES 8/113G : fait": [
+    "non",
+    "oui"
+   ],
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FOLIA LAITUES CROQUANTES 8/113G : fait le": [
+    "∅",
+    "2026-12-13T19:15:20.358Z"
+   ]
+  }
  }
 ]

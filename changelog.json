@@ -2770,5 +2770,177 @@
     "2 élément(s)"
    ]
   }
+ },
+ {
+  "id": "j_mxm216th_1z9cfn",
+  "d": "2026-12-13T16:24:57.797Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur FRAISES DE SERRE 10/1UN ; Étiquette par défaut du produit CUP 062806936008",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_336795"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_336795",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-13T16:24:57.792Z",
+       "cleProduit": "cup:062806936008",
+       "instanceId": "a_20261213162457ow43",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-13T16:24:57.792Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur FRAISES DE SERRE 10/1UN"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:062806936008"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-13T16:24:57.792Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-13T16:24:57.792Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 062806936008"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur FRAISES DE SERRE 10/1UN": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 062806936008": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxm80qm7_1v98qz",
+  "d": "2026-12-13T19:12:34.495Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur POIRE ASIATIQUE JAUNE BOX 1/1UN : retiré ; Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POIRE ASIATIQUE JAUNE BOX 1/1UN ; Étiquette par défaut du produit PLU 40630 : régulier › taille (+2)",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1w8r762",
+     "tags",
+     "[instanceId=a_20261212215456ag50]",
+     "retire"
+    ],
+    "k": "~",
+    "o": false,
+    "n": true,
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur POIRE ASIATIQUE JAUNE BOX 1/1UN : retiré"
+   },
+   {
+    "c": [
+     "items",
+     "h_1w8r762",
+     "tags",
+     "[instanceId=a_20261213191234xe2j]"
+    ],
+    "k": "+",
+    "n": {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-13T19:12:34.492Z",
+     "cleProduit": "plu:40630",
+     "instanceId": "a_20261213191234xe2j",
+     "creePar": "Max"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POIRE ASIATIQUE JAUNE BOX 1/1UN"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:40630",
+     "regulier",
+     "taille"
+    ],
+    "k": "~",
+    "o": "grosse",
+    "n": "petite",
+    "l": "Étiquette par défaut du produit PLU 40630 : régulier › taille"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:40630",
+     "regulier",
+     "le"
+    ],
+    "k": "~",
+    "o": "2026-12-12T21:54:56.599Z",
+    "n": "2026-12-13T19:12:34.492Z",
+    "l": "Étiquette par défaut du produit PLU 40630 : régulier › date"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:40630",
+     "le"
+    ],
+    "k": "~",
+    "o": "2026-12-12T21:54:56.599Z",
+    "n": "2026-12-13T19:12:34.492Z",
+    "l": "Étiquette par défaut du produit PLU 40630 : date"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur POIRE ASIATIQUE JAUNE BOX 1/1UN : retiré": [
+    "non",
+    "oui"
+   ],
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POIRE ASIATIQUE JAUNE BOX 1/1UN": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit PLU 40630 : régulier › taille": [
+    "grosse",
+    "petite"
+   ],
+   "Étiquette par défaut du produit PLU 40630 : régulier › date": [
+    "2026-12-12T21:54:56.599Z",
+    "2026-12-13T19:12:34.492Z"
+   ],
+   "Étiquette par défaut du produit PLU 40630 : date": [
+    "2026-12-12T21:54:56.599Z",
+    "2026-12-13T19:12:34.492Z"
+   ]
+  }
  }
 ]

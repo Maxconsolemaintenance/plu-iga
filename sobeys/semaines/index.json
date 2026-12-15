@@ -2,6 +2,16 @@
  "version": 1,
  "semaines": [
   {
+   "jeudi": "2026-12-17",
+   "dateEffective": "2026-12-17",
+   "importId": "2026-12-14T08:33:01-08296",
+   "importeLe": "2026-12-15T15:17:17.820Z",
+   "importePar": "Max",
+   "magasin": "08296",
+   "fichier": "semaines/2026-12-17.json",
+   "pdfSha256": "11958791e31ede8e5805fb52f84aad1fca5e852090cbbc72c8a61f40504dfba9"
+  },
+  {
    "jeudi": "2026-12-03",
    "dateEffective": "2026-12-03",
    "importId": "2026-11-30T08:14:14-08296",

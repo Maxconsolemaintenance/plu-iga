@@ -103,6 +103,36 @@
     "photosAvant": 30,
     "comparaisonPrix": true
    }
+  },
+  {
+   "importId": "2026-12-14T08:33:01-08296",
+   "dateEffective": "2026-12-17",
+   "importeLe": "2026-12-15T15:17:17.820Z",
+   "importePar": "Max",
+   "fichier": "2026-12-17-2026-12-14T083301-08296.json",
+   "resume": {
+    "produitsAvant": 1148,
+    "produitsApres": 1166,
+    "nouveaux": 18,
+    "disparus": 12,
+    "fusionnes": 0,
+    "revenus": 0,
+    "modifies": 5,
+    "lusDansPdf": 1154,
+    "absents": 12,
+    "revenusFusionnes": 0,
+    "aRemettre": 0,
+    "lignesNouvelles": 18,
+    "lignesDisparues": 13,
+    "lignesChangees": 268,
+    "prixChanges": 52,
+    "notesMigrees": 0,
+    "notesActives": 0,
+    "notesOrphelines": 0,
+    "photosGardees": 28,
+    "photosAvant": 28,
+    "comparaisonPrix": true
+   }
   }
  ],
  "disparusActifs": [
@@ -756,6 +786,206 @@
    "notes": [],
    "depuis": "2026-12-10",
    "importId": "2026-12-07T08:33:00-08296"
+  },
+  {
+   "_id": "h_1r4s0y9",
+   "nom": "POMME GRENADE BIO 36/1UN",
+   "plu": "93127",
+   "cup": "02-93127-00000",
+   "cat": "Fruits Saisonniers",
+   "cles": [
+    "plu:93127",
+    "cup:02-93127-00000",
+    "cmd:621615"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-17",
+   "importId": "2026-12-14T08:33:01-08296"
+  },
+  {
+   "_id": "h_1eqgtd8",
+   "nom": "KIWIS 1LB 12/454G",
+   "plu": null,
+   "cup": "00-33383-40100",
+   "cat": "Fruits Tropicaux",
+   "cles": [
+    "cup:00-33383-40100",
+    "cup:00-33383-40116",
+    "cmd:111835"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-17",
+   "importId": "2026-12-14T08:33:01-08296"
+  },
+  {
+   "_id": "h_7drmdx",
+   "nom": "POIRE BARTLETT GROSSE BIO 19.95KG/1KG",
+   "plu": "94409",
+   "cup": "02-94024-00000",
+   "cat": "Poires",
+   "cles": [
+    "plu:94409",
+    "cup:02-94024-00000",
+    "cmd:145079"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-17",
+   "importId": "2026-12-14T08:33:01-08296"
+  },
+  {
+   "_id": "p_674393",
+   "nom": "POIRES BARTLETT BIO 2LB 12/907G",
+   "plu": null,
+   "cup": "08-83391-00350",
+   "cat": "Poires",
+   "cles": [
+    "cup:08-83391-00350",
+    "cup:07-41839-00785",
+    "cmd:674393"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-17",
+   "importId": "2026-12-14T08:33:01-08296"
+  },
+  {
+   "_id": "p_1299410",
+   "nom": "POMME ROSINETTE 110-113 1/18.14KG",
+   "plu": "3555",
+   "cup": "02-03555-00000",
+   "cat": "Pommes",
+   "cles": [
+    "plu:3555",
+    "cup:02-03555-00000",
+    "cmd:1299410"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-17",
+   "importId": "2026-12-14T08:33:01-08296"
+  },
+  {
+   "_id": "h_c3n0vv",
+   "nom": "POMME SPARTAN BIO 35LBS 15.87KG/1KG",
+   "plu": "94178",
+   "cup": "02-94177-00000",
+   "cat": "Pommes",
+   "cles": [
+    "plu:94178",
+    "cup:02-94177-00000",
+    "cmd:592012"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-17",
+   "importId": "2026-12-14T08:33:01-08296"
+  },
+  {
+   "_id": "h_2zj1lp",
+   "nom": "CHOUX BRUXELLES SUR TIGE 9/1UN",
+   "plu": "3083",
+   "cup": "02-03083-00000",
+   "cat": "Légumes Cuisson",
+   "cles": [
+    "plu:3083",
+    "cup:02-03083-00000",
+    "cmd:259602"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-17",
+   "importId": "2026-12-14T08:33:01-08296"
+  },
+  {
+   "_id": "h_1ko0j28",
+   "nom": "BETTERAVES CHIOGGIA 2LBS 12/908G",
+   "plu": null,
+   "cup": "00-33383-46590",
+   "cat": "Légumes Racine",
+   "cles": [
+    "cup:00-33383-46590",
+    "cmd:368420"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-17",
+   "importId": "2026-12-14T08:33:01-08296"
+  },
+  {
+   "_id": "h_4efb94",
+   "nom": "GENV LAITUE SALANOVA VERTE&RGE 6/2UN",
+   "plu": null,
+   "cup": "08-95787-00026",
+   "cat": "Légumes Salade",
+   "cles": [
+    "cup:08-95787-00026",
+    "cmd:697542"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-17",
+   "importId": "2026-12-14T08:33:01-08296"
+  },
+  {
+   "_id": "h_1xy8l6q",
+   "nom": "TOMATES RAISINS BIO 6/680G",
+   "plu": null,
+   "cup": "00-51497-22649",
+   "cat": "Tomates",
+   "cles": [
+    "cup:00-51497-22649",
+    "cup:00-57836-92096",
+    "cmd:793547"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-17",
+   "importId": "2026-12-14T08:33:01-08296"
+  },
+  {
+   "_id": "h_v01aeo",
+   "nom": "FOLIA ENS SALADE BALSAM FRAISE 6/175G",
+   "plu": null,
+   "cup": "08-88048-20041",
+   "cat": "Salades Emballées V. Ajout",
+   "cles": [
+    "cup:08-88048-20041",
+    "cmd:1428297"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-17",
+   "importId": "2026-12-14T08:33:01-08296"
+  },
+  {
+   "_id": "h_lbnhw4",
+   "nom": "FOLIA ENS SALADE SESAME GINGEMBRE 6/175G",
+   "plu": null,
+   "cup": "08-88048-20050",
+   "cat": "Salades Emballées V. Ajout",
+   "cles": [
+    "cup:08-88048-20050",
+    "cmd:1428238"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-17",
+   "importId": "2026-12-14T08:33:01-08296"
   }
  ]
 }

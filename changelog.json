@@ -3486,5 +3486,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxq8w8tn_1nygbh",
+  "d": "2026-12-16T14:48:09.131Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS CERISES GRENADES 6/473ML ; Étiquette par défaut du produit CUP 082415070516",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_dy3bin"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_dy3bin",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "petite",
+       "type": "regulier",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-16T14:48:09.128Z",
+       "cleProduit": "cup:082415070516",
+       "instanceId": "a_202612161448098hvf",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-16T14:48:09.128Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS CERISES GRENADES 6/473ML"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:082415070516"
+    ],
+    "k": "+",
+    "n": {
+     "regulier": {
+      "taille": "petite",
+      "par": "Max",
+      "le": "2026-12-16T14:48:09.128Z"
+     },
+     "dernierType": "regulier",
+     "par": "Max",
+     "le": "2026-12-16T14:48:09.128Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 082415070516"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS CERISES GRENADES 6/473ML": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 082415070516": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

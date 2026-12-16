@@ -3715,5 +3715,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxqdovsi_2ueshs",
+  "d": "2026-12-16T17:02:23.730Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur CERISES 1X5KG ; Étiquette par défaut du produit PLU 4045",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_132992"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_132992",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-16T17:02:23.727Z",
+       "cleProduit": "plu:4045",
+       "instanceId": "a_20261216170223qexj",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-16T17:02:23.727Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur CERISES 1X5KG"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:4045"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-16T17:02:23.727Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-16T17:02:23.727Z"
+    },
+    "l": "Étiquette par défaut du produit PLU 4045"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur CERISES 1X5KG": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit PLU 4045": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

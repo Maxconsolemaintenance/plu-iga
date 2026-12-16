@@ -3553,5 +3553,130 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxq8zw8e_2bz7aj",
+  "d": "2026-12-16T14:50:59.438Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur TOFU AUX EPINARDS JALAPENO 6/300G ; Étiquette par défaut du produit CUP 006285900015",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_128abba"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_128abba",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "petite",
+       "type": "regulier",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-16T14:50:59.435Z",
+       "cleProduit": "cup:006285900015",
+       "instanceId": "a_202612161450592evq",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-16T14:50:59.435Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur TOFU AUX EPINARDS JALAPENO 6/300G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:006285900015"
+    ],
+    "k": "+",
+    "n": {
+     "regulier": {
+      "taille": "petite",
+      "par": "Max",
+      "le": "2026-12-16T14:50:59.435Z"
+     },
+     "dernierType": "regulier",
+     "par": "Max",
+     "le": "2026-12-16T14:50:59.435Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 006285900015"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur TOFU AUX EPINARDS JALAPENO 6/300G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 006285900015": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxq9l4xr_147a99",
+  "d": "2026-12-16T15:07:30.495Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Code supplémentaire du produit PLU 4526 : codes",
+  "det": [
+   {
+    "c": [
+     "codesSupplementaires",
+     "plu:4526",
+     "codes"
+    ],
+    "k": "~",
+    "o": [
+     {
+      "code": "00-33186-67029",
+      "chiffres": "033186670293",
+      "par": "Max (nettoyage V6.2)",
+      "le": "2026-12-13T18:09:02.000Z",
+      "retire": true
+     },
+     {
+      "code": "50-45084-70293",
+      "chiffres": "5045084702933",
+      "par": "Max (nettoyage V6.2)",
+      "le": "2026-12-13T18:09:02.000Z",
+      "retire": true
+     }
+    ],
+    "n": [
+     {
+      "code": "00-33186-67029",
+      "chiffres": "033186670293",
+      "par": "Max",
+      "le": "2026-12-16T15:07:30.492Z",
+      "retire": false
+     },
+     {
+      "code": "50-45084-70293",
+      "chiffres": "5045084702933",
+      "par": "Max (nettoyage V6.2)",
+      "le": "2026-12-13T18:09:02.000Z",
+      "retire": true
+     }
+    ],
+    "l": "Code supplémentaire du produit PLU 4526 : codes"
+   }
+  ],
+  "ch": {
+   "Code supplémentaire du produit PLU 4526 : codes": [
+    "2 élément(s)",
+    "2 élément(s)"
+   ]
+  }
  }
 ]

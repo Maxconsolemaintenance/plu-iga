@@ -3849,5 +3849,42 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxqenhlc_1fp4tn",
+  "d": "2026-12-16T17:29:18.288Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Code supplémentaire du produit PLU 94079",
+  "det": [
+   {
+    "c": [
+     "codesSupplementaires",
+     "plu:94079"
+    ],
+    "k": "+",
+    "n": {
+     "codes": [
+      {
+       "code": "00-32601-03111",
+       "chiffres": "032601031114",
+       "par": "Max",
+       "le": "2026-12-16T17:29:18.286Z",
+       "retire": false
+      }
+     ],
+     "majLe": "2026-12-16T17:29:18.286Z"
+    },
+    "l": "Code supplémentaire du produit PLU 94079"
+   }
+  ],
+  "ch": {
+   "Code supplémentaire du produit PLU 94079": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -959,17 +959,17 @@
      "taille": "grosse",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-17T18:27:31.415Z",
      "retire": false,
      "auteur": "Nathan",
-     "majLe": "2026-12-17T18:27:17.156Z",
+     "majLe": "2026-12-17T18:27:31.415Z",
      "cleProduit": "plu:4053",
      "instanceId": "a_20261217182717h0zb",
      "creePar": "Nathan"
     }
    ],
-   "majLe": "2026-12-17T18:27:17.156Z"
+   "majLe": "2026-12-17T18:27:31.415Z"
   }
  },
  "defautsEtiquette": {

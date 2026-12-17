@@ -3953,5 +3953,41 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxrkw0rh_159nrk",
+  "d": "2026-12-17T13:11:40.253Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_178ow2f",
+  "plu": "49500",
+  "n": "COMP CITRONS 2LB 14/907G",
+  "r": "COMP CITRONS 2LB 14/907G : prixManuel",
+  "det": [
+   {
+    "c": [
+     "prixManuel"
+    ],
+    "k": "+",
+    "n": {
+     "inStore": true,
+     "prixSpecial": 4.99,
+     "unite": "un",
+     "regulier": null,
+     "uniteReg": null,
+     "auteur": "Max",
+     "semaine": "2026-12-17"
+    },
+    "l": "prixManuel"
+   }
+  ],
+  "ch": {
+   "prixManuel": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

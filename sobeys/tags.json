@@ -779,17 +779,17 @@
      "taille": "petite",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-17T13:12:28.051Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-16T14:48:09.128Z",
+     "majLe": "2026-12-17T13:12:28.051Z",
      "cleProduit": "cup:082415070516",
      "instanceId": "a_202612161448098hvf",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-16T14:48:09.128Z"
+   "majLe": "2026-12-17T13:12:28.051Z"
   },
   "h_128abba": {
    "_id": "h_128abba",
@@ -819,17 +819,17 @@
      "taille": "petite",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-17T13:12:29.517Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-16T17:03:08.516Z",
+     "majLe": "2026-12-17T13:12:29.517Z",
      "cleProduit": "cup:082415040148",
      "instanceId": "a_20261216170308g64t",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-16T17:03:08.516Z"
+   "majLe": "2026-12-17T13:12:29.517Z"
   },
   "h_178ow2f": {
    "_id": "h_178ow2f",

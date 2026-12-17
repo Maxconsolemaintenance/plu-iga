@@ -811,26 +811,6 @@
    ],
    "majLe": "2026-12-16T14:50:59.435Z"
   },
-  "p_132992": {
-   "_id": "p_132992",
-   "tags": [
-    {
-     "tagId": "etiquette",
-     "taille": "grosse",
-     "type": "special",
-     "note": "",
-     "fait": false,
-     "faitLe": null,
-     "retire": false,
-     "auteur": "Max",
-     "majLe": "2026-12-16T17:02:23.727Z",
-     "cleProduit": "plu:4045",
-     "instanceId": "a_20261216170223qexj",
-     "creePar": "Max"
-    }
-   ],
-   "majLe": "2026-12-16T17:02:23.727Z"
-  },
   "h_r6nk1r": {
    "_id": "h_r6nk1r",
    "tags": [
@@ -850,26 +830,6 @@
     }
    ],
    "majLe": "2026-12-16T17:03:08.516Z"
-  },
-  "h_1ug84vr": {
-   "_id": "h_1ug84vr",
-   "tags": [
-    {
-     "tagId": "etiquette",
-     "taille": "petite",
-     "type": "regulier",
-     "note": "",
-     "fait": false,
-     "faitLe": null,
-     "retire": false,
-     "auteur": "Max",
-     "majLe": "2026-12-16T17:29:24.270Z",
-     "cleProduit": "plu:94079",
-     "instanceId": "a_20261216172924u9zi",
-     "creePar": "Max"
-    }
-   ],
-   "majLe": "2026-12-16T17:29:24.270Z"
   },
   "h_178ow2f": {
    "_id": "h_178ow2f",

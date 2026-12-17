@@ -1183,9 +1183,23 @@
      "cleProduit": "plu:94578",
      "instanceId": "a_2026121015352290kp",
      "creePar": "Nathan"
+    },
+    {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "Test",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-17T22:35:48.506Z",
+     "cleProduit": "plu:94578",
+     "instanceId": "a_202612172235480wmo",
+     "creePar": "Nathan"
     }
    ],
-   "majLe": "2026-12-10T15:37:45.300Z"
+   "majLe": "2026-12-17T22:35:48.506Z"
   },
   "p_456336": {
    "_id": "p_456336",

@@ -148,14 +148,14 @@
      "fait": false,
      "faitLe": null,
      "retire": false,
-     "auteur": "Max",
-     "majLe": "2026-12-08T18:42:50.090Z",
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T15:32:30.426Z",
      "cleProduit": "plu:4640",
      "instanceId": "a_20261208184250uvig",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-08T18:42:50.090Z"
+   "majLe": "2026-12-10T15:32:30.426Z"
   },
   "h_15z86lh": {
    "_id": "h_15z86lh",
@@ -208,14 +208,28 @@
      "fait": false,
      "faitLe": null,
      "retire": false,
-     "auteur": "Max",
-     "majLe": "2026-12-08T20:15:43.080Z",
+     "auteur": "Nathan",
+     "majLe": "2026-12-12T19:20:02.846Z",
      "cleProduit": "plu:4067",
      "instanceId": "a_20261208201543a0y9",
      "creePar": "Max"
+    },
+    {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "regulier",
+     "note": "",
+     "fait": true,
+     "faitLe": "2026-12-12T19:20:52.392Z",
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-12T19:20:52.392Z",
+     "cleProduit": "plu:4067",
+     "instanceId": "a_20261212192002lcoz",
+     "creePar": "Nathan"
     }
    ],
-   "majLe": "2026-12-08T20:15:43.083Z"
+   "majLe": "2026-12-12T19:20:52.392Z"
   },
   "h_tcd4h5": {
    "_id": "h_tcd4h5",
@@ -568,14 +582,28 @@
      "fait": false,
      "faitLe": null,
      "retire": false,
-     "auteur": "Max",
-     "majLe": "2026-12-09T17:53:47.214Z",
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T15:30:06.897Z",
      "cleProduit": "plu:41333",
      "instanceId": "a_20261209175347qqlg",
      "creePar": "Max"
+    },
+    {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "",
+     "fait": true,
+     "faitLe": "2026-12-10T15:38:38.991Z",
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T15:38:38.991Z",
+     "cleProduit": "plu:41333",
+     "instanceId": "a_20261210153006az4t",
+     "creePar": "Nathan"
     }
    ],
-   "majLe": "2026-12-09T17:53:47.214Z"
+   "majLe": "2026-12-10T15:38:38.991Z"
   },
   "h_1qn53rb": {
    "_id": "h_1qn53rb",
@@ -653,6 +681,20 @@
      "cleProduit": "cup:088804830041",
      "instanceId": "a_2026121214191360o4",
      "creePar": "Max"
+    },
+    {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T20:45:38.135Z",
+     "cleProduit": "cup:088804830041",
+     "instanceId": "a_20261210204538855b",
+     "creePar": "Nathan"
     }
    ],
    "majLe": "2026-12-13T19:15:20.358Z"
@@ -970,6 +1012,220 @@
     }
    ],
    "majLe": "2026-12-17T18:27:31.415Z"
+  },
+  "h_gqnek8": {
+   "_id": "h_gqnek8",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "",
+     "fait": true,
+     "faitLe": "2026-12-10T15:38:54.569Z",
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T15:38:54.569Z",
+     "cleProduit": "cup:002113120360",
+     "instanceId": "a_20261210152511qxqe",
+     "creePar": "Nathan"
+    }
+   ],
+   "majLe": "2026-12-10T18:39:19.624Z"
+  },
+  "h_72fu1a": {
+   "_id": "h_72fu1a",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T18:36:32.557Z",
+     "cleProduit": "cup:005671910020",
+     "instanceId": "a_20261210183632etj9",
+     "creePar": "Nathan"
+    }
+   ],
+   "majLe": "2026-12-10T18:51:01.184Z"
+  },
+  "h_22d9i0": {
+   "_id": "h_22d9i0",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "special",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": true,
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T15:36:37.330Z",
+     "cleProduit": "cup:001284230000",
+     "instanceId": "a_20261210152907j2tt",
+     "creePar": "Nathan"
+    },
+    {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "",
+     "fait": true,
+     "faitLe": "2026-12-10T15:38:08.207Z",
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T15:38:08.207Z",
+     "cleProduit": "cup:001284230000",
+     "instanceId": "a_20261210153637jw49",
+     "creePar": "Nathan"
+    }
+   ],
+   "majLe": "2026-12-10T18:51:31.363Z"
+  },
+  "h_33abh0": {
+   "_id": "h_33abh0",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "",
+     "fait": true,
+     "faitLe": "2026-12-10T15:36:54.255Z",
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T15:36:54.255Z",
+     "cleProduit": "cup:062798768317",
+     "instanceId": "a_20261210151342apg7",
+     "creePar": "Nathan"
+    }
+   ],
+   "majLe": "2026-12-10T15:36:54.255Z"
+  },
+  "h_16yme5a": {
+   "_id": "h_16yme5a",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "",
+     "fait": true,
+     "faitLe": "2026-12-10T15:37:26.429Z",
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T15:37:26.429Z",
+     "cleProduit": "cup:033383004471",
+     "instanceId": "a_202612101524238klv",
+     "creePar": "Nathan"
+    }
+   ],
+   "majLe": "2026-12-10T15:37:26.429Z"
+  },
+  "h_1hh8pwk": {
+   "_id": "h_1hh8pwk",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "",
+     "fait": true,
+     "faitLe": "2026-12-10T15:37:13.347Z",
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T15:37:13.347Z",
+     "cleProduit": "plu:94060",
+     "instanceId": "a_20261210152747b2vl",
+     "creePar": "Nathan"
+    }
+   ],
+   "majLe": "2026-12-10T15:37:13.347Z"
+  },
+  "p_287312": {
+   "_id": "p_287312",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "",
+     "fait": true,
+     "faitLe": "2026-12-10T15:38:21.603Z",
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T15:38:21.603Z",
+     "cleProduit": "cup:081004178227",
+     "instanceId": "a_20261210153334hkij",
+     "creePar": "Nathan"
+    }
+   ],
+   "majLe": "2026-12-10T15:38:21.603Z"
+  },
+  "h_1fo34n7": {
+   "_id": "h_1fo34n7",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "",
+     "fait": true,
+     "faitLe": "2026-12-10T15:37:45.300Z",
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T15:37:45.300Z",
+     "cleProduit": "plu:94578",
+     "instanceId": "a_2026121015352290kp",
+     "creePar": "Nathan"
+    }
+   ],
+   "majLe": "2026-12-10T15:37:45.300Z"
+  },
+  "p_456336": {
+   "_id": "p_456336",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T16:13:53.223Z",
+     "cleProduit": "plu:4959",
+     "instanceId": "a_20261210161353sspd",
+     "creePar": "Nathan"
+    }
+   ],
+   "majLe": "2026-12-10T16:13:53.223Z"
+  },
+  "h_nendgr": {
+   "_id": "h_nendgr",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "",
+     "fait": true,
+     "faitLe": "2026-12-10T20:50:01.433Z",
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-10T20:50:01.433Z",
+     "cleProduit": "plu:94046",
+     "instanceId": "a_202612102006292of4",
+     "creePar": "Nathan"
+    }
+   ],
+   "majLe": "2026-12-10T20:50:01.433Z"
   }
  },
  "defautsEtiquette": {
@@ -1004,6 +1260,11 @@
    "le": "2026-12-04T16:50:42.844Z"
   },
   "cup:002113120360": {
+   "regulier": {
+    "taille": "petite",
+    "par": "Nathan",
+    "le": "2026-12-10T15:25:11.348Z"
+   },
    "special": {
     "taille": "grosse",
     "par": "Max",
@@ -1046,12 +1307,12 @@
   "cup:088804830041": {
    "regulier": {
     "taille": "petite",
-    "par": "Max",
-    "le": "2026-12-10T20:36:38.414Z"
+    "par": "Nathan",
+    "le": "2026-12-10T20:45:38.135Z"
    },
    "dernierType": "regulier",
-   "par": "Max",
-   "le": "2026-12-10T20:36:38.414Z"
+   "par": "Nathan",
+   "le": "2026-12-10T20:45:38.135Z"
   },
   "plu:4240": {
    "special": {
@@ -1262,6 +1523,96 @@
    "dernierType": "regulier",
    "par": "Nathan",
    "le": "2026-12-17T18:27:17.156Z"
+  },
+  "cup:062798768317": {
+   "regulier": {
+    "taille": "petite",
+    "par": "Nathan",
+    "le": "2026-12-10T15:13:42.800Z"
+   },
+   "dernierType": "regulier",
+   "par": "Nathan",
+   "le": "2026-12-10T15:13:42.800Z"
+  },
+  "cup:033383004471": {
+   "regulier": {
+    "taille": "petite",
+    "par": "Nathan",
+    "le": "2026-12-10T15:24:23.602Z"
+   },
+   "dernierType": "regulier",
+   "par": "Nathan",
+   "le": "2026-12-10T15:24:23.602Z"
+  },
+  "plu:94060": {
+   "regulier": {
+    "taille": "petite",
+    "par": "Nathan",
+    "le": "2026-12-10T15:27:47.821Z"
+   },
+   "dernierType": "regulier",
+   "par": "Nathan",
+   "le": "2026-12-10T15:27:47.821Z"
+  },
+  "plu:41333": {
+   "regulier": {
+    "taille": "petite",
+    "par": "Nathan",
+    "le": "2026-12-10T15:30:06.896Z"
+   },
+   "dernierType": "regulier",
+   "par": "Nathan",
+   "le": "2026-12-10T15:30:06.896Z"
+  },
+  "cup:081004178227": {
+   "special": {
+    "taille": "grosse",
+    "par": "Nathan",
+    "le": "2026-12-10T15:33:34.383Z"
+   },
+   "dernierType": "special",
+   "par": "Nathan",
+   "le": "2026-12-10T15:33:34.383Z"
+  },
+  "plu:94578": {
+   "regulier": {
+    "taille": "petite",
+    "par": "Nathan",
+    "le": "2026-12-10T15:35:22.845Z"
+   },
+   "dernierType": "regulier",
+   "par": "Nathan",
+   "le": "2026-12-10T15:35:22.845Z"
+  },
+  "plu:4959": {
+   "regulier": {
+    "taille": "petite",
+    "par": "Nathan",
+    "le": "2026-12-10T16:13:53.223Z"
+   },
+   "dernierType": "regulier",
+   "par": "Nathan",
+   "le": "2026-12-10T16:13:53.223Z"
+  },
+  "plu:94046": {
+   "regulier": {
+    "taille": "petite",
+    "par": "Nathan",
+    "le": "2026-12-10T20:06:29.362Z"
+   },
+   "dernierType": "regulier",
+   "par": "Nathan",
+   "le": "2026-12-10T20:06:29.362Z"
+  },
+  "plu:4067": {
+   "regulier": {
+    "taille": "grosse",
+    "par": "Nathan",
+    "le": "2026-12-12T19:20:02.843Z"
+   },
+   "dernierType": "regulier",
+   "par": "Nathan",
+   "le": "2026-12-12T19:20:02.843Z"
   }
  },
  "codesSupplementaires": {

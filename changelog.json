@@ -6393,5 +6393,46 @@
     "2026-12-17T18:27:31.415Z"
    ]
   }
+ },
+ {
+  "id": "j_mxs51i8s_1m6l28",
+  "d": "2026-12-17T22:35:48.508Z",
+  "u": "Nathan",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur COEUR DE CELERI BIO 18/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1fo34n7",
+     "tags",
+     "[instanceId=a_202612172235480wmo]"
+    ],
+    "k": "+",
+    "n": {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "Test",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-17T22:35:48.506Z",
+     "cleProduit": "plu:94578",
+     "instanceId": "a_202612172235480wmo",
+     "creePar": "Nathan"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur COEUR DE CELERI BIO 18/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur COEUR DE CELERI BIO 18/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

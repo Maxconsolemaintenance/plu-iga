@@ -184,7 +184,17 @@
         "14/907G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "prixManuel": {
+      "inStore": true,
+      "prixSpecial": 4.99,
+      "unite": "un",
+      "regulier": null,
+      "uniteReg": null,
+      "modifieLe": "2026-12-17T13:11:40.248Z",
+      "auteur": "Max",
+      "semaine": "2026-12-17"
+    }
   },
   {
     "n": "Comp Clementines/Mandarins 2lb 15X907G",

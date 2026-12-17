@@ -838,18 +838,18 @@
      "tagId": "etiquette",
      "taille": "grosse",
      "type": "special",
-     "note": "",
+     "note": "2x",
      "fait": false,
      "faitLe": null,
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-17T13:11:50.448Z",
+     "majLe": "2026-12-17T13:13:59.392Z",
      "cleProduit": "plu:49500",
      "instanceId": "a_202612171311505s5h",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-17T13:11:50.448Z"
+   "majLe": "2026-12-17T13:13:59.392Z"
   },
   "p_338685": {
    "_id": "p_338685",

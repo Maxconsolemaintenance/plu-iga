@@ -731,26 +731,6 @@
    ],
    "majLe": "2026-12-13T19:14:46.483Z"
   },
-  "h_my6dge": {
-   "_id": "h_my6dge",
-   "tags": [
-    {
-     "tagId": "etiquette",
-     "taille": "petite",
-     "type": "regulier",
-     "note": "",
-     "fait": false,
-     "faitLe": null,
-     "retire": false,
-     "auteur": "Max",
-     "majLe": "2026-12-15T16:58:32.445Z",
-     "cleProduit": "plu:71355",
-     "instanceId": "a_20261215165832e4gr",
-     "creePar": "Max"
-    }
-   ],
-   "majLe": "2026-12-15T16:58:32.445Z"
-  },
   "h_1qh8m7d": {
    "_id": "h_1qh8m7d",
    "tags": [

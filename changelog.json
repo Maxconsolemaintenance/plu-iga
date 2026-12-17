@@ -4085,5 +4085,34 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxrkz04h_9tu55x",
+  "d": "2026-12-17T13:13:59.393Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur COMP CITRONS 2LB 14/907G : note",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_178ow2f",
+     "tags",
+     "[instanceId=a_202612171311505s5h]",
+     "note"
+    ],
+    "k": "+",
+    "n": "2x",
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur COMP CITRONS 2LB 14/907G : note"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur COMP CITRONS 2LB 14/907G : note": [
+    "∅",
+    "2x"
+   ]
+  }
  }
 ]

@@ -4018,5 +4018,72 @@
     "2026-12-17T13:12:35.401Z"
    ]
   }
+ },
+ {
+  "id": "j_mxrkyj2w_8oy7e4",
+  "d": "2026-12-17T13:13:37.304Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur ORANGE NAVEL CALIFORNIE 10LBS 1/4.54KG ; Étiquette par défaut du produit PLU 58695",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_338685"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_338685",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "Comptoir prix club",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-17T13:13:37.302Z",
+       "cleProduit": "plu:58695",
+       "instanceId": "a_20261217131337g8j8",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-17T13:13:37.302Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur ORANGE NAVEL CALIFORNIE 10LBS 1/4.54KG"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:58695"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-17T13:13:37.302Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-17T13:13:37.302Z"
+    },
+    "l": "Étiquette par défaut du produit PLU 58695"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur ORANGE NAVEL CALIFORNIE 10LBS 1/4.54KG": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit PLU 58695": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

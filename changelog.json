@@ -4382,5 +4382,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxrw5wkm_1hi7fd",
+  "d": "2026-12-17T18:27:17.158Z",
+  "u": "Nathan",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur CITRON 75-88 75/1UN ; Étiquette par défaut du produit PLU 4053",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1bqqtuu"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1bqqtuu",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "regulier",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Nathan",
+       "majLe": "2026-12-17T18:27:17.156Z",
+       "cleProduit": "plu:4053",
+       "instanceId": "a_20261217182717h0zb",
+       "creePar": "Nathan"
+      }
+     ],
+     "majLe": "2026-12-17T18:27:17.156Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur CITRON 75-88 75/1UN"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:4053"
+    ],
+    "k": "+",
+    "n": {
+     "regulier": {
+      "taille": "grosse",
+      "par": "Nathan",
+      "le": "2026-12-17T18:27:17.156Z"
+     },
+     "dernierType": "regulier",
+     "par": "Nathan",
+     "le": "2026-12-17T18:27:17.156Z"
+    },
+    "l": "Étiquette par défaut du produit PLU 4053"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur CITRON 75-88 75/1UN": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit PLU 4053": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

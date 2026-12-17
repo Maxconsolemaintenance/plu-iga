@@ -850,6 +850,26 @@
     }
    ],
    "majLe": "2026-12-17T13:11:50.448Z"
+  },
+  "p_338685": {
+   "_id": "p_338685",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "Comptoir prix club",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-17T13:13:37.302Z",
+     "cleProduit": "plu:58695",
+     "instanceId": "a_20261217131337g8j8",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-17T13:13:37.302Z"
   }
  },
  "defautsEtiquette": {
@@ -1082,6 +1102,16 @@
    "dernierType": "special",
    "par": "Max",
    "le": "2026-12-17T13:11:50.448Z"
+  },
+  "plu:58695": {
+   "special": {
+    "taille": "grosse",
+    "par": "Max",
+    "le": "2026-12-17T13:13:37.302Z"
+   },
+   "dernierType": "special",
+   "par": "Max",
+   "le": "2026-12-17T13:13:37.302Z"
   }
  },
  "codesSupplementaires": {

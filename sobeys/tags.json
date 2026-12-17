@@ -759,17 +759,17 @@
      "taille": "petite",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-17T13:12:22.590Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-16T13:48:20.754Z",
+     "majLe": "2026-12-17T13:12:22.590Z",
      "cleProduit": "cup:082415070416",
      "instanceId": "a_20261216134820qa61",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-16T13:48:20.754Z"
+   "majLe": "2026-12-17T13:12:22.590Z"
   },
   "h_dy3bin": {
    "_id": "h_dy3bin",

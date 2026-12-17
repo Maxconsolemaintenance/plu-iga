@@ -4248,5 +4248,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxrnknje_cghnq1",
+  "d": "2026-12-17T14:26:48.746Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FRESHGRM BANDE WONTON AUTHENT 9/99G ; Étiquette par défaut du produit CUP 078735917557",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1kln772"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1kln772",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "petite",
+       "type": "regulier",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-17T14:26:48.744Z",
+       "cleProduit": "cup:078735917557",
+       "instanceId": "a_20261217142648ckp7",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-17T14:26:48.744Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FRESHGRM BANDE WONTON AUTHENT 9/99G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:078735917557"
+    ],
+    "k": "+",
+    "n": {
+     "regulier": {
+      "taille": "petite",
+      "par": "Max",
+      "le": "2026-12-17T14:26:48.744Z"
+     },
+     "dernierType": "regulier",
+     "par": "Max",
+     "le": "2026-12-17T14:26:48.744Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 078735917557"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FRESHGRM BANDE WONTON AUTHENT 9/99G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 078735917557": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

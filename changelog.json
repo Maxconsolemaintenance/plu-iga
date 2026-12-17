@@ -3834,5 +3834,143 @@
     "2026-12-17T13:12:22.590Z"
    ]
   }
+ },
+ {
+  "id": "j_mxrkx1n8_4esd8r",
+  "d": "2026-12-17T13:12:28.052Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS CERISES GRENADES 6/473ML : fait ; Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS CERISES GRENADES 6/473ML : fait le",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_dy3bin",
+     "tags",
+     "[instanceId=a_202612161448098hvf]",
+     "fait"
+    ],
+    "k": "~",
+    "o": false,
+    "n": true,
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS CERISES GRENADES 6/473ML : fait"
+   },
+   {
+    "c": [
+     "items",
+     "h_dy3bin",
+     "tags",
+     "[instanceId=a_202612161448098hvf]",
+     "faitLe"
+    ],
+    "k": "+",
+    "n": "2026-12-17T13:12:28.051Z",
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS CERISES GRENADES 6/473ML : fait le"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS CERISES GRENADES 6/473ML : fait": [
+    "non",
+    "oui"
+   ],
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS CERISES GRENADES 6/473ML : fait le": [
+    "∅",
+    "2026-12-17T13:12:28.051Z"
+   ]
+  }
+ },
+ {
+  "id": "j_mxrkx2ry_5buyaw",
+  "d": "2026-12-17T13:12:29.518Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS POMMEGRENADE 100% PUR 6/1.4L : fait ; Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS POMMEGRENADE 100% PUR 6/1.4L : fait le",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_r6nk1r",
+     "tags",
+     "[instanceId=a_20261216170308g64t]",
+     "fait"
+    ],
+    "k": "~",
+    "o": false,
+    "n": true,
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS POMMEGRENADE 100% PUR 6/1.4L : fait"
+   },
+   {
+    "c": [
+     "items",
+     "h_r6nk1r",
+     "tags",
+     "[instanceId=a_20261216170308g64t]",
+     "faitLe"
+    ],
+    "k": "+",
+    "n": "2026-12-17T13:12:29.517Z",
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS POMMEGRENADE 100% PUR 6/1.4L : fait le"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS POMMEGRENADE 100% PUR 6/1.4L : fait": [
+    "non",
+    "oui"
+   ],
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur POM JUS POMMEGRENADE 100% PUR 6/1.4L : fait le": [
+    "∅",
+    "2026-12-17T13:12:29.517Z"
+   ]
+  }
+ },
+ {
+  "id": "j_mxrkx4ie_686iqp",
+  "d": "2026-12-17T13:12:31.766Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur TOFU AUX EPINARDS JALAPENO 6/300G : fait ; Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur TOFU AUX EPINARDS JALAPENO 6/300G : fait le",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_128abba",
+     "tags",
+     "[instanceId=a_202612161450592evq]",
+     "fait"
+    ],
+    "k": "~",
+    "o": false,
+    "n": true,
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur TOFU AUX EPINARDS JALAPENO 6/300G : fait"
+   },
+   {
+    "c": [
+     "items",
+     "h_128abba",
+     "tags",
+     "[instanceId=a_202612161450592evq]",
+     "faitLe"
+    ],
+    "k": "+",
+    "n": "2026-12-17T13:12:31.766Z",
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur TOFU AUX EPINARDS JALAPENO 6/300G : fait le"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur TOFU AUX EPINARDS JALAPENO 6/300G : fait": [
+    "non",
+    "oui"
+   ],
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur TOFU AUX EPINARDS JALAPENO 6/300G : fait le": [
+    "∅",
+    "2026-12-17T13:12:31.766Z"
+   ]
+  }
  }
 ]

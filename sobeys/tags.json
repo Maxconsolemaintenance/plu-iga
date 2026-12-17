@@ -950,6 +950,26 @@
     }
    ],
    "majLe": "2026-12-17T14:33:14.213Z"
+  },
+  "h_1bqqtuu": {
+   "_id": "h_1bqqtuu",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "regulier",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Nathan",
+     "majLe": "2026-12-17T18:27:17.156Z",
+     "cleProduit": "plu:4053",
+     "instanceId": "a_20261217182717h0zb",
+     "creePar": "Nathan"
+    }
+   ],
+   "majLe": "2026-12-17T18:27:17.156Z"
   }
  },
  "defautsEtiquette": {
@@ -1232,6 +1252,16 @@
    "dernierType": "special",
    "par": "Max",
    "le": "2026-12-17T14:33:14.213Z"
+  },
+  "plu:4053": {
+   "regulier": {
+    "taille": "grosse",
+    "par": "Nathan",
+    "le": "2026-12-17T18:27:17.156Z"
+   },
+   "dernierType": "regulier",
+   "par": "Nathan",
+   "le": "2026-12-17T18:27:17.156Z"
   }
  },
  "codesSupplementaires": {

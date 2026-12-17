@@ -4114,5 +4114,72 @@
     "2x"
    ]
   }
+ },
+ {
+  "id": "j_mxrneido_a2fopx",
+  "d": "2026-12-17T14:22:02.124Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FRESHGRM CROUTON FROMAGE AIL BIO 9/128G ; Étiquette par défaut du produit CUP 078735910185",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_cf7plc"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_cf7plc",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "petite",
+       "type": "regulier",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-17T14:22:02.121Z",
+       "cleProduit": "cup:078735910185",
+       "instanceId": "a_20261217142202tsb3",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-17T14:22:02.121Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FRESHGRM CROUTON FROMAGE AIL BIO 9/128G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:078735910185"
+    ],
+    "k": "+",
+    "n": {
+     "regulier": {
+      "taille": "petite",
+      "par": "Max",
+      "le": "2026-12-17T14:22:02.121Z"
+     },
+     "dernierType": "regulier",
+     "par": "Max",
+     "le": "2026-12-17T14:22:02.121Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 078735910185"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur FRESHGRM CROUTON FROMAGE AIL BIO 9/128G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 078735910185": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

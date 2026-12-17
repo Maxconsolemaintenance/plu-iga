@@ -3989,5 +3989,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxrkw8ms_2nvsv9",
+  "d": "2026-12-17T13:11:50.452Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur COMP CITRONS 2LB 14/907G ; Étiquette par défaut du produit PLU 49500",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_178ow2f"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_178ow2f",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-17T13:11:50.448Z",
+       "cleProduit": "plu:49500",
+       "instanceId": "a_202612171311505s5h",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-17T13:11:50.448Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur COMP CITRONS 2LB 14/907G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:49500"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-17T13:11:50.448Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-17T13:11:50.448Z"
+    },
+    "l": "Étiquette par défaut du produit PLU 49500"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur COMP CITRONS 2LB 14/907G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit PLU 49500": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

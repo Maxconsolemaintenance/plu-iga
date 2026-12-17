@@ -1189,17 +1189,17 @@
      "taille": "petite",
      "type": "regulier",
      "note": "Test",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-17T22:38:31.942Z",
      "retire": false,
      "auteur": "Nathan",
-     "majLe": "2026-12-17T22:35:48.506Z",
+     "majLe": "2026-12-17T22:38:31.942Z",
      "cleProduit": "plu:94578",
      "instanceId": "a_202612172235480wmo",
      "creePar": "Nathan"
     }
    ],
-   "majLe": "2026-12-17T22:35:48.506Z"
+   "majLe": "2026-12-17T22:38:31.942Z"
   },
   "p_456336": {
    "_id": "p_456336",

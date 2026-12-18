@@ -687,17 +687,17 @@
      "taille": "petite",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-18T14:15:05.968Z",
      "retire": false,
-     "auteur": "Nathan",
-     "majLe": "2026-12-10T20:45:38.135Z",
+     "auteur": "Max",
+     "majLe": "2026-12-18T14:15:05.968Z",
      "cleProduit": "cup:088804830041",
      "instanceId": "a_20261210204538855b",
      "creePar": "Nathan"
     }
    ],
-   "majLe": "2026-12-13T19:15:20.358Z"
+   "majLe": "2026-12-18T14:15:05.968Z"
   },
   "h_iw07ej": {
    "_id": "h_iw07ej",
@@ -881,17 +881,17 @@
      "taille": "grosse",
      "type": "special",
      "note": "2x",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-18T14:15:05.305Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-17T13:13:59.392Z",
+     "majLe": "2026-12-18T14:15:05.305Z",
      "cleProduit": "plu:49500",
      "instanceId": "a_202612171311505s5h",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-17T13:13:59.392Z"
+   "majLe": "2026-12-18T14:15:05.305Z"
   },
   "p_338685": {
    "_id": "p_338685",
@@ -901,17 +901,17 @@
      "taille": "grosse",
      "type": "special",
      "note": "Comptoir prix club",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-18T14:15:09.661Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-17T13:13:37.302Z",
+     "majLe": "2026-12-18T14:15:09.661Z",
      "cleProduit": "plu:58695",
      "instanceId": "a_20261217131337g8j8",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-17T13:13:37.302Z"
+   "majLe": "2026-12-18T14:15:09.661Z"
   },
   "h_cf7plc": {
    "_id": "h_cf7plc",
@@ -921,17 +921,17 @@
      "taille": "petite",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-18T14:15:07.587Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-17T14:22:02.121Z",
+     "majLe": "2026-12-18T14:15:07.587Z",
      "cleProduit": "cup:078735910185",
      "instanceId": "a_20261217142202tsb3",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-17T14:22:02.121Z"
+   "majLe": "2026-12-18T14:15:07.587Z"
   },
   "h_1ay7sqo": {
    "_id": "h_1ay7sqo",
@@ -941,17 +941,17 @@
      "taille": "petite",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-18T14:15:07.085Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-17T14:22:28.124Z",
+     "majLe": "2026-12-18T14:15:07.085Z",
      "cleProduit": "cup:078735910142",
      "instanceId": "a_20261217142228lfe8",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-17T14:22:28.124Z"
+   "majLe": "2026-12-18T14:15:07.085Z"
   },
   "h_1kln772": {
    "_id": "h_1kln772",
@@ -961,17 +961,17 @@
      "taille": "petite",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-18T14:15:06.454Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-17T14:26:48.744Z",
+     "majLe": "2026-12-18T14:15:06.454Z",
      "cleProduit": "cup:078735917557",
      "instanceId": "a_20261217142648ckp7",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-17T14:26:48.744Z"
+   "majLe": "2026-12-18T14:15:06.454Z"
   },
   "h_11l767": {
    "_id": "h_11l767",
@@ -981,17 +981,17 @@
      "taille": "petite",
      "type": "special",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-18T14:15:11.029Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-17T14:33:14.213Z",
+     "majLe": "2026-12-18T14:15:11.029Z",
      "cleProduit": "cup:066199900250",
      "instanceId": "a_2026121714331459m9",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-17T14:33:14.213Z"
+   "majLe": "2026-12-18T14:15:11.029Z"
   },
   "h_1bqqtuu": {
    "_id": "h_1bqqtuu",
@@ -1041,17 +1041,17 @@
      "taille": "grosse",
      "type": "special",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-18T14:15:08.242Z",
      "retire": false,
-     "auteur": "Nathan",
-     "majLe": "2026-12-10T18:36:32.557Z",
+     "auteur": "Max",
+     "majLe": "2026-12-18T14:15:08.242Z",
      "cleProduit": "cup:005671910020",
      "instanceId": "a_20261210183632etj9",
      "creePar": "Nathan"
     }
    ],
-   "majLe": "2026-12-10T18:51:01.184Z"
+   "majLe": "2026-12-18T14:15:08.242Z"
   },
   "h_22d9i0": {
    "_id": "h_22d9i0",
@@ -1209,17 +1209,17 @@
      "taille": "petite",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-18T14:15:08.799Z",
      "retire": false,
-     "auteur": "Nathan",
-     "majLe": "2026-12-10T16:13:53.223Z",
+     "auteur": "Max",
+     "majLe": "2026-12-18T14:15:08.799Z",
      "cleProduit": "plu:4959",
      "instanceId": "a_20261210161353sspd",
      "creePar": "Nathan"
     }
    ],
-   "majLe": "2026-12-10T16:13:53.223Z"
+   "majLe": "2026-12-18T14:15:08.799Z"
   },
   "h_nendgr": {
    "_id": "h_nendgr",

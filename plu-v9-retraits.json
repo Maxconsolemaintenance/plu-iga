@@ -1,0 +1,63 @@
+{
+  "baseEmbarquee": 1168,
+  "baseFichier": 1166,
+  "produits": 1190,
+  "retraits": [
+    {
+      "id": "h_2twe5",
+      "upc": "205000057802",
+      "plu": "",
+      "at": "2026-12-18T12:30:00.000Z",
+      "n": "BACS D'AFFICHAGE FRUIT A NOYAU 1X1EA",
+      "raison": "parasite",
+      "source": "plu_data.json"
+    },
+    {
+      "id": "h_1wr9bo2",
+      "upc": "066150002720",
+      "plu": "",
+      "at": "2026-12-18T12:30:00.000Z",
+      "n": "BACS D'AFFICHAGE POMMES 1X1EA",
+      "raison": "parasite",
+      "source": "plu_data.json"
+    },
+    {
+      "id": "h_10dpwk2",
+      "upc": "009900046429",
+      "plu": "",
+      "at": "2026-12-18T12:30:00.000Z",
+      "n": "ADG Catch All POS Inbound - GardenCtr",
+      "raison": "parasite",
+      "source": "IGA_PLU.html"
+    },
+    {
+      "id": "h_1p6l1as",
+      "upc": "009900046416",
+      "plu": "",
+      "at": "2026-12-18T12:30:00.000Z",
+      "n": "ADG Catch All POS Inbound - Floral",
+      "raison": "parasite",
+      "source": "IGA_PLU.html"
+    },
+    {
+      "id": "h_1m1g7fo",
+      "upc": "009900046411",
+      "plu": "",
+      "at": "2026-12-18T12:30:00.000Z",
+      "n": "ADG Catch All POS Inbound - Prod",
+      "raison": "parasite",
+      "source": "IGA_PLU.html"
+    },
+    {
+      "id": "p_955002",
+      "upc": "205000014034",
+      "plu": "",
+      "at": "2026-12-18T12:30:00.000Z",
+      "n": "INTERNAL AB ARTICLE FRUITS ET LEG",
+      "raison": "parasite",
+      "source": "IGA_PLU.html"
+    }
+  ],
+  "note": "Les deux sources (HTML embarqué et plu_data.json) ont été fusionnées par code-barres ou identifiant, puis les lignes techniques ont été retirées. sommeDesSources est la somme brute, pas le nombre de produits distincts.",
+  "sommeDesSources": 2334
+}

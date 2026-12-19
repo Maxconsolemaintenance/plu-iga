@@ -28,5 +28,50 @@
     "oui"
    ]
   }
+ },
+ {
+  "id": "j_mxtwm5oo_2bzkhl",
+  "d": "2026-12-19T04:15:27.816Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur MELON EAU SP 45LB 20.412 KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1cu5tk1"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1cu5tk1",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:15:27.813Z",
+       "cleProduit": "plu:4342",
+       "instanceId": "a_20261219041527uaep",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:15:27.813Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur MELON EAU SP 45LB 20.412 KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur MELON EAU SP 45LB 20.412 KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

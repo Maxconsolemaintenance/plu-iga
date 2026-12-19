@@ -2201,5 +2201,46 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxmijq_ievrn4",
+  "d": "2026-12-19T04:43:44.102Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM BANDE WONTON AUTHENT 9/99G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1kln772",
+     "tags",
+     "[instanceId=a_2026121904434491pc]"
+    ],
+    "k": "+",
+    "n": {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:43:44.100Z",
+     "cleProduit": "cup:078735917557",
+     "instanceId": "a_2026121904434491pc",
+     "creePar": "Max"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM BANDE WONTON AUTHENT 9/99G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM BANDE WONTON AUTHENT 9/99G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -971,5 +971,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtx33la_n3jvvn",
+  "d": "2026-12-19T04:28:38.254Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur MEL HERBES POUR VOLAILLE 6/42G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_15jrh60"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_15jrh60",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:28:38.251Z",
+       "cleProduit": "cup:006856714320",
+       "instanceId": "a_20261219042838z9um",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:28:38.251Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur MEL HERBES POUR VOLAILLE 6/42G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur MEL HERBES POUR VOLAILLE 6/42G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

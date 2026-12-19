@@ -2422,5 +2422,46 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxndd6_njkj9b",
+  "d": "2026-12-19T04:44:24.042Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTON CESAR BIO 9/128G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1ay7sqo",
+     "tags",
+     "[instanceId=a_202612190444241qqy]"
+    ],
+    "k": "+",
+    "n": {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:44:24.040Z",
+     "cleProduit": "cup:078735910142",
+     "instanceId": "a_202612190444241qqy",
+     "creePar": "Max"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTON CESAR BIO 9/128G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTON CESAR BIO 9/128G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

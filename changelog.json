@@ -2864,5 +2864,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxosdm_xbayya",
+  "d": "2026-12-19T04:45:30.154Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT SRIRACHA 6/227G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_1475359"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_1475359",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:45:30.152Z",
+       "cleProduit": "cup:005671900365",
+       "instanceId": "a_202612190445303w2y",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:45:30.152Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT SRIRACHA 6/227G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur PIM FORT SRIRACHA 6/227G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

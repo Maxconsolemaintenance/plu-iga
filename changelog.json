@@ -1136,5 +1136,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtx3vz5_r6bf2f",
+  "d": "2026-12-19T04:29:15.041Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur TETES DE PERSIL 6/42G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_aiy38z"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_aiy38z",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:29:15.039Z",
+       "cleProduit": "cup:006856712730",
+       "instanceId": "a_202612190429150j6d",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:29:15.039Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur TETES DE PERSIL 6/42G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur TETES DE PERSIL 6/42G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

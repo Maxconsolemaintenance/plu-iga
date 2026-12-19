@@ -2053,5 +2053,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxl3cp_frtooo",
+  "d": "2026-12-19T04:42:37.753Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur FRSHGOUR BRIOCHE CROUTON 12/128G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_5kye6t"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_5kye6t",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:42:37.750Z",
+       "cleProduit": "cup:078735910345",
+       "instanceId": "a_20261219044237ffou",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:42:37.750Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur FRSHGOUR BRIOCHE CROUTON 12/128G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur FRSHGOUR BRIOCHE CROUTON 12/128G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

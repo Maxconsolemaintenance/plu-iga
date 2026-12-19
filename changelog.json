@@ -2287,5 +2287,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxmosg_k3yyic",
+  "d": "2026-12-19T04:43:52.192Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM OIGN CROUST LEG SALES 12/99G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1yj6tsm"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1yj6tsm",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:43:52.191Z",
+       "cleProduit": "cup:078735917550",
+       "instanceId": "a_20261219044352n9q0",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:43:52.191Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM OIGN CROUST LEG SALES 12/99G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM OIGN CROUST LEG SALES 12/99G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

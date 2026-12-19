@@ -1,1 +1,32 @@
-[]
+[
+ {
+  "id": "j_mxtwkf5s_1q6c4w",
+  "d": "2026-12-19T04:14:06.784Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur LITEHOUS TREMPETTE RANCH 60/85G : retiré",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1dqq4kq",
+     "tags",
+     "[instanceId=a_20261211212458kjc4]",
+     "retire"
+    ],
+    "k": "~",
+    "o": false,
+    "n": true,
+    "l": "Tag « 🥗 Produits pour les filles » sur LITEHOUS TREMPETTE RANCH 60/85G : retiré"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur LITEHOUS TREMPETTE RANCH 60/85G : retiré": [
+    "non",
+    "oui"
+   ]
+  }
+ }
+]

@@ -1828,5 +1828,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxk5xh_ag28hx",
+  "d": "2026-12-19T04:41:54.437Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur COEURS DE ROMAINE 12/3UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1llqwmb"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1llqwmb",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:41:54.435Z",
+       "cleProduit": "cup:001111091629",
+       "instanceId": "a_20261219044154eygt",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:41:54.435Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur COEURS DE ROMAINE 12/3UN"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur COEURS DE ROMAINE 12/3UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

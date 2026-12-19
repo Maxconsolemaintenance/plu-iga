@@ -1918,5 +1918,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxkuxn_c2b258",
+  "d": "2026-12-19T04:42:26.843Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTON PARMESAN CESAR 12/142G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_6qv21u"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_6qv21u",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:42:26.841Z",
+       "cleProduit": "cup:078735910024",
+       "instanceId": "a_202612190442266x5z",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:42:26.841Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTON PARMESAN CESAR 12/142G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTON PARMESAN CESAR 12/142G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -611,5 +611,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwypvd_fkibof",
+  "d": "2026-12-19T04:25:13.849Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur COMP BASILIC BOUQUETS 6/20G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_b5ugwu"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_b5ugwu",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:25:13.848Z",
+       "cleProduit": "cup:062173000125",
+       "instanceId": "a_20261219042513xow4",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:25:13.848Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur COMP BASILIC BOUQUETS 6/20G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur COMP BASILIC BOUQUETS 6/20G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

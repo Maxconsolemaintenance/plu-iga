@@ -2286,6 +2286,26 @@
     }
    ],
    "majLe": "2026-12-19T04:43:59.778Z"
+  },
+  "h_su9327": {
+   "_id": "h_su9327",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:44:48.079Z",
+     "cleProduit": "cup:077869500004",
+     "instanceId": "a_2026121904444809ey",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:44:48.079Z"
   }
  },
  "defautsEtiquette": {

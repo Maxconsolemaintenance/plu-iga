@@ -701,5 +701,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwz9un_h9w8j9",
+  "d": "2026-12-19T04:25:39.743Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur COMP ESTRAGON BOUQUETS 6/20G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_17gtuvy"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_17gtuvy",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:25:39.741Z",
+       "cleProduit": "cup:062528050892",
+       "instanceId": "a_20261219042539xldb",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:25:39.741Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur COMP ESTRAGON BOUQUETS 6/20G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur COMP ESTRAGON BOUQUETS 6/20G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

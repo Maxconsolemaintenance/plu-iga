@@ -1963,5 +1963,95 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxkxfd_dqopmt",
+  "d": "2026-12-19T04:42:30.073Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTONS FROM&AIL 12/142G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1ktnfwg"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1ktnfwg",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:42:30.073Z",
+       "cleProduit": "cup:078735910006",
+       "instanceId": "a_202612190442301qhs",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:42:30.073Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTONS FROM&AIL 12/142G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTONS FROM&AIL 12/142G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxtxkzuu_erwta4",
+  "d": "2026-12-19T04:42:33.222Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTONS RANCH 12/142G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_y6td41"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_y6td41",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:42:33.220Z",
+       "cleProduit": "cup:078735910731",
+       "instanceId": "a_20261219044233up3m",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:42:33.220Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTONS RANCH 12/142G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTONS RANCH 12/142G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

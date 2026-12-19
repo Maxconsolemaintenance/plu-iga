@@ -388,5 +388,49 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwviq5_awomd5",
+  "d": "2026-12-19T04:22:44.621Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur CORIANDRE 12/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_137569"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_137569",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:22:44.618Z",
+       "instanceId": "a_202612190422443ogr",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:22:44.618Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur CORIANDRE 12/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur CORIANDRE 12/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

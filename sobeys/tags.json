@@ -1509,6 +1509,26 @@
     }
    ],
    "majLe": "2026-12-19T04:25:06.498Z"
+  },
+  "h_b5ugwu": {
+   "_id": "h_b5ugwu",
+   "tags": [
+    {
+     "tagId": "surveiller",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:25:13.848Z",
+     "cleProduit": "cup:062173000125",
+     "instanceId": "a_20261219042513xow4",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:25:13.848Z"
   }
  },
  "defautsEtiquette": {

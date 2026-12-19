@@ -477,5 +477,49 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwvy0e_cb5ypz",
+  "d": "2026-12-19T04:23:04.430Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur PERSIL ITALIEN 12/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_ojunko"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_ojunko",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:23:04.428Z",
+       "instanceId": "a_20261219042304pv04",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:23:04.428Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur PERSIL ITALIEN 12/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur PERSIL ITALIEN 12/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

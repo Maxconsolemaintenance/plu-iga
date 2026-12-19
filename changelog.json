@@ -2594,5 +2594,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxobdf_rxjrjb",
+  "d": "2026-12-19T04:45:08.115Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT GHOST 6/75G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_1475572"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_1475572",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:45:08.111Z",
+       "cleProduit": "cup:005671900372",
+       "instanceId": "a_20261219044508ycmm",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:45:08.111Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT GHOST 6/75G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur PIM FORT GHOST 6/75G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

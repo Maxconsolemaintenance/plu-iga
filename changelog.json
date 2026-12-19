@@ -73,5 +73,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwn12h_3s3t52",
+  "d": "2026-12-19T04:16:08.489Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur ANANAS GR6 6/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_e3tfsz"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_e3tfsz",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:16:08.487Z",
+       "cleProduit": "plu:4433",
+       "instanceId": "a_20261219041608du8z",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:16:08.487Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur ANANAS GR6 6/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur ANANAS GR6 6/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

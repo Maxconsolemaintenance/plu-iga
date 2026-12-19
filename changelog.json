@@ -1783,5 +1783,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxjwza_90c1tm",
+  "d": "2026-12-19T04:41:42.838Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur MELON SANTA CLAUS 1X10KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_xp9dvb"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_xp9dvb",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:41:42.834Z",
+       "cleProduit": "plu:4336",
+       "instanceId": "a_20261219044142jbh7",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:41:42.834Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur MELON SANTA CLAUS 1X10KG"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur MELON SANTA CLAUS 1X10KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

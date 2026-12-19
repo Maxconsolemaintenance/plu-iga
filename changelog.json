@@ -926,5 +926,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwzrlt_mi6mld",
+  "d": "2026-12-19T04:26:02.753Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur COMP SAUGE BOUQUETS 6/20G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1fgupx2"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1fgupx2",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:26:02.751Z",
+       "cleProduit": "cup:062528050889",
+       "instanceId": "a_20261219042602ed02",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:26:02.751Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur COMP SAUGE BOUQUETS 6/20G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur COMP SAUGE BOUQUETS 6/20G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

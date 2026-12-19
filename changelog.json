@@ -2684,5 +2684,95 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxoifc_tkylv1",
+  "d": "2026-12-19T04:45:17.256Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT JALAPENO 6/227G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1nwlxoa"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1nwlxoa",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:45:17.253Z",
+       "cleProduit": "cup:003338370504",
+       "instanceId": "a_20261219044517n1po",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:45:17.253Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT JALAPENO 6/227G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur PIM FORT JALAPENO 6/227G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxtxol07_utvqx1",
+  "d": "2026-12-19T04:45:20.599Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT MELANGE 6/227G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_1475358"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_1475358",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:45:20.597Z",
+       "cleProduit": "cup:005671900367",
+       "instanceId": "a_20261219044520grdg",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:45:20.597Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT MELANGE 6/227G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur PIM FORT MELANGE 6/227G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

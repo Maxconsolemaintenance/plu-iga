@@ -1873,5 +1873,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxkr0d_bjl6ym",
+  "d": "2026-12-19T04:42:21.757Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTON CESAR CLASSIQE 12/142G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1xmwpa5"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1xmwpa5",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:42:21.754Z",
+       "cleProduit": "cup:008735910019",
+       "instanceId": "a_20261219044221csul",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:42:21.754Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTON CESAR CLASSIQE 12/142G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM CROUTON CESAR CLASSIQE 12/142G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

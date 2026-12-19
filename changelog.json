@@ -1603,5 +1603,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtximhe_5lf2hr",
+  "d": "2026-12-19T04:40:42.578Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POMME TERRE FOUR 5LB 10/2.27KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1jjf8l2"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1jjf8l2",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:40:42.576Z",
+       "cleProduit": "cup:077869500051",
+       "instanceId": "a_202612190440427p3t",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:40:42.576Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POMME TERRE FOUR 5LB 10/2.27KG"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POMME TERRE FOUR 5LB 10/2.27KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

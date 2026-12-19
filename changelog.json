@@ -1513,5 +1513,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxif1n_3aka0f",
+  "d": "2026-12-19T04:40:32.939Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POM TER BEURRE 5LBS 10/2.27KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1l3ky1h"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1l3ky1h",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:40:32.937Z",
+       "cleProduit": "cup:077869500001",
+       "instanceId": "a_2026121904403244lb",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:40:32.937Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POM TER BEURRE 5LBS 10/2.27KG"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POM TER BEURRE 5LBS 10/2.27KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

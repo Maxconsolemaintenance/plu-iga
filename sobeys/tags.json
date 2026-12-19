@@ -54,6 +54,17 @@
    "identification": true,
    "majLe": null,
    "supprime": false
+  },
+  {
+   "id": "surveiller",
+   "nom": "Items à surveiller",
+   "emoji": "👀",
+   "couleur": "#00838f",
+   "systeme": true,
+   "permanent": true,
+   "identification": true,
+   "majLe": null,
+   "supprime": false
   }
  ],
  "items": {
@@ -655,15 +666,15 @@
      "note": "",
      "fait": false,
      "faitLe": null,
-     "retire": false,
+     "retire": true,
      "auteur": "Max",
-     "majLe": "2026-12-11T21:24:58.591Z",
+     "majLe": "2026-12-19T04:14:06.781Z",
      "cleProduit": "cup:007766116597",
      "instanceId": "a_20261211212458kjc4",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-11T21:24:58.591Z"
+   "majLe": "2026-12-19T04:14:06.781Z"
   },
   "h_1f4fwdp": {
    "_id": "h_1f4fwdp",

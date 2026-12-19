@@ -2526,6 +2526,26 @@
     }
    ],
    "majLe": "2026-12-19T04:46:24.975Z"
+  },
+  "h_gn3c4n": {
+   "_id": "h_gn3c4n",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:46:36.031Z",
+     "cleProduit": "cup:001466878013",
+     "instanceId": "a_20261219044636v33h",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:46:36.031Z"
   }
  },
  "defautsEtiquette": {

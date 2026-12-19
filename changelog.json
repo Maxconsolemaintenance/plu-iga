@@ -1091,5 +1091,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtx3sy0_qgt2yj",
+  "d": "2026-12-19T04:29:11.112Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur TETES DE CORIANDRE 6/42G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_z5vxb"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_z5vxb",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:29:11.111Z",
+       "cleProduit": "cup:006856712725",
+       "instanceId": "a_202612190429117op1",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:29:11.111Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur TETES DE CORIANDRE 6/42G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur TETES DE CORIANDRE 6/42G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

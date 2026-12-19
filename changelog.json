@@ -2098,5 +2098,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxlnjk_g530cx",
+  "d": "2026-12-19T04:43:03.920Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur FIGUES NOIRES CAISSE 1/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_11125tn"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_11125tn",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:43:03.917Z",
+       "cleProduit": "plu:4269",
+       "instanceId": "a_2026121904430323eg",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:43:03.917Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur FIGUES NOIRES CAISSE 1/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur FIGUES NOIRES CAISSE 1/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

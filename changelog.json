@@ -1738,5 +1738,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxj1hb_819pji",
+  "d": "2026-12-19T04:41:02.015Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur MANGUE PALMER 7-9 8/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_625vum"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_625vum",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:41:02.013Z",
+       "cleProduit": "plu:3363",
+       "instanceId": "a_202612190441027ns4",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:41:02.013Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur MANGUE PALMER 7-9 8/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur MANGUE PALMER 7-9 8/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

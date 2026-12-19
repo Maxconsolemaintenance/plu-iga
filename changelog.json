@@ -2143,5 +2143,63 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxm61x_hw8j2k",
+  "d": "2026-12-19T04:43:27.909Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur FRAISES 1LB 8/454G : auteur ; Tag « 📦 Vérifier l'inventaire » sur FRAISES 1LB 8/454G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1s84ym6",
+     "tags",
+     "[instanceId=a_20261209175347qqlg]",
+     "auteur"
+    ],
+    "k": "~",
+    "o": "Nathan",
+    "n": "Max",
+    "l": "Tag « 🥗 Produits pour les filles » sur FRAISES 1LB 8/454G : auteur"
+   },
+   {
+    "c": [
+     "items",
+     "h_1s84ym6",
+     "tags",
+     "[instanceId=a_20261219044327xfjw]"
+    ],
+    "k": "+",
+    "n": {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:43:27.904Z",
+     "cleProduit": "plu:41333",
+     "instanceId": "a_20261219044327xfjw",
+     "creePar": "Max"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur FRAISES 1LB 8/454G"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur FRAISES 1LB 8/454G : auteur": [
+    "Nathan",
+    "Max"
+   ],
+   "Tag « 📦 Vérifier l'inventaire » sur FRAISES 1LB 8/454G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

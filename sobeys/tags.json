@@ -2466,6 +2466,46 @@
     }
    ],
    "majLe": "2026-12-19T04:45:30.152Z"
+  },
+  "p_1476629": {
+   "_id": "p_1476629",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:45:34.271Z",
+     "cleProduit": "cup:005671900352",
+     "instanceId": "a_20261219044534y865",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:45:34.271Z"
+  },
+  "p_1476209": {
+   "_id": "p_1476209",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:45:37.575Z",
+     "cleProduit": "cup:005671900353",
+     "instanceId": "a_20261219044537wtjb",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:45:37.575Z"
   }
  },
  "defautsEtiquette": {

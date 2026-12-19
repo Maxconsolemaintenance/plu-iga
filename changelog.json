@@ -521,5 +521,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwy3x5_dsjukx",
+  "d": "2026-12-19T04:24:45.401Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur COMP THYM BOUQUETS 6/20G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1gf5pfj"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1gf5pfj",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:24:45.399Z",
+       "cleProduit": "cup:062528050885",
+       "instanceId": "a_20261219042445pyk7",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:24:45.399Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur COMP THYM BOUQUETS 6/20G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur COMP THYM BOUQUETS 6/20G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

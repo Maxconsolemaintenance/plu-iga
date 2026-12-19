@@ -254,13 +254,27 @@
      "faitLe": null,
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-08T20:11:48.083Z",
+     "majLe": "2026-12-19T04:37:36.037Z",
      "cleProduit": "cup:088804800028",
      "instanceId": "a_20261208201148ts4j",
      "creePar": "Max"
+    },
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:37:36.036Z",
+     "cleProduit": "cup:088804800028",
+     "instanceId": "a_20261219043736ukq1",
+     "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-08T20:11:48.083Z"
+   "majLe": "2026-12-19T04:37:36.037Z"
   },
   "p_1349027": {
    "_id": "p_1349027",

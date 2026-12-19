@@ -1311,6 +1311,26 @@
     }
    ],
    "majLe": "2026-12-19T04:16:29.023Z"
+  },
+  "p_8662": {
+   "_id": "p_8662",
+   "tags": [
+    {
+     "tagId": "filles",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:16:56.340Z",
+     "cleProduit": "plu:4688",
+     "instanceId": "a_20261219041656hmi1",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:16:56.340Z"
   }
  },
  "defautsEtiquette": {

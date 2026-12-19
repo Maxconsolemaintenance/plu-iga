@@ -607,8 +607,8 @@
      "fait": false,
      "faitLe": null,
      "retire": false,
-     "auteur": "Nathan",
-     "majLe": "2026-12-10T15:30:06.897Z",
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:43:27.906Z",
      "cleProduit": "plu:41333",
      "instanceId": "a_20261209175347qqlg",
      "creePar": "Max"
@@ -626,9 +626,23 @@
      "cleProduit": "plu:41333",
      "instanceId": "a_20261210153006az4t",
      "creePar": "Nathan"
+    },
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:43:27.904Z",
+     "cleProduit": "plu:41333",
+     "instanceId": "a_20261219044327xfjw",
+     "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-10T15:38:38.991Z"
+   "majLe": "2026-12-19T04:43:27.906Z"
   },
   "h_1qn53rb": {
    "_id": "h_1qn53rb",

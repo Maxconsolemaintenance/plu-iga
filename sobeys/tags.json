@@ -1930,6 +1930,26 @@
     }
    ],
    "majLe": "2026-12-19T04:40:42.576Z"
+  },
+  "h_dqkidz": {
+   "_id": "h_dqkidz",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:40:46.127Z",
+     "cleProduit": "cup:077869500054",
+     "instanceId": "a_20261219044046z0pj",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:40:46.127Z"
   }
  },
  "defautsEtiquette": {

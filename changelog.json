@@ -791,5 +791,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwzh8s_j96zw5",
+  "d": "2026-12-19T04:25:49.324Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur COMP MENTHE BOUQUETS 6/20G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_176p334"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_176p334",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:25:49.321Z",
+       "cleProduit": "cup:062528050887",
+       "instanceId": "a_20261219042549n72q",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:25:49.321Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur COMP MENTHE BOUQUETS 6/20G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur COMP MENTHE BOUQUETS 6/20G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

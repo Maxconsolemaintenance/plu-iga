@@ -3044,5 +3044,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxq77l_116tjsb",
+  "d": "2026-12-19T04:46:36.033Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur RAISINS VERTS PREMIUM 8/908G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_gn3c4n"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_gn3c4n",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:46:36.031Z",
+       "cleProduit": "cup:001466878013",
+       "instanceId": "a_20261219044636v33h",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:46:36.031Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur RAISINS VERTS PREMIUM 8/908G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur RAISINS VERTS PREMIUM 8/908G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

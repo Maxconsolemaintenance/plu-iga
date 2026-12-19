@@ -1312,5 +1312,49 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtx50be_v6p66u",
+  "d": "2026-12-19T04:30:07.322Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur CORIANDRE FRAICHE 24/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1o95ga7"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1o95ga7",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:30:07.319Z",
+       "instanceId": "a_202612190430072tii",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:30:07.319Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur CORIANDRE FRAICHE 24/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur CORIANDRE FRAICHE 24/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -1686,9 +1686,23 @@
      "cleProduit": "cup:006856714320",
      "instanceId": "a_20261219042838z9um",
      "creePar": "Max"
+    },
+    {
+     "tagId": "surveiller",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:29:28.163Z",
+     "cleProduit": "cup:006856714320",
+     "instanceId": "a_202612190429282av7",
+     "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-19T04:28:49.750Z"
+   "majLe": "2026-12-19T04:29:28.163Z"
   },
   "h_jpmvqq": {
    "_id": "h_jpmvqq",

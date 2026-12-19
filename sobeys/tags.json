@@ -2070,6 +2070,46 @@
     }
    ],
    "majLe": "2026-12-19T04:42:26.841Z"
+  },
+  "h_1ktnfwg": {
+   "_id": "h_1ktnfwg",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:42:30.073Z",
+     "cleProduit": "cup:078735910006",
+     "instanceId": "a_202612190442301qhs",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:42:30.073Z"
+  },
+  "h_y6td41": {
+   "_id": "h_y6td41",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:42:33.220Z",
+     "cleProduit": "cup:078735910731",
+     "instanceId": "a_20261219044233up3m",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:42:33.220Z"
   }
  },
  "defautsEtiquette": {

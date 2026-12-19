@@ -2242,5 +2242,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxml2u_jzgxp8",
+  "d": "2026-12-19T04:43:47.382Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM OIGN CROUST AIL POIVRE 12/99G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_163m3ci"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_163m3ci",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:43:47.380Z",
+       "cleProduit": "cup:078735917551",
+       "instanceId": "a_20261219044347r6um",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:43:47.380Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM OIGN CROUST AIL POIVRE 12/99G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM OIGN CROUST AIL POIVRE 12/99G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

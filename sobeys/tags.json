@@ -2178,6 +2178,26 @@
     }
    ],
    "majLe": "2026-12-19T04:43:03.917Z"
+  },
+  "h_163m3ci": {
+   "_id": "h_163m3ci",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:43:47.380Z",
+     "cleProduit": "cup:078735917551",
+     "instanceId": "a_20261219044347r6um",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:43:47.380Z"
   }
  },
  "defautsEtiquette": {

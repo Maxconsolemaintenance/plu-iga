@@ -836,5 +836,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwzkjz_kzmfe2",
+  "d": "2026-12-19T04:25:53.615Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur COMP ORIGAN BOUQUETS 6/20G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_jglu56"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_jglu56",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:25:53.613Z",
+       "cleProduit": "cup:062528050891",
+       "instanceId": "a_202612190425536h3e",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:25:53.613Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur COMP ORIGAN BOUQUETS 6/20G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur COMP ORIGAN BOUQUETS 6/20G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

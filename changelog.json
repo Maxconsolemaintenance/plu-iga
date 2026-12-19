@@ -881,5 +881,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwznjt_l45fkd",
+  "d": "2026-12-19T04:25:57.497Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur COMP ROMARIN BOUQUETS 6/20G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_u7bjoj"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_u7bjoj",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:25:57.495Z",
+       "cleProduit": "cup:062173000525",
+       "instanceId": "a_20261219042557k6vu",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:25:57.495Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur COMP ROMARIN BOUQUETS 6/20G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur COMP ROMARIN BOUQUETS 6/20G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

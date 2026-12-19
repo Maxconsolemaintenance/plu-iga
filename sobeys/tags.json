@@ -2130,6 +2130,26 @@
     }
    ],
    "majLe": "2026-12-19T04:42:37.750Z"
+  },
+  "h_11125tn": {
+   "_id": "h_11125tn",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:43:03.917Z",
+     "cleProduit": "plu:4269",
+     "instanceId": "a_2026121904430323eg",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:43:03.917Z"
   }
  },
  "defautsEtiquette": {

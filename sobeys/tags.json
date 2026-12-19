@@ -2446,6 +2446,26 @@
     }
    ],
    "majLe": "2026-12-19T04:45:26.356Z"
+  },
+  "p_1475359": {
+   "_id": "p_1475359",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:45:30.152Z",
+     "cleProduit": "cup:005671900365",
+     "instanceId": "a_202612190445303w2y",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:45:30.152Z"
   }
  },
  "defautsEtiquette": {

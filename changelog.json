@@ -6945,5 +6945,45 @@
     "2026-12-18T14:15:11.029Z"
    ]
   }
+ },
+ {
+  "id": "j_mxtscfj2_1w3jhd",
+  "d": "2026-12-19T02:15:55.550Z",
+  "u": "Max",
+  "a": "ajout",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "id_mxtscfj1_o180l9",
+  "plu": "4021",
+  "n": "POMME JAUNE DELICIEUSE 18.14KG/1KG",
+  "r": "POMME JAUNE DELICIEUSE 18.14KG/1KG : ",
+  "det": [
+   {
+    "c": [],
+    "k": "+",
+    "n": {
+     "n": "POMME JAUNE DELICIEUSE 18.14KG/1KG",
+     "p": "4021",
+     "c": "02-04021-00000",
+     "cat": "Pommes",
+     "tags": [],
+     "notes": "",
+     "img": "",
+     "_id": "id_mxtscfj1_o180l9",
+     "stock": "utilise",
+     "photo": {
+      "path": "images/id_mxtscfj1_o180l9.jpg",
+      "v": 1797646555549
+     }
+    },
+    "l": ""
+   }
+  ],
+  "ch": {
+   "": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -1648,5 +1648,95 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxip81_60duxu",
+  "d": "2026-12-19T04:40:46.129Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POMME TERRE FRITE 5LB 10/2.27KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_dqkidz"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_dqkidz",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:40:46.127Z",
+       "cleProduit": "cup:077869500054",
+       "instanceId": "a_20261219044046z0pj",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:40:46.127Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POMME TERRE FRITE 5LB 10/2.27KG"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POMME TERRE FRITE 5LB 10/2.27KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxtxirur_7cc13j",
+  "d": "2026-12-19T04:40:49.539Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POMME TERRE PUREE 10/2.27KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1jk39bu"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1jk39bu",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:40:49.536Z",
+       "cleProduit": "cup:077869500053",
+       "instanceId": "a_20261219044049qw3c",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:40:49.536Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POMME TERRE PUREE 10/2.27KG"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POMME TERRE PUREE 10/2.27KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

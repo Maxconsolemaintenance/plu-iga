@@ -2819,5 +2819,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxopg7_wv1zbe",
+  "d": "2026-12-19T04:45:26.359Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT SERRANO 6/75G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1avx18z"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1avx18z",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:45:26.356Z",
+       "cleProduit": "cup:003338370501",
+       "instanceId": "a_20261219044526drow",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:45:26.356Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT SERRANO 6/75G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur PIM FORT SERRANO 6/75G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

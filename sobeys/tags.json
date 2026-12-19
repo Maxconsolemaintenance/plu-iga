@@ -1970,6 +1970,26 @@
     }
    ],
    "majLe": "2026-12-19T04:40:49.536Z"
+  },
+  "h_625vum": {
+   "_id": "h_625vum",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:41:02.013Z",
+     "cleProduit": "plu:3363",
+     "instanceId": "a_202612190441027ns4",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:41:02.013Z"
   }
  },
  "defautsEtiquette": {

@@ -298,5 +298,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwspj3_8hnhyk",
+  "d": "2026-12-19T04:20:33.471Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur TOUTPRET CAROTTES RAPEES 6/340g",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1ex4to2"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1ex4to2",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:20:33.468Z",
+       "cleProduit": "cup:062834128109",
+       "instanceId": "a_20261219042033iy58",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:20:33.468Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur TOUTPRET CAROTTES RAPEES 6/340g"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur TOUTPRET CAROTTES RAPEES 6/340g": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

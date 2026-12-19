@@ -2999,5 +2999,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxpyoj_10r8l0q",
+  "d": "2026-12-19T04:46:24.979Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur TOUTPRET PATATE DOUCE MORCEAUX 6/624g",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_1375605"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_1375605",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:46:24.975Z",
+       "cleProduit": "cup:062834128115",
+       "instanceId": "a_20261219044624qa4o",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:46:24.975Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur TOUTPRET PATATE DOUCE MORCEAUX 6/624g"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur TOUTPRET PATATE DOUCE MORCEAUX 6/624g": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

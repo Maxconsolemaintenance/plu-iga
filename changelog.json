@@ -1267,5 +1267,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtx4o7r_uywk0x",
+  "d": "2026-12-19T04:29:51.639Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur TETES DE PERSIL ITALIEN 6/42G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_h44mgu"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_h44mgu",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:29:51.638Z",
+       "cleProduit": "cup:006856712735",
+       "instanceId": "a_20261219042951ufm5",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:29:51.638Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur TETES DE PERSIL ITALIEN 6/42G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur TETES DE PERSIL ITALIEN 6/42G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

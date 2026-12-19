@@ -2332,5 +2332,95 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxms5i_l9xm0u",
+  "d": "2026-12-19T04:43:56.550Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM TORTILLA GARNIES SANTA FE 9/99G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1glqi10"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1glqi10",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:43:56.549Z",
+       "cleProduit": "cup:078735917504",
+       "instanceId": "a_20261219044356rebs",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:43:56.549Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM TORTILLA GARNIES SANTA FE 9/99G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM TORTILLA GARNIES SANTA FE 9/99G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxtxmun9_m77zyw",
+  "d": "2026-12-19T04:43:59.781Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM TORTILLA LEGEREMENT SALEE 9/99G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1186a8a"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1186a8a",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:43:59.778Z",
+       "cleProduit": "cup:078735917503",
+       "instanceId": "a_20261219044359thya",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:43:59.778Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM TORTILLA LEGEREMENT SALEE 9/99G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur FRESHGRM TORTILLA LEGEREMENT SALEE 9/99G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

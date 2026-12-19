@@ -2346,6 +2346,26 @@
     }
    ],
    "majLe": "2026-12-19T04:45:08.111Z"
+  },
+  "h_ynve8n": {
+   "_id": "h_ynve8n",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:45:13.476Z",
+     "cleProduit": "cup:005671900111",
+     "instanceId": "a_202612190445137un3",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:45:13.476Z"
   }
  },
  "defautsEtiquette": {

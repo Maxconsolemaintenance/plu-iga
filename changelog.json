@@ -746,5 +746,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwzd6s_ioc20s",
+  "d": "2026-12-19T04:25:44.068Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur COMP FEUILLES DE LAURIER 6/20G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1fa4qpk"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1fa4qpk",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:25:44.065Z",
+       "cleProduit": "cup:062528051269",
+       "instanceId": "a_20261219042544gs6x",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:25:44.065Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur COMP FEUILLES DE LAURIER 6/20G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur COMP FEUILLES DE LAURIER 6/20G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

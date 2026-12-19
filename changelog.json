@@ -1356,5 +1356,35 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtx53ll_wkg54i",
+  "d": "2026-12-19T04:30:11.577Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur CORIANDRE 12/1UN : retiré",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_137569",
+     "tags",
+     "[instanceId=a_202612190422443ogr]",
+     "retire"
+    ],
+    "k": "~",
+    "o": false,
+    "n": true,
+    "l": "Tag « 👀 Items à surveiller » sur CORIANDRE 12/1UN : retiré"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur CORIANDRE 12/1UN : retiré": [
+    "non",
+    "oui"
+   ]
+  }
  }
 ]

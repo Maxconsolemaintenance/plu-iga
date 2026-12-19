@@ -1990,6 +1990,26 @@
     }
    ],
    "majLe": "2026-12-19T04:41:02.013Z"
+  },
+  "h_xp9dvb": {
+   "_id": "h_xp9dvb",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:41:42.834Z",
+     "cleProduit": "plu:4336",
+     "instanceId": "a_20261219044142jbh7",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:41:42.834Z"
   }
  },
  "defautsEtiquette": {

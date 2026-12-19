@@ -1020,9 +1020,23 @@
      "cleProduit": "plu:4053",
      "instanceId": "a_20261217182717h0zb",
      "creePar": "Nathan"
+    },
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:31:50.765Z",
+     "cleProduit": "plu:4053",
+     "instanceId": "a_20261219043150ygn1",
+     "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-17T18:27:31.415Z"
+   "majLe": "2026-12-19T04:31:50.765Z"
   },
   "h_gqnek8": {
    "_id": "h_gqnek8",

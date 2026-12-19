@@ -1181,5 +1181,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtx42q4_sdlesl",
+  "d": "2026-12-19T04:29:23.788Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur MENTHE 6/42G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_15h3248"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_15h3248",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:29:23.786Z",
+       "cleProduit": "cup:006856712722",
+       "instanceId": "a_20261219042923lye1",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:29:23.786Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur MENTHE 6/42G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur MENTHE 6/42G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

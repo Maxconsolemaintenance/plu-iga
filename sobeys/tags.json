@@ -2306,6 +2306,26 @@
     }
    ],
    "majLe": "2026-12-19T04:44:48.079Z"
+  },
+  "h_ej43se": {
+   "_id": "h_ej43se",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:45:03.839Z",
+     "cleProduit": "cup:005671900119",
+     "instanceId": "a_202612190445035efr",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:45:03.839Z"
   }
  },
  "defautsEtiquette": {

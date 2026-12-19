@@ -1046,5 +1046,50 @@
     "oui"
    ]
   }
+ },
+ {
+  "id": "j_mxtx3msn_p10s5m",
+  "d": "2026-12-19T04:29:03.143Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur TETES BASILIC VERT 6/42G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_jpmvqq"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_jpmvqq",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:29:03.141Z",
+       "cleProduit": "cup:006856712720",
+       "instanceId": "a_20261219042903c849",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:29:03.141Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur TETES BASILIC VERT 6/42G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur TETES BASILIC VERT 6/42G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

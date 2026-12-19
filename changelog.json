@@ -566,5 +566,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwyk79_ejc93l",
+  "d": "2026-12-19T04:25:06.501Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur COMP ANETH BOUQUETS 6/20G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_4bc6vg"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_4bc6vg",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:25:06.498Z",
+       "cleProduit": "cup:062528050884",
+       "instanceId": "a_20261219042506rn0w",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:25:06.498Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur COMP ANETH BOUQUETS 6/20G"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur COMP ANETH BOUQUETS 6/20G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

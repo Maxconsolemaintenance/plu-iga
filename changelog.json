@@ -163,5 +163,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwo1zs_5h8orf",
+  "d": "2026-12-19T04:16:56.344Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur POIVRONS ROUGES DE SERRE 1/5KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_8662"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_8662",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:16:56.340Z",
+       "cleProduit": "plu:4688",
+       "instanceId": "a_20261219041656hmi1",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:16:56.340Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur POIVRONS ROUGES DE SERRE 1/5KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur POIVRONS ROUGES DE SERRE 1/5KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

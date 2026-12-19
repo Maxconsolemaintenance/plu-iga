@@ -1008,9 +1008,23 @@
      "cleProduit": "cup:078735917557",
      "instanceId": "a_20261217142648ckp7",
      "creePar": "Max"
+    },
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:43:44.100Z",
+     "cleProduit": "cup:078735917557",
+     "instanceId": "a_2026121904434491pc",
+     "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-18T14:15:06.454Z"
+   "majLe": "2026-12-19T04:43:44.100Z"
   },
   "h_11l767": {
    "_id": "h_11l767",

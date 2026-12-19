@@ -432,5 +432,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwvue8_bu26mz",
+  "d": "2026-12-19T04:22:59.744Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur PERSIL FRISE 60/1UN",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1ic4ggq"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1ic4ggq",
+     "tags": [
+      {
+       "tagId": "surveiller",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:22:59.743Z",
+       "cleProduit": "plu:4899",
+       "instanceId": "a_20261219042259kb0f",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:22:59.743Z"
+    },
+    "l": "Tag « 👀 Items à surveiller » sur PERSIL FRISE 60/1UN"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur PERSIL FRISE 60/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

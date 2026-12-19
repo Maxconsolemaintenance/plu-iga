@@ -1558,5 +1558,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxija8_4jwppt",
+  "d": "2026-12-19T04:40:38.432Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POM TER ROTIES 5LBS 10/2.27KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_vg3n6e"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_vg3n6e",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:40:38.429Z",
+       "cleProduit": "cup:077869500002",
+       "instanceId": "a_2026121904403810y3",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:40:38.429Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POM TER ROTIES 5LBS 10/2.27KG"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur MAMZELLS POM TER ROTIES 5LBS 10/2.27KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

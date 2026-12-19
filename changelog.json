@@ -1472,5 +1472,46 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxemjs_2h8gu4",
+  "d": "2026-12-19T04:37:36.040Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur ATTITUDE SALADE BEBE EPINARD 9/312G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_tcd4h5",
+     "tags",
+     "[instanceId=a_20261219043736ukq1]"
+    ],
+    "k": "+",
+    "n": {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:37:36.036Z",
+     "cleProduit": "cup:088804800028",
+     "instanceId": "a_20261219043736ukq1",
+     "creePar": "Max"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur ATTITUDE SALADE BEBE EPINARD 9/312G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur ATTITUDE SALADE BEBE EPINARD 9/312G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

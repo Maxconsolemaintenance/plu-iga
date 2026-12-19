@@ -2639,5 +2639,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxofid_soialh",
+  "d": "2026-12-19T04:45:13.477Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT HABANERO 6/75G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_ynve8n"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_ynve8n",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:45:13.476Z",
+       "cleProduit": "cup:005671900111",
+       "instanceId": "a_202612190445137un3",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:45:13.476Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT HABANERO 6/75G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur PIM FORT HABANERO 6/75G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

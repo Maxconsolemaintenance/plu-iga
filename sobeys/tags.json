@@ -2198,6 +2198,26 @@
     }
    ],
    "majLe": "2026-12-19T04:43:47.380Z"
+  },
+  "h_1yj6tsm": {
+   "_id": "h_1yj6tsm",
+   "tags": [
+    {
+     "tagId": "inventaire",
+     "taille": null,
+     "type": null,
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-19T04:43:52.191Z",
+     "cleProduit": "cup:078735917550",
+     "instanceId": "a_20261219044352n9q0",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-19T04:43:52.191Z"
   }
  },
  "defautsEtiquette": {

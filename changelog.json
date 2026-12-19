@@ -118,5 +118,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtwngww_4126xf",
+  "d": "2026-12-19T04:16:29.024Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🥗 Produits pour les filles » sur POIVRON VERT DOUX 1/11.34KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_j9kg2i"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_j9kg2i",
+     "tags": [
+      {
+       "tagId": "filles",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:16:29.023Z",
+       "cleProduit": "plu:4065",
+       "instanceId": "a_20261219041629wycg",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:16:29.023Z"
+    },
+    "l": "Tag « 🥗 Produits pour les filles » sur POIVRON VERT DOUX 1/11.34KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🥗 Produits pour les filles » sur POIVRON VERT DOUX 1/11.34KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

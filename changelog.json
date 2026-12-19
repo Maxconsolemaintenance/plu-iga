@@ -2549,5 +2549,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxo82q_q86piy",
+  "d": "2026-12-19T04:45:03.842Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT FRESNO 6/227G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_ej43se"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_ej43se",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:45:03.839Z",
+       "cleProduit": "cup:005671900119",
+       "instanceId": "a_202612190445035efr",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:45:03.839Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT FRESNO 6/227G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur PIM FORT FRESNO 6/227G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

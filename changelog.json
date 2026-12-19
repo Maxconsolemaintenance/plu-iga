@@ -1016,5 +1016,35 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtx3cgo_ozi55u",
+  "d": "2026-12-19T04:28:49.752Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 👀 Items à surveiller » sur MEL HERBES POUR VOLAILLE 6/42G : retiré",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_15jrh60",
+     "tags",
+     "[instanceId=a_20261219042838z9um]",
+     "retire"
+    ],
+    "k": "~",
+    "o": false,
+    "n": true,
+    "l": "Tag « 👀 Items à surveiller » sur MEL HERBES POUR VOLAILLE 6/42G : retiré"
+   }
+  ],
+  "ch": {
+   "Tag « 👀 Items à surveiller » sur MEL HERBES POUR VOLAILLE 6/42G : retiré": [
+    "non",
+    "oui"
+   ]
+  }
  }
 ]

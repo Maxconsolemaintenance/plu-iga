@@ -2774,5 +2774,50 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxtxonia_vsp4js",
+  "d": "2026-12-19T04:45:23.842Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT SCOTCH BONNET 6/75G",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_1475540"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_1475540",
+     "tags": [
+      {
+       "tagId": "inventaire",
+       "taille": null,
+       "type": null,
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-19T04:45:23.840Z",
+       "cleProduit": "cup:005671900371",
+       "instanceId": "a_20261219044523jx1r",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-19T04:45:23.840Z"
+    },
+    "l": "Tag « 📦 Vérifier l'inventaire » sur PIM FORT SCOTCH BONNET 6/75G"
+   }
+  ],
+  "ch": {
+   "Tag « 📦 Vérifier l'inventaire » sur PIM FORT SCOTCH BONNET 6/75G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

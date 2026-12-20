@@ -1,9 +1,9 @@
 {
-  "version": "V11.2",
-  "build": 35,
-  "publishedAt": "2026-12-20T12:30:12.296070Z",
+  "version": "V11.3",
+  "build": 36,
+  "publishedAt": "2026-12-20T13:06:04.089264Z",
   "files": {
-    "IGA_PLU.html": "dabbd186ed19521abb33fa0cd95f577c6fbe1b5f0c1b43708d3d1cfdb81d1a41",
+    "IGA_PLU.html": "c6b3ddf07345edb87a3bce6d368c81f19aacc611ca14895ed7dda8a5be3a6c3b",
     "sobeys-lib/sobeys-ui.js": "b1d615f6490b9b5131815ba5defb9e5f42b2d612c7bd254e1583062cf5894886",
     "sobeys-lib/bottin-tags.js": "4e87601cd8f47f684f15c5836bc93f90796a9a1474ddcf44fb6136056f0fadb3",
     "sobeys-lib/plu-v10-core.js": "56919716d0f004350562bb5b1eb91e4178069857445649ae96f34110dd8e5d26"

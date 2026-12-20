@@ -196,3 +196,126 @@ renderPropositions = renderCommandesChecklistV10;
     }, 80);
   });
 })();
+
+/* V11-OTA-UI */
+(function(){
+  const a = window.AndroidApp;
+  if (!a || typeof a.verifierMiseAJour !== 'function') return;
+
+  function initOtaUi() {
+    if (document.getElementById('v11OtaBanner')) return;
+
+    const st = document.createElement('style');
+    st.textContent = [
+      '#v11OtaBanner{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1b3a1e;border-bottom:1px solid #2e7d32;color:#e8f5e9;padding:8px 10px;font-size:13.5px;font-weight:600}',
+      '#v11OtaBanner[hidden]{display:none!important}',
+      '#v11OtaBanner .btn{padding:6px 12px;font-size:13px;white-space:nowrap;flex-shrink:0}',
+      '#v11OtaSet{margin:10px 0 6px;padding:10px;background:#181f19;border:1px solid #2d3f2f;border-radius:10px}',
+      '#v11OtaSet h3{margin:0 0 6px}',
+      '#v11OtaVer{font-size:.86em;color:#cfcfcf;margin-bottom:8px}',
+      '#v11OtaActions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}',
+      '#v11OtaStatus{font-size:.85em;color:#b0bec5;margin-top:8px;min-height:1.2em}'
+    ].join('');
+    document.head.appendChild(st);
+
+    // 1. Bandeau en haut de l'écran principal
+    const banner = document.createElement('div');
+    banner.id = 'v11OtaBanner';
+    banner.hidden = true;
+    banner.setAttribute('role', 'status');
+    banner.innerHTML = '<span id="v11OtaTxt"></span><button type="button" class="btn p" id="v11OtaApplyB">Mettre à jour</button>';
+    const sticky = document.querySelector('#s .home-sticky') || document.getElementById('s') || document.body;
+    sticky.insertBefore(banner, sticky.firstChild);
+
+    // 2. Section compacte dans Paramètres
+    const setp = document.querySelector('#set .setp');
+    if (setp) {
+      const box = document.createElement('div');
+      box.id = 'v11OtaSet';
+      box.innerHTML =
+        '<h3>🔄 Mise à jour de l\'application</h3>' +
+        '<div id="v11OtaVer"></div>' +
+        '<div id="v11OtaActions">' +
+          '<button type="button" class="btn" id="v11OtaCheckB">Vérifier les mises à jour</button>' +
+          '<button type="button" class="btn p" id="v11OtaSetApplyB" hidden>Mettre à jour</button>' +
+        '</div>' +
+        '<div id="v11OtaStatus"></div>';
+      const lastChild = setp.lastElementChild;
+      if (lastChild && /PLU IGA Version/.test(lastChild.textContent || '')) {
+        setp.insertBefore(box, lastChild);
+      } else {
+        setp.appendChild(box);
+      }
+    }
+
+    function majVersionLocale() {
+      const el = document.getElementById('v11OtaVer');
+      if (!el) return;
+      try {
+        const raw = typeof a.versionLocale === 'function' ? a.versionLocale() : '';
+        const info = raw ? JSON.parse(raw) : { version: 'V11', build: 33, source: 'apk' };
+        const srcTxt = info.source === 'ota' ? 'en ligne' : 'APK';
+        el.textContent = 'Version active : ' + (info.version || 'V11') + ' (build ' + (info.build || 33) + ') — ' + srcTxt;
+      } catch (e) {
+        el.textContent = 'Version active : V11 (build 33) — APK';
+      }
+    }
+
+    function appliquerMaj() {
+      try {
+        if (typeof a.appliquerMiseAJour === 'function') a.appliquerMiseAJour();
+      } catch (e) { console.warn('OTA apply', e); }
+    }
+
+    function afficherMajPrete(info) {
+      const ver = (info && info.version) ? String(info.version) : 'nouvelle version';
+      const txt = document.getElementById('v11OtaTxt');
+      if (txt) txt.textContent = '🆕 Mise à jour ' + ver + ' prête';
+      const b = document.getElementById('v11OtaBanner');
+      if (b) b.hidden = false;
+      const sb = document.getElementById('v11OtaSetApplyB');
+      if (sb) sb.hidden = false;
+      const stEl = document.getElementById('v11OtaStatus');
+      if (stEl) stEl.textContent = '🆕 Mise à jour ' + ver + ' prête';
+      majVersionLocale();
+    }
+
+    function majStatut(info) {
+      const stEl = document.getElementById('v11OtaStatus');
+      const sb = document.getElementById('v11OtaSetApplyB');
+      const st = info && info.status ? String(info.status) : '';
+      if (st === 'checking') {
+        if (stEl) stEl.textContent = '⏳ Vérification…';
+      } else if (st === 'up_to_date') {
+        if (stEl) stEl.textContent = '✅ À jour';
+        if (sb) sb.hidden = true;
+      } else if (st === 'ready') {
+        afficherMajPrete(info);
+      } else if (st === 'offline') {
+        if (stEl) stEl.textContent = '📴 Hors ligne';
+      } else if (st === 'error') {
+        if (stEl) stEl.textContent = '⚠️ ' + ((info && info.message) || 'Erreur de vérification');
+      }
+    }
+
+    const applyBtn = document.getElementById('v11OtaApplyB');
+    if (applyBtn) applyBtn.addEventListener('click', appliquerMaj);
+    const setApplyBtn = document.getElementById('v11OtaSetApplyB');
+    if (setApplyBtn) setApplyBtn.addEventListener('click', appliquerMaj);
+    const checkBtn = document.getElementById('v11OtaCheckB');
+    if (checkBtn) checkBtn.addEventListener('click', () => {
+      majStatut({ status: 'checking' });
+      try { a.verifierMiseAJour(); } catch (e) { majStatut({ status: 'error', message: String(e) }); }
+    });
+
+    window.__otaMajPrete = afficherMajPrete;
+    window.__otaStatut = majStatut;
+    majVersionLocale();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initOtaUi, { once: true });
+  } else {
+    initOtaUi();
+  }
+})();

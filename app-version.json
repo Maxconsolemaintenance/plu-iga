@@ -1,0 +1,11 @@
+{
+  "version": "V11",
+  "build": 33,
+  "publishedAt": "2026-12-20T03:45:27.373Z",
+  "files": {
+    "IGA_PLU.html": "bc743f9701e7376aa79f150d369455928a7f6d480ac096258bfcd5caa6f80c80",
+    "sobeys-lib/sobeys-ui.js": "f260ff55ecb0b562b7417d0d5392b14d9540407ca522a0342645098d5e32f051",
+    "sobeys-lib/bottin-tags.js": "4e87601cd8f47f684f15c5836bc93f90796a9a1474ddcf44fb6136056f0fadb3",
+    "sobeys-lib/plu-v10-core.js": "56919716d0f004350562bb5b1eb91e4178069857445649ae96f34110dd8e5d26"
+  }
+}

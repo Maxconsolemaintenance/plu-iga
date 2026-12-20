@@ -281,7 +281,7 @@ renderPropositions = renderCommandesChecklistV10;
     sticky.insertBefore(banner, sticky.firstChild);
 
     // 2. Section compacte dans Paramètres
-    const setp = document.querySelector('#set .setp');
+    const setp = null; // V11.2 : bloc « Mise à jour de l'application » retiré de Paramètres (OTA auto conservée)
     if (setp) {
       const box = document.createElement('div');
       box.id = 'v11OtaSet';

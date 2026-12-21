@@ -3089,5 +3089,139 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxxcc70r_1r21at",
+  "d": "2026-12-21T13:58:55.371Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur SAVOURA TOMATES SALADIO CS 2LB 8/907G ; Étiquette par défaut du produit CUP 081159400021",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_1327311"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_1327311",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "petite",
+       "type": "regulier",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-21T13:58:55.366Z",
+       "cleProduit": "cup:081159400021",
+       "instanceId": "a_20261221135855g98c",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-21T13:58:55.366Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur SAVOURA TOMATES SALADIO CS 2LB 8/907G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:081159400021"
+    ],
+    "k": "+",
+    "n": {
+     "regulier": {
+      "taille": "petite",
+      "par": "Max",
+      "le": "2026-12-21T13:58:55.366Z"
+     },
+     "dernierType": "regulier",
+     "par": "Max",
+     "le": "2026-12-21T13:58:55.366Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 081159400021"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur SAVOURA TOMATES SALADIO CS 2LB 8/907G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 081159400021": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mxxf2063_13pvpx",
+  "d": "2026-12-21T15:14:58.779Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur OIGNON ESPAGNOL GROS 22.68KG/1KG ; Étiquette par défaut du produit PLU 4093",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_3ko8c8"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_3ko8c8",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "regulier",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-21T15:14:58.775Z",
+       "cleProduit": "plu:4093",
+       "instanceId": "a_20261221151458rnhp",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-21T15:14:58.775Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur OIGNON ESPAGNOL GROS 22.68KG/1KG"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:4093"
+    ],
+    "k": "+",
+    "n": {
+     "regulier": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-21T15:14:58.775Z"
+     },
+     "dernierType": "regulier",
+     "par": "Max",
+     "le": "2026-12-21T15:14:58.775Z"
+    },
+    "l": "Étiquette par défaut du produit PLU 4093"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur OIGNON ESPAGNOL GROS 22.68KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit PLU 4093": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

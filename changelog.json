@@ -3290,5 +3290,23 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxxrd25f_18fo1p",
+  "d": "2026-12-21T20:59:29.955Z",
+  "u": "Max",
+  "a": "import",
+  "f": "plu_data.json",
+  "t": "produits",
+  "r": "Import bottin du 24/12/2026 : 1170 produits, 36 prix changés"
+ },
+ {
+  "id": "j_mxxrd25h_2rw2pe",
+  "d": "2026-12-21T20:59:29.957Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "plu_data.json",
+  "t": "produits",
+  "r": "Prix manuels effacés (nouveau bottin du 24/12/2026) : 1 produit(s) — spécial in-store* et prix régulier manuel"
  }
 ]

@@ -3223,5 +3223,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mxxfjhsz_1rjya8",
+  "d": "2026-12-21T15:28:34.787Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur OIGNONS JAUNES SAC 10LB 1/4.54KG ; Étiquette par défaut du produit PLU 41335",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_456658"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_456658",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "regulier",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-21T15:28:34.781Z",
+       "cleProduit": "plu:41335",
+       "instanceId": "a_20261221152834txdn",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-21T15:28:34.781Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur OIGNONS JAUNES SAC 10LB 1/4.54KG"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:41335"
+    ],
+    "k": "+",
+    "n": {
+     "regulier": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-21T15:28:34.781Z"
+     },
+     "dernierType": "regulier",
+     "par": "Max",
+     "le": "2026-12-21T15:28:34.781Z"
+    },
+    "l": "Étiquette par défaut du produit PLU 41335"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur OIGNONS JAUNES SAC 10LB 1/4.54KG": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit PLU 41335": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

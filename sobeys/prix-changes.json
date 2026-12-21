@@ -1,289 +1,42 @@
 {
- "dateEffective": "2026-12-17",
- "dateEffectiveAvant": "2026-12-10",
- "importId": "2026-12-14T08:33:01-08296",
- "pdfSha256": "11958791e31ede8e5805fb52f84aad1fca5e852090cbbc72c8a61f40504dfba9",
+ "dateEffective": "2026-12-24",
+ "dateEffectiveAvant": "2026-12-17",
+ "importId": "2026-12-21T08:30:47-08296",
+ "pdfSha256": "70ce1372b75ccaf759a40d3e783d4ca58ba76c94be4af2fc790ea234da64b4b6",
  "compareA": {
-  "dateEffective": "2026-12-10",
-  "importId": "2026-12-07T08:33:00-08296",
-  "pdfSha256": "8544a582f392e9b1f38c2545dbc718b770e504727b9ddd38aea46ddb7ee9e0ad"
+  "dateEffective": "2026-12-17",
+  "importId": "2026-12-14T08:33:01-08296",
+  "pdfSha256": "11958791e31ede8e5805fb52f84aad1fca5e852090cbbc72c8a61f40504dfba9"
  },
- "importeLe": "2026-12-15T15:17:17.820Z",
+ "importeLe": "2026-12-21T20:59:05.230Z",
  "lignes": [
   {
-   "cmd": "9505",
-   "nom": "ZUCCHINI VERT BIO 9KG/1KG",
-   "plu": "94067",
-   "cup": "02-94067-00000",
-   "cat": "Légumes Champ",
-   "catCode": "500514",
-   "format": "9KG/1KG",
-   "venteId": "plu:94067",
-   "_id": "h_13frb4v",
-   "cout": {
-    "avant": 4480,
-    "apres": 3304,
-    "ecart": -1176,
-    "pct": -26.2
-   },
-   "regulier": {
-    "avant": 880,
-    "apres": 659,
-    "ecart": -221,
-    "pct": -25.1,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 43.41,
-    "apres": 44.31,
-    "ecart": 0.9
-   },
-   "margeRegulier": {
-    "avant": 43.41,
-    "apres": 44.31
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 221,
-   "maxPct": 25.1,
-   "signature": "2026-12-17|9505|c:4480>3304|r:880>659|s:"
-  },
-  {
-   "cmd": "600226",
-   "nom": "SAVOURA TOMATES DE SERRE 1/6.80KG",
-   "plu": "4853",
-   "cup": "02-04853-00000",
-   "cat": "Tomates",
-   "catCode": "500521",
-   "format": "1/6.80KG",
-   "venteId": "plu:4853",
-   "_id": "h_uymm2j",
+   "cmd": "1347470",
+   "nom": "CHERIMOLE 1/4KG",
+   "plu": "4257",
+   "cup": "02-04257-00000",
+   "cat": "Fruits Ethniques",
+   "catCode": "500112",
+   "format": "1/4KG",
+   "venteId": "plu:4257",
+   "_id": "h_u198hc",
    "cout": null,
    "regulier": {
-    "avant": 1100,
-    "apres": 1321,
-    "ecart": 221,
-    "pct": 20.1,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 44.82,
-    "apres": 54.05,
-    "ecart": 9.23
-   },
-   "margeRegulier": {
-    "avant": 44.82,
-    "apres": 54.05
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 221,
-   "maxPct": 20.1,
-   "signature": "2026-12-17|600226|c:|r:1100>1321|s:"
-  },
-  {
-   "cmd": "8136",
-   "nom": "TOMATES ROUGES SERRE 1/6.81KG",
-   "plu": "4799",
-   "cup": "02-04798-00000",
-   "cat": "Tomates",
-   "catCode": "500521",
-   "format": "1/6.81KG",
-   "venteId": "plu:4799",
-   "_id": "h_6mhyja",
-   "cout": {
-    "avant": 5200,
-    "apres": 6240,
-    "ecart": 1040,
-    "pct": 20
-   },
-   "regulier": {
-    "avant": 1100,
-    "apres": 1321,
-    "ecart": 221,
-    "pct": 20.1,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 30.55,
-    "apres": 30.66,
-    "ecart": 0.11
-   },
-   "margeRegulier": {
-    "avant": 30.55,
-    "apres": 30.66
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 221,
-   "maxPct": 20.1,
-   "signature": "2026-12-17|8136|c:5200>6240|r:1100>1321|s:"
-  },
-  {
-   "cmd": "1546882",
-   "nom": "PECHES MURIES ARBRE GROSSE O 8.16KG/1KG",
-   "plu": "4044",
-   "cup": "02-03117-00000",
-   "cat": "Fruits à noyau",
-   "catCode": "500110",
-   "format": "8.16KG/1KG",
-   "venteId": "plu:4044",
-   "_id": "h_2xp1t2",
-   "cout": {
-    "avant": null,
-    "apres": 6075,
-    "ecart": 6075,
-    "pct": null
-   },
-   "regulier": {
-    "avant": 1321,
-    "apres": 1100,
-    "ecart": -221,
-    "pct": -16.7,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": null,
-    "apres": 32.36,
-    "ecart": null
-   },
-   "margeRegulier": {
-    "avant": null,
-    "apres": 32.36
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 221,
-   "maxPct": 16.7,
-   "signature": "2026-12-17|1546882|c:>6075|r:1321>1100|s:"
-  },
-  {
-   "cmd": "145150",
-   "nom": "POIVRON VERT DOUX 1/11.34KG",
-   "plu": "4065",
-   "cup": "02-04065-00000",
-   "cat": "Poivrons",
-   "catCode": "500517",
-   "format": "1/11.34KG",
-   "venteId": "plu:4065",
-   "_id": "h_j9kg2i",
-   "cout": {
-    "avant": 7800,
-    "apres": 7020,
-    "ecart": -780,
-    "pct": -10
-   },
-   "regulier": {
-    "avant": 1321,
-    "apres": 1100,
-    "ecart": -221,
-    "pct": -16.7,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 47.92,
-    "apres": 43.73,
-    "ecart": -4.19
-   },
-   "margeRegulier": {
-    "avant": 47.92,
-    "apres": 43.73
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 221,
-   "maxPct": 16.7,
-   "signature": "2026-12-17|145150|c:7800>7020|r:1321>1100|s:"
-  },
-  {
-   "cmd": "457184",
-   "nom": "TOMATES ROUGES DE SERRE BIO 1/6.81KG",
-   "plu": "94799",
-   "cup": "02-94799-00000",
-   "cat": "Tomates",
-   "catCode": "500521",
-   "format": "1/6.81KG",
-   "venteId": "plu:94799",
-   "_id": "h_13cezve",
-   "cout": {
-    "avant": 5040,
-    "apres": 5824,
-    "ecart": 784,
-    "pct": 15.6
-   },
-   "regulier": {
-    "avant": 1320,
-    "apres": 1540,
-    "ecart": 220,
-    "pct": 16.7,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 43.94,
-    "apres": 44.48,
-    "ecart": 0.54
-   },
-   "margeRegulier": {
-    "avant": 43.94,
-    "apres": 44.48
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 220,
-   "maxPct": 16.7,
-   "signature": "2026-12-17|457184|c:5040>5824|r:1320>1540|s:"
-  },
-  {
-   "cmd": "8416",
-   "nom": "ENDIVE 4.54KG/1KG",
-   "plu": "4543",
-   "cup": "02-04543-00000",
-   "cat": "Légumes Salade",
-   "catCode": "500520",
-   "format": "4.54KG/1KG",
-   "venteId": "plu:4543",
-   "_id": "h_wn1e74",
-   "cout": null,
-   "regulier": {
-    "avant": 1540,
-    "apres": 1760,
+    "avant": 1541,
+    "apres": 1761,
     "ecart": 220,
     "pct": 14.3,
     "unite": "kg"
    },
    "special": null,
    "marge": {
-    "avant": 22.79,
-    "apres": 32.44,
-    "ecart": 9.65
+    "avant": 12.78,
+    "apres": 23.68,
+    "ecart": 10.9
    },
    "margeRegulier": {
-    "avant": 22.79,
-    "apres": 32.44
+    "avant": 12.78,
+    "apres": 23.68
    },
    "margeSpecial": {
     "avant": null,
@@ -292,677 +45,72 @@
    "badge": null,
    "maxAbs": 220,
    "maxPct": 14.3,
-   "signature": "2026-12-17|8416|c:|r:1540>1760|s:"
+   "signature": "2026-12-24|1347470|c:|r:1541>1761|s:"
   },
   {
-   "cmd": "469627",
-   "nom": "POIVRONS JAUNES BIO 1/5KG",
-   "plu": "94689",
-   "cup": "02-94689-00000",
-   "cat": "Poivrons",
-   "catCode": "500517",
-   "format": "1/5KG",
-   "venteId": "plu:94689",
-   "_id": "h_s26qf8",
+   "cmd": "132992",
+   "nom": "CERISES 1X5KG",
+   "plu": "4045",
+   "cup": "02-04045-00000",
+   "cat": "Cerises",
+   "catCode": "500104",
+   "format": "1X5KG",
+   "venteId": "plu:4045",
+   "_id": "p_132992",
    "cout": null,
    "regulier": {
-    "avant": 1540,
-    "apres": 1760,
-    "ecart": 220,
-    "pct": 14.3,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 20,
-    "apres": 30,
-    "ecart": 10
-   },
-   "margeRegulier": {
-    "avant": 20,
-    "apres": 30
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 220,
-   "maxPct": 14.3,
-   "signature": "2026-12-17|469627|c:|r:1540>1760|s:"
-  },
-  {
-   "cmd": "8063",
-   "nom": "POIVRONS JAUNES DE SERRE 1/5KG",
-   "plu": "4689",
-   "cup": "02-04689-00000",
-   "cat": "Poivrons",
-   "catCode": "500517",
-   "format": "1/5KG",
-   "venteId": "plu:4689",
-   "_id": "h_ekjy3c",
-   "cout": {
-    "avant": 5460,
-    "apres": 6500,
-    "ecart": 1040,
-    "pct": 19
-   },
-   "regulier": {
-    "avant": 1540,
-    "apres": 1760,
-    "ecart": 220,
-    "pct": 14.3,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 29.09,
-    "apres": 26.14,
-    "ecart": -2.95
-   },
-   "margeRegulier": {
-    "avant": 29.09,
-    "apres": 26.14
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 220,
-   "maxPct": 14.3,
-   "signature": "2026-12-17|8063|c:5460>6500|r:1540>1760|s:"
-  },
-  {
-   "cmd": "470153",
-   "nom": "POIVRONS ORANGES BIO 1/5KG",
-   "plu": "94682",
-   "cup": "02-94682-00000",
-   "cat": "Poivrons",
-   "catCode": "500517",
-   "format": "1/5KG",
-   "venteId": "plu:94682",
-   "_id": "h_1301z5p",
-   "cout": null,
-   "regulier": {
-    "avant": 1540,
-    "apres": 1760,
-    "ecart": 220,
-    "pct": 14.3,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 20,
-    "apres": 30,
-    "ecart": 10
-   },
-   "margeRegulier": {
-    "avant": 20,
-    "apres": 30
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 220,
-   "maxPct": 14.3,
-   "signature": "2026-12-17|470153|c:|r:1540>1760|s:"
-  },
-  {
-   "cmd": "8067",
-   "nom": "POIVRONS ORANGES DE SERRE 1/5KG",
-   "plu": "3121",
-   "cup": "02-03121-00000",
-   "cat": "Poivrons",
-   "catCode": "500517",
-   "format": "1/5KG",
-   "venteId": "plu:3121",
-   "_id": "h_1ofrmod",
-   "cout": {
-    "avant": 5460,
-    "apres": 6500,
-    "ecart": 1040,
-    "pct": 19
-   },
-   "regulier": {
-    "avant": 1540,
-    "apres": 1760,
-    "ecart": 220,
-    "pct": 14.3,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 29.09,
-    "apres": 26.14,
-    "ecart": -2.95
-   },
-   "margeRegulier": {
-    "avant": 29.09,
-    "apres": 26.14
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 220,
-   "maxPct": 14.3,
-   "signature": "2026-12-17|8067|c:5460>6500|r:1540>1760|s:"
-  },
-  {
-   "cmd": "469631",
-   "nom": "POIVRONS ROUGES BIO 1/5KG",
-   "plu": "94088",
-   "cup": "02-94088-00000",
-   "cat": "Poivrons",
-   "catCode": "500517",
-   "format": "1/5KG",
-   "venteId": "plu:94088",
-   "_id": "h_1q7h2fg",
-   "cout": null,
-   "regulier": {
-    "avant": 1540,
-    "apres": 1760,
-    "ecart": 220,
-    "pct": 14.3,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 20,
-    "apres": 30,
-    "ecart": 10
-   },
-   "margeRegulier": {
-    "avant": 20,
-    "apres": 30
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 220,
-   "maxPct": 14.3,
-   "signature": "2026-12-17|469631|c:|r:1540>1760|s:"
-  },
-  {
-   "cmd": "8662",
-   "nom": "POIVRONS ROUGES DE SERRE 1/5KG",
-   "plu": "4688",
-   "cup": "02-04688-00000",
-   "cat": "Poivrons",
-   "catCode": "500517",
-   "format": "1/5KG",
-   "venteId": "plu:4688",
-   "_id": "p_8662",
-   "cout": {
-    "avant": 5460,
-    "apres": 6500,
-    "ecart": 1040,
-    "pct": 19
-   },
-   "regulier": {
-    "avant": 1540,
-    "apres": 1760,
-    "ecart": 220,
-    "pct": 14.3,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 29.09,
-    "apres": 26.14,
-    "ecart": -2.95
-   },
-   "margeRegulier": {
-    "avant": 29.09,
-    "apres": 26.14
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 220,
-   "maxPct": 14.3,
-   "signature": "2026-12-17|8662|c:5460>6500|r:1540>1760|s:"
-  },
-  {
-   "cmd": "37898",
-   "nom": "RADICCHIO 3KG/1KG",
-   "plu": "4738",
-   "cup": "02-04738-00000",
-   "cat": "Légumes Salade",
-   "catCode": "500520",
-   "format": "3KG/1KG",
-   "venteId": "plu:4738",
-   "_id": "h_maio9l",
-   "cout": null,
-   "regulier": {
-    "avant": 1760,
-    "apres": 1980,
-    "ecart": 220,
-    "pct": 12.5,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 23.3,
-    "apres": 31.82,
-    "ecart": 8.52
-   },
-   "margeRegulier": {
-    "avant": 23.3,
-    "apres": 31.82
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 220,
-   "maxPct": 12.5,
-   "signature": "2026-12-17|37898|c:|r:1760>1980|s:"
-  },
-  {
-   "cmd": "600232",
-   "nom": "SAVOURA TOMATES ROUGES GRAPPE 1/5KG",
-   "plu": "4808",
-   "cup": "02-04808-00000",
-   "cat": "Tomates",
-   "catCode": "500521",
-   "format": "1/5KG",
-   "venteId": "plu:4808",
-   "_id": "h_pc08wk",
-   "cout": null,
-   "regulier": {
-    "avant": 1100,
-    "apres": 1319,
-    "ecart": 219,
-    "pct": 19.9,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 42.09,
-    "apres": 51.71,
-    "ecart": 9.62
-   },
-   "margeRegulier": {
-    "avant": 42.09,
-    "apres": 51.71
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 219,
-   "maxPct": 19.9,
-   "signature": "2026-12-17|600232|c:|r:1100>1319|s:"
-  },
-  {
-   "cmd": "144769",
-   "nom": "TOMATES ROUGES EN GRAPPE 5KG/1KG",
-   "plu": "4664",
-   "cup": "02-04664-00000",
-   "cat": "Tomates",
-   "catCode": "500521",
-   "format": "5KG/1KG",
-   "venteId": "plu:4664",
-   "_id": "h_1nxdi9s",
-   "cout": {
-    "avant": 3900,
-    "apres": 5200,
-    "ecart": 1300,
-    "pct": 33.3
-   },
-   "regulier": {
-    "avant": 1100,
-    "apres": 1319,
-    "ecart": 219,
-    "pct": 19.9,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 29.09,
-    "apres": 21.15,
-    "ecart": -7.94
-   },
-   "margeRegulier": {
-    "avant": 29.09,
-    "apres": 21.15
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 219,
-   "maxPct": 19.9,
-   "signature": "2026-12-17|144769|c:3900>5200|r:1100>1319|s:"
-  },
-  {
-   "cmd": "8130",
-   "nom": "TOMATES ITALIENNES ROMA 1/11.34KG",
-   "plu": "4087",
-   "cup": "02-04087-00000",
-   "cat": "Tomates",
-   "catCode": "500521",
-   "format": "1/11.34KG",
-   "venteId": "plu:4087",
-   "_id": "h_rph7k",
-   "cout": {
-    "avant": 8450,
-    "apres": 11180,
-    "ecart": 2730,
-    "pct": 32.3
-   },
-   "regulier": {
-    "avant": 1321,
-    "apres": 1540,
-    "ecart": 219,
-    "pct": 16.6,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 43.6,
-    "apres": 35.97,
-    "ecart": -7.63
-   },
-   "margeRegulier": {
-    "avant": 43.6,
-    "apres": 35.97
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 219,
-   "maxPct": 16.6,
-   "signature": "2026-12-17|8130|c:8450>11180|r:1321>1540|s:"
-  },
-  {
-   "cmd": "7610",
-   "nom": "POMME JAUNE DELICIEUSE 18.14KG/1KG",
-   "plu": "4021",
-   "cup": "02-04021-00000",
-   "cat": "Pommes",
-   "catCode": "500101",
-   "format": "18.14KG/1KG",
-   "venteId": "plu:4021",
-   "_id": "h_zjizf9",
-   "cout": {
-    "avant": 8580,
-    "apres": 9490,
-    "ecart": 910,
-    "pct": 10.6
-   },
-   "regulier": {
-    "avant": 769,
-    "apres": 880,
-    "ecart": 111,
-    "pct": 14.4,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 38.49,
-    "apres": 40.57,
-    "ecart": 2.08
-   },
-   "margeRegulier": {
-    "avant": 38.49,
-    "apres": 40.57
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 111,
-   "maxPct": 14.4,
-   "signature": "2026-12-17|7610|c:8580>9490|r:769>880|s:"
-  },
-  {
-   "cmd": "7741",
-   "nom": "POIRE BOSC 18.14KG/1KG",
-   "plu": "4026",
-   "cup": "02-04026-00000",
-   "cat": "Poires",
-   "catCode": "500102",
-   "format": "18.14KG/1KG",
-   "venteId": "plu:4026",
-   "_id": "h_sik9kz",
-   "cout": {
-    "avant": 8370,
-    "apres": 9045,
-    "ecart": 675,
-    "pct": 8.1
-   },
-   "regulier": {
-    "avant": 659,
-    "apres": 769,
-    "ecart": 110,
-    "pct": 16.7,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 30.05,
-    "apres": 35.11,
-    "ecart": 5.06
-   },
-   "margeRegulier": {
-    "avant": 30.05,
-    "apres": 35.11
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 110,
-   "maxPct": 16.7,
-   "signature": "2026-12-17|7741|c:8370>9045|r:659>769|s:"
-  },
-  {
-   "cmd": "457207",
-   "nom": "POIRE BOSC GROSSE 18.14KG/1KG",
-   "plu": "4413",
-   "cup": "02-04411-00000",
-   "cat": "Poires",
-   "catCode": "500102",
-   "format": "18.14KG/1KG",
-   "venteId": "plu:4413",
-   "_id": "h_1pxwc9k",
-   "cout": null,
-   "regulier": {
-    "avant": 659,
-    "apres": 769,
-    "ecart": 110,
-    "pct": 16.7,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 41.88,
-    "apres": 50.2,
-    "ecart": 8.32
-   },
-   "margeRegulier": {
-    "avant": 41.88,
-    "apres": 50.2
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 110,
-   "maxPct": 16.7,
-   "signature": "2026-12-17|457207|c:|r:659>769|s:"
-  },
-  {
-   "cmd": "8118",
-   "nom": "COURGE ZUCCHINI 9.07KG/1KG",
-   "plu": "4067",
-   "cup": "02-04067-00000",
-   "cat": "Légumes Champ",
-   "catCode": "500514",
-   "format": "9.07KG/1KG",
-   "venteId": "plu:4067",
-   "_id": "h_1hj3idt",
-   "cout": {
-    "avant": 3578,
-    "apres": 2835,
-    "ecart": -743,
-    "pct": -20.8
-   },
-   "regulier": {
-    "avant": 769,
-    "apres": 659,
-    "ecart": -110,
-    "pct": -14.3,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 48.76,
-    "apres": 52.5,
-    "ecart": 3.74
-   },
-   "margeRegulier": {
-    "avant": 48.76,
-    "apres": 52.5
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 110,
-   "maxPct": 14.3,
-   "signature": "2026-12-17|8118|c:3578>2835|r:769>659|s:"
-  },
-  {
-   "cmd": "5651",
-   "nom": "POIRE BARTLETT GROSSE 18.14KG/1KG",
-   "plu": "4409",
-   "cup": "02-04409-00000",
-   "cat": "Poires",
-   "catCode": "500102",
-   "format": "18.14KG/1KG",
-   "venteId": "plu:4409",
-   "_id": "h_bgrt89",
-   "cout": {
-    "avant": 9450,
-    "apres": 11475,
-    "ecart": 2025,
-    "pct": 21.4
-   },
-   "regulier": {
-    "avant": 880,
-    "apres": 990,
-    "ecart": 110,
-    "pct": 12.5,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 40.8,
-    "apres": 36.06,
-    "ecart": -4.74
-   },
-   "margeRegulier": {
-    "avant": 40.8,
-    "apres": 36.06
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 110,
-   "maxPct": 12.5,
-   "signature": "2026-12-17|5651|c:9450>11475|r:880>990|s:"
-  },
-  {
-   "cmd": "76590",
-   "nom": "POIRE BARTLETT PETITE 18.14KG/1KG",
-   "plu": "4024",
-   "cup": "02-04024-00000",
-   "cat": "Poires",
-   "catCode": "500102",
-   "format": "18.14KG/1KG",
-   "venteId": "plu:4024",
-   "_id": "h_1xpabst",
-   "cout": null,
-   "regulier": {
-    "avant": 880,
-    "apres": 990,
-    "ecart": 110,
-    "pct": 12.5,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 53.52,
-    "apres": 58.69,
-    "ecart": 5.17
-   },
-   "margeRegulier": {
-    "avant": 53.52,
-    "apres": 58.69
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 110,
-   "maxPct": 12.5,
-   "signature": "2026-12-17|76590|c:|r:880>990|s:"
-  },
-  {
-   "cmd": "7925",
-   "nom": "CHOUX BRUXELLE 11.34KG/1KG",
-   "plu": "4550",
-   "cup": "02-04550-00000",
-   "cat": "Légumes Cuisson",
-   "catCode": "500512",
-   "format": "11.34KG/1KG",
-   "venteId": "plu:4550",
-   "_id": "h_1gezu5a",
-   "cout": {
-    "avant": 5850,
-    "apres": 5550,
-    "ecart": -300,
-    "pct": -5.1
-   },
-   "regulier": {
-    "avant": 990,
-    "apres": 880,
-    "ecart": -110,
+    "avant": 1981,
+    "apres": 1761,
+    "ecart": -220,
     "pct": -11.1,
     "unite": "kg"
    },
    "special": null,
    "marge": {
-    "avant": 47.88,
-    "apres": 44.43,
-    "ecart": -3.45
+    "avant": 38.67,
+    "apres": 31.01,
+    "ecart": -7.66
    },
    "margeRegulier": {
-    "avant": 47.88,
-    "apres": 44.43
+    "avant": 38.67,
+    "apres": 31.01
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 220,
+   "maxPct": 11.1,
+   "signature": "2026-12-24|132992|c:|r:1981>1761|s:"
+  },
+  {
+   "cmd": "1484779",
+   "nom": "POMME GRAN SMITH GROSSE BIO 18.14KG/1KG",
+   "plu": "94017",
+   "cup": "02-94017-00000",
+   "cat": "Pommes",
+   "catCode": "500101",
+   "format": "18.14KG/1KG",
+   "venteId": "plu:94017",
+   "_id": "h_12g1ioq",
+   "cout": null,
+   "regulier": {
+    "avant": 880,
+    "apres": 990,
+    "ecart": 110,
+    "pct": 12.5,
+    "unite": "kg"
+   },
+   "special": null,
+   "marge": {
+    "avant": 34.89,
+    "apres": 42.12,
+    "ecart": 7.23
+   },
+   "margeRegulier": {
+    "avant": 34.89,
+    "apres": 42.12
    },
    "margeSpecial": {
     "avant": null,
@@ -970,62 +118,25 @@
    },
    "badge": null,
    "maxAbs": 110,
-   "maxPct": 11.1,
-   "signature": "2026-12-17|7925|c:5850>5550|r:990>880|s:"
+   "maxPct": 12.5,
+   "signature": "2026-12-24|1484779|c:|r:880>990|s:"
   },
   {
-   "cmd": "750521",
-   "nom": "LAITUE ICEBERG 24/1UN",
-   "plu": "4061",
-   "cup": "02-04061-00000",
-   "cat": "Légumes Salade",
-   "catCode": "500520",
-   "format": "24/1UN",
-   "venteId": "plu:4061",
-   "_id": "h_1cu5r4t",
+   "cmd": "318361",
+   "nom": "CITRON BIO 16/454G",
+   "plu": null,
+   "cup": "06-85750-09147",
+   "cat": "Agrumes",
+   "catCode": "500105",
+   "format": "16/454G",
+   "venteId": "cup:03-33830-04471",
+   "_id": "h_16yme5a",
    "cout": {
-    "avant": 4060,
-    "apres": 5400,
-    "ecart": 1340,
-    "pct": 33
+    "avant": 4256,
+    "apres": 3584,
+    "ecart": -672,
+    "pct": -15.8
    },
-   "regulier": {
-    "avant": 299,
-    "apres": 399,
-    "ecart": 100,
-    "pct": 33.4,
-    "unite": "unite"
-   },
-   "special": null,
-   "marge": {
-    "avant": 43.48,
-    "apres": 43.61,
-    "ecart": 0.13
-   },
-   "margeRegulier": {
-    "avant": 43.48,
-    "apres": 43.61
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 100,
-   "maxPct": 33.4,
-   "signature": "2026-12-17|750521|c:4060>5400|r:299>399|s:"
-  },
-  {
-   "cmd": "8451",
-   "nom": "CHOU FRISE 12/1UN",
-   "plu": "4627",
-   "cup": "02-04617-00000",
-   "cat": "Légumes Cuisson",
-   "catCode": "500512",
-   "format": "12/1UN",
-   "venteId": "plu:4627",
-   "_id": "h_q0d60s",
-   "cout": null,
    "regulier": {
     "avant": 399,
     "apres": 499,
@@ -1035,13 +146,13 @@
    },
    "special": null,
    "marge": {
-    "avant": 31.33,
-    "apres": 45.09,
-    "ecart": 13.76
+    "avant": 33.33,
+    "apres": 55.11,
+    "ecart": 21.78
    },
    "margeRegulier": {
-    "avant": 31.33,
-    "apres": 45.09
+    "avant": 33.33,
+    "apres": 55.11
    },
    "margeSpecial": {
     "avant": null,
@@ -1050,187 +161,34 @@
    "badge": null,
    "maxAbs": 100,
    "maxPct": 25.1,
-   "signature": "2026-12-17|8451|c:|r:399>499|s:"
+   "signature": "2026-12-24|318361|c:4256>3584|r:399>499|s:"
   },
   {
-   "cmd": "1480652",
-   "nom": "CHOU FRISE VERT BIO 12/1UN",
-   "plu": "94627",
-   "cup": "02-94627-00000",
-   "cat": "Légumes Cuisson",
-   "catCode": "500512",
-   "format": "12/1UN",
-   "venteId": "plu:94627",
-   "_id": "h_1wb230s",
-   "cout": null,
-   "regulier": {
-    "avant": 499,
-    "apres": 599,
-    "ecart": 100,
-    "pct": 20,
-    "unite": "unite"
-   },
-   "special": null,
-   "marge": {
-    "avant": 34.87,
-    "apres": 45.74,
-    "ecart": 10.87
-   },
-   "margeRegulier": {
-    "avant": 34.87,
-    "apres": 45.74
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 100,
-   "maxPct": 20,
-   "signature": "2026-12-17|1480652|c:|r:499>599|s:"
-  },
-  {
-   "cmd": "898797",
-   "nom": "PIMENT FORT ASSORTI 6/200G",
+   "cmd": "112226",
+   "nom": "RENEE VINAIG ITAL HERBES PRINT 6/350ML",
    "plu": null,
-   "cup": "08-01994-00220",
-   "cat": "Poivrons",
-   "catCode": "500517",
-   "format": "6/200G",
-   "venteId": "cup:00-56719-00224",
-   "_id": "h_1nqczcy",
+   "cup": "00-62287-21206",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "6/350ML",
+   "venteId": "cup:00-62287-21206",
+   "_id": "h_q6x7qm",
    "cout": null,
    "regulier": {
-    "avant": 500,
-    "apres": 600,
-    "ecart": 100,
-    "pct": 20,
-    "unite": "unite"
-   },
-   "special": null,
-   "marge": {
-    "avant": 35,
-    "apres": 45.83,
-    "ecart": 10.83
-   },
-   "margeRegulier": {
-    "avant": 35,
-    "apres": 45.83
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 100,
-   "maxPct": 20,
-   "signature": "2026-12-17|898797|c:|r:500>600|s:"
-  },
-  {
-   "cmd": "8135",
-   "nom": "TOMATES CERISES ROUGES PINTE 12/1UN",
-   "plu": "88051",
-   "cup": "02-88051-00000",
-   "cat": "Tomates",
-   "catCode": "500521",
-   "format": "12/1UN",
-   "venteId": "plu:88051",
-   "_id": "h_gwmcz2",
-   "cout": null,
-   "regulier": {
-    "avant": 599,
+    "avant": 649,
     "apres": 699,
-    "ecart": 100,
-    "pct": 16.7,
+    "ecart": 50,
+    "pct": 7.7,
     "unite": "unite"
    },
    "special": null,
    "marge": {
-    "avant": 27.71,
-    "apres": 38.05,
-    "ecart": 10.34
-   },
-   "margeRegulier": {
-    "avant": 27.71,
-    "apres": 38.05
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 100,
-   "maxPct": 16.7,
-   "signature": "2026-12-17|8135|c:|r:599>699|s:"
-  },
-  {
-   "cmd": "1454691",
-   "nom": "TOMATES GOURMET MELANGE 12X1EA",
-   "plu": null,
-   "cup": "06-99058-80124",
-   "cat": "Tomates",
-   "catCode": "500521",
-   "format": "12X1EA",
-   "venteId": "cup:20-50000-49152",
-   "_id": "h_mkcddf",
-   "cout": {
-    "avant": 5460,
-    "apres": 5200,
-    "ecart": -260,
-    "pct": -4.8
-   },
-   "regulier": {
-    "avant": 599,
-    "apres": 699,
-    "ecart": 100,
-    "pct": 16.7,
-    "unite": "unite"
-   },
-   "special": null,
-   "marge": {
-    "avant": 24.04,
-    "apres": 38.05,
-    "ecart": 14.01
-   },
-   "margeRegulier": {
-    "avant": 24.04,
-    "apres": 38.05
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 100,
-   "maxPct": 16.7,
-   "signature": "2026-12-17|1454691|c:5460>5200|r:599>699|s:"
-  },
-  {
-   "cmd": "2173",
-   "nom": "TOMATES RAISINS PINTE 12/1UN",
-   "plu": "3216",
-   "cup": "00-33383-65585",
-   "cat": "Tomates",
-   "catCode": "500521",
-   "format": "12/1UN",
-   "venteId": "plu:3216",
-   "_id": "h_lnvnxx",
-   "cout": null,
-   "regulier": {
-    "avant": 599,
-    "apres": 699,
-    "ecart": 100,
-    "pct": 16.7,
-    "unite": "unite"
-   },
-   "special": null,
-   "marge": {
-    "avant": 22.2,
+    "avant": 28.2,
     "apres": 33.33,
-    "ecart": 11.13
+    "ecart": 5.13
    },
    "margeRegulier": {
-    "avant": 22.2,
+    "avant": 28.2,
     "apres": 33.33
    },
    "margeSpecial": {
@@ -1238,269 +196,185 @@
     "apres": null
    },
    "badge": null,
-   "maxAbs": 100,
-   "maxPct": 16.7,
-   "signature": "2026-12-17|2173|c:|r:599>699|s:"
+   "maxAbs": 50,
+   "maxPct": 7.7,
+   "signature": "2026-12-24|112226|c:|r:649>699|s:"
   },
   {
-   "cmd": "85449",
-   "nom": "TOMATES ROUGES DE SERRE 4UN 12/4UN",
-   "plu": "4873",
-   "cup": "02-04873-00000",
-   "cat": "Tomates",
-   "catCode": "500521",
-   "format": "12/4UN",
-   "venteId": "plu:4873",
-   "_id": "h_be0iw8",
+   "cmd": "112223",
+   "nom": "RENEE VINAIG LEG MEDIT GREC FETA 6/350ML",
+   "plu": null,
+   "cup": "00-62287-21203",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "6/350ML",
+   "venteId": "cup:00-62287-21203",
+   "_id": "h_n85ivb",
    "cout": null,
    "regulier": {
-    "avant": 599,
+    "avant": 649,
     "apres": 699,
-    "ecart": 100,
-    "pct": 16.7,
+    "ecart": 50,
+    "pct": 7.7,
     "unite": "unite"
    },
    "special": null,
    "marge": {
-    "avant": 34.89,
-    "apres": 44.21,
-    "ecart": 9.32
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
    },
    "margeRegulier": {
-    "avant": 34.89,
-    "apres": 44.21
+    "avant": 22.8,
+    "apres": 28.33
    },
    "margeSpecial": {
     "avant": null,
     "apres": null
    },
    "badge": null,
-   "maxAbs": 100,
-   "maxPct": 16.7,
-   "signature": "2026-12-17|85449|c:|r:599>699|s:"
+   "maxAbs": 50,
+   "maxPct": 7.7,
+   "signature": "2026-12-24|112223|c:|r:649>699|s:"
   },
   {
-   "cmd": "970775",
-   "nom": "COMP POIVRONS VERTS 4UN 10/4UN",
+   "cmd": "555142",
+   "nom": "RENEE VINAIGRETTE CESAR 12/355ML",
    "plu": null,
-   "cup": "00-68820-13599",
-   "cat": "Poivrons",
-   "catCode": "500517",
-   "format": "10/4UN",
-   "venteId": "cup:00-33383-46738",
-   "_id": "h_9vcn54",
+   "cup": "00-62287-11206",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "12/355ML",
+   "venteId": "cup:00-62287-11206",
+   "_id": "h_1e4jozl",
    "cout": null,
    "regulier": {
-    "avant": 699,
-    "apres": 799,
-    "ecart": 100,
-    "pct": 14.3,
+    "avant": 649,
+    "apres": 699,
+    "ecart": 50,
+    "pct": 7.7,
     "unite": "unite"
    },
    "special": null,
    "marge": {
-    "avant": 6.01,
-    "apres": 17.77,
-    "ecart": 11.76
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
    },
    "margeRegulier": {
-    "avant": 6.01,
-    "apres": 17.77
+    "avant": 22.8,
+    "apres": 28.33
    },
    "margeSpecial": {
     "avant": null,
     "apres": null
    },
    "badge": null,
-   "maxAbs": 100,
-   "maxPct": 14.3,
-   "signature": "2026-12-17|970775|c:|r:699>799|s:"
+   "maxAbs": 50,
+   "maxPct": 7.7,
+   "signature": "2026-12-24|555142|c:|r:649>699|s:"
   },
   {
-   "cmd": "467497",
-   "nom": "LONGAN 4/500G",
+   "cmd": "555149",
+   "nom": "RENEE VINAIGRETTE CESAR LEG 12/355ML",
    "plu": null,
-   "cup": "08-00293-63211",
-   "cat": "Fruits Ethniques",
-   "catCode": "500112",
-   "format": "4/500G",
-   "venteId": "cup:00-56719-00180",
-   "_id": "p_467497",
+   "cup": "00-62287-11209",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "12/355ML",
+   "venteId": "cup:00-62287-25209",
+   "_id": "h_119695t",
    "cout": null,
    "regulier": {
-    "avant": 699,
-    "apres": 799,
-    "ecart": 100,
-    "pct": 14.3,
+    "avant": 649,
+    "apres": 699,
+    "ecart": 50,
+    "pct": 7.7,
     "unite": "unite"
    },
    "special": null,
    "marge": {
-    "avant": 39.91,
-    "apres": 47.43,
-    "ecart": 7.52
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
    },
    "margeRegulier": {
-    "avant": 39.91,
-    "apres": 47.43
+    "avant": 22.8,
+    "apres": 28.33
    },
    "margeSpecial": {
     "avant": null,
     "apres": null
    },
    "badge": null,
-   "maxAbs": 100,
-   "maxPct": 14.3,
-   "signature": "2026-12-17|467497|c:|r:699>799|s:"
+   "maxAbs": 50,
+   "maxPct": 7.7,
+   "signature": "2026-12-24|555149|c:|r:649>699|s:"
   },
   {
-   "cmd": "1313962",
-   "nom": "POIVRONS COULEURS 4UN 12/4UN",
-   "plu": "80334",
-   "cup": "00-57836-00005",
-   "cat": "Poivrons",
-   "catCode": "500517",
-   "format": "12/4UN",
-   "venteId": "plu:80334",
-   "_id": "h_lrr4e4",
+   "cmd": "555143",
+   "nom": "RENEE VINAIGRETTE CESAR SUPREME 12/355ML",
+   "plu": null,
+   "cup": "00-62287-11207",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "12/355ML",
+   "venteId": "cup:00-62287-11207",
+   "_id": "h_156ajkz",
    "cout": null,
    "regulier": {
-    "avant": 699,
-    "apres": 799,
-    "ecart": 100,
-    "pct": 14.3,
+    "avant": 649,
+    "apres": 699,
+    "ecart": 50,
+    "pct": 7.7,
     "unite": "unite"
    },
    "special": null,
    "marge": {
-    "avant": 20.89,
-    "apres": 30.79,
-    "ecart": 9.9
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
    },
    "margeRegulier": {
-    "avant": 20.89,
-    "apres": 30.79
+    "avant": 22.8,
+    "apres": 28.33
    },
    "margeSpecial": {
     "avant": null,
     "apres": null
    },
    "badge": null,
-   "maxAbs": 100,
-   "maxPct": 14.3,
-   "signature": "2026-12-17|1313962|c:|r:699>799|s:"
+   "maxAbs": 50,
+   "maxPct": 7.7,
+   "signature": "2026-12-24|555143|c:|r:649>699|s:"
   },
   {
-   "cmd": "883754",
-   "nom": "POIVRONS MINI DOUX 12/454G",
-   "plu": "4715",
-   "cup": "06-84924-05016",
-   "cat": "Poivrons",
-   "catCode": "500517",
-   "format": "12/454G",
-   "venteId": "plu:4715",
-   "_id": "p_883754",
-   "cout": {
-    "avant": 9100,
-    "apres": 9425,
-    "ecart": 325,
-    "pct": 3.6
-   },
-   "regulier": {
-    "avant": 799,
-    "apres": 899,
-    "ecart": 100,
-    "pct": 12.5,
-    "unite": "unite"
-   },
-   "special": null,
-   "marge": {
-    "avant": 5.13,
-    "apres": 12.68,
-    "ecart": 7.55
-   },
-   "margeRegulier": {
-    "avant": 5.13,
-    "apres": 12.68
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 100,
-   "maxPct": 12.5,
-   "signature": "2026-12-17|883754|c:9100>9425|r:799>899|s:"
-  },
-  {
-   "cmd": "1335363",
-   "nom": "POIVRONS VALEUR PLUS 2.5 LBS 8/1.14KG",
+   "cmd": "213898",
+   "nom": "Renees Parm Caesar Vinaigrette 6X350ML",
    "plu": null,
-   "cup": "00-55742-58038",
-   "cat": "Poivrons",
-   "catCode": "500517",
-   "format": "8/1.14KG",
-   "venteId": "cup:00-57836-00069",
-   "_id": "h_1e301u1",
+   "cup": "00-62287-56513",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "6X350ML",
+   "venteId": "cup:00-62287-56513",
+   "_id": "h_bx0s6e",
    "cout": null,
    "regulier": {
-    "avant": 800,
-    "apres": 900,
-    "ecart": 100,
-    "pct": 12.5,
+    "avant": 649,
+    "apres": 699,
+    "ecart": 50,
+    "pct": 7.7,
     "unite": "unite"
    },
    "special": null,
    "marge": {
-    "avant": 14.63,
-    "apres": 24.11,
-    "ecart": 9.48
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
    },
    "margeRegulier": {
-    "avant": 14.63,
-    "apres": 24.11
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 100,
-   "maxPct": 12.5,
-   "signature": "2026-12-17|1335363|c:|r:800>900|s:"
-  },
-  {
-   "cmd": "8046",
-   "nom": "OIGNONS VERTS 48/1UN",
-   "plu": "4068",
-   "cup": "02-04068-00000",
-   "cat": "Légumes Salade",
-   "catCode": "500520",
-   "format": "48/1UN",
-   "venteId": "plu:4068",
-   "_id": "h_100orxc",
-   "cout": {
-    "avant": 4860,
-    "apres": 4050,
-    "ecart": -810,
-    "pct": -16.7
-   },
-   "regulier": {
-    "avant": 199,
-    "apres": 149,
-    "ecart": -50,
-    "pct": -25.1,
-    "unite": "unite"
-   },
-   "special": null,
-   "marge": {
-    "avant": 49.25,
-    "apres": 43.62,
-    "ecart": -5.63
-   },
-   "margeRegulier": {
-    "avant": 49.25,
-    "apres": 43.62
+    "avant": 22.8,
+    "apres": 28.33
    },
    "margeSpecial": {
     "avant": null,
@@ -1508,36 +382,36 @@
    },
    "badge": null,
    "maxAbs": 50,
-   "maxPct": 25.1,
-   "signature": "2026-12-17|8046|c:4860>4050|r:199>149|s:"
+   "maxPct": 7.7,
+   "signature": "2026-12-24|213898|c:|r:649>699|s:"
   },
   {
-   "cmd": "611793",
-   "nom": "MANGUE ROUGE 8-9 8/1UN",
-   "plu": "4959",
-   "cup": "02-03488-00000",
-   "cat": "Fruits Tropicaux",
-   "catCode": "500111",
-   "format": "8/1UN",
-   "venteId": "plu:4959",
-   "_id": "p_456336",
+   "cmd": "111187",
+   "nom": "RENEES SALADE DE CHOU 6/355ML",
+   "plu": null,
+   "cup": "00-62287-11220",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "6/355ML",
+   "venteId": "cup:00-62287-11220",
+   "_id": "h_caored",
    "cout": null,
    "regulier": {
-    "avant": 299,
-    "apres": 349,
+    "avant": 649,
+    "apres": 699,
     "ecart": 50,
-    "pct": 16.7,
+    "pct": 7.7,
     "unite": "unite"
    },
    "special": null,
    "marge": {
-    "avant": 32.11,
-    "apres": 41.83,
-    "ecart": 9.72
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
    },
    "margeRegulier": {
-    "avant": 32.11,
-    "apres": 41.83
+    "avant": 22.8,
+    "apres": 28.33
    },
    "margeSpecial": {
     "avant": null,
@@ -1545,125 +419,36 @@
    },
    "badge": null,
    "maxAbs": 50,
-   "maxPct": 16.7,
-   "signature": "2026-12-17|611793|c:|r:299>349|s:"
+   "maxPct": 7.7,
+   "signature": "2026-12-24|111187|c:|r:649>699|s:"
   },
   {
-   "cmd": "456336",
-   "nom": "MANGUE ROUGES 8/1UN",
-   "plu": "4959",
-   "cup": "02-03488-00000",
-   "cat": "Fruits Tropicaux",
-   "catCode": "500111",
-   "format": "8/1UN",
-   "venteId": "plu:4959",
-   "_id": "p_456336",
-   "cout": {
-    "avant": 1560,
-    "apres": 1723,
-    "ecart": 163,
-    "pct": 10.4
-   },
-   "regulier": {
-    "avant": 299,
-    "apres": 349,
-    "ecart": 50,
-    "pct": 16.7,
-    "unite": "unite"
-   },
-   "special": null,
-   "marge": {
-    "avant": 34.78,
-    "apres": 38.4,
-    "ecart": 3.62
-   },
-   "margeRegulier": {
-    "avant": 34.78,
-    "apres": 38.4
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 50,
-   "maxPct": 16.7,
-   "signature": "2026-12-17|456336|c:1560>1723|r:299>349|s:"
-  },
-  {
-   "cmd": "162556",
-   "nom": "CERISE DE TERRE NON PELEE 12/100G",
-   "plu": "71355",
-   "cup": "07-70689-90004",
-   "cat": "Fruits Ethniques",
-   "catCode": "500112",
-   "format": "12/100G",
-   "venteId": "plu:71355",
-   "_id": "h_my6dge",
-   "cout": {
-    "avant": 2800,
-    "apres": 2464,
-    "ecart": -336,
-    "pct": -12
-   },
-   "regulier": {
-    "avant": 349,
-    "apres": 299,
-    "ecart": -50,
-    "pct": -14.3,
-    "unite": "unite"
-   },
-   "special": null,
-   "marge": {
-    "avant": 33.24,
-    "apres": 31.44,
-    "ecart": -1.8
-   },
-   "margeRegulier": {
-    "avant": 33.24,
-    "apres": 31.44
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 50,
-   "maxPct": 14.3,
-   "signature": "2026-12-17|162556|c:2800>2464|r:349>299|s:"
-  },
-  {
-   "cmd": "1347258",
-   "nom": "RABIOLES BLANCHES 12/1UN",
+   "cmd": "112224",
+   "nom": "RENEES VINAIGR FRAMBOISE 6/350ML",
    "plu": null,
-   "cup": "08-27101-00048",
-   "cat": "Légumes Racine",
-   "catCode": "500519",
-   "format": "12/1UN",
-   "venteId": "cup:08-27101-00048",
-   "_id": "h_13kt6tp",
-   "cout": {
-    "avant": 2464,
-    "apres": 3240,
-    "ecart": 776,
-    "pct": 31.5
-   },
+   "cup": "00-62287-21204",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "6/350ML",
+   "venteId": "cup:00-62287-21204",
+   "_id": "h_1spl9o9",
+   "cout": null,
    "regulier": {
-    "avant": 349,
-    "apres": 399,
+    "avant": 649,
+    "apres": 699,
     "ecart": 50,
-    "pct": 14.3,
+    "pct": 7.7,
     "unite": "unite"
    },
    "special": null,
    "marge": {
-    "avant": 41.26,
-    "apres": 32.33,
-    "ecart": -8.93
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
    },
    "margeRegulier": {
-    "avant": 41.26,
-    "apres": 32.33
+    "avant": 22.8,
+    "apres": 28.33
    },
    "margeSpecial": {
     "avant": null,
@@ -1671,41 +456,36 @@
    },
    "badge": null,
    "maxAbs": 50,
-   "maxPct": 14.3,
-   "signature": "2026-12-17|1347258|c:2464>3240|r:349>399|s:"
+   "maxPct": 7.7,
+   "signature": "2026-12-24|112224|c:|r:649>699|s:"
   },
   {
-   "cmd": "8093",
-   "nom": "RADIS ROUGE 1LB 14/454G",
+   "cmd": "555148",
+   "nom": "RENEES VINAIGR GRAINE PAVOT LEG 6/355ML",
    "plu": null,
-   "cup": "00-33383-67002",
-   "cat": "Légumes Salade",
-   "catCode": "500520",
-   "format": "14/454G",
-   "venteId": "cup:00-59172-00030",
-   "_id": "h_iivvpa",
-   "cout": {
-    "avant": 2700,
-    "apres": 3105,
-    "ecart": 405,
-    "pct": 15
-   },
+   "cup": "00-62287-11211",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "6/355ML",
+   "venteId": "cup:00-62287-11211",
+   "_id": "h_zkn8aj",
+   "cout": null,
    "regulier": {
-    "avant": 349,
-    "apres": 399,
+    "avant": 649,
+    "apres": 699,
     "ecart": 50,
-    "pct": 14.3,
+    "pct": 7.7,
     "unite": "unite"
    },
    "special": null,
    "marge": {
-    "avant": 44.7,
-    "apres": 44.36,
-    "ecart": -0.34
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
    },
    "margeRegulier": {
-    "avant": 44.7,
-    "apres": 44.36
+    "avant": 22.8,
+    "apres": 28.33
    },
    "margeSpecial": {
     "avant": null,
@@ -1713,41 +493,36 @@
    },
    "badge": null,
    "maxAbs": 50,
-   "maxPct": 14.3,
-   "signature": "2026-12-17|8093|c:2700>3105|r:349>399|s:"
+   "maxPct": 7.7,
+   "signature": "2026-12-24|555148|c:|r:649>699|s:"
   },
   {
-   "cmd": "588862",
-   "nom": "CAROTTES NANTAISES 1LB IMP 15/454G",
+   "cmd": "129696",
+   "nom": "RENEES VINAIGRETT ASIATIQ SESAME 6/350ML",
    "plu": null,
-   "cup": "00-33383-45005",
-   "cat": "Légumes Racine",
-   "catCode": "500519",
-   "format": "15/454G",
-   "venteId": "cup:03-33834-50050",
-   "_id": "h_1anpxpe",
-   "cout": {
-    "avant": 3240,
-    "apres": 3713,
-    "ecart": 473,
-    "pct": 14.6
-   },
+   "cup": "00-62287-21213",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "6/350ML",
+   "venteId": "cup:00-62287-21213",
+   "_id": "h_1b9flg8",
+   "cout": null,
    "regulier": {
-    "avant": 399,
-    "apres": 449,
+    "avant": 649,
+    "apres": 699,
     "ecart": 50,
-    "pct": 12.5,
+    "pct": 7.7,
     "unite": "unite"
    },
    "special": null,
    "marge": {
-    "avant": 45.86,
-    "apres": 44.77,
-    "ecart": -1.09
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
    },
    "margeRegulier": {
-    "avant": 45.86,
-    "apres": 44.77
+    "avant": 22.8,
+    "apres": 28.33
    },
    "margeSpecial": {
     "avant": null,
@@ -1755,232 +530,485 @@
    },
    "badge": null,
    "maxAbs": 50,
-   "maxPct": 12.5,
-   "signature": "2026-12-17|588862|c:3240>3713|r:399>449|s:"
+   "maxPct": 7.7,
+   "signature": "2026-12-24|129696|c:|r:649>699|s:"
   },
   {
-   "cmd": "967523",
-   "nom": "Zucchini Squash Organic 12X2EA",
+   "cmd": "555164",
+   "nom": "RENEES VINAIGRETT GR DE PAVOT 6/355ML",
    "plu": null,
-   "cup": "06-27855-00034",
+   "cup": "00-62287-11203",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "6/355ML",
+   "venteId": "cup:00-62287-11203",
+   "_id": "h_e1xon1",
+   "cout": null,
+   "regulier": {
+    "avant": 649,
+    "apres": 699,
+    "ecart": 50,
+    "pct": 7.7,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
+   },
+   "margeRegulier": {
+    "avant": 22.8,
+    "apres": 28.33
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 50,
+   "maxPct": 7.7,
+   "signature": "2026-12-24|555164|c:|r:649>699|s:"
+  },
+  {
+   "cmd": "129697",
+   "nom": "RENEES VINAIGRETTE BALSAMIQUE 6/350ML",
+   "plu": null,
+   "cup": "00-62287-21215",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "6/350ML",
+   "venteId": "cup:00-62287-21215",
+   "_id": "h_8kbe8p",
+   "cout": null,
+   "regulier": {
+    "avant": 649,
+    "apres": 699,
+    "ecart": 50,
+    "pct": 7.7,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
+   },
+   "margeRegulier": {
+    "avant": 22.8,
+    "apres": 28.33
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 50,
+   "maxPct": 7.7,
+   "signature": "2026-12-24|129697|c:|r:649>699|s:"
+  },
+  {
+   "cmd": "129698",
+   "nom": "RENEES VINAIGRETTE MIEL DIJON 6/350ML",
+   "plu": null,
+   "cup": "00-62287-21212",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "6/350ML",
+   "venteId": "cup:00-62287-21212",
+   "_id": "h_1jymm19",
+   "cout": null,
+   "regulier": {
+    "avant": 649,
+    "apres": 699,
+    "ecart": 50,
+    "pct": 7.7,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
+   },
+   "margeRegulier": {
+    "avant": 22.8,
+    "apres": 28.33
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 50,
+   "maxPct": 7.7,
+   "signature": "2026-12-24|129698|c:|r:649>699|s:"
+  },
+  {
+   "cmd": "429119",
+   "nom": "RENEES VINAIGRETTE OIGNON DOUX 6/350ML",
+   "plu": null,
+   "cup": "00-62287-21211",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "6/350ML",
+   "venteId": "cup:00-62287-21211",
+   "_id": "h_8yahuj",
+   "cout": null,
+   "regulier": {
+    "avant": 649,
+    "apres": 699,
+    "ecart": 50,
+    "pct": 7.7,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
+   },
+   "margeRegulier": {
+    "avant": 22.8,
+    "apres": 28.33
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 50,
+   "maxPct": 7.7,
+   "signature": "2026-12-24|429119|c:|r:649>699|s:"
+  },
+  {
+   "cmd": "555141",
+   "nom": "RENEES VINAIGRETTE RANCH 6/355ML",
+   "plu": null,
+   "cup": "00-62287-11204",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "6/355ML",
+   "venteId": "cup:00-62287-11204",
+   "_id": "h_7rn8zn",
+   "cout": null,
+   "regulier": {
+    "avant": 649,
+    "apres": 699,
+    "ecart": 50,
+    "pct": 7.7,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
+   },
+   "margeRegulier": {
+    "avant": 22.8,
+    "apres": 28.33
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 50,
+   "maxPct": 7.7,
+   "signature": "2026-12-24|555141|c:|r:649>699|s:"
+  },
+  {
+   "cmd": "555140",
+   "nom": "Renees Vingret Grecque au Feta 6X355ML",
+   "plu": null,
+   "cup": "00-62287-11201",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "6X355ML",
+   "venteId": "cup:00-62287-11201",
+   "_id": "h_3qe0e4",
+   "cout": null,
+   "regulier": {
+    "avant": 649,
+    "apres": 699,
+    "ecart": 50,
+    "pct": 7.7,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
+   },
+   "margeRegulier": {
+    "avant": 22.8,
+    "apres": 28.33
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 50,
+   "maxPct": 7.7,
+   "signature": "2026-12-24|555140|c:|r:649>699|s:"
+  },
+  {
+   "cmd": "555145",
+   "nom": "RENEES VINGRET MORCEAU FROM BLEU 6/355ML",
+   "plu": null,
+   "cup": "00-62287-11202",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "6/355ML",
+   "venteId": "cup:06-22871-12029",
+   "_id": "h_1bgwrab",
+   "cout": null,
+   "regulier": {
+    "avant": 649,
+    "apres": 699,
+    "ecart": 50,
+    "pct": 7.7,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 22.8,
+    "apres": 28.33,
+    "ecart": 5.53
+   },
+   "margeRegulier": {
+    "avant": 22.8,
+    "apres": 28.33
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 50,
+   "maxPct": 7.7,
+   "signature": "2026-12-24|555145|c:|r:649>699|s:"
+  },
+  {
+   "cmd": "555058",
+   "nom": "RENEE VINAIGRETTE CESAR 12/750ML",
+   "plu": null,
+   "cup": "00-62287-09750",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "12/750ML",
+   "venteId": "cup:00-62287-09750",
+   "_id": "h_10rxgff",
+   "cout": null,
+   "regulier": {
+    "avant": 1149,
+    "apres": 1199,
+    "ecart": 50,
+    "pct": 4.4,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 24.98,
+    "apres": 28.11,
+    "ecart": 3.13
+   },
+   "margeRegulier": {
+    "avant": 24.98,
+    "apres": 28.11
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 50,
+   "maxPct": 4.4,
+   "signature": "2026-12-24|555058|c:|r:1149>1199|s:"
+  },
+  {
+   "cmd": "555150",
+   "nom": "RENEE VINAIGRETTE CESAR LEG 12/750ML",
+   "plu": null,
+   "cup": "00-62287-06750",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "12/750ML",
+   "venteId": "cup:00-62287-06750",
+   "_id": "h_nvp7fk",
+   "cout": null,
+   "regulier": {
+    "avant": 1149,
+    "apres": 1199,
+    "ecart": 50,
+    "pct": 4.4,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 29.94,
+    "apres": 32.86,
+    "ecart": 2.92
+   },
+   "margeRegulier": {
+    "avant": 29.94,
+    "apres": 32.86
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 50,
+   "maxPct": 4.4,
+   "signature": "2026-12-24|555150|c:|r:1149>1199|s:"
+  },
+  {
+   "cmd": "144235",
+   "nom": "RENEES CESAR SUPREMES 12/750ML",
+   "plu": null,
+   "cup": "00-62287-07750",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "12/750ML",
+   "venteId": "cup:00-62287-07750",
+   "_id": "h_1ccn64u",
+   "cout": null,
+   "regulier": {
+    "avant": 1149,
+    "apres": 1199,
+    "ecart": 50,
+    "pct": 4.4,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 24.98,
+    "apres": 28.11,
+    "ecart": 3.13
+   },
+   "margeRegulier": {
+    "avant": 24.98,
+    "apres": 28.11
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 50,
+   "maxPct": 4.4,
+   "signature": "2026-12-24|144235|c:|r:1149>1199|s:"
+  },
+  {
+   "cmd": "971612",
+   "nom": "CHOU ROUGE 18.14KG/1KG",
+   "plu": "4554",
+   "cup": "02-04554-00000",
    "cat": "Légumes Champ",
    "catCode": "500514",
-   "format": "12X2EA",
-   "venteId": "cup:00-56719-10078",
-   "_id": "p_967523",
+   "format": "18.14KG/1KG",
+   "venteId": "plu:4554",
+   "_id": "h_15yuna8",
    "cout": {
-    "avant": 3416,
-    "apres": 2856,
-    "ecart": -560,
-    "pct": -16.4
+    "avant": 2498,
+    "apres": 2700,
+    "ecart": 202,
+    "pct": 8.1
    },
    "regulier": {
-    "avant": 499,
-    "apres": 449,
-    "ecart": -50,
-    "pct": -10,
-    "unite": "unite"
-   },
-   "special": null,
-   "marge": {
-    "avant": 42.89,
-    "apres": 46.99,
-    "ecart": 4.1
-   },
-   "margeRegulier": {
-    "avant": 42.89,
-    "apres": 46.99
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 50,
-   "maxPct": 10,
-   "signature": "2026-12-17|967523|c:3416>2856|r:499>449|s:"
-  },
-  {
-   "cmd": "145348",
-   "nom": "Courge Buttercup 1X15.87KG",
-   "plu": "4758",
-   "cup": "02-04758-00000",
-   "cat": "Légumes Champ",
-   "catCode": "500514",
-   "format": "1X15.87KG",
-   "venteId": "plu:4758",
-   "_id": "h_4nniw",
-   "cout": null,
-   "regulier": {
-    "avant": 394,
-    "apres": 439,
-    "ecart": 45,
-    "pct": 11.4,
-    "unite": "unite"
-   },
-   "special": null,
-   "marge": null,
-   "margeRegulier": {
-    "avant": null,
-    "apres": null
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 45,
-   "maxPct": 11.4,
-   "signature": "2026-12-17|145348|c:|r:394>439|s:"
-  },
-  {
-   "cmd": "139361",
-   "nom": "COURGE BUTTERNUT 1/15.88KG",
-   "plu": "4759",
-   "cup": "02-04759-00000",
-   "cat": "Légumes Champ",
-   "catCode": "500514",
-   "format": "1/15.88KG",
-   "venteId": "plu:4759",
-   "_id": "h_w488q0",
-   "cout": {
-    "avant": 3375,
-    "apres": 4860,
-    "ecart": 1485,
-    "pct": 44
-   },
-   "regulier": {
-    "avant": 394,
-    "apres": 439,
-    "ecart": 45,
-    "pct": 11.4,
+    "avant": 240,
+    "apres": 284,
+    "ecart": 44,
+    "pct": 18.3,
     "unite": "kg"
    },
    "special": null,
    "marge": {
-    "avant": 45.94,
-    "apres": 30.3,
-    "ecart": -15.64
+    "avant": 42.5,
+    "apres": 47.54,
+    "ecart": 5.04
    },
    "margeRegulier": {
-    "avant": 45.94,
-    "apres": 30.3
+    "avant": 42.5,
+    "apres": 47.54
    },
    "margeSpecial": {
     "avant": null,
     "apres": null
    },
    "badge": null,
-   "maxAbs": 45,
-   "maxPct": 11.4,
-   "signature": "2026-12-17|139361|c:3375>4860|r:394>439|s:"
+   "maxAbs": 44,
+   "maxPct": 18.3,
+   "signature": "2026-12-24|971612|c:2498>2700|r:240>284|s:"
   },
   {
-   "cmd": "834825",
-   "nom": "COURGE POIVREE 1X15.88KG",
-   "plu": "4750",
-   "cup": "02-03143-00000",
+   "cmd": "611115",
+   "nom": "CHOU VERT 18.144KG/1KG",
+   "plu": "4069",
+   "cup": "02-04069-00000",
    "cat": "Légumes Champ",
    "catCode": "500514",
-   "format": "1X15.88KG",
-   "venteId": "plu:4750",
-   "_id": "h_15f2a1m",
-   "cout": {
-    "avant": 3375,
-    "apres": 4860,
-    "ecart": 1485,
-    "pct": 44
-   },
-   "regulier": {
-    "avant": 394,
-    "apres": 439,
-    "ecart": 45,
-    "pct": 11.4,
-    "unite": "kg"
-   },
-   "special": null,
-   "marge": {
-    "avant": 45.94,
-    "apres": 30.3,
-    "ecart": -15.64
-   },
-   "margeRegulier": {
-    "avant": 45.94,
-    "apres": 30.3
-   },
-   "margeSpecial": {
-    "avant": null,
-    "apres": null
-   },
-   "badge": null,
-   "maxAbs": 45,
-   "maxPct": 11.4,
-   "signature": "2026-12-17|834825|c:3375>4860|r:394>439|s:"
-  },
-  {
-   "cmd": "145341",
-   "nom": "Courge Spaghetti 1X15.87KG",
-   "plu": "4776",
-   "cup": "02-04775-00000",
-   "cat": "Légumes Champ",
-   "catCode": "500514",
-   "format": "1X15.87KG",
-   "venteId": "plu:4776",
-   "_id": "h_94rpoq",
+   "format": "18.144KG/1KG",
+   "venteId": "plu:4069",
+   "_id": "h_bwro5c",
    "cout": null,
    "regulier": {
-    "avant": 394,
-    "apres": 439,
-    "ecart": 45,
-    "pct": 11.4,
+    "avant": 240,
+    "apres": 284,
+    "ecart": 44,
+    "pct": 18.3,
     "unite": "kg"
    },
    "special": null,
    "marge": {
-    "avant": 45.94,
-    "apres": 51.48,
-    "ecart": 5.54
+    "avant": 44.17,
+    "apres": 52.82,
+    "ecart": 8.65
    },
    "margeRegulier": {
-    "avant": 45.94,
-    "apres": 51.48
+    "avant": 44.17,
+    "apres": 52.82
    },
    "margeSpecial": {
     "avant": null,
     "apres": null
    },
    "badge": null,
-   "maxAbs": 45,
-   "maxPct": 11.4,
-   "signature": "2026-12-17|145341|c:|r:394>439|s:"
+   "maxAbs": 44,
+   "maxPct": 18.3,
+   "signature": "2026-12-24|611115|c:|r:240>284|s:"
   },
   {
-   "cmd": "8091",
-   "nom": "RADIS FEUILLE 24/1UN",
-   "plu": "4089",
-   "cup": "02-04089-00000",
-   "cat": "Légumes Salade",
-   "catCode": "500520",
-   "format": "24/1UN",
-   "venteId": "plu:4089",
-   "_id": "h_1yp8heo",
+   "cmd": "1449502",
+   "nom": "VPJ TRADITION LE MATINAL 8/300ML",
+   "plu": null,
+   "cup": "07-75462-30017",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "8/300ML",
+   "venteId": "cup:07-75462-30017",
+   "_id": "p_1449502",
    "cout": null,
    "regulier": {
     "avant": 249,
-    "apres": 279,
-    "ecart": 30,
-    "pct": 12,
+    "apres": 219,
+    "ecart": -30,
+    "pct": -12,
     "unite": "unite"
    },
    "special": null,
    "marge": {
-    "avant": 37.75,
-    "apres": 44.44,
-    "ecart": 6.69
+    "avant": 53.01,
+    "apres": 46.58,
+    "ecart": -6.43
    },
    "margeRegulier": {
-    "avant": 37.75,
-    "apres": 44.44
+    "avant": 53.01,
+    "apres": 46.58
    },
    "margeSpecial": {
     "avant": null,
@@ -1989,94 +1017,353 @@
    "badge": null,
    "maxAbs": 30,
    "maxPct": 12,
-   "signature": "2026-12-17|8091|c:|r:249>279|s:"
+   "signature": "2026-12-24|1449502|c:|r:249>219|s:"
   },
   {
-   "cmd": "1478824",
-   "nom": "SAVOURA LA CERISE TOMATE 14/454G",
+   "cmd": "387824",
+   "nom": "RENEES VINAIGR.RANCH 120/43ML",
    "plu": null,
-   "cup": "08-11594-00381",
-   "cat": "Tomates",
-   "catCode": "500521",
-   "format": "14/454G",
-   "venteId": "cup:08-11594-00381",
-   "_id": "p_1478824",
+   "cup": "00-62287-05210",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "120/43ML",
+   "venteId": "cup:00-62287-05210",
+   "_id": "h_osglfq",
    "cout": null,
    "regulier": {
-    "avant": 799,
-    "apres": 800,
-    "ecart": 1,
-    "pct": 0.1,
+    "avant": 66,
+    "apres": 89,
+    "ecart": 23,
+    "pct": 34.8,
     "unite": "unite"
    },
    "special": null,
    "marge": {
-    "avant": 37.55,
-    "apres": 37.63,
-    "ecart": 0.08
+    "avant": 13.64,
+    "apres": 35.96,
+    "ecart": 22.32
    },
    "margeRegulier": {
-    "avant": 37.55,
-    "apres": 37.63
+    "avant": 13.64,
+    "apres": 35.96
    },
    "margeSpecial": {
     "avant": null,
     "apres": null
    },
    "badge": null,
-   "maxAbs": 1,
-   "maxPct": 0.1,
-   "signature": "2026-12-17|1478824|c:|r:799>800|s:"
+   "maxAbs": 23,
+   "maxPct": 34.8,
+   "signature": "2026-12-24|387824|c:|r:66>89|s:"
   },
   {
-   "cmd": "1479972",
-   "nom": "SAVOURA LA COLOREE TOMATE 14/454G",
+   "cmd": "243937",
+   "nom": "RENEES VINAIGRET GREC MEDITERAN 120/43ML",
    "plu": null,
-   "cup": "08-11594-00383",
-   "cat": "Tomates",
-   "catCode": "500521",
-   "format": "14/454G",
-   "venteId": "cup:08-11594-00383",
-   "_id": "p_1479972",
+   "cup": "00-62287-61215",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "120/43ML",
+   "venteId": "cup:00-62287-61215",
+   "_id": "h_p8ay86",
    "cout": null,
    "regulier": {
-    "avant": 799,
-    "apres": 800,
-    "ecart": 1,
-    "pct": 0.1,
+    "avant": 66,
+    "apres": 89,
+    "ecart": 23,
+    "pct": 34.8,
     "unite": "unite"
    },
    "special": null,
    "marge": {
-    "avant": 37.55,
-    "apres": 37.63,
-    "ecart": 0.08
+    "avant": 13.64,
+    "apres": 35.96,
+    "ecart": 22.32
    },
    "margeRegulier": {
-    "avant": 37.55,
-    "apres": 37.63
+    "avant": 13.64,
+    "apres": 35.96
    },
    "margeSpecial": {
     "avant": null,
     "apres": null
    },
    "badge": null,
-   "maxAbs": 1,
-   "maxPct": 0.1,
-   "signature": "2026-12-17|1479972|c:|r:799>800|s:"
+   "maxAbs": 23,
+   "maxPct": 34.8,
+   "signature": "2026-12-24|243937|c:|r:66>89|s:"
+  },
+  {
+   "cmd": "411470",
+   "nom": "RENEES VINAIGRET.GRECQUE FETA 120/43ML",
+   "plu": null,
+   "cup": "00-62287-61210",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "120/43ML",
+   "venteId": "cup:00-62287-61210",
+   "_id": "h_actcn5",
+   "cout": null,
+   "regulier": {
+    "avant": 66,
+    "apres": 89,
+    "ecart": 23,
+    "pct": 34.8,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 13.64,
+    "apres": 35.96,
+    "ecart": 22.32
+   },
+   "margeRegulier": {
+    "avant": 13.64,
+    "apres": 35.96
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 23,
+   "maxPct": 34.8,
+   "signature": "2026-12-24|411470|c:|r:66>89|s:"
+  },
+  {
+   "cmd": "165368",
+   "nom": "RENEES VINAIGRETTE CESAR 120/43ML",
+   "plu": null,
+   "cup": "00-62287-61208",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "120/43ML",
+   "venteId": "cup:00-62287-61208",
+   "_id": "h_1mhcjg5",
+   "cout": null,
+   "regulier": {
+    "avant": 66,
+    "apres": 89,
+    "ecart": 23,
+    "pct": 34.8,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 13.64,
+    "apres": 35.96,
+    "ecart": 22.32
+   },
+   "margeRegulier": {
+    "avant": 13.64,
+    "apres": 35.96
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 23,
+   "maxPct": 34.8,
+   "signature": "2026-12-24|165368|c:|r:66>89|s:"
+  },
+  {
+   "cmd": "430634",
+   "nom": "RENEES VINAIGRETTE CESAR LEGERE 120/43ML",
+   "plu": null,
+   "cup": "00-62287-61213",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "120/43ML",
+   "venteId": "cup:00-62287-61213",
+   "_id": "h_19234f9",
+   "cout": null,
+   "regulier": {
+    "avant": 66,
+    "apres": 89,
+    "ecart": 23,
+    "pct": 34.8,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 13.64,
+    "apres": 35.96,
+    "ecart": 22.32
+   },
+   "margeRegulier": {
+    "avant": 13.64,
+    "apres": 35.96
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 23,
+   "maxPct": 34.8,
+   "signature": "2026-12-24|430634|c:|r:66>89|s:"
+  },
+  {
+   "cmd": "411472",
+   "nom": "RENEES VINAIGRETTE HERBES LEGER 120/43ML",
+   "plu": null,
+   "cup": "00-62287-61203",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "120/43ML",
+   "venteId": "cup:00-62287-61203",
+   "_id": "h_8cv4p6",
+   "cout": null,
+   "regulier": {
+    "avant": 66,
+    "apres": 89,
+    "ecart": 23,
+    "pct": 34.8,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 13.64,
+    "apres": 35.96,
+    "ecart": 22.32
+   },
+   "margeRegulier": {
+    "avant": 13.64,
+    "apres": 35.96
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 23,
+   "maxPct": 34.8,
+   "signature": "2026-12-24|411472|c:|r:66>89|s:"
+  },
+  {
+   "cmd": "430581",
+   "nom": "RENEES VINAIGRETTE MIEL DIJON 120/43ML",
+   "plu": null,
+   "cup": "00-62287-61212",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "120/43ML",
+   "venteId": "cup:00-62287-61212",
+   "_id": "h_172aq3h",
+   "cout": null,
+   "regulier": {
+    "avant": 66,
+    "apres": 89,
+    "ecart": 23,
+    "pct": 34.8,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 13.64,
+    "apres": 35.96,
+    "ecart": 22.32
+   },
+   "margeRegulier": {
+    "avant": 13.64,
+    "apres": 35.96
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 23,
+   "maxPct": 34.8,
+   "signature": "2026-12-24|430581|c:|r:66>89|s:"
+  },
+  {
+   "cmd": "430639",
+   "nom": "RENEES VINAIGRETTE OIGNON DOUX 120/43ML",
+   "plu": null,
+   "cup": "00-62287-61214",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "120/43ML",
+   "venteId": "cup:00-62287-61214",
+   "_id": "h_1ifo3f2",
+   "cout": null,
+   "regulier": {
+    "avant": 66,
+    "apres": 89,
+    "ecart": 23,
+    "pct": 34.8,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 13.64,
+    "apres": 35.96,
+    "ecart": 22.32
+   },
+   "margeRegulier": {
+    "avant": 13.64,
+    "apres": 35.96
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 23,
+   "maxPct": 34.8,
+   "signature": "2026-12-24|430639|c:|r:66>89|s:"
+  },
+  {
+   "cmd": "1451774",
+   "nom": "VPJ TRADITION JUS DE POMM RAISIN 8/300ML",
+   "plu": null,
+   "cup": "07-75462-30016",
+   "cat": "Jus, Vinaigrettes & Trempettes Réfrigérés",
+   "catCode": "501702",
+   "format": "8/300ML",
+   "venteId": "cup:07-75462-30016",
+   "_id": "p_1451774",
+   "cout": null,
+   "regulier": {
+    "avant": 199,
+    "apres": 179,
+    "ecart": -20,
+    "pct": -10.1,
+    "unite": "unite"
+   },
+   "special": null,
+   "marge": {
+    "avant": 51.76,
+    "apres": 46.37,
+    "ecart": -5.39
+   },
+   "margeRegulier": {
+    "avant": 51.76,
+    "apres": 46.37
+   },
+   "margeSpecial": {
+    "avant": null,
+    "apres": null
+   },
+   "badge": null,
+   "maxAbs": 20,
+   "maxPct": 10.1,
+   "signature": "2026-12-24|1451774|c:|r:199>179|s:"
   }
  ],
  "compte": {
-  "total": 52,
-  "cout": 27,
-  "regulier": 52,
+  "total": 36,
+  "cout": 2,
+  "regulier": 36,
   "special": 0,
   "nouveauSpecial": 0,
   "specialTermine": 0,
-  "hausseCout": 19,
-  "baisseCout": 8,
-  "hausseVendant": 44,
-  "baisseVendant": 8
+  "hausseCout": 1,
+  "baisseCout": 1,
+  "hausseVendant": 33,
+  "baisseVendant": 3
  },
  "faits": {},
  "vide": false,

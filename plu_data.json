@@ -2129,7 +2129,17 @@
         "17/5UN"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "prixManuel": {
+      "inStore": true,
+      "prixSpecial": 2.99,
+      "unite": "un",
+      "regulier": null,
+      "uniteReg": null,
+      "modifieLe": "2026-12-22T16:49:55.649Z",
+      "auteur": "Max",
+      "semaine": "2026-12-24"
+    }
   },
   {
     "n": "KIWI 10/600G",

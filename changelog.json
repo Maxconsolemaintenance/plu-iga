@@ -3437,5 +3437,41 @@
     "2026-12-22T16:33:47.273Z"
    ]
   }
+ },
+ {
+  "id": "j_mxyxvykj_1gbhs1",
+  "d": "2026-12-22T16:49:55.651Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_1287981",
+  "plu": "89140",
+  "n": "HASS AVOCAT 17/5UN",
+  "r": "HASS AVOCAT 17/5UN : prixManuel",
+  "det": [
+   {
+    "c": [
+     "prixManuel"
+    ],
+    "k": "+",
+    "n": {
+     "inStore": true,
+     "prixSpecial": 2.99,
+     "unite": "un",
+     "regulier": null,
+     "uniteReg": null,
+     "auteur": "Max",
+     "semaine": "2026-12-24"
+    },
+    "l": "prixManuel"
+   }
+  ],
+  "ch": {
+   "prixManuel": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -2595,17 +2595,17 @@
      "taille": "grosse",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-22T16:33:47.273Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-21T15:28:34.781Z",
+     "majLe": "2026-12-22T16:33:47.273Z",
      "cleProduit": "plu:41335",
      "instanceId": "a_20261221152834txdn",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-21T15:28:34.781Z"
+   "majLe": "2026-12-22T16:33:47.273Z"
   }
  },
  "defautsEtiquette": {

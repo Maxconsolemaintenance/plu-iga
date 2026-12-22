@@ -3308,5 +3308,42 @@
   "f": "plu_data.json",
   "t": "produits",
   "r": "Prix manuels effacés (nouveau bottin du 24/12/2026) : 1 produit(s) — spécial in-store* et prix régulier manuel"
+ },
+ {
+  "id": "j_mxyx2lrd_1zoien",
+  "d": "2026-12-22T16:27:06.025Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Code supplémentaire du produit PLU 89140",
+  "det": [
+   {
+    "c": [
+     "codesSupplementaires",
+     "plu:89140"
+    ],
+    "k": "+",
+    "n": {
+     "codes": [
+      {
+       "code": "08-50035-83702",
+       "chiffres": "850035837023",
+       "par": "Max",
+       "le": "2026-12-22T16:27:06.022Z",
+       "retire": false
+      }
+     ],
+     "majLe": "2026-12-22T16:27:06.022Z"
+    },
+    "l": "Code supplémentaire du produit PLU 89140"
+   }
+  ],
+  "ch": {
+   "Code supplémentaire du produit PLU 89140": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

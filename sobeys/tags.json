@@ -2555,17 +2555,17 @@
      "taille": "petite",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-23T18:55:00.597Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-21T13:58:55.366Z",
+     "majLe": "2026-12-23T18:55:00.597Z",
      "cleProduit": "cup:081159400021",
      "instanceId": "a_20261221135855g98c",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-21T13:58:55.366Z"
+   "majLe": "2026-12-23T18:55:00.597Z"
   },
   "h_3ko8c8": {
    "_id": "h_3ko8c8",

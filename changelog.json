@@ -4555,5 +4555,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m5e3f_n9ffa3",
+  "d": "2026-12-24T13:44:38.811Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEE VINAIG ITAL HERBES PRINT 6/350ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|112226|c:|r:649>699|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:44:38.800Z",
+     "auteur": "Max",
+     "cmd": "112226",
+     "_id": "h_q6x7qm",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEE VINAIG ITAL HERBES PRINT 6/350ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEE VINAIG ITAL HERBES PRINT 6/350ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

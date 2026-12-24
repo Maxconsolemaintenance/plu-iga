@@ -3768,5 +3768,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1ku719_6w97y6",
+  "d": "2026-12-24T13:07:56.829Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur KIWIS VERT BIO 12/454G ; Étiquette par défaut du produit CUP 005671910032",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1e399po"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1e399po",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-24T13:07:56.826Z",
+       "cleProduit": "cup:005671910032",
+       "instanceId": "a_202612241307562jkp",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-24T13:07:56.826Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur KIWIS VERT BIO 12/454G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:005671910032"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-24T13:07:56.826Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-24T13:07:56.826Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 005671910032"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur KIWIS VERT BIO 12/454G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 005671910032": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

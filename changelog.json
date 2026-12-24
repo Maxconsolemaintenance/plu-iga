@@ -5050,5 +5050,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m8jwh_12lx18n",
+  "d": "2026-12-24T13:47:06.305Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé Renees Vingret Grecque au Feta 6X355ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|555140|c:|r:649>699|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:47:06.294Z",
+     "auteur": "Max",
+     "cmd": "555140",
+     "_id": "h_3qe0e4",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé Renees Vingret Grecque au Feta 6X355ML"
+   }
+  ],
+  "ch": {
+   "Prix changé Renees Vingret Grecque au Feta 6X355ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

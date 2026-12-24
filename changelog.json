@@ -3939,5 +3939,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1kvx7v_97vo65",
+  "d": "2026-12-24T13:09:17.419Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur LAITUE ICEBERG BIO 12/1UN ; Étiquette par défaut du produit PLU 94061",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1rxs3aa"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1rxs3aa",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-24T13:09:17.413Z",
+       "cleProduit": "plu:94061",
+       "instanceId": "a_20261224130917sbed",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-24T13:09:17.413Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur LAITUE ICEBERG BIO 12/1UN"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:94061"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-24T13:09:17.413Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-24T13:09:17.413Z"
+    },
+    "l": "Étiquette par défaut du produit PLU 94061"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur LAITUE ICEBERG BIO 12/1UN": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit PLU 94061": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

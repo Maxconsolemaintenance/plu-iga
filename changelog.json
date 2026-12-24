@@ -4720,5 +4720,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m6byo_sjribl",
+  "d": "2026-12-24T13:45:22.704Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé Renees Parm Caesar Vinaigrette 6X350ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|213898|c:|r:649>699|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:45:22.694Z",
+     "auteur": "Max",
+     "cmd": "213898",
+     "_id": "h_bx0s6e",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé Renees Parm Caesar Vinaigrette 6X350ML"
+   }
+  ],
+  "ch": {
+   "Prix changé Renees Parm Caesar Vinaigrette 6X350ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

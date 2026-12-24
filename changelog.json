@@ -4951,5 +4951,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m7sb5_z3bfpj",
+  "d": "2026-12-24T13:46:30.545Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEES VINAIGRETTE MIEL DIJON 6/350ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|129698|c:|r:649>699|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:46:30.535Z",
+     "auteur": "Max",
+     "cmd": "129698",
+     "_id": "h_1jymm19",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEES VINAIGRETTE MIEL DIJON 6/350ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEES VINAIGRETTE MIEL DIJON 6/350ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

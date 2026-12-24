@@ -3519,5 +3519,42 @@
     "2026-12-23T18:55:00.597Z"
    ]
   }
+ },
+ {
+  "id": "j_my1j1tnq_1hsvnh",
+  "d": "2026-12-24T12:17:53.510Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Code supplémentaire du produit PLU 54662",
+  "det": [
+   {
+    "c": [
+     "codesSupplementaires",
+     "plu:54662"
+    ],
+    "k": "+",
+    "n": {
+     "codes": [
+      {
+       "code": "00-40232-64421",
+       "chiffres": "040232644214",
+       "par": "Max",
+       "le": "2026-12-24T12:17:53.507Z",
+       "retire": false
+      }
+     ],
+     "majLe": "2026-12-24T12:17:53.507Z"
+    },
+    "l": "Code supplémentaire du produit PLU 54662"
+   }
+  ],
+  "ch": {
+   "Code supplémentaire du produit PLU 54662": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -5182,5 +5182,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m9c8b_16e2kr3",
+  "d": "2026-12-24T13:47:43.019Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEES CESAR SUPREMES 12/750ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|144235|c:|r:1149>1199|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:47:43.015Z",
+     "auteur": "Max",
+     "cmd": "144235",
+     "_id": "h_1ccn64u",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEES CESAR SUPREMES 12/750ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEES CESAR SUPREMES 12/750ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -2700,6 +2700,26 @@
     }
    ],
    "majLe": "2026-12-24T13:08:39.853Z"
+  },
+  "h_1rxs3aa": {
+   "_id": "h_1rxs3aa",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-24T13:09:17.413Z",
+     "cleProduit": "plu:94061",
+     "instanceId": "a_20261224130917sbed",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-24T13:09:17.413Z"
   }
  },
  "defautsEtiquette": {
@@ -3157,6 +3177,16 @@
    "dernierType": "special",
    "par": "Max",
    "le": "2026-12-24T13:08:39.853Z"
+  },
+  "plu:94061": {
+   "special": {
+    "taille": "grosse",
+    "par": "Max",
+    "le": "2026-12-24T13:09:17.413Z"
+   },
+   "dernierType": "special",
+   "par": "Max",
+   "le": "2026-12-24T13:09:17.413Z"
   }
  },
  "codesSupplementaires": {

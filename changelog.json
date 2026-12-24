@@ -5347,5 +5347,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1mag39_1bwff6t",
+  "d": "2026-12-24T13:48:34.677Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEES VINAIGRET GREC MEDITERAN 120/43ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|243937|c:|r:66>89|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:48:34.671Z",
+     "auteur": "Max",
+     "cmd": "243937",
+     "_id": "h_p8ay86",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEES VINAIGRET GREC MEDITERAN 120/43ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEES VINAIGRET GREC MEDITERAN 120/43ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

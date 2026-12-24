@@ -4423,5 +4423,71 @@
     "2026-12-24T13:38:30.253Z"
    ]
   }
+ },
+ {
+  "id": "j_my1m4fvo_jq8doo",
+  "d": "2026-12-24T13:43:54.468Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé CHERIMOLE 1/4KG",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|1347470|c:|r:1541>1761|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:43:54.457Z",
+     "auteur": "Max",
+     "cmd": "1347470",
+     "_id": "h_u198hc",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé CHERIMOLE 1/4KG"
+   }
+  ],
+  "ch": {
+   "Prix changé CHERIMOLE 1/4KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_my1m4hdw_kzlajv",
+  "d": "2026-12-24T13:43:56.420Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé CERISES 1X5KG",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|132992|c:|r:1981>1761|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:43:56.412Z",
+     "auteur": "Max",
+     "cmd": "132992",
+     "_id": "p_132992",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé CERISES 1X5KG"
+   }
+  ],
+  "ch": {
+   "Prix changé CERISES 1X5KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -2629,17 +2629,17 @@
      "taille": "grosse",
      "type": "regulier",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-24T13:32:17.855Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-24T12:18:02.455Z",
+     "majLe": "2026-12-24T13:32:17.855Z",
      "cleProduit": "plu:54662",
      "instanceId": "a_20261224121802fkp9",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-24T12:18:02.455Z"
+   "majLe": "2026-12-24T13:32:17.855Z"
   },
   "p_448398": {
    "_id": "p_448398",

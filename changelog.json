@@ -5380,5 +5380,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1malpx_1cy9fo7",
+  "d": "2026-12-24T13:48:41.973Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEES VINAIGRET.GRECQUE FETA 120/43ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|411470|c:|r:66>89|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:48:41.967Z",
+     "auteur": "Max",
+     "cmd": "411470",
+     "_id": "h_actcn5",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEES VINAIGRET.GRECQUE FETA 120/43ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEES VINAIGRET.GRECQUE FETA 120/43ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

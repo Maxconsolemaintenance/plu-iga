@@ -4239,5 +4239,51 @@
     "2026-12-24T13:37:14.665Z"
    ]
   }
+ },
+ {
+  "id": "j_my1lwo0z_f08b4q",
+  "d": "2026-12-24T13:37:51.779Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur LAITUE ICEBERG BIO 12/1UN : fait ; Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur LAITUE ICEBERG BIO 12/1UN : fait le",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1rxs3aa",
+     "tags",
+     "[instanceId=a_20261224130917sbed]",
+     "fait"
+    ],
+    "k": "~",
+    "o": false,
+    "n": true,
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur LAITUE ICEBERG BIO 12/1UN : fait"
+   },
+   {
+    "c": [
+     "items",
+     "h_1rxs3aa",
+     "tags",
+     "[instanceId=a_20261224130917sbed]",
+     "faitLe"
+    ],
+    "k": "+",
+    "n": "2026-12-24T13:37:51.777Z",
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur LAITUE ICEBERG BIO 12/1UN : fait le"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur LAITUE ICEBERG BIO 12/1UN : fait": [
+    "non",
+    "oui"
+   ],
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur LAITUE ICEBERG BIO 12/1UN : fait le": [
+    "∅",
+    "2026-12-24T13:37:51.777Z"
+   ]
+  }
  }
 ]

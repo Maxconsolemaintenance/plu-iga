@@ -3835,5 +3835,42 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1kuyan_7ry2mi",
+  "d": "2026-12-24T13:08:32.159Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Code supplémentaire du produit CUP 003338314100",
+  "det": [
+   {
+    "c": [
+     "codesSupplementaires",
+     "cup:003338314100"
+    ],
+    "k": "+",
+    "n": {
+     "codes": [
+      {
+       "code": "08-50022-73803",
+       "chiffres": "850022738036",
+       "par": "Max",
+       "le": "2026-12-24T13:08:32.157Z",
+       "retire": false
+      }
+     ],
+     "majLe": "2026-12-24T13:08:32.157Z"
+    },
+    "l": "Code supplémentaire du produit CUP 003338314100"
+   }
+  ],
+  "ch": {
+   "Code supplémentaire du produit CUP 003338314100": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

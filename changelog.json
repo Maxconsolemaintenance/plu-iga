@@ -5812,5 +5812,309 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1v3d0j_15t6s5",
+  "d": "2026-12-24T17:55:00.643Z",
+  "u": "Max",
+  "a": "lot",
+  "f": "plu_data.json",
+  "t": "produits",
+  "r": "Tout cocher : 27 produits",
+  "det": [
+   {
+    "c": [
+     "p_130975",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "ABRICOT 6.35KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "p_1286708",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "BACS D'AFFICHAGE FRUIT A NOYAU 1X1EA › Stock"
+   },
+   {
+    "c": [
+     "p_43345",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "BACS D'AFFICHAGE POMMES 1X1EA › Stock"
+   },
+   {
+    "c": [
+     "p_46132",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHOU-FLEUR MAUVE 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "h_fau15v",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CHOU-FLEUR ORANGE 12/1UN › Stock"
+   },
+   {
+    "c": [
+     "p_275620",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "CITRONS MEYER 18/454G › Stock"
+   },
+   {
+    "c": [
+     "p_1403830",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "DATTES DEGLET NOUR EN GRAPPE 12X907G › Stock"
+   },
+   {
+    "c": [
+     "p_1403816",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "Dattes Sukkari 12X1KG › Stock"
+   },
+   {
+    "c": [
+     "p_1403625",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "ÉDattes Khudri 12X1KG › Stock"
+   },
+   {
+    "c": [
+     "h_72fu1a",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "KIWI DORE BIOLOGIQUE 8/1UN › Stock"
+   },
+   {
+    "c": [
+     "p_235269",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "MANGUES BIOLOGIQUE 10/1UN › Stock"
+   },
+   {
+    "c": [
+     "p_1453074",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "Marzetti Dip Spinach Veggie 6X340G › Stock"
+   },
+   {
+    "c": [
+     "p_1546903",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "NECTARINE MURIE ARBRE GROSSE 8.16KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "p_1470975",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "OIGNONS JAUNES BIO 2LB 12/907G › Stock"
+   },
+   {
+    "c": [
+     "p_1546909",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "RAISINS ROUGES S PEPIN BIO 8.16KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "p_445960",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "RAISINS VERTS SANS PEPIN BIO 8.16KG/1KG › Stock"
+   },
+   {
+    "c": [
+     "p_974016",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "RICARDO VINAIGRETTE ASIATIQUE 12/250ML › Stock"
+   },
+   {
+    "c": [
+     "p_974027",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "RICARDO VINAIGRETTE CESAR 12/250ML › Stock"
+   },
+   {
+    "c": [
+     "p_974025",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "RICARDO VINAIGRETTE MOUTAR CREM 12/250ML › Stock"
+   },
+   {
+    "c": [
+     "p_1327311",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "SAVOURA TOMATES SALADIO CS 2LB 8/907G › Stock"
+   },
+   {
+    "c": [
+     "p_732248",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "SICILIA JUS DE CITRON 24/118ML › Stock"
+   },
+   {
+    "c": [
+     "p_1594919",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "TRADITION JUS PETILLANT DPAP252/1UN › Stock"
+   },
+   {
+    "c": [
+     "p_1451774",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "VPJ TRADITION JUS DE POMM RAISIN 8/300ML › Stock"
+   },
+   {
+    "c": [
+     "p_1449697",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "VPJ TRADITION PLUS DETOX 8/300ML › Stock"
+   },
+   {
+    "c": [
+     "p_1449525",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "VPJ TRADITION PLUS IMMUNITÉ 8/300ML › Stock"
+   },
+   {
+    "c": [
+     "p_1449543",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "VPJ TRADITION SMOOTH FRAIS BANAN 8/300ML › Stock"
+   },
+   {
+    "c": [
+     "p_1449689",
+     "stock"
+    ],
+    "k": "+",
+    "n": "utilise",
+    "l": "VPJ TRADITION SMOOTH MANGUE 8/300ML › Stock"
+   }
+  ],
+  "ch": {
+   "ABRICOT 6.35KG/1KG › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "BACS D'AFFICHAGE FRUIT A NOYAU 1X1EA › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "BACS D'AFFICHAGE POMMES 1X1EA › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "CHOU-FLEUR MAUVE 12/1UN › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "CHOU-FLEUR ORANGE 12/1UN › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "CITRONS MEYER 18/454G › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "DATTES DEGLET NOUR EN GRAPPE 12X907G › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "Dattes Sukkari 12X1KG › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "ÉDattes Khudri 12X1KG › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "KIWI DORE BIOLOGIQUE 8/1UN › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "MANGUES BIOLOGIQUE 10/1UN › Stock": [
+    "∅",
+    "utilise"
+   ],
+   "Marzetti Dip Spinach Veggie 6X340G › Stock": [
+    "∅",
+    "utilise"
+   ]
+  }
  }
 ]

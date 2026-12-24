@@ -4852,5 +4852,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m76va_wftvue",
+  "d": "2026-12-24T13:46:02.758Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEES VINAIGRETT ASIATIQ SESAME 6/350ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|129696|c:|r:649>699|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:46:02.751Z",
+     "auteur": "Max",
+     "cmd": "129696",
+     "_id": "h_1b9flg8",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEES VINAIGRETT ASIATIQ SESAME 6/350ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEES VINAIGRETT ASIATIQ SESAME 6/350ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

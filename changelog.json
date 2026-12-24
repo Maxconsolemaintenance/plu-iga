@@ -4885,5 +4885,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m7dw6_xtla29",
+  "d": "2026-12-24T13:46:11.862Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEES VINAIGRETT GR DE PAVOT 6/355ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|555164|c:|r:649>699|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:46:11.854Z",
+     "auteur": "Max",
+     "cmd": "555164",
+     "_id": "h_e1xon1",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEES VINAIGRETT GR DE PAVOT 6/355ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEES VINAIGRETT GR DE PAVOT 6/355ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

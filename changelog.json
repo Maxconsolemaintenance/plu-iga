@@ -5083,5 +5083,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m8r7y_13i4p48",
+  "d": "2026-12-24T13:47:15.790Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEES VINGRET MORCEAU FROM BLEU 6/355ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|555145|c:|r:649>699|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:47:15.783Z",
+     "auteur": "Max",
+     "cmd": "555145",
+     "_id": "h_1bgwrab",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEES VINGRET MORCEAU FROM BLEU 6/355ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEES VINGRET MORCEAU FROM BLEU 6/355ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

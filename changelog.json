@@ -3660,5 +3660,46 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1krjgc_4cwo4x",
+  "d": "2026-12-24T13:05:52.956Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur ORANGE NAVEL CALIFORNIE 10LBS 1/4.54KG",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_338685",
+     "tags",
+     "[instanceId=a_20261224130552icxz]"
+    ],
+    "k": "+",
+    "n": {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-24T13:05:52.952Z",
+     "cleProduit": "plu:58695",
+     "instanceId": "a_20261224130552icxz",
+     "creePar": "Max"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur ORANGE NAVEL CALIFORNIE 10LBS 1/4.54KG"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur ORANGE NAVEL CALIFORNIE 10LBS 1/4.54KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

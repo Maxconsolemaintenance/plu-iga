@@ -948,9 +948,23 @@
      "cleProduit": "plu:58695",
      "instanceId": "a_20261217131337g8j8",
      "creePar": "Max"
+    },
+    {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-24T13:05:52.952Z",
+     "cleProduit": "plu:58695",
+     "instanceId": "a_20261224130552icxz",
+     "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-18T14:15:09.661Z"
+   "majLe": "2026-12-24T13:05:52.952Z"
   },
   "h_cf7plc": {
    "_id": "h_cf7plc",

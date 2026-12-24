@@ -4377,5 +4377,51 @@
     "2026-12-24T13:38:09.764Z"
    ]
   }
+ },
+ {
+  "id": "j_my1lxhps_i7j3o3",
+  "d": "2026-12-24T13:38:30.256Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur POMMES SPARTAN BIO 2LB 18/907G : fait ; Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur POMMES SPARTAN BIO 2LB 18/907G : fait le",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_260840",
+     "tags",
+     "[instanceId=a_20261224130944g5gn]",
+     "fait"
+    ],
+    "k": "~",
+    "o": false,
+    "n": true,
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur POMMES SPARTAN BIO 2LB 18/907G : fait"
+   },
+   {
+    "c": [
+     "items",
+     "p_260840",
+     "tags",
+     "[instanceId=a_20261224130944g5gn]",
+     "faitLe"
+    ],
+    "k": "+",
+    "n": "2026-12-24T13:38:30.253Z",
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur POMMES SPARTAN BIO 2LB 18/907G : fait le"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur POMMES SPARTAN BIO 2LB 18/907G : fait": [
+    "non",
+    "oui"
+   ],
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur POMMES SPARTAN BIO 2LB 18/907G : fait le": [
+    "∅",
+    "2026-12-24T13:38:30.253Z"
+   ]
+  }
  }
 ]

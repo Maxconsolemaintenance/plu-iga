@@ -4522,5 +4522,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m50c3_m7cneo",
+  "d": "2026-12-24T13:44:20.979Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé CITRON BIO 16/454G",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|318361|c:4256>3584|r:399>499|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:44:20.973Z",
+     "auteur": "Max",
+     "cmd": "318361",
+     "_id": "h_16yme5a",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé CITRON BIO 16/454G"
+   }
+  ],
+  "ch": {
+   "Prix changé CITRON BIO 16/454G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

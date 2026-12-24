@@ -4687,5 +4687,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m6551_rbpaf1",
+  "d": "2026-12-24T13:45:13.861Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEE VINAIGRETTE CESAR SUPREME 12/355ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|555143|c:|r:649>699|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:45:13.851Z",
+     "auteur": "Max",
+     "cmd": "555143",
+     "_id": "h_156ajkz",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEE VINAIGRETTE CESAR SUPREME 12/355ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEE VINAIGRETTE CESAR SUPREME 12/355ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

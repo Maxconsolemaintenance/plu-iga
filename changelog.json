@@ -5611,5 +5611,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1oc3nf_1hff7b",
+  "d": "2026-12-24T14:45:51.099Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur ATTITUDE SALADE CESAR FRAICHE 6/413G ; Étiquette par défaut du produit CUP 088804800083",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_z4d1fc"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_z4d1fc",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-24T14:45:51.095Z",
+       "cleProduit": "cup:088804800083",
+       "instanceId": "a_20261224144551036w",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-24T14:45:51.095Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur ATTITUDE SALADE CESAR FRAICHE 6/413G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:088804800083"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-24T14:45:51.095Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-24T14:45:51.095Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 088804800083"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur ATTITUDE SALADE CESAR FRAICHE 6/413G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 088804800083": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -2760,6 +2760,26 @@
     }
    ],
    "majLe": "2026-12-24T14:45:51.095Z"
+  },
+  "h_sff7qs": {
+   "_id": "h_sff7qs",
+   "tags": [
+    {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-24T14:46:07.688Z",
+     "cleProduit": "cup:088804800084",
+     "instanceId": "a_20261224144607odt9",
+     "creePar": "Max"
+    }
+   ],
+   "majLe": "2026-12-24T14:46:07.688Z"
   }
  },
  "defautsEtiquette": {
@@ -3247,6 +3267,16 @@
    "dernierType": "special",
    "par": "Max",
    "le": "2026-12-24T14:45:51.095Z"
+  },
+  "cup:088804800084": {
+   "special": {
+    "taille": "grosse",
+    "par": "Max",
+    "le": "2026-12-24T14:46:07.688Z"
+   },
+   "dernierType": "special",
+   "par": "Max",
+   "le": "2026-12-24T14:46:07.688Z"
   }
  },
  "codesSupplementaires": {

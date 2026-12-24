@@ -4984,5 +4984,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m84bw_10lnfw1",
+  "d": "2026-12-24T13:46:46.124Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEES VINAIGRETTE OIGNON DOUX 6/350ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|429119|c:|r:649>699|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:46:46.115Z",
+     "auteur": "Max",
+     "cmd": "429119",
+     "_id": "h_8yahuj",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEES VINAIGRETTE OIGNON DOUX 6/350ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEES VINAIGRETTE OIGNON DOUX 6/350ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

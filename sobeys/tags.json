@@ -2709,17 +2709,17 @@
      "taille": "grosse",
      "type": "special",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-24T13:37:51.777Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-24T13:09:17.413Z",
+     "majLe": "2026-12-24T13:37:51.777Z",
      "cleProduit": "plu:94061",
      "instanceId": "a_20261224130917sbed",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-24T13:09:17.413Z"
+   "majLe": "2026-12-24T13:37:51.777Z"
   },
   "p_260840": {
    "_id": "p_260840",

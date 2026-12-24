@@ -5413,5 +5413,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1marul_1d65fai",
+  "d": "2026-12-24T13:48:49.917Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEES VINAIGRETTE CESAR 120/43ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|165368|c:|r:66>89|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:48:49.912Z",
+     "auteur": "Max",
+     "cmd": "165368",
+     "_id": "h_1mhcjg5",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEES VINAIGRETTE CESAR 120/43ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEES VINAIGRETTE CESAR 120/43ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

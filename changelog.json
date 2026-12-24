@@ -4918,5 +4918,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m7jwc_ybg35t",
+  "d": "2026-12-24T13:46:19.644Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEES VINAIGRETTE BALSAMIQUE 6/350ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|129697|c:|r:649>699|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:46:19.636Z",
+     "auteur": "Max",
+     "cmd": "129697",
+     "_id": "h_8kbe8p",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEES VINAIGRETTE BALSAMIQUE 6/350ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEES VINAIGRETTE BALSAMIQUE 6/350ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

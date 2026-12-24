@@ -954,17 +954,17 @@
      "taille": "grosse",
      "type": "special",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-24T13:38:09.764Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-24T13:05:52.952Z",
+     "majLe": "2026-12-24T13:38:09.764Z",
      "cleProduit": "plu:58695",
      "instanceId": "a_20261224130552icxz",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-24T13:05:52.952Z"
+   "majLe": "2026-12-24T13:38:09.764Z"
   },
   "h_cf7plc": {
    "_id": "h_cf7plc",

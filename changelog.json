@@ -5281,5 +5281,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m9z2i_1936v6r",
+  "d": "2026-12-24T13:48:12.618Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé VPJ TRADITION LE MATINAL 8/300ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|1449502|c:|r:249>219|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:48:12.613Z",
+     "auteur": "Max",
+     "cmd": "1449502",
+     "_id": "p_1449502",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé VPJ TRADITION LE MATINAL 8/300ML"
+   }
+  ],
+  "ch": {
+   "Prix changé VPJ TRADITION LE MATINAL 8/300ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

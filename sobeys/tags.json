@@ -2689,17 +2689,17 @@
      "taille": "grosse",
      "type": "special",
      "note": "",
-     "fait": false,
-     "faitLe": null,
+     "fait": true,
+     "faitLe": "2026-12-24T13:37:57.193Z",
      "retire": false,
      "auteur": "Max",
-     "majLe": "2026-12-24T13:08:39.853Z",
+     "majLe": "2026-12-24T13:37:57.193Z",
      "cleProduit": "cup:003338314100",
      "instanceId": "a_20261224130839wei5",
      "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-24T13:08:39.853Z"
+   "majLe": "2026-12-24T13:37:57.193Z"
   },
   "h_1rxs3aa": {
    "_id": "h_1rxs3aa",

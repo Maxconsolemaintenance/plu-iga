@@ -5512,5 +5512,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1md7yn_1gs8uaf",
+  "d": "2026-12-24T13:50:44.111Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEES VINAIGRETTE MIEL DIJON 120/43ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|430581|c:|r:66>89|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:50:44.106Z",
+     "auteur": "Max",
+     "cmd": "430581",
+     "_id": "h_172aq3h",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEES VINAIGRETTE MIEL DIJON 120/43ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEES VINAIGRETTE MIEL DIJON 120/43ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

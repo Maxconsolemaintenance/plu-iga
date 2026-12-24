@@ -3872,5 +3872,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1kv48f_8ocyy2",
+  "d": "2026-12-24T13:08:39.855Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur LIMETTE BIO 10/454G ; Étiquette par défaut du produit CUP 003338314100",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_poinlf"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_poinlf",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-24T13:08:39.853Z",
+       "cleProduit": "cup:003338314100",
+       "instanceId": "a_20261224130839wei5",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-24T13:08:39.853Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur LIMETTE BIO 10/454G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:003338314100"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-24T13:08:39.853Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-24T13:08:39.853Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 003338314100"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur LIMETTE BIO 10/454G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 003338314100": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

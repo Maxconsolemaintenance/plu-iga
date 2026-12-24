@@ -4753,5 +4753,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m6jw6_tck8xj",
+  "d": "2026-12-24T13:45:32.982Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEES SALADE DE CHOU 6/355ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|111187|c:|r:649>699|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:45:32.973Z",
+     "auteur": "Max",
+     "cmd": "111187",
+     "_id": "h_caored",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEES SALADE DE CHOU 6/355ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEES SALADE DE CHOU 6/355ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -4489,5 +4489,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m4nus_l090t7",
+  "d": "2026-12-24T13:44:04.804Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé POMME GRAN SMITH GROSSE BIO 18.14KG/1KG",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|1484779|c:|r:880>990|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:44:04.792Z",
+     "auteur": "Max",
+     "cmd": "1484779",
+     "_id": "h_12g1ioq",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé POMME GRAN SMITH GROSSE BIO 18.14KG/1KG"
+   }
+  ],
+  "ch": {
+   "Prix changé POMME GRAN SMITH GROSSE BIO 18.14KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

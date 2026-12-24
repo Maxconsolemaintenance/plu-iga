@@ -5215,5 +5215,71 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m9u4n_17nug6d",
+  "d": "2026-12-24T13:48:06.215Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé CHOU ROUGE 18.14KG/1KG",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|971612|c:2498>2700|r:240>284|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:48:06.207Z",
+     "auteur": "Max",
+     "cmd": "971612",
+     "_id": "h_15yuna8",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé CHOU ROUGE 18.14KG/1KG"
+   }
+  ],
+  "ch": {
+   "Prix changé CHOU ROUGE 18.14KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_my1m9wpl_18j18m7",
+  "d": "2026-12-24T13:48:09.561Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé CHOU VERT 18.144KG/1KG",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|611115|c:|r:240>284|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:48:09.554Z",
+     "auteur": "Max",
+     "cmd": "611115",
+     "_id": "h_bwro5c",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé CHOU VERT 18.144KG/1KG"
+   }
+  ],
+  "ch": {
+   "Prix changé CHOU VERT 18.144KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -4654,5 +4654,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m5wgx_q079r2",
+  "d": "2026-12-24T13:45:02.625Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEE VINAIGRETTE CESAR LEG 12/355ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|555149|c:|r:649>699|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:45:02.616Z",
+     "auteur": "Max",
+     "cmd": "555149",
+     "_id": "h_119695t",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEE VINAIGRETTE CESAR LEG 12/355ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEE VINAIGRETTE CESAR LEG 12/355ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

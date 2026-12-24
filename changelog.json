@@ -5479,5 +5479,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1mbcl5_1f1w8p3",
+  "d": "2026-12-24T13:49:16.793Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEES VINAIGRETTE HERBES LEGER 120/43ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|411472|c:|r:66>89|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:49:16.787Z",
+     "auteur": "Max",
+     "cmd": "411472",
+     "_id": "h_8cv4p6",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEES VINAIGRETTE HERBES LEGER 120/43ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEES VINAIGRETTE HERBES LEGER 120/43ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

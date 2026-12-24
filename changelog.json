@@ -5017,5 +5017,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my1m8aw7_11qsdcy",
+  "d": "2026-12-24T13:46:54.631Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RENEES VINAIGRETTE RANCH 6/355ML",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-24|555141|c:|r:649>699|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-24T13:46:54.622Z",
+     "auteur": "Max",
+     "cmd": "555141",
+     "_id": "h_7rn8zn",
+     "importId": "2026-12-21T08:30:47-08296"
+    },
+    "l": "Prix changé RENEES VINAIGRETTE RANCH 6/355ML"
+   }
+  ],
+  "ch": {
+   "Prix changé RENEES VINAIGRETTE RANCH 6/355ML": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

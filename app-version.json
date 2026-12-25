@@ -1,13 +1,13 @@
 {
-  "version": "V11.5",
-  "build": 38,
-  "publishedAt": "2026-12-25T21:45:16.418366Z",
+  "version": "V11.6",
+  "build": 39,
+  "publishedAt": "2026-12-25T22:13:08.770122Z",
   "files": {
-    "IGA_PLU.html": "cfd7be7965a2a65a2bcac1cdd3dead022f0b5872333d25f7195afd81e42f1908",
-    "sobeys-lib/sobeys-ui.js": "ce925f638b38d9df64217e57b58c30bc8434ea63854c533f61a8132586f7b61a",
+    "IGA_PLU.html": "dd472dcd695d004af20968dfa4584ab766aa05eb1ca5687487f6c114f33ec0ea",
+    "sobeys-lib/sobeys-ui.js": "a96cf34719ab20981b638915416bfb1364a1c18895f30527e96e66d917435bfa",
     "sobeys-lib/bottin-tags.js": "4e87601cd8f47f684f15c5836bc93f90796a9a1474ddcf44fb6136056f0fadb3",
     "sobeys-lib/plu-v10-core.js": "56919716d0f004350562bb5b1eb91e4178069857445649ae96f34110dd8e5d26",
-    "test-sobeys/index.html": "fe9a4bdfdab3342edc0d12ec9d439b9939778adf0c0c96fc93b9e8623abc5d26",
+    "test-sobeys/index.html": "1612bded91c9ee1f3bcdec2f16c5d043335e1facb19d600f3dd13b5bd08484b6",
     "sobeys-lib/catalogue-complet.js": "ec4d22264ce8393455e22c96374c11ce24a8983bc43b48faa11b7d9d53ad6f1c",
     "sobeys/catalogue-complet.json": "120406008192d808a5d761ed4eeb776df61f56390178f67bd8910638a1f97462"
   }

@@ -1,15 +1,15 @@
-/* PLU IGA V12.0 — Catalogue fournisseurs complet (PDF 199 pages), filtres Fournisseur/Catégorie & règle de datation.
-   Lecture seule : n'écrit jamais dans plu_data.json, ne déclenche aucune sauvegarde GitHub.
-   Priorité : date d'application la plus récente gagne (semaine Sobeys jeudi→mercredi). 0 doublon PLU/CUP/SAP. */
+/* PLU IGA V12.1 — Catalogue fournisseurs complet + index unifié 2 537 articles (actifs + catalogue, 0 doublon),
+   barre de filtres visible dans Recherche, et règle de datation jeudi→mercredi. */
 (function () {
   'use strict';
   if (window.CatalogueComplet) return;
   var TEST = window.SOBEYS_TEST || {};
   var PREFIX = TEST.racinePage || '';
-  var CACHE_KEY = (TEST.prefixe || '') + 'catalogue_complet_v2';
+  var CACHE_KEY = (TEST.prefixe || '') + 'catalogue_complet_v3';
   var GH = 'https://maxconsolemaintenance.github.io/plu-iga/sobeys/catalogue-complet.json';
   var etat = {
     lignes: [], prets: [], pret: false, source: '',
+    indexProduits: null,
     dateCatalogue: '', dateListe: '', semaineDebut: '', semaineFin: '',
     bottin: null, bottinDate: '', tags: null,
     filtreFournisseur: '', filtreCategorie: '', filtrePlantes: false
@@ -54,7 +54,7 @@
   function semaineSobeys(iso) {
     var d = parseIso(iso);
     if (!d) return null;
-    var dow = d.getDay(); // 0=dim..4=jeu..6=sam
+    var dow = d.getDay();
     var delta = (dow - 4 + 7) % 7;
     var debut = new Date(d.getTime() - delta * 86400000);
     var fin = new Date(debut.getTime() + 6 * 86400000);
@@ -64,12 +64,8 @@
     var sem = semaineSobeys(isoDate);
     if (!sem) return null;
     var ref = refIso || aujourdhuiIso();
-    if (ref > sem.fin) {
-      return { etat: 'expire', actif: false, label: 'Spécial expiré (fin ' + dateCourte(sem.fin) + ')', debut: sem.debut, fin: sem.fin };
-    }
-    if (ref < sem.debut) {
-      return { etat: 'futur', actif: false, label: 'Spécial à venir (' + dateCourte(sem.debut) + '–' + dateCourte(sem.fin) + ')', debut: sem.debut, fin: sem.fin };
-    }
+    if (ref > sem.fin) return { etat: 'expire', actif: false, label: 'Spécial expiré (fin ' + dateCourte(sem.fin) + ')', debut: sem.debut, fin: sem.fin };
+    if (ref < sem.debut) return { etat: 'futur', actif: false, label: 'Spécial à venir (' + dateCourte(sem.debut) + '–' + dateCourte(sem.fin) + ')', debut: sem.debut, fin: sem.fin };
     return { etat: 'actif', actif: true, label: 'Spécial actif (jusqu\'au ' + dateCourte(sem.fin) + ')', debut: sem.debut, fin: sem.fin };
   }
   function comparerDates(a, b) {
@@ -116,6 +112,7 @@
     return s;
   }
   function sapKey(s) { return String(s == null ? '' : s).trim().replace(/^0+/, ''); }
+
   function estPlante(x) {
     if (!x) return false;
     var sc = String(x.sousCategorie || '');
@@ -133,11 +130,80 @@
     return 'Fruits & légumes';
   }
 
-  /* ---------- Index des produits existants (plu_data + bottin hebdo + codes supplémentaires) ---------- */
-  var idxCache = null, idxSig = '';
+  /* ---------- Résolution unifiée des produits ACTIFS (plu_data.json) via indexProduits ---------- */
+  var PREPARES_RE = /\b(prepare|prepares|filles|crudite|crudites|brochette|brochettes|meli-melo|salade de fruits|coupe de fruits|plateau de fruits|plateau de legumes)\b/i;
+  var PLANTES_P_RE = /\b(plant|plante|plantes|fleur|fleurs|floral|jardin|horti|bambou|orchid|cactus|tulip|rosier|poinsettia|bouquet|succulent|geranium|begonia|hydrangea|chrysantheme|anthurium)\b/i;
+
   function getP() {
     try { return (0, eval)('typeof P !== "undefined" && Array.isArray(P) ? P : []'); } catch (e) { return []; }
   }
+  function infoProduitP(p) {
+    if (!p) return { fournisseur: '', categorie: '' };
+    var ix = etat.indexProduits;
+    var f = '', c = '';
+    if (ix) {
+      var hit = null;
+      var pp = String(p.p || '').trim().replace(/^0+/, '');
+      if (pp && ix.plu && ix.plu[pp]) hit = ix.plu[pp];
+      if (!hit && ix.cup) {
+        var cks = cupKeys(p.c);
+        for (var i = 0; i < cks.length; i++) { if (ix.cup[cks[i]]) { hit = ix.cup[cks[i]]; break; } }
+      }
+      if (!hit && ix.sap && p.sobeys && p.sobeys.cmd) {
+        for (var j = 0; j < p.sobeys.cmd.length; j++) {
+          var sk = sapKey(p.sobeys.cmd[j]);
+          if (sk && ix.sap[sk]) { hit = ix.sap[sk]; break; }
+        }
+      }
+      if (hit) {
+        if (hit[0] >= 0 && ix.fournisseurs && ix.fournisseurs[hit[0]]) f = ix.fournisseurs[hit[0]];
+        if (hit[1] >= 0 && ix.categories && ix.categories[hit[1]]) c = ix.categories[hit[1]];
+      }
+    }
+    // Fallback intelligent pour plantes et F&L préparés dans plu_data.json
+    var pTxt = fold((p.cat || '') + ' ' + (p.n || '') + ' ' + ((p.tags || []).join(' ')));
+    if (!c) {
+      if (PLANTES_P_RE.test(fold(p.cat || ''))) c = 'Plantes & fleurs';
+      else if (PREPARES_RE.test(pTxt)) c = 'F&L préparés';
+    }
+    return { fournisseur: f, categorie: c };
+  }
+  function pPasseFiltresV12(p) {
+    var info = infoProduitP(p);
+    var pTxt = fold((p.cat || '') + ' ' + (p.n || '') + ' ' + ((p.tags || []).join(' ')));
+    if (etat.filtreFournisseur) {
+      if (info.fournisseur !== etat.filtreFournisseur) return false;
+    }
+    if (etat.filtrePlantes) {
+      var isChouFleur = /chou[\s-]?fleur/.test(pTxt);
+      var isPl = !isChouFleur && (info.categorie === 'Plantes & fleurs' || info.categorie === 'Jardin & plantes' || PLANTES_P_RE.test(fold(p.cat || '')));
+      if (!isPl) return false;
+    }
+    if (etat.filtreCategorie) {
+      if (etat.filtreCategorie === 'F&L préparés') {
+        var tagFilles = false;
+        try {
+          var tagsArr = (window.SobeysUI && window.etat && false) || (p.tags || []);
+          var tTxt = fold(tagsArr.join(' '));
+          if (tTxt.indexOf('filles') >= 0 || tTxt.indexOf('prepare') >= 0) tagFilles = true;
+          if (!tagFilles && etat.tags && etat.tags.affectations) {
+            var k1 = p.p ? 'plu:' + String(p.p).replace(/^0+/, '') : '';
+            var aff = (k1 && etat.tags.affectations[k1]) || etat.tags.affectations['id:' + p._id] || null;
+            if (aff && JSON.stringify(aff).toLowerCase().indexOf('filles') >= 0) tagFilles = true;
+          }
+        } catch (e) {}
+        if (info.categorie !== 'F&L préparés' && !tagFilles && !PREPARES_RE.test(pTxt)) return false;
+      } else if (etat.filtreCategorie === 'Plantes & fleurs') {
+        if (info.categorie !== 'Plantes & fleurs' && !PLANTES_P_RE.test(fold(p.cat || ''))) return false;
+      } else if (info.categorie !== etat.filtreCategorie) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /* ---------- Index des produits existants (0 doublon) ---------- */
+  var idxCache = null, idxSig = '';
   function existants() {
     var P = getP();
     var b = etat.bottin || null;
@@ -203,7 +269,6 @@
     remplirFiltres();
   }
 
-  /* ---------- Trouver un produit dans catalogue-complet (pour comparaison de date) ---------- */
   function trouverDansCatalogue(p) {
     if (!etat.pret || !p) return null;
     var pPlu = String(p.p || '').trim().replace(/^0+/, '');
@@ -248,6 +313,7 @@
     return suivant().then(function (r) {
       if (!r) return;
       etat.lignes = r.j.lignes;
+      etat.indexProduits = r.j.indexProduits || null;
       etat.dateCatalogue = r.j.dateCatalogue || r.j.dateListe || '2026-12-22';
       etat.dateListe = r.j.dateListe || r.j.dateCatalogue || '2026-12-22';
       var sem = semaineSobeys(etat.dateListe);
@@ -276,55 +342,78 @@
     });
   }
 
-  /* ---------- Barre de filtres V12 (Fournisseur Direct, Catégorie lisible, Plantes) ---------- */
+  /* ---------- Barre de filtres V12.1 — Toujours visible dans Recherche (#s) ---------- */
   function injecterFiltresUI() {
     if (document.getElementById('v12FiltresBar')) return;
     var s = document.getElementById('s');
     if (!s) return;
+    var sticky = s.querySelector('.home-sticky');
     var hdr = s.querySelector('.header');
-    if (!hdr) return;
+    var anchor = sticky || hdr;
+    if (!anchor) return;
     var bar = document.createElement('div');
     bar.id = 'v12FiltresBar';
     bar.className = 'v12-fbar';
     bar.innerHTML =
-      '<select id="v12FournF" class="v12-sel" aria-label="Filtrer par fournisseur Direct"><option value="">Tous fournisseurs</option></select>' +
-      '<select id="v12CatF" class="v12-sel" aria-label="Filtrer par catégorie catalogue"><option value="">Catégories catalogue</option></select>' +
-      '<button type="button" id="v12PlantesBtn" class="v12-pill" aria-pressed="false">🌿 Plantes</button>' +
-      '<button type="button" id="v12ResetF" class="v12-reset" hidden title="Effacer les filtres catalogue">✕</button>';
-    hdr.insertAdjacentElement('afterend', bar);
+      '<div class="v12-frow">' +
+        '<select id="v12FournF" class="v12-sel" aria-label="Filtrer par fournisseur Direct"><option value="">🚚 Fournisseur…</option></select>' +
+        '<select id="v12CatF" class="v12-sel" aria-label="Filtrer par catégorie"><option value="">📂 Catégorie…</option></select>' +
+      '</div>' +
+      '<div class="v12-frow v12-pills">' +
+        '<button type="button" id="v12PlantesBtn" class="v12-pill" aria-pressed="false">🌿 Plantes</button>' +
+        '<button type="button" id="v12PreparesBtn" class="v12-pill" aria-pressed="false">🥗 F&amp;L préparés</button>' +
+        '<span id="v12CountBadge" class="v12-cnt" hidden></span>' +
+        '<button type="button" id="v12ResetF" class="v12-reset" hidden title="Effacer les filtres">✕ Effacer</button>' +
+      '</div>';
+    if (hdr && hdr.parentNode) hdr.insertAdjacentElement('afterend', bar);
+    else anchor.appendChild(bar);
 
     var fSel = document.getElementById('v12FournF');
     var cSel = document.getElementById('v12CatF');
     var pBtn = document.getElementById('v12PlantesBtn');
+    var prBtn = document.getElementById('v12PreparesBtn');
     var rBtn = document.getElementById('v12ResetF');
 
-    function majReset() {
-      var actif = !!(etat.filtreFournisseur || etat.filtreCategorie || etat.filtrePlantes);
+    function majUI() {
+      var actif = filtreV12Actif();
       rBtn.hidden = !actif;
       pBtn.classList.toggle('on', !!etat.filtrePlantes);
       pBtn.setAttribute('aria-pressed', etat.filtrePlantes ? 'true' : 'false');
+      prBtn.classList.toggle('on', etat.filtreCategorie === 'F&L préparés');
+      prBtn.setAttribute('aria-pressed', etat.filtreCategorie === 'F&L préparés' ? 'true' : 'false');
     }
     fSel.addEventListener('change', function () {
       etat.filtreFournisseur = fSel.value || '';
-      majReset();
+      majUI();
       if (typeof renderMain === 'function') renderMain();
     });
     cSel.addEventListener('change', function () {
       etat.filtreCategorie = cSel.value || '';
       if (etat.filtreCategorie) etat.filtrePlantes = false;
-      majReset();
+      majUI();
       if (typeof renderMain === 'function') renderMain();
     });
     pBtn.addEventListener('click', function () {
       etat.filtrePlantes = !etat.filtrePlantes;
       if (etat.filtrePlantes) { etat.filtreCategorie = ''; cSel.value = ''; }
-      majReset();
+      majUI();
+      if (typeof renderMain === 'function') renderMain();
+    });
+    prBtn.addEventListener('click', function () {
+      if (etat.filtreCategorie === 'F&L préparés') {
+        etat.filtreCategorie = ''; cSel.value = '';
+      } else {
+        etat.filtreCategorie = 'F&L préparés'; etat.filtrePlantes = false; cSel.value = 'F&L préparés';
+      }
+      majUI();
       if (typeof renderMain === 'function') renderMain();
     });
     rBtn.addEventListener('click', function () {
       etat.filtreFournisseur = ''; etat.filtreCategorie = ''; etat.filtrePlantes = false;
       fSel.value = ''; cSel.value = '';
-      majReset();
+      var cb = document.getElementById('v12CountBadge');
+      if (cb) cb.hidden = true;
+      majUI();
       if (typeof renderMain === 'function') renderMain();
     });
   }
@@ -334,8 +423,15 @@
     var fSel = document.getElementById('v12FournF');
     var cSel = document.getElementById('v12CatF');
     if (!fSel || !cSel) return;
+    // Compter les produits unifiés (P actifs + catalogue-only prets, 0 doublon)
     var fCounts = {}, cCounts = {};
-    etat.lignes.forEach(function (x) {
+    (getP() || []).forEach(function (p) {
+      if (!p || p.__catComplet) return;
+      var info = infoProduitP(p);
+      if (info.fournisseur) fCounts[info.fournisseur] = (fCounts[info.fournisseur] || 0) + 1;
+      if (info.categorie) cCounts[info.categorie] = (cCounts[info.categorie] || 0) + 1;
+    });
+    etat.prets.forEach(function (x) {
       if (x.fournisseur) fCounts[x.fournisseur] = (fCounts[x.fournisseur] || 0) + 1;
       var c = categorieLisible(x);
       cCounts[c] = (cCounts[c] || 0) + 1;
@@ -344,15 +440,15 @@
     var cList = Object.keys(cCounts).sort(function (a, b) { return a.localeCompare(b, 'fr'); });
     var curF = fSel.value || etat.filtreFournisseur;
     var curC = cSel.value || etat.filtreCategorie;
-    fSel.innerHTML = '<option value="">Tous fournisseurs (' + fList.length + ')</option>' +
+    fSel.innerHTML = '<option value="">🚚 Fournisseur (' + fList.length + ')</option>' +
       fList.map(function (f) { return '<option value="' + esc(f) + '">' + esc(f) + ' (' + fCounts[f] + ')</option>'; }).join('');
-    cSel.innerHTML = '<option value="">Catégories catalogue</option>' +
+    cSel.innerHTML = '<option value="">📂 Catégorie (' + cList.length + ')</option>' +
       cList.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + ' (' + cCounts[c] + ')</option>'; }).join('');
     if (curF) fSel.value = curF;
     if (curC) cSel.value = curC;
   }
 
-  /* ---------- Recherche & filtres ---------- */
+  /* ---------- Recherche & filtres unifiés ---------- */
   function pluAffiche(x) { var ps = plusEffectifs(x); return ps.length ? ps[0] : ''; }
   function correspond(x, q, qf, qd, numerique) {
     if (numerique && String(x.sousCategorie || '') === qd) return true;
@@ -441,52 +537,56 @@
     window.filterList = filterList = function (query) {
       var q = String(query || '').trim();
       var v12On = filtreV12Actif();
+      var cb = document.getElementById('v12CountBadge');
+
       if (v12On && etat.pret) {
-        var res = resultatsCatalogue(q);
-        var existantsMatches = [];
-        if (etat.filtreFournisseur || etat.filtreCategorie || etat.filtrePlantes) {
-          var tousMatch = etat.lignes.filter(passeFiltresV12);
-          if (q) {
-            var numQ = /^\d[\d\s-]*$/.test(q), qdQ = digits(q), qfQ = fold(q);
-            tousMatch = tousMatch.filter(function (x) { return correspond(x, q, qfQ, qdQ, numQ); });
-          }
-          var mPlus = {}, mCups = {}, mSaps = {};
-          tousMatch.forEach(function (x) {
-            plusEffectifs(x).forEach(function (k) { mPlus[k] = 1; });
-            cupKeys(x.cup).forEach(function (k) { mCups[k] = 1; });
-            var sk = sapKey(x.sap); if (sk) mSaps[sk] = 1;
-          });
-          var seenP = {};
-          (getP() || []).forEach(function (p) {
-            if (!p || p.__catComplet || seenP[p._id]) return;
-            var hit = false;
-            var pp = String(p.p || '').trim().replace(/^0+/, '');
-            if (pp && mPlus[pp]) hit = true;
-            if (!hit && cupKeys(p.c).some(function (k) { return mCups[k]; })) hit = true;
-            if (!hit && p.sobeys && (p.sobeys.cmd || []).some(function (c) { return mSaps[sapKey(c)]; })) hit = true;
-            if (!hit && etat.filtrePlantes && !etat.filtreFournisseur) {
-              var c = fold((p.cat || '') + ' ' + (p.n || ''));
-              if (/plant|fleur|floral|jardin|horti|bambou|orchid|cactus|tulip|rosier|poinsettia/.test(c)) {
-                if (!q || fold(p.n + ' ' + p.p + ' ' + p.c).indexOf(fold(q)) >= 0) hit = true;
-              }
-            }
-            if (hit) { seenP[p._id] = 1; existantsMatches.push(p); }
-          });
-        }
-        res = existantsMatches.concat(res);
+        var qf = fold(q);
+        var mots = qf ? qf.split(/\s+/).filter(Boolean) : [];
+        // 1. Produits ACTIFS dans plu_data.json correspondant aux filtres V12 (en premier!)
+        var actifs = (getP() || []).filter(function (p) {
+          if (!p || p.__catComplet) return false;
+          if (!pPasseFiltresV12(p)) return false;
+          if (!mots.length) return true;
+          var info = infoProduitP(p);
+          var txt = fold((p.n || '') + ' ' + (p.p || '') + ' ' + (p.c || '') + ' ' + (p.cat || '') + ' ' + info.fournisseur + ' ' + info.categorie);
+          return mots.every(function (w) { return txt.indexOf(w) >= 0; });
+        });
+        // 2. Produits catalogue-complet hors bottin (0 doublon grâce à etat.prets!)
+        var catOnly = resultatsCatalogue(q);
+        var res = actifs.concat(catOnly);
         window.__v63TotalRes = res.length;
+        if (cb) { cb.textContent = res.length + ' produit' + (res.length > 1 ? 's' : ''); cb.hidden = false; }
         return res;
       }
+
+      if (cb) cb.hidden = true;
       var base = origFilter.apply(this, arguments) || [];
       try {
         if (!q || !etat.pret) return base;
+        // Aussi inclure les produits ACTIFS dont le fournisseur/catégorie indexé correspond à la recherche (ex: "charbonneau", "préparé")
+        var qf2 = fold(q);
+        var mots2 = qf2.split(/\s+/).filter(Boolean);
+        if (mots2.length && !/^\d+$/.test(q)) {
+          var seenIds = {};
+          base.forEach(function (p) { if (p && p._id) seenIds[p._id] = 1; });
+          (getP() || []).forEach(function (p) {
+            if (!p || p.__catComplet || seenIds[p._id]) return;
+            var info = infoProduitP(p);
+            if (!info.fournisseur && !info.categorie) return;
+            var txt = fold((p.n || '') + ' ' + info.fournisseur + ' ' + info.categorie);
+            if (mots2.every(function (w) { return txt.indexOf(w) >= 0; })) {
+              seenIds[p._id] = 1;
+              base.push(p);
+            }
+          });
+        }
         var ajout = resultatsCatalogue(q);
         if (!ajout.length) return base;
         var ids = {};
         base.forEach(function (p) { if (p && p.__catComplet) ids[p._id] = 1; });
         ajout = ajout.filter(function (p) { return !ids[p._id]; });
         var out = base.concat(ajout);
-        if (typeof window.__v63TotalRes === 'number' && window.__v63TotalRes >= base.length) window.__v63TotalRes = window.__v63TotalRes + ajout.length;
+        if (typeof window.__v63TotalRes === 'number' && window.__v63TotalRes >= base.length) window.__v63TotalRes = out.length;
         return out;
       } catch (e) { console.warn('catalogue complet', e); return base; }
     };
@@ -504,11 +604,26 @@
     var rows = container.querySelectorAll('.item');
     Array.prototype.forEach.call(rows, function (row, i) {
       var p = items[i];
-      if (!p || !p.__catComplet) return;
+      if (!p) return;
+      var info = row.querySelector('.info') || row;
+      // Si un filtre V12 est actif sur un produit ACTIF (P), afficher un discret badge fournisseur/catégorie
+      if (!p.__catComplet) {
+        if (filtreV12Actif() && !info.querySelector('.cc-badges')) {
+          var meta = infoProduitP(p);
+          if (meta.fournisseur || meta.categorie) {
+            var bp = document.createElement('div');
+            bp.className = 'cc-badges';
+            bp.innerHTML = '<span class="cc-badge cc-actif">✓ En magasin</span>' +
+              (meta.fournisseur ? ' <span class="cc-badge cc-fourn">🚚 ' + esc(meta.fournisseur) + '</span>' : '') +
+              (meta.categorie ? ' <span class="cc-badge cc-cat">' + esc(meta.categorie) + '</span>' : '');
+            info.appendChild(bp);
+          }
+        }
+        return;
+      }
       var x = p.__catComplet;
       row.classList.add('cc-item');
       row.setAttribute('data-cc', '1');
-      var info = row.querySelector('.info') || row;
       if (!info.querySelector('.cc-badges')) {
         var b = document.createElement('div');
         b.className = 'cc-badges';
@@ -579,7 +694,7 @@
     return out.slice(0, 3);
   }
 
-  /* ---------- Fiche lecture seule ---------- */
+  /* ---------- Fiche lecture seule (z-index: 10150 au-dessus de #v113Top) ---------- */
   function argent(v) { return v == null || v === '' ? '—' : Number(v).toFixed(2).replace('.', ',') + ' $'; }
   function ouvrirFiche(x) {
     var ov = document.getElementById('ccFiche');
@@ -610,7 +725,7 @@
       return '<div class="cc-code" data-kind="' + c.type + '"><div class="cc-code-t">' + c.titre + '</div><svg class="cc-bc" id="ccBc' + i + '"></svg>' +
         '<div class="cc-scan">' + esc(c.texte) + '</div>' + (c.sous ? '<div class="cc-muted">' + esc(c.sous) + '</div>' : '') + '</div>';
     }).join('');
-    ov.innerHTML = '<div class="cc-top"><button type="button" class="btn back" id="ccRetour">Retour</button></div>' +
+    ov.innerHTML = '<div class="cc-top"><button type="button" class="btn back" id="ccRetour">← Retour</button></div>' +
       '<div class="cc-detail">' +
       '<div class="cc-badges cc-badges-fiche">' +
         (x.fournisseur ? '<span class="cc-badge cc-fourn">🚚 ' + esc(x.fournisseur) + '</span>' : '<span class="cc-badge cc-sec">' + esc(sectionLabel(x)) + '</span>') +
@@ -649,7 +764,6 @@
         JsBarcode(svg, val, { format: c.format, width: 2, height: 50, displayValue: true, fontSize: 14, margin: 8, background: '#fff' });
       } catch (e) { console.warn('code-barres catalogue', e); }
     });
-    // Photo de référence pour plantes & fleurs (052* / 053*)
     try {
       if (window.V12Tournee && typeof window.V12Tournee.injecterPhotoPlante === 'function') {
         window.V12Tournee.injecterPhotoPlante(document.getElementById('ccPhotoPlante'), x.nom, categorieLisible(x), x.sousCategorie || '');
@@ -664,7 +778,6 @@
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerFiche(); });
 
-  /* ---------- Scan : si le code n'existe pas dans plu_data / bottin mais existe au catalogue complet ---------- */
   function surveillerAssoc() {
     if (!window.MutationObserver || !document.body) return;
     new MutationObserver(function () {
@@ -690,13 +803,17 @@
 
   function style() {
     var css =
-      '.v12-fbar{display:flex;gap:6px;padding:4px 8px 6px;background:#161616;border-bottom:1px solid #2a2a2a;align-items:center;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}' +
-      '.v12-sel{flex:1 1 0;min-width:115px;max-width:48%;background:#222;color:#e0e0e0;border:1px solid #3a3a3a;border-radius:8px;padding:6px 8px;font-size:12.5px;min-height:34px}' +
-      '.v12-pill{flex:0 0 auto;background:#222;color:#cde8cd;border:1px solid #3b6e3b;border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:600;white-space:nowrap;cursor:pointer;min-height:34px}' +
+      '.v12-fbar{display:flex;flex-direction:column;gap:5px;padding:6px 10px 7px;background:#161b18;border-bottom:1px solid #2c3830}' +
+      '.v12-frow{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}' +
+      '.v12-pills{flex-wrap:wrap}' +
+      '.v12-sel{flex:1 1 0;min-width:0;background:#232825;color:#eef3ef;border:1px solid #3c4a40;border-radius:8px;padding:6px 8px;font-size:12.5px;min-height:34px}' +
+      '.v12-pill{flex:0 0 auto;background:#1f2a22;color:#cde8cd;border:1px solid #3b6e3b;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;min-height:30px}' +
       '.v12-pill.on{background:#2e7d32;color:#fff;border-color:#66bb6a}' +
-      '.v12-reset{flex:0 0 auto;background:#3a2222;color:#ffcdd2;border:1px solid #e57373;border-radius:8px;padding:4px 9px;font-size:13px;cursor:pointer;min-height:34px}' +
+      '.v12-cnt{font-size:11.5px;color:#9ccc65;font-weight:700;margin-left:auto;white-space:nowrap}' +
+      '.v12-reset{flex:0 0 auto;background:#3a2222;color:#ffcdd2;border:1px solid #e57373;border-radius:999px;padding:4px 9px;font-size:11.5px;font-weight:600;cursor:pointer;min-height:28px}' +
       '.cc-badges{margin-top:3px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}' +
       '.cc-badge{font-size:11px;padding:1px 6px;border-radius:8px;border:1px solid #777;color:#bbb;line-height:1.5}' +
+      '.cc-badge.cc-actif{border-color:#66bb6a;color:#c8e6c9;background:rgba(46,125,50,.22);font-weight:600}' +
       '.cc-badge.cc-nd{border-color:#8d6e63;color:#bcaaa4}.cc-badge.cc-sec{border-color:#546e7a;color:#b0bec5}' +
       '.cc-badge.cc-fourn{border-color:#4fc3f7;color:#b3e5fc;background:rgba(79,195,247,.1)}' +
       '.cc-badge.cc-cat{border-color:#81c784;color:#c8e6c9;background:rgba(129,199,132,.08)}' +
@@ -708,7 +825,7 @@
       '.cc-spe-banner.expire{background:#2c2416;border:1px solid #ffb74d;color:#ffe0b2}' +
       '.cc-spe-sub{font-weight:400;font-size:.85em;margin-top:3px;color:#ddd}' +
       '.cc-sap{font-size:11px;color:#888}' +
-      '.cc-fiche{position:fixed;inset:0;background:#111;color:#eee;z-index:9000;overflow:auto;padding:0 0 40px}' +
+      '.cc-fiche{position:fixed;inset:0;background:#111;color:#eee;z-index:10150;overflow:auto;padding:env(safe-area-inset-top,0px) 0 40px}' +
       '.cc-fiche[hidden]{display:none}.cc-top{padding:8px 10px 0}.cc-detail{max-width:520px;margin:0 auto;padding:12px;text-align:center}' +
       '.cc-badges-fiche{justify-content:center;margin-bottom:8px}.cc-nom{font-size:1.3em;font-weight:700;margin:6px 0}' +
       '.cc-muted{color:#999;font-size:.8em;margin:4px 0}.cc-t{margin:12px auto;text-align:left;width:100%}' +
@@ -736,6 +853,7 @@
     fermer: fermerFiche,
     recalculer: function () { idxCache = null; recalculer(); return etat.stats; },
     trouverDansCatalogue: trouverDansCatalogue,
+    infoProduitP: infoProduitP,
     semaineSobeys: semaineSobeys,
     statutSpecial: statutSpecial,
     dateCourte: dateCourte,

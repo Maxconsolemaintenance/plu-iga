@@ -1,4 +1,4 @@
-/* PLU IGA V12.0 — Tournée d'étiquettes 1 par 1, photos de référence plantes (052x/053x) & badge de date (jeudi→mercredi). */
+/* PLU IGA V12.1 — Tournée d'étiquettes 1 par 1 (prix exacts depuis cents + z-index 10200), photos plantes (052x/053x) & badge de date (jeudi→mercredi). */
 (function () {
   'use strict';
   if (window.V12Tournee) return;
@@ -14,9 +14,25 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function argent(v) {
+  /* Prix en dollars (ex: 5.49 -> "5,49 $") */
+  function argentDollars(v) {
     if (v == null || v === '' || isNaN(Number(v))) return '';
     return Number(v).toFixed(2).replace('.', ',') + ' $';
+  }
+  /* Prix en CENTS entiers Sobeys (ex: 1541, "kg" -> "15,41 $/kg") — identique à sobeys-ui.js */
+  function argentCents(c, unite) {
+    if (c == null || c === '' || isNaN(Number(c))) return '';
+    var suf = unite === 'kg' ? '/kg' : (unite === 'lb' ? '/lb' : '');
+    return (Number(c) / 100).toFixed(2).replace('.', ',') + ' $' + suf;
+  }
+  function vendantVersTxt(v) {
+    if (!v) return '';
+    if (typeof v === 'string') return v;
+    if (typeof v === 'number') return argentCents(v, '');
+    if (v.prix != null) return argentCents(v.prix, '');
+    if (v.parKg != null) return argentCents(v.parKg, 'kg');
+    if (v.parLb != null) return argentCents(v.parLb, 'lb');
+    return '';
   }
   function controleUpc(d11) {
     var t = 0;
@@ -47,7 +63,9 @@
     if (/^05[23]/.test(sc)) return true;
     var cf = fold(cat || '');
     if (cf.indexOf('plant') >= 0 || cf.indexOf('fleur') >= 0 || cf.indexOf('floral') >= 0 || cf.indexOf('jardin') >= 0 || cf.indexOf('horti') >= 0) return true;
-    return PLANT_RE.test(fold(nom || ''));
+    var nf = fold(nom || '');
+    if (/chou[\s-]?fleur/.test(nf)) return false;
+    return PLANT_RE.test(nf);
   }
 
   function nettoyerNomPlante(nom) {
@@ -156,13 +174,13 @@
   /* =====================================================================
      2. RÈGLE DE TAILLE D'ÉTIQUETTE (AUTO BANNER)
      ===================================================================== */
-  var FRIGO_4C_RE = /\b(trempette|trempettes|hummus|houmous|guacamole|salsa|jus|smoothie|kombucha|cidre|vinaigrette|vinaigrettes|pesto|tofu|salade|salades|tempeh|kimchi|choucroute|soupe|potage|bol|coupe|parfait|yogourt|boisson|shot|elixir|limonade|the glace|tisane)\b/i;
+  var FRIGO_4C_RE = /\b(trempette|trempettes|hummus|houmous|guacamole|salsa|jus|smoothie|kombucha|cidre|vinaigrette|vinaigrettes|pesto|tofu|tempeh|kimchi|choucroute|soupe|potage|bol|parfait|yogourt|boisson|shot|elixir|limonade|the glace|tisane)\b/i;
 
   function estException4C(item) {
-    var txt = fold((item.nom || '') + ' ' + (item.cat || '') + ' ' + (item.format || ''));
-    if (FRIGO_4C_RE.test(txt)) return true;
-    var cat = fold(item.cat || '');
-    if (cat.indexOf('jus') >= 0 || cat.indexOf('trempette') >= 0 || cat.indexOf('vinaigrette') >= 0 || cat.indexOf('4 c') >= 0 || cat.indexOf('4°c') >= 0) return true;
+    var nomF = fold((item.nom || '') + ' ' + (item.format || ''));
+    var catF = fold(item.cat || '');
+    if (FRIGO_4C_RE.test(nomF)) return true;
+    if (catF.indexOf('jus') >= 0 || catF.indexOf('trempette') >= 0 || catF.indexOf('vinaigrette') >= 0 || catF.indexOf('salades emballees') >= 0 || catF.indexOf('4 c') >= 0 || catF.indexOf('4°c') >= 0) return true;
     return false;
   }
 
@@ -170,7 +188,6 @@
     var plante = estPlanteItem(item.nom, item.cat, item.sousCategorie);
     var estSpe = mode === 'speciaux' || !!item.special || (item.tagSousType && fold(item.tagSousType).indexOf('special') >= 0);
 
-    // Si tag manuel précise déjà taille/type, respecter si explicite
     if (mode === 'tags' && item.tagTaille) {
       var t = fold(item.tagTaille).indexOf('grosse') >= 0 ? 'Grosse' : 'Petite';
       var ty = estSpe ? 'Spécial' : 'Régulier';
@@ -250,7 +267,7 @@
   }
 
   /* =====================================================================
-     4. EXTRACTION UNIFIÉE DES LISTES POUR LA TOURNÉE 1 PAR 1
+     4. EXTRACTION UNIFIÉE DES LISTES POUR LA TOURNÉE 1 PAR 1 (PRIX EN CENTS!)
      ===================================================================== */
   function trouverProduitP(plu, cup, nom) {
     var P = [];
@@ -272,14 +289,23 @@
     return null;
   }
 
-  function prixTxt(o) {
-    if (!o) return '';
-    if (typeof o === 'string') return o;
-    if (typeof o === 'number') return argent(o);
-    if (o.brut) return o.brut;
-    if (o.prix != null) return argent(o.prix) + (o.unite ? ' / ' + o.unite : '');
-    if (o.parUnite != null) return argent(o.parUnite);
-    return '';
+  function prixBottinPourProduit(p) {
+    var out = { reg: '', spe: '' };
+    if (!p) return out;
+    try {
+      if (window.SobeysUI && typeof window.SobeysUI.lignesDe === 'function') {
+        var ls = window.SobeysUI.lignesDe(p);
+        if (ls && ls.length && ls[0].vendant) {
+          out.reg = vendantVersTxt(ls[0].vendant.regulier);
+          out.spe = vendantVersTxt(ls[0].vendant.special);
+        }
+      }
+      if (p.prixManuel && p.prixManuel.inStore && p.prixManuel.prixSpecial != null) {
+        var u = p.prixManuel.uniteSpecial === 'kg' ? '/kg' : (p.prixManuel.uniteSpecial === 'lb' ? '/lb' : '');
+        out.spe = argentDollars(p.prixManuel.prixSpecial) + u;
+      }
+    } catch (e) {}
+    return out;
   }
 
   function construireListeTournee(mode) {
@@ -292,35 +318,40 @@
       (lists.prix || []).forEach(function (x, i) {
         var prod = trouverProduitP(x.plu, x.cup, x.nom);
         var reg = x.regulier || {};
+        var unite = reg.unite || '';
         items.push({
           key: 'prix_' + (x.plu || x.cup || x.cmd || i),
           nom: x.nom || (prod && prod.n) || 'Produit',
           cat: x.cat || (prod && prod.cat) || '',
-          sousCategorie: x.sousCategorie || '',
+          sousCategorie: x.catCode || x.sousCategorie || '',
           plu: x.plu || (prod && prod.p) || '',
           cup: x.cup || (prod && prod.c) || '',
-          format: (x.format && x.format.brut) || x.format || '',
+          format: (x.format && x.format.brut) || (typeof x.format === 'string' ? x.format : ''),
           special: false,
-          prixReg: prixTxt(reg.apres || reg.nouveau || x.vendantReg),
-          prixAncien: prixTxt(reg.avant || reg.ancien),
-          prixSpe: ''
+          prixAncien: reg.avant != null ? argentCents(reg.avant, unite) : '',
+          prixReg: reg.apres != null ? argentCents(reg.apres, unite) : '',
+          prixSpe: (x.special && x.special.apres != null) ? argentCents(x.special.apres, x.special.unite || unite) : ''
         });
       });
     } else if (mode === 'speciaux') {
       (lists.speciaux || []).forEach(function (x, i) {
         var prod = trouverProduitP(x.plu, x.cup, x.nom);
+        var uSpe = x.uniteSpecial || x.unite || '';
+        var uReg = x.uniteReg || x.unite || '';
+        // Si prixReg / prixSpecial sont absents, fallback sur le bottin
+        var bp = (x.prixReg == null && x.prixSpecial == null) ? prixBottinPourProduit(prod) : { reg: '', spe: '' };
         items.push({
           key: 'spe_' + (x.plu || x.cup || x.cmd || i),
           nom: x.nom || (prod && prod.n) || 'Produit',
           cat: x.cat || (prod && prod.cat) || '',
-          sousCategorie: x.sousCategorie || '',
+          sousCategorie: x.catCode || x.sousCategorie || '',
           plu: x.plu || (prod && prod.p) || '',
           cup: x.cup || (prod && prod.c) || '',
           format: (x.format && x.format.brut) || (typeof x.format === 'string' ? x.format : ''),
           special: true,
           instore: !!x.instore,
-          prixReg: prixTxt(x.reg || x.regulier || (x.vendant && x.vendant.regulier)),
-          prixSpe: prixTxt(x.spe || x.specialPrix || (x.vendant && x.vendant.special) || x.prix),
+          prixReg: x.prixReg != null ? argentCents(x.prixReg, uReg) : bp.reg,
+          prixSpe: x.prixSpecial != null ? argentCents(x.prixSpecial, uSpe) : bp.spe,
           prixAncien: ''
         });
       });
@@ -329,6 +360,7 @@
         var p = x.produit || trouverProduitP(x.plu, x.cup, x.nom);
         var sous = String(x.sous || x.sousType || x.libelleSous || '');
         var tagNom = String(x.tagNom || x.tagId || '');
+        var bp = prixBottinPourProduit(p);
         items.push({
           key: 'tag_' + (x.cle || x.plu || x.cup || i) + '_' + (x.tagId || ''),
           nom: x.nom || (p && p.n) || 'Produit',
@@ -337,11 +369,11 @@
           plu: (p && p.p) || x.plu || '',
           cup: (p && p.c) || x.cup || '',
           format: tagNom + (sous ? ' · ' + sous : ''),
-          special: /special|spécial|instore|in-store/i.test(sous + ' ' + tagNom),
+          special: /special|spécial|instore|in-store/i.test(sous + ' ' + tagNom) || !!bp.spe,
           tagTaille: /grosse/i.test(sous) ? 'Grosse' : (/petite/i.test(sous) ? 'Petite' : ''),
           tagSousType: sous,
-          prixReg: '',
-          prixSpe: '',
+          prixReg: bp.reg,
+          prixSpe: bp.spe,
           prixAncien: ''
         });
       });
@@ -350,16 +382,14 @@
   }
 
   /* =====================================================================
-     5. UI MODE « TOURNÉE D'ÉTIQUETTES » 1 PAR 1 (1 MAIN, SWIPE + GROS BOUTON)
+     5. UI MODE « TOURNÉE D'ÉTIQUETTES » 1 PAR 1 (z-index 10200, 1 MAIN)
      ===================================================================== */
   var state = {
     ouvert: false, mode: '', titre: '', weekKey: '',
     items: [], filtre: 'afaire', index: 0, faits: {}
   };
 
-  function cleStorage(mode, weekKey) {
-    return 'v12_tournee_done_' + mode + '_' + weekKey;
-  }
+  function cleStorage(mode, weekKey) { return 'v12_tournee_done_' + mode + '_' + weekKey; }
   function chargerFaits(mode, weekKey) {
     try {
       var st = store();
@@ -418,11 +448,8 @@
     if (!L.length) return;
     var it = L[Math.min(state.index, L.length - 1)];
     if (!it) return;
-    if (state.filtre === 'faits') {
-      delete state.faits[it.key];
-    } else {
-      state.faits[it.key] = Date.now();
-    }
+    if (state.filtre === 'faits') delete state.faits[it.key];
+    else state.faits[it.key] = Date.now();
     sauverFaits();
     vibrer();
     var L2 = listeFiltree();
@@ -434,13 +461,8 @@
     rendreTournee();
   }
 
-  function precedent() {
-    if (state.index > 0) { state.index--; rendreTournee(); }
-  }
-  function passer() {
-    var L = listeFiltree();
-    if (state.index < L.length - 1) { state.index++; rendreTournee(); }
-  }
+  function precedent() { if (state.index > 0) { state.index--; rendreTournee(); } }
+  function passer() { var L = listeFiltree(); if (state.index < L.length - 1) { state.index++; rendreTournee(); } }
   function reinitialiserFaits() {
     state.faits = {};
     sauverFaits();
@@ -460,7 +482,7 @@
     ov.hidden = true;
     ov.innerHTML =
       '<div class="v12-t-top">' +
-        '<button type="button" class="v12-t-close" id="v12TClose">✕ Fermer</button>' +
+        '<button type="button" class="v12-t-close" id="v12TClose">← Retour</button>' +
         '<div class="v12-t-title" id="v12TTitle"></div>' +
         '<div class="v12-t-prog" id="v12TProg">0 / 0</div>' +
       '</div>' +
@@ -630,7 +652,7 @@
       try {
         var val = c.barcode || ((c.format === 'UPC' || c.format === 'EAN13' || c.format === 'EAN8') ? c.valeur.slice(0, -1) : c.valeur);
         if (c.format === 'UPC' && val.length === 12 && val[0] === '0') val = val.slice(1);
-        JsBarcode(svg, val, { format: c.format, width: 2, height: 54, displayValue: true, fontSize: 15, margin: 6, background: '#fff' });
+        JsBarcode(svg, val, { format: c.format, width: 2, height: 50, displayValue: true, fontSize: 15, margin: 6, background: '#fff' });
       } catch (e) { console.warn('V12 Tournee barcode', e); }
     });
 
@@ -691,7 +713,6 @@
       }
     } catch (e) {}
 
-    // 7a. Photo de référence plante sur #d
     var photoSlot = $('v12DPhotoPlante');
     if (!photoSlot) {
       photoSlot = document.createElement('div');
@@ -704,7 +725,6 @@
       injecterPhotoPlante(photoSlot, nom, cat, sousCat);
     }
 
-    // 7b. Badge date d'application & règle de chevauchement (date la plus récente gagne)
     var sobFiche = $('sobFiche');
     if (!sobFiche || sobFiche.querySelector('.v12-date-wrap')) return;
     var CC = window.CatalogueComplet;
@@ -723,8 +743,8 @@
     }
     if (catMatch && catDate && bottinDate && CC.comparerDates(catDate, bottinDate) > 0) {
       html += '<div class="v12-newer-box">🆕 <b>Prix plus récent</b> (Catalogue ' + esc(CC.dateCourte(catDate)) + ') : ' +
-        '<b>' + esc(catMatch.vendantTexte || argent(catMatch.vendant)) + '</b>' +
-        (catMatch.coutCaisse ? ' · Coûtant ' + esc(argent(catMatch.coutCaisse)) : '') + '</div>';
+        '<b>' + esc(catMatch.vendantTexte || argentDollars(catMatch.vendant)) + '</b>' +
+        (catMatch.coutCaisse ? ' · Coûtant ' + esc(argentDollars(catMatch.coutCaisse)) : '') + '</div>';
     }
     if (html) {
       var wrap = document.createElement('div');
@@ -744,7 +764,7 @@
   }
 
   /* =====================================================================
-     8. STYLES V12
+     8. STYLES V12.1 (z-index: 10200 AU-DESSUS DE #v113Top 10010!)
      ===================================================================== */
   function injecterStyles() {
     if ($('v12TourneeCss')) return;
@@ -752,20 +772,20 @@
       '.v12-t-launch-wrap{padding:4px 10px 6px;display:flex;justify-content:flex-end}' +
       '.v12-t-launch{width:100%;background:linear-gradient(135deg,#1e6f5c,#289672);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,.35)}' +
       '.v12-t-launch:active{transform:scale(.98)}' +
-      '.v12-t-ov{position:fixed;inset:0;background:#0e0e0e;color:#f1f1f1;z-index:9500;display:flex;flex-direction:column;overflow:hidden;touch-action:pan-y}' +
+      '.v12-t-ov{position:fixed;inset:0;background:#0e0e0e;color:#f1f1f1;z-index:10200;display:flex;flex-direction:column;overflow:hidden;touch-action:pan-y;padding-top:env(safe-area-inset-top,0px)}' +
       '.v12-t-ov[hidden]{display:none}' +
-      '.v12-t-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#181818;border-bottom:1px solid #2a2a2a}' +
-      '.v12-t-close{background:#2a2a2a;color:#eee;border:1px solid #444;border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer}' +
+      '.v12-t-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#181818;border-bottom:1px solid #2a2a2a;flex-shrink:0}' +
+      '.v12-t-close{background:#2a2a2a;color:#fff;border:1px solid #4a4a4a;border-radius:8px;padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}' +
       '.v12-t-title{font-weight:700;font-size:15px;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-      '.v12-t-prog{font-size:13px;font-weight:700;background:#263238;color:#80cbc4;padding:4px 9px;border-radius:999px;white-space:nowrap}' +
-      '.v12-t-tabs{display:flex;gap:6px;padding:8px 12px;background:#141414;border-bottom:1px solid #242424}' +
+      '.v12-t-prog{font-size:13px;font-weight:800;background:#1b3a3a;color:#80cbc4;padding:5px 10px;border-radius:999px;white-space:nowrap;border:1px solid #2e6b6b}' +
+      '.v12-t-tabs{display:flex;gap:6px;padding:8px 12px;background:#141414;border-bottom:1px solid #242424;flex-shrink:0}' +
       '.v12-t-tab{flex:1;background:#222;color:#bbb;border:1px solid #333;border-radius:8px;padding:7px 6px;font-size:12.5px;font-weight:600;cursor:pointer}' +
       '.v12-t-tab.on{background:#1e6f5c;color:#fff;border-color:#4db6ac}' +
       '.v12-t-reset{background:#2a2222;color:#ef9a9a;border:1px solid #5a3333;border-radius:8px;padding:7px 11px;font-size:14px;cursor:pointer}' +
-      '.v12-t-stage{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;align-items:center}' +
-      '.v12-t-card{width:100%;max-width:460px;background:#1a1a1a;border:1px solid #303030;border-radius:14px;padding:14px;box-shadow:0 4px 18px rgba(0,0,0,.45)}' +
+      '.v12-t-stage{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;align-items:center}' +
+      '.v12-t-card{width:100%;max-width:460px;background:#1a1a1a;border:1px solid #303030;border-radius:14px;padding:12px 14px;box-shadow:0 4px 18px rgba(0,0,0,.45)}' +
       '.v12-t-card.fait{opacity:.78;border-color:#2e7d32}' +
-      '.v12-t-banner{border-radius:10px;padding:10px 12px;margin-bottom:12px;text-align:center}' +
+      '.v12-t-banner{border-radius:10px;padding:9px 12px;margin-bottom:10px;text-align:center}' +
       '.v12-t-banner.grosse-spe{background:linear-gradient(135deg,#b71c1c,#e53935);color:#fff;border:1px solid #ff8a80}' +
       '.v12-t-banner.petite-spe{background:linear-gradient(135deg,#e65100,#f57c00);color:#fff;border:1px solid #ffcc80}' +
       '.v12-t-banner.petite-reg{background:linear-gradient(135deg,#1565c0,#1976d2);color:#fff;border:1px solid #90caf9}' +
@@ -776,9 +796,9 @@
       '.v12-t-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}' +
       '.v12-t-chip{background:#262626;color:#ccc;border:1px solid #3a3a3a;border-radius:999px;padding:3px 9px;font-size:12px}' +
       '.v12-t-plu{background:#1b2e26;color:#80cbc4;border-color:#2e7d32;font-weight:700}' +
-      '.v12-t-prix{background:#121212;border:1px solid #2c2c2c;border-radius:10px;padding:8px 12px;text-align:center;margin-bottom:12px}' +
-      '.v12-t-prix-spe{font-size:17px;color:#ffab91}' +
-      '.v12-t-prix-reg{font-size:15px;color:#e0e0e0;margin-top:2px}' +
+      '.v12-t-prix{background:#121212;border:1px solid #2c2c2c;border-radius:10px;padding:8px 12px;text-align:center;margin-bottom:10px}' +
+      '.v12-t-prix-spe{font-size:18px;color:#ffab91}' +
+      '.v12-t-prix-reg{font-size:16px;color:#e0e0e0;margin-top:2px}' +
       '.v12-t-old{text-decoration:line-through;color:#888;margin-right:4px}' +
       '.v12-t-instore{background:#ff5252;color:#fff;font-size:11px;padding:2px 6px;border-radius:6px;vertical-align:middle}' +
       '.v12-t-codes{display:flex;flex-direction:column;gap:8px;align-items:center}' +
@@ -788,7 +808,7 @@
       '.v12-t-bc{max-width:100%;height:auto}' +
       '.v12-t-nobc{color:#999;font-size:13px;padding:12px;text-align:center}' +
       '.v12-t-hint{font-size:11.5px;color:#777;text-align:center;margin-top:10px}' +
-      '.v12-t-foot{padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:#161616;border-top:1px solid #2a2a2a;display:flex;flex-direction:column;gap:8px}' +
+      '.v12-t-foot{padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:#161616;border-top:1px solid #2a2a2a;display:flex;flex-direction:column;gap:8px;flex-shrink:0}' +
       '.v12-t-nav{display:flex;gap:8px}' +
       '.v12-t-sec{flex:1;background:#262626;color:#eee;border:1px solid #3d3d3d;border-radius:10px;padding:10px;font-size:14px;font-weight:600;cursor:pointer}' +
       '.v12-t-sec:disabled{opacity:.4}' +
@@ -824,6 +844,7 @@
     estException4C: estException4C,
     injecterPhotoPlante: injecterPhotoPlante,
     codesBarres: codesBarresItem,
+    argentCents: argentCents,
     marquerFaitEtSuivant: marquerFaitEtSuivant,
     state: function () { return state; }
   };

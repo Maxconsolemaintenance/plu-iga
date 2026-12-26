@@ -315,7 +315,9 @@
     var titre = mode === 'prix' ? 'Prix changés' : (mode === 'speciaux' ? 'Spéciaux' : 'Tags étiquettes');
 
     if (mode === 'prix') {
+      var estSpec = (window.SobeysUI && typeof window.SobeysUI.estEnSpecialActifPrix === 'function') ? window.SobeysUI.estEnSpecialActifPrix : null;
       (lists.prix || []).forEach(function (x, i) {
+        if (estSpec && estSpec(x)) return;
         var prod = trouverProduitP(x.plu, x.cup, x.nom);
         var reg = x.regulier || {};
         var unite = reg.unite || '';

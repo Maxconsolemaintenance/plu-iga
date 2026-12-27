@@ -339,6 +339,10 @@
     if (p.photo && (p.photo.path || p._id)) {
       var path = p.photo.path || ("images/" + p._id + ".jpg");
       var v = p.photo.v ? ("?v=" + encodeURIComponent(String(p.photo.v))) : "";
+      var pfx = (typeof window !== "undefined" && window.SOBEYS_TEST && window.SOBEYS_TEST.racinePage) ? window.SOBEYS_TEST.racinePage : "";
+      if (path.indexOf("images/ref_") === 0) {
+        return { src: pfx + path + v, inline: false, path: path, v: p.photo.v || 0 };
+      }
       var ow = owner || "maxconsolemaintenance";
       var rp = repo || "plu-iga";
       return { src: "https://raw.githubusercontent.com/" + ow + "/" + rp + "/main/" + path + v, inline: false, path: path, v: p.photo.v || 0 };

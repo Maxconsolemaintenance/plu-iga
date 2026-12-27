@@ -716,16 +716,7 @@
     } catch (e) {}
 
     var photoSlot = $('v12DPhotoPlante');
-    if (!photoSlot) {
-      photoSlot = document.createElement('div');
-      photoSlot.id = 'v12DPhotoPlante';
-      var cible = $('sobFiche') || $('dCodes') || d;
-      if (cible && cible.parentNode) cible.parentNode.insertBefore(photoSlot, cible);
-    }
-    if (photoSlot.dataset.nom !== nom) {
-      photoSlot.dataset.nom = nom;
-      injecterPhotoPlante(photoSlot, nom, cat, sousCat);
-    }
+    if (photoSlot) { photoSlot.innerHTML = ''; photoSlot.hidden = true; }
 
     var sobFiche = $('sobFiche');
     if (!sobFiche || sobFiche.querySelector('.v12-date-wrap')) return;

@@ -210,7 +210,7 @@
     var tags = etat.tags || null;
     var sig = [P.length, b && b.lignes ? b.lignes.length : 0, tags ? 1 : 0].join('|');
     if (idxCache && idxSig === sig) return idxCache;
-    var plus = {}, cups = {}, saps = {};
+    var plus = {}, cups = {}, saps = {}, catIds = {};
     function addCode(code) {
       if (!code) return;
       var p = pluDeCode(code); if (p) plus[p] = 1;
@@ -220,6 +220,7 @@
       if (!p) return;
       var pp = String(p.p || '').trim().replace(/^0+/, ''); if (pp) plus[pp] = 1;
       addCode(p.c);
+      if (p.catId) catIds[String(p.catId)] = 1;
       var sb = p.sobeys || {};
       (sb.codes || []).forEach(addCode);
       (sb.cmd || []).forEach(function (c) { var k = sapKey(c); if (k) saps[k] = 1; });
@@ -238,11 +239,12 @@
       if (k.indexOf('cup:') === 0) addCode(k.slice(4));
       ((cs[k] && cs[k].codes) || []).forEach(function (c) { if (c && !c.retire) { addCode(c.code); addCode(c.chiffres); } });
     });
-    idxCache = { plus: plus, cups: cups, saps: saps };
+    idxCache = { plus: plus, cups: cups, saps: saps, catIds: catIds };
     idxSig = sig;
     return idxCache;
   }
   function doublonExistant(x, ex) {
+    if (x.id && ex.catIds && ex.catIds[String(x.id)]) return true;
     if (plusEffectifs(x).some(function (p) { return ex.plus[p]; })) return true;
     if (cupKeys(x.cup).some(function (k) { return ex.cups[k]; })) return true;
     var s = sapKey(x.sap); if (s && ex.saps[s]) return true;
@@ -342,110 +344,196 @@
     });
   }
 
-  /* ---------- Barre de filtres V12.1 — Toujours visible dans Recherche (#s) ---------- */
-  function injecterFiltresUI() {
-    if (document.getElementById('v12FiltresBar')) return;
-    var s = document.getElementById('s');
-    if (!s) return;
-    var sticky = s.querySelector('.home-sticky');
-    var hdr = s.querySelector('.header');
-    var anchor = sticky || hdr;
-    if (!anchor) return;
-    var bar = document.createElement('div');
-    bar.id = 'v12FiltresBar';
-    bar.className = 'v12-fbar';
-    bar.innerHTML =
-      '<div class="v12-frow">' +
-        '<select id="v12FournF" class="v12-sel" aria-label="Filtrer par fournisseur Direct"><option value="">🚚 Fournisseur…</option></select>' +
-        '<select id="v12CatF" class="v12-sel" aria-label="Filtrer par catégorie"><option value="">📂 Catégorie…</option></select>' +
-      '</div>' +
-      '<div class="v12-frow v12-pills">' +
-        '<button type="button" id="v12PlantesBtn" class="v12-pill" aria-pressed="false">🌿 Plantes</button>' +
-        '<button type="button" id="v12PreparesBtn" class="v12-pill" aria-pressed="false">🥗 F&amp;L préparés</button>' +
-        '<span id="v12CountBadge" class="v12-cnt" hidden></span>' +
-        '<button type="button" id="v12ResetF" class="v12-reset" hidden title="Effacer les filtres">✕ Effacer</button>' +
-      '</div>';
-    if (hdr && hdr.parentNode) hdr.insertAdjacentElement('afterend', bar);
-    else anchor.appendChild(bar);
+  /* ---------- Filtres V13.1 — Intégrés dans #s .header (100 % cachables) + catégories unifiées dans #catF ---------- */
+  var catCatalogueSet = {};
+  var catHooked = false;
 
-    var fSel = document.getElementById('v12FournF');
-    var cSel = document.getElementById('v12CatF');
+  function majBadgeV63() {
+    try {
+      if (window.SobeysUI && typeof window.SobeysUI.appliquerFiltresV63 === 'function') {
+        window.SobeysUI.appliquerFiltresV63('search');
+      }
+    } catch (e) {}
+  }
+
+  function majUI() {
+    var rBtn = document.getElementById('v12ResetF');
     var pBtn = document.getElementById('v12PlantesBtn');
     var prBtn = document.getElementById('v12PreparesBtn');
-    var rBtn = document.getElementById('v12ResetF');
-
-    function majUI() {
-      var actif = filtreV12Actif();
-      rBtn.hidden = !actif;
+    var actif = filtreV12Actif();
+    if (rBtn) rBtn.hidden = !actif;
+    if (pBtn) {
       pBtn.classList.toggle('on', !!etat.filtrePlantes);
       pBtn.setAttribute('aria-pressed', etat.filtrePlantes ? 'true' : 'false');
+    }
+    if (prBtn) {
       prBtn.classList.toggle('on', etat.filtreCategorie === 'F&L préparés');
       prBtn.setAttribute('aria-pressed', etat.filtreCategorie === 'F&L préparés' ? 'true' : 'false');
     }
-    fSel.addEventListener('change', function () {
-      etat.filtreFournisseur = fSel.value || '';
-      majUI();
-      if (typeof renderMain === 'function') renderMain();
+    majBadgeV63();
+  }
+
+  function syncCatFOptions() {
+    var catF = document.getElementById('catF');
+    if (!catF) return;
+    var curVal = catF.value || etat.filtreCategorie || '';
+    var oldGrp = document.getElementById('v12CatOptGroup');
+    if (oldGrp && oldGrp.parentNode) oldGrp.parentNode.removeChild(oldGrp);
+    var exist = {};
+    Array.prototype.forEach.call(catF.options, function (o) {
+      if (o.value) exist[fold(o.value)] = o.value;
     });
-    cSel.addEventListener('change', function () {
-      etat.filtreCategorie = cSel.value || '';
-      if (etat.filtreCategorie) etat.filtrePlantes = false;
-      majUI();
-      if (typeof renderMain === 'function') renderMain();
-    });
-    pBtn.addEventListener('click', function () {
-      etat.filtrePlantes = !etat.filtrePlantes;
-      if (etat.filtrePlantes) { etat.filtreCategorie = ''; cSel.value = ''; }
-      majUI();
-      if (typeof renderMain === 'function') renderMain();
-    });
-    prBtn.addEventListener('click', function () {
-      if (etat.filtreCategorie === 'F&L préparés') {
-        etat.filtreCategorie = ''; cSel.value = '';
-      } else {
-        etat.filtreCategorie = 'F&L préparés'; etat.filtrePlantes = false; cSel.value = 'F&L préparés';
+    var extra = Object.keys(catCatalogueSet)
+      .filter(function (c) { return !exist[fold(c)]; })
+      .sort(function (a, b) { return a.localeCompare(b, 'fr'); });
+    if (extra.length) {
+      var grp = document.createElement('optgroup');
+      grp.id = 'v12CatOptGroup';
+      grp.label = 'Catalogue Sobeys';
+      extra.forEach(function (c) {
+        var o = document.createElement('option');
+        o.value = c;
+        o.textContent = c + ' (' + catCatalogueSet[c] + ')';
+        grp.appendChild(o);
+      });
+      catF.appendChild(grp);
+    }
+    if (curVal) {
+      var has = Array.prototype.some.call(catF.options, function (o) { return o.value === curVal; });
+      if (has) catF.value = curVal;
+    }
+  }
+
+  function injecterFiltresUI() {
+    // Nettoyer toute ancienne barre hors .header si présente
+    var oldBar = document.getElementById('v12FiltresBar');
+    if (oldBar && oldBar.parentNode) oldBar.parentNode.removeChild(oldBar);
+
+    var hdr = document.querySelector('#s .home-sticky > .header');
+    if (!hdr) return;
+
+    if (!document.getElementById('v12FournF')) {
+      var fSel = document.createElement('select');
+      fSel.id = 'v12FournF';
+      fSel.className = 'v12-sel';
+      fSel.setAttribute('aria-label', 'Filtrer par fournisseur');
+      fSel.innerHTML = '<option value="">🚚 Fournisseur…</option>';
+      var catFEl = document.getElementById('catF');
+      if (catFEl && catFEl.parentNode === hdr) catFEl.insertAdjacentElement('afterend', fSel);
+      else hdr.appendChild(fSel);
+
+      fSel.addEventListener('change', function () {
+        etat.filtreFournisseur = fSel.value || '';
+        majUI();
+        if (typeof renderMain === 'function') renderMain();
+      });
+    }
+
+    if (!document.getElementById('v12QuickPills')) {
+      var pills = document.createElement('div');
+      pills.id = 'v12QuickPills';
+      pills.className = 'v12-pills-in';
+      pills.innerHTML =
+        '<button type="button" id="v12PlantesBtn" class="v12-pill" aria-pressed="false">🌿 Plantes</button>' +
+        '<button type="button" id="v12PreparesBtn" class="v12-pill" aria-pressed="false">🥗 F&amp;L préparés</button>' +
+        '<span id="v12CountBadge" class="v12-cnt" hidden></span>' +
+        '<button type="button" id="v12ResetF" class="v12-reset" hidden title="Effacer les filtres">✕ Effacer</button>';
+      var fBtn = hdr.querySelector(':scope > .v63-filtres-b');
+      if (fBtn) hdr.insertBefore(pills, fBtn);
+      else hdr.appendChild(pills);
+
+      var pBtn = document.getElementById('v12PlantesBtn');
+      var prBtn = document.getElementById('v12PreparesBtn');
+      var rBtn = document.getElementById('v12ResetF');
+      var catF = document.getElementById('catF');
+
+      pBtn.addEventListener('click', function () {
+        etat.filtrePlantes = !etat.filtrePlantes;
+        if (etat.filtrePlantes) {
+          etat.filtreCategorie = '';
+          if (catF && catCatalogueSet[catF.value]) catF.value = '';
+        }
+        majUI();
+        if (typeof renderMain === 'function') renderMain();
+      });
+      prBtn.addEventListener('click', function () {
+        if (etat.filtreCategorie === 'F&L préparés') {
+          etat.filtreCategorie = '';
+          if (catF && catF.value === 'F&L préparés') catF.value = '';
+        } else {
+          etat.filtreCategorie = 'F&L préparés';
+          etat.filtrePlantes = false;
+          if (catF) {
+            syncCatFOptions();
+            catF.value = 'F&L préparés';
+          }
+        }
+        majUI();
+        if (typeof renderMain === 'function') renderMain();
+      });
+      rBtn.addEventListener('click', function () {
+        etat.filtreFournisseur = '';
+        etat.filtreCategorie = '';
+        etat.filtrePlantes = false;
+        var fs = document.getElementById('v12FournF');
+        if (fs) fs.value = '';
+        if (catF && catCatalogueSet[catF.value]) catF.value = '';
+        majUI();
+        if (typeof renderMain === 'function') renderMain();
+      });
+    }
+
+    // Unifier #catF avec les catégories du catalogue Sobeys (sans double menu)
+    if (!catHooked) {
+      catHooked = true;
+      var catEl = document.getElementById('catF');
+      if (catEl) {
+        catEl.addEventListener('change', function () {
+          var v = catEl.value || '';
+          if (v && catCatalogueSet[v]) {
+            etat.filtreCategorie = v;
+            etat.filtrePlantes = false;
+          } else {
+            etat.filtreCategorie = '';
+          }
+          majUI();
+        });
       }
-      majUI();
-      if (typeof renderMain === 'function') renderMain();
-    });
-    rBtn.addEventListener('click', function () {
-      etat.filtreFournisseur = ''; etat.filtreCategorie = ''; etat.filtrePlantes = false;
-      fSel.value = ''; cSel.value = '';
-      var cb = document.getElementById('v12CountBadge');
-      if (cb) cb.hidden = true;
-      majUI();
-      if (typeof renderMain === 'function') renderMain();
-    });
+      if (typeof window.updateCatFilter === 'function') {
+        var origUpdateCat = window.updateCatFilter;
+        window.updateCatFilter = updateCatFilter = function () {
+          origUpdateCat.apply(this, arguments);
+          syncCatFOptions();
+        };
+      }
+    }
   }
 
   function remplirFiltres() {
     injecterFiltresUI();
     var fSel = document.getElementById('v12FournF');
-    var cSel = document.getElementById('v12CatF');
-    if (!fSel || !cSel) return;
-    // Compter les produits unifiés (P actifs + catalogue-only prets, 0 doublon)
+    if (!fSel) return;
     var fCounts = {}, cCounts = {};
+    var addF = function (f) { if (f) fCounts[f] = (fCounts[f] || 0) + 1; };
+    var addC = function (c) { if (c) cCounts[c] = (cCounts[c] || 0) + 1; };
+    etat.prets.forEach(function (x) {
+      addF(x.fournisseur);
+      addC(categorieLisible(x));
+    });
     (getP() || []).forEach(function (p) {
       if (!p || p.__catComplet) return;
       var info = infoProduitP(p);
-      if (info.fournisseur) fCounts[info.fournisseur] = (fCounts[info.fournisseur] || 0) + 1;
-      if (info.categorie) cCounts[info.categorie] = (cCounts[info.categorie] || 0) + 1;
+      addF(info.fournisseur);
+      addC(info.categorie);
     });
-    etat.prets.forEach(function (x) {
-      if (x.fournisseur) fCounts[x.fournisseur] = (fCounts[x.fournisseur] || 0) + 1;
-      var c = categorieLisible(x);
-      cCounts[c] = (cCounts[c] || 0) + 1;
-    });
-    var fList = Object.keys(fCounts).sort(function (a, b) { return a.localeCompare(b, 'fr'); });
-    var cList = Object.keys(cCounts).sort(function (a, b) { return a.localeCompare(b, 'fr'); });
-    var curF = fSel.value || etat.filtreFournisseur;
-    var curC = cSel.value || etat.filtreCategorie;
-    fSel.innerHTML = '<option value="">🚚 Fournisseur (' + fList.length + ')</option>' +
-      fList.map(function (f) { return '<option value="' + esc(f) + '">' + esc(f) + ' (' + fCounts[f] + ')</option>'; }).join('');
-    cSel.innerHTML = '<option value="">📂 Catégorie (' + cList.length + ')</option>' +
-      cList.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + ' (' + cCounts[c] + ')</option>'; }).join('');
-    if (curF) fSel.value = curF;
-    if (curC) cSel.value = curC;
+    var fourns = Object.keys(fCounts).sort(function (a, b) { return a.localeCompare(b, 'fr'); });
+    var curF = etat.filtreFournisseur;
+    fSel.innerHTML = '<option value="">🚚 Fournisseur (' + fourns.length + ')</option>' +
+      fourns.map(function (f) { return '<option value="' + esc(f) + '">' + esc(f) + ' (' + fCounts[f] + ')</option>'; }).join('');
+    if (curF && fCounts[curF]) fSel.value = curF;
+    catCatalogueSet = cCounts;
+    syncCatFOptions();
+    majUI();
   }
 
   /* ---------- Recherche & filtres unifiés ---------- */
@@ -485,7 +573,9 @@
   function objetProduit(x) {
     if (x.__obj) return x.__obj;
     var plu = pluAffiche(x);
-    var o = { n: x.nom, p: plu, c: '', cat: categorieLisible(x), tags: [], notes: '', img: '', _id: 'cc_' + x.id + '_' + (x.section || ''), __catComplet: x };
+    var cupTxt = digits(x.cup) && !pluDeCode(x.cup) ? digits(x.cup) : '';
+    var o = { n: x.nom, p: plu, c: cupTxt, cat: categorieLisible(x), tags: [], notes: '', img: '', _id: 'cc_' + x.id + '_' + (x.section || ''), __catComplet: x };
+    if (x.photo) o.photo = x.photo;
     x.__obj = o;
     return o;
   }
@@ -543,9 +633,13 @@
         var qf = fold(q);
         var mots = qf ? qf.split(/\s+/).filter(Boolean) : [];
         // 1. Produits ACTIFS dans plu_data.json correspondant aux filtres V12 (en premier!)
+        var catFVal = (document.getElementById('catF') || {}).value || '';
+        var tagFVal = (document.getElementById('tagF') || {}).value || '';
         var actifs = (getP() || []).filter(function (p) {
           if (!p || p.__catComplet) return false;
           if (!pPasseFiltresV12(p)) return false;
+          if (catFVal && !etat.filtreCategorie && p.cat !== catFVal) return false;
+          if (tagFVal && !(p.tags || []).includes(tagFVal)) return false;
           if (!mots.length) return true;
           var info = infoProduitP(p);
           var txt = fold((p.n || '') + ' ' + (p.p || '') + ' ' + (p.c || '') + ' ' + (p.cat || '') + ' ' + info.fournisseur + ' ' + info.categorie);
@@ -732,10 +826,10 @@
         ' <span class="cc-badge cc-cat">' + esc(categorieLisible(x)) + '</span>' +
         ' <span class="cc-badge cc-date">📅 Liste ' + esc(dateCourte(dateIso)) + '</span>' +
       '</div>' +
+      '<div id="ccPhoto" style="margin:8px 0 10px;text-align:center"></div>' +
       '<div class="dname cc-nom">' + esc(x.nom) + '</div>' +
-      '<div class="cc-muted">Catalogue du ' + esc(dateFr(dateIso)) + (semTxt ? ' (sem. ' + esc(semTxt) + ')' : '') + ' — lecture seule</div>' +
+      '<div class="cc-muted">Catalogue du ' + esc(dateFr(dateIso)) + (semTxt ? ' (sem. ' + esc(semTxt) + ')' : '') + '</div>' +
       speHtml +
-      '<div id="ccPhotoPlante"></div>' +
       '<table class="sob-t cc-t">' +
       ligne('PLU', plu ? '<b>' + esc(plu) + '</b>' : '—') +
       ligne('CUP', cupTxt ? esc(cupTxt) : '—') +
@@ -751,6 +845,7 @@
       ligne('Page du catalogue', x.page) +
       '</table>' +
       '<div class="cc-codes">' + (codes || '<div class="cc-muted">Aucun code-barres disponible</div>') + '</div>' +
+      '<div style="margin-top:14px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn" id="ccEditB">Modifier</button></div>' +
       '</div>';
     ov.hidden = false;
     document.body.classList.add('cc-ouvert');
@@ -764,11 +859,41 @@
         JsBarcode(svg, val, { format: c.format, width: 2, height: 50, displayValue: true, fontSize: 14, margin: 8, background: '#fff' });
       } catch (e) { console.warn('code-barres catalogue', e); }
     });
-    try {
-      if (window.V12Tournee && typeof window.V12Tournee.injecterPhotoPlante === 'function') {
-        window.V12Tournee.injecterPhotoPlante(document.getElementById('ccPhotoPlante'), x.nom, categorieLisible(x), x.sousCategorie || '');
-      }
-    } catch (e) {}
+    var ccPhotoEl = document.getElementById('ccPhoto');
+    if (ccPhotoEl && x.photo && typeof window.loadPhoto === 'function') {
+      window.loadPhoto({ _id: 'cc_' + x.id + '_' + (x.section || ''), photo: x.photo }).then(function (data) {
+        if (!data || !document.getElementById('ccPhoto')) return;
+        ccPhotoEl.innerHTML = '<img src="' + data + '" class="ph-thumb" alt="Photo">';
+        var im = ccPhotoEl.querySelector('img');
+        if (im) im.onclick = function () { im.classList.toggle('ph-big'); };
+      }).catch(function () {});
+    }
+    var editBtn = document.getElementById('ccEditB');
+    if (editBtn) {
+      editBtn.onclick = function () {
+        if (typeof window.openForm !== 'function') return;
+        var pObj = {
+          n: x.nom || '',
+          p: plu || '',
+          c: cupTxt || '',
+          cat: categorieLisible(x),
+          tags: [],
+          notes: '',
+          img: '',
+          _id: 'cc_' + x.id + '_' + (x.section || ''),
+          catId: x.id,
+          sobeys: {
+            cmd: x.sap ? [String(x.sap)] : [],
+            codes: cupTxt ? [cupTxt] : []
+          },
+          __fromCatComplet: true
+        };
+        if (x.photo) pObj.photo = x.photo;
+        window.__editCatSource = pObj;
+        fermerFiche();
+        window.openForm(pObj, -1);
+      };
+    }
     try { ov.scrollTop = 0; } catch (e) {}
   }
   function fermerFiche() {
@@ -803,10 +928,8 @@
 
   function style() {
     var css =
-      '.v12-fbar{display:flex;flex-direction:column;gap:5px;padding:6px 10px 7px;background:#161b18;border-bottom:1px solid #2c3830}' +
-      '.v12-frow{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}' +
-      '.v12-pills{flex-wrap:wrap}' +
-      '.v12-sel{flex:1 1 0;min-width:0;background:#232825;color:#eef3ef;border:1px solid #3c4a40;border-radius:8px;padding:6px 8px;font-size:12.5px;min-height:34px}' +
+      '.v12-sel{flex:1 1 100%;width:100%;min-width:0;max-width:100%;background:#222;color:#eee;border:1px solid #444;border-radius:8px;padding:9px 8px;font-size:14px}' +
+      '.v12-pills-in{flex:1 1 100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-top:2px}' +
       '.v12-pill{flex:0 0 auto;background:#1f2a22;color:#cde8cd;border:1px solid #3b6e3b;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;min-height:30px}' +
       '.v12-pill.on{background:#2e7d32;color:#fff;border-color:#66bb6a}' +
       '.v12-cnt{font-size:11.5px;color:#9ccc65;font-weight:700;margin-left:auto;white-space:nowrap}' +

@@ -315,7 +315,9 @@
     var titre = mode === 'prix' ? 'Prix changés' : (mode === 'speciaux' ? 'Spéciaux' : 'Tags étiquettes');
 
     if (mode === 'prix') {
+      var estSpec = (window.SobeysUI && typeof window.SobeysUI.estEnSpecialActifPrix === 'function') ? window.SobeysUI.estEnSpecialActifPrix : null;
       (lists.prix || []).forEach(function (x, i) {
+        if (estSpec && estSpec(x)) return;
         var prod = trouverProduitP(x.plu, x.cup, x.nom);
         var reg = x.regulier || {};
         var unite = reg.unite || '';
@@ -714,16 +716,7 @@
     } catch (e) {}
 
     var photoSlot = $('v12DPhotoPlante');
-    if (!photoSlot) {
-      photoSlot = document.createElement('div');
-      photoSlot.id = 'v12DPhotoPlante';
-      var cible = $('sobFiche') || $('dCodes') || d;
-      if (cible && cible.parentNode) cible.parentNode.insertBefore(photoSlot, cible);
-    }
-    if (photoSlot.dataset.nom !== nom) {
-      photoSlot.dataset.nom = nom;
-      injecterPhotoPlante(photoSlot, nom, cat, sousCat);
-    }
+    if (photoSlot) { photoSlot.innerHTML = ''; photoSlot.hidden = true; }
 
     var sobFiche = $('sobFiche');
     if (!sobFiche || sobFiche.querySelector('.v12-date-wrap')) return;

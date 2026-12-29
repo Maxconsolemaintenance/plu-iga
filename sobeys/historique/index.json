@@ -163,6 +163,36 @@
     "photosAvant": 29,
     "comparaisonPrix": true
    }
+  },
+  {
+   "importId": "2026-12-29T08:15:45-08296",
+   "dateEffective": "2026-12-31",
+   "importeLe": "2026-12-29T14:32:25.410Z",
+   "importePar": "Max",
+   "fichier": "2026-12-31-2026-12-29T081545-08296.json",
+   "resume": {
+    "produitsAvant": 1170,
+    "produitsApres": 1175,
+    "nouveaux": 5,
+    "disparus": 9,
+    "fusionnes": 0,
+    "revenus": 10,
+    "modifies": 11,
+    "lusDansPdf": 1144,
+    "absents": 31,
+    "revenusFusionnes": 0,
+    "aRemettre": 0,
+    "lignesNouvelles": 5,
+    "lignesDisparues": 10,
+    "lignesChangees": 247,
+    "prixChanges": 12,
+    "notesMigrees": 0,
+    "notesActives": 0,
+    "notesOrphelines": 0,
+    "photosGardees": 465,
+    "photosAvant": 465,
+    "comparaisonPrix": true
+   }
   }
  ],
  "disparusActifs": [
@@ -782,174 +812,157 @@
    "importId": "2026-12-07T08:33:00-08296"
   },
   {
-   "_id": "p_1322409",
-   "nom": "ORANGE NAVEL 8LB 3X3.63KG",
-   "plu": "4392",
-   "cup": "02-04392-00000",
-   "cat": "Agrumes",
-   "cles": [
-    "plu:4392",
-    "cup:02-04392-00000",
-    "cup:00-33383-11196",
-    "cmd:1322409"
-   ],
-   "photo": null,
-   "stock": "utilise",
-   "notes": [],
-   "depuis": "2026-12-24",
-   "importId": "2026-12-21T08:30:47-08296"
-  },
-  {
-   "_id": "p_608142",
-   "nom": "DRISC BLEUET SUCRE 8/312G",
+   "_id": "p_340573",
+   "nom": "CANNEBERGES BIO 18/227G",
    "plu": null,
-   "cup": "07-15756-50017",
+   "cup": "06-27843-10637",
    "cat": "Baies",
    "cles": [
-    "cup:07-15756-50017",
-    "cmd:608142"
+    "cup:06-27843-10637",
+    "cup:08-76558-00016",
+    "cmd:340573"
    ],
-   "photo": null,
+   "photo": "images/ref_canneberge.jpg",
    "stock": "utilise",
    "notes": [],
-   "depuis": "2026-12-24",
-   "importId": "2026-12-21T08:30:47-08296"
+   "depuis": "2026-12-31",
+   "importId": "2026-12-29T08:15:45-08296"
   },
   {
-   "_id": "p_1431341",
-   "nom": "JACQUIER PELE 16X250G",
+   "_id": "h_zt6bje",
+   "nom": "FRAMBOISES BIO DEMI CHOP 12/170G",
    "plu": null,
-   "cup": "08-00293-63918",
-   "cat": "Fruits Ethniques",
+   "cup": "00-32601-60110",
+   "cat": "Baies",
    "cles": [
-    "cup:08-00293-63918",
-    "cup:08-93610-01070",
-    "cmd:1431341"
+    "cup:00-32601-60110",
+    "cup:07-15756-10004",
+    "cmd:14833"
    ],
-   "photo": null,
+   "photo": "images/ref_framboise.jpg",
    "stock": "utilise",
    "notes": [],
-   "depuis": "2026-12-24",
-   "importId": "2026-12-21T08:30:47-08296"
+   "depuis": "2026-12-31",
+   "importId": "2026-12-29T08:15:45-08296"
   },
   {
-   "_id": "h_1m0jv7u",
-   "nom": "POIRES BARTLETT 12/907G",
+   "_id": "h_1qpgwrb",
+   "nom": "MURE BIO 1/2 CHOP 12/170G",
+   "plu": "94239",
+   "cup": "02-94239-00000",
+   "cat": "Baies",
+   "cles": [
+    "plu:94239",
+    "cup:02-94239-00000",
+    "cup:07-15756-10022",
+    "cmd:14839"
+   ],
+   "photo": "images/ref_mure.jpg",
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-31",
+   "importId": "2026-12-29T08:15:45-08296"
+  },
+  {
+   "_id": "p_1365808",
+   "nom": "CHATAIGNES 10X908G",
    "plu": null,
-   "cup": "00-56719-00055",
-   "cat": "Poires",
+   "cup": "00-56719-00330",
+   "cat": "Fruits Saisonniers",
    "cles": [
-    "cup:00-56719-00055",
-    "cup:00-33383-00126",
-    "cmd:472167"
+    "cup:00-56719-00330",
+    "cup:08-01994-00315",
+    "cmd:1365808"
    ],
-   "photo": null,
+   "photo": "images/ref_chataigne.jpg",
    "stock": "utilise",
    "notes": [],
-   "depuis": "2026-12-24",
-   "importId": "2026-12-21T08:30:47-08296"
+   "depuis": "2026-12-31",
+   "importId": "2026-12-29T08:15:45-08296"
   },
   {
-   "_id": "h_wlq0oq",
-   "nom": "POIRES FORELLE CHEEKY 12.7KG/1KG",
-   "plu": "4418",
-   "cup": "02-03019-00000",
-   "cat": "Poires",
-   "cles": [
-    "plu:4418",
-    "cup:02-03019-00000",
-    "cmd:610742"
-   ],
-   "photo": null,
-   "stock": "utilise",
-   "notes": [],
-   "depuis": "2026-12-24",
-   "importId": "2026-12-21T08:30:47-08296"
-  },
-  {
-   "_id": "p_476047",
-   "nom": "POMME MCINTOSH BIOLOGIQUE 16.33 KG/1KG",
-   "plu": "94152",
-   "cup": "02-94152-00000",
+   "_id": "p_936023",
+   "nom": "POMMES SWEETANGO 2LBS 12/907G",
+   "plu": null,
+   "cup": "00-45659-70385",
    "cat": "Pommes",
    "cles": [
-    "plu:94152",
-    "cup:02-94152-00000",
-    "cmd:476047"
+    "cup:00-45659-70385",
+    "cup:00-61430-88502",
+    "cmd:936023"
    ],
    "photo": null,
    "stock": "utilise",
    "notes": [],
-   "depuis": "2026-12-24",
-   "importId": "2026-12-21T08:30:47-08296"
+   "depuis": "2026-12-31",
+   "importId": "2026-12-29T08:15:45-08296"
   },
   {
-   "_id": "p_1546909",
-   "nom": "RAISINS ROUGES S PEPIN BIO 8.16KG/1KG",
-   "plu": "94023",
-   "cup": "02-93496-00000",
-   "cat": "Raisins",
+   "_id": "h_4nniw",
+   "nom": "Courge Buttercup 1X15.87KG",
+   "plu": "4758",
+   "cup": "02-04758-00000",
+   "cat": "Légumes Champ",
    "cles": [
-    "plu:94023",
-    "cup:02-93496-00000",
-    "cmd:1546909"
+    "plu:4758",
+    "cup:02-04758-00000",
+    "cmd:145348"
    ],
-   "photo": null,
-   "stock": null,
+   "photo": "images/ref_courge_kabocha.jpg",
+   "stock": "utilise",
    "notes": [],
-   "depuis": "2026-12-24",
-   "importId": "2026-12-21T08:30:47-08296"
+   "depuis": "2026-12-31",
+   "importId": "2026-12-29T08:15:45-08296"
   },
   {
-   "_id": "h_30tpmg",
-   "nom": "CHAMPIGNONS ENOKI 12/100G",
+   "_id": "h_q5ama9",
+   "nom": "CAROTTES EN FEUILLES 24/1UN",
+   "plu": "4094",
+   "cup": "02-04094-00000",
+   "cat": "Légumes Racine",
+   "cles": [
+    "plu:4094",
+    "cup:02-04094-00000",
+    "cmd:7898"
+   ],
+   "photo": "images/h_q5ama9.jpg",
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-31",
+   "importId": "2026-12-29T08:15:45-08296"
+  },
+  {
+   "_id": "h_17vi5be",
+   "nom": "COMP POIVRONS ROUGES 4UN 10/4UN",
    "plu": null,
-   "cup": "00-33383-67540",
-   "cat": "Champignons",
-   "cles": [
-    "cup:00-33383-67540",
-    "cup:00-33383-67541",
-    "cmd:160656"
-   ],
-   "photo": null,
-   "stock": "utilise",
-   "notes": [],
-   "depuis": "2026-12-24",
-   "importId": "2026-12-21T08:30:47-08296"
-  },
-  {
-   "_id": "p_883754",
-   "nom": "POIVRONS MINI DOUX 12/454G",
-   "plu": "4715",
-   "cup": "02-04715-00000",
+   "cup": "00-33383-46739",
    "cat": "Poivrons",
    "cles": [
-    "plu:4715",
-    "cup:02-04715-00000",
-    "cup:06-84924-05016",
-    "cmd:883754"
+    "cup:00-33383-46739",
+    "cup:00-68820-13600",
+    "cmd:970776"
    ],
-   "photo": null,
+   "photo": "images/ref_poivron.jpg",
    "stock": "utilise",
    "notes": [],
-   "depuis": "2026-12-24",
-   "importId": "2026-12-21T08:30:47-08296"
+   "depuis": "2026-12-31",
+   "importId": "2026-12-29T08:15:45-08296"
   },
   {
-   "_id": "h_1lu8ey6",
-   "nom": "MINI BABYBEL VEGETAL 8/100G",
+   "_id": "h_t8416i",
+   "nom": "COMP BIO CAROTTES COUPEES 30/454G",
    "plu": null,
-   "cup": "30-73781-17940",
-   "cat": "Substituts Viande",
+   "cup": "00-55742-50267",
+   "cat": "Fruits & Légumes V. Ajout",
    "cles": [
-    "cup:30-73781-17940",
-    "cmd:969923"
+    "cup:00-55742-50267",
+    "cmd:262473"
    ],
    "photo": null,
    "stock": "utilise",
    "notes": [],
-   "depuis": "2026-12-24",
-   "importId": "2026-12-21T08:30:47-08296"
+   "depuis": "2026-12-31",
+   "importId": "2026-12-29T08:15:45-08296"
   }
  ]
 }

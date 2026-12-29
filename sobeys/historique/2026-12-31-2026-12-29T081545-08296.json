@@ -1,0 +1,3904 @@
+{
+ "importId": "2026-12-29T08:15:45-08296",
+ "dateEffective": "2026-12-31",
+ "importeLe": "2026-12-29T14:32:25.410Z",
+ "importePar": "Max",
+ "remplace": "2026-12-21T08:30:47-08296",
+ "disparus": [
+  {
+   "_id": "p_340573",
+   "nom": "CANNEBERGES BIO 18/227G",
+   "plu": null,
+   "cup": "06-27843-10637",
+   "cat": "Baies",
+   "cles": [
+    "cup:06-27843-10637",
+    "cup:08-76558-00016",
+    "cmd:340573"
+   ],
+   "photo": "images/ref_canneberge.jpg",
+   "stock": "utilise",
+   "notes": []
+  },
+  {
+   "_id": "h_zt6bje",
+   "nom": "FRAMBOISES BIO DEMI CHOP 12/170G",
+   "plu": null,
+   "cup": "00-32601-60110",
+   "cat": "Baies",
+   "cles": [
+    "cup:00-32601-60110",
+    "cup:07-15756-10004",
+    "cmd:14833"
+   ],
+   "photo": "images/ref_framboise.jpg",
+   "stock": "utilise",
+   "notes": []
+  },
+  {
+   "_id": "h_1qpgwrb",
+   "nom": "MURE BIO 1/2 CHOP 12/170G",
+   "plu": "94239",
+   "cup": "02-94239-00000",
+   "cat": "Baies",
+   "cles": [
+    "plu:94239",
+    "cup:02-94239-00000",
+    "cup:07-15756-10022",
+    "cmd:14839"
+   ],
+   "photo": "images/ref_mure.jpg",
+   "stock": "utilise",
+   "notes": []
+  },
+  {
+   "_id": "p_1365808",
+   "nom": "CHATAIGNES 10X908G",
+   "plu": null,
+   "cup": "00-56719-00330",
+   "cat": "Fruits Saisonniers",
+   "cles": [
+    "cup:00-56719-00330",
+    "cup:08-01994-00315",
+    "cmd:1365808"
+   ],
+   "photo": "images/ref_chataigne.jpg",
+   "stock": "utilise",
+   "notes": []
+  },
+  {
+   "_id": "p_936023",
+   "nom": "POMMES SWEETANGO 2LBS 12/907G",
+   "plu": null,
+   "cup": "00-45659-70385",
+   "cat": "Pommes",
+   "cles": [
+    "cup:00-45659-70385",
+    "cup:00-61430-88502",
+    "cmd:936023"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": []
+  },
+  {
+   "_id": "h_4nniw",
+   "nom": "Courge Buttercup 1X15.87KG",
+   "plu": "4758",
+   "cup": "02-04758-00000",
+   "cat": "Légumes Champ",
+   "cles": [
+    "plu:4758",
+    "cup:02-04758-00000",
+    "cmd:145348"
+   ],
+   "photo": "images/ref_courge_kabocha.jpg",
+   "stock": "utilise",
+   "notes": []
+  },
+  {
+   "_id": "h_q5ama9",
+   "nom": "CAROTTES EN FEUILLES 24/1UN",
+   "plu": "4094",
+   "cup": "02-04094-00000",
+   "cat": "Légumes Racine",
+   "cles": [
+    "plu:4094",
+    "cup:02-04094-00000",
+    "cmd:7898"
+   ],
+   "photo": "images/h_q5ama9.jpg",
+   "stock": "utilise",
+   "notes": []
+  },
+  {
+   "_id": "h_17vi5be",
+   "nom": "COMP POIVRONS ROUGES 4UN 10/4UN",
+   "plu": null,
+   "cup": "00-33383-46739",
+   "cat": "Poivrons",
+   "cles": [
+    "cup:00-33383-46739",
+    "cup:00-68820-13600",
+    "cmd:970776"
+   ],
+   "photo": "images/ref_poivron.jpg",
+   "stock": "utilise",
+   "notes": []
+  },
+  {
+   "_id": "h_t8416i",
+   "nom": "COMP BIO CAROTTES COUPEES 30/454G",
+   "plu": null,
+   "cup": "00-55742-50267",
+   "cat": "Fruits & Légumes V. Ajout",
+   "cles": [
+    "cup:00-55742-50267",
+    "cmd:262473"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": []
+  }
+ ],
+ "fusionnes": [],
+ "nouveaux": [
+  {
+   "_id": "p_287692",
+   "nom": "NECTARINES 2LB 10/908G",
+   "cles": [
+    "cup:00-33383-32213",
+    "cup:00-03338-46490",
+    "cmd:287692"
+   ]
+  },
+  {
+   "_id": "p_287691",
+   "nom": "PECHES 2LB 10/908G",
+   "cles": [
+    "cup:06-72808-30431",
+    "cup:06-72808-30043",
+    "cmd:287691"
+   ]
+  },
+  {
+   "_id": "p_674687",
+   "nom": "POMMES PINKLADY BIO 3BL 9/1.36KG",
+   "cles": [
+    "cup:00-74183-90059",
+    "cup:07-41839-00598",
+    "cmd:674687"
+   ]
+  },
+  {
+   "_id": "p_17533",
+   "nom": "PATATES BLANCHES SAC 50LB 1/22.68KG",
+   "cles": [
+    "cup:00-33383-45479",
+    "cup:00-33383-45488",
+    "cmd:17533"
+   ]
+  },
+  {
+   "_id": "p_1403980",
+   "nom": "DATTES MEDJOUL RAMADAN CADEAU 2KG 1X1EA",
+   "cles": [
+    "cup:01-80339-00151",
+    "cmd:1403980"
+   ]
+  }
+ ],
+ "revenus": [
+  {
+   "_id": "p_1322409",
+   "nom": "ORANGE NAVEL 8LB 3X3.63KG",
+   "plu": "4392",
+   "cup": "02-04392-00000",
+   "cat": "Agrumes",
+   "cles": [
+    "plu:4392",
+    "cup:02-04392-00000",
+    "cup:00-33383-11196",
+    "cmd:1322409"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-24",
+   "importId": "2026-12-21T08:30:47-08296"
+  },
+  {
+   "_id": "p_608142",
+   "nom": "DRISC BLEUET SUCRE 8/312G",
+   "plu": null,
+   "cup": "07-15756-50017",
+   "cat": "Baies",
+   "cles": [
+    "cup:07-15756-50017",
+    "cmd:608142"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-24",
+   "importId": "2026-12-21T08:30:47-08296"
+  },
+  {
+   "_id": "p_1431341",
+   "nom": "JACQUIER PELE 16X250G",
+   "plu": null,
+   "cup": "08-00293-63918",
+   "cat": "Fruits Ethniques",
+   "cles": [
+    "cup:08-00293-63918",
+    "cup:08-93610-01070",
+    "cmd:1431341"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-24",
+   "importId": "2026-12-21T08:30:47-08296"
+  },
+  {
+   "_id": "h_1m0jv7u",
+   "nom": "POIRES BARTLETT 12/907G",
+   "plu": null,
+   "cup": "00-56719-00055",
+   "cat": "Poires",
+   "cles": [
+    "cup:00-56719-00055",
+    "cup:00-33383-00126",
+    "cmd:472167"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-24",
+   "importId": "2026-12-21T08:30:47-08296"
+  },
+  {
+   "_id": "h_wlq0oq",
+   "nom": "POIRES FORELLE CHEEKY 12.7KG/1KG",
+   "plu": "4418",
+   "cup": "02-03019-00000",
+   "cat": "Poires",
+   "cles": [
+    "plu:4418",
+    "cup:02-03019-00000",
+    "cmd:610742"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-24",
+   "importId": "2026-12-21T08:30:47-08296"
+  },
+  {
+   "_id": "p_476047",
+   "nom": "POMME MCINTOSH BIOLOGIQUE 16.33 KG/1KG",
+   "plu": "94152",
+   "cup": "02-94152-00000",
+   "cat": "Pommes",
+   "cles": [
+    "plu:94152",
+    "cup:02-94152-00000",
+    "cmd:476047"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-24",
+   "importId": "2026-12-21T08:30:47-08296"
+  },
+  {
+   "_id": "p_1546909",
+   "nom": "RAISINS ROUGES S PEPIN BIO 8.16KG/1KG",
+   "plu": "94023",
+   "cup": "02-93496-00000",
+   "cat": "Raisins",
+   "cles": [
+    "plu:94023",
+    "cup:02-93496-00000",
+    "cmd:1546909"
+   ],
+   "photo": null,
+   "stock": null,
+   "notes": [],
+   "depuis": "2026-12-24",
+   "importId": "2026-12-21T08:30:47-08296"
+  },
+  {
+   "_id": "h_30tpmg",
+   "nom": "CHAMPIGNONS ENOKI 12/100G",
+   "plu": null,
+   "cup": "00-33383-67540",
+   "cat": "Champignons",
+   "cles": [
+    "cup:00-33383-67540",
+    "cup:00-33383-67541",
+    "cmd:160656"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-24",
+   "importId": "2026-12-21T08:30:47-08296"
+  },
+  {
+   "_id": "p_883754",
+   "nom": "POIVRONS MINI DOUX 12/454G",
+   "plu": "4715",
+   "cup": "02-04715-00000",
+   "cat": "Poivrons",
+   "cles": [
+    "plu:4715",
+    "cup:02-04715-00000",
+    "cup:06-84924-05016",
+    "cmd:883754"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-24",
+   "importId": "2026-12-21T08:30:47-08296"
+  },
+  {
+   "_id": "h_1lu8ey6",
+   "nom": "MINI BABYBEL VEGETAL 8/100G",
+   "plu": null,
+   "cup": "30-73781-17940",
+   "cat": "Substituts Viande",
+   "cles": [
+    "cup:30-73781-17940",
+    "cmd:969923"
+   ],
+   "photo": null,
+   "stock": "utilise",
+   "notes": [],
+   "depuis": "2026-12-24",
+   "importId": "2026-12-21T08:30:47-08296"
+  }
+ ],
+ "changes": [
+  {
+   "_id": "h_urgzpb",
+   "nom": "ORANGE CARA CARA NAVEL ROUGE 1/18KG",
+   "ch": {
+    "n": [
+     "Oranges Cara Cara Navel Red 1X18KG",
+     "ORANGE CARA CARA NAVEL ROUGE 1/18KG"
+    ]
+   }
+  },
+  {
+   "_id": "p_674329",
+   "nom": "POIRES ANJOU BIO 2LB 12/907G",
+   "ch": {
+    "c": [
+     "08-83391-00349",
+     "08-04305-09005"
+    ]
+   }
+  },
+  {
+   "_id": "h_1b9rjhl",
+   "nom": "BETTRAVE RGE CUITE SOUS VID BIO 12/500G",
+   "ch": {
+    "n": [
+     "BETTRAVE RGE CUITE SOUS VID BIO 12/398ML",
+     "BETTRAVE RGE CUITE SOUS VID BIO 12/500G"
+    ]
+   }
+  },
+  {
+   "_id": "p_1453074",
+   "nom": "MARZETTI TREMPETTE EPINARD 6/340G",
+   "ch": {
+    "n": [
+     "Marzetti Dip Spinach Veggie 6X340G",
+     "MARZETTI TREMPETTE EPINARD 6/340G"
+    ]
+   }
+  },
+  {
+   "_id": "h_1ulgh3w",
+   "nom": "SOYARIE TOFU EXTRA FERME BIO 12/350G",
+   "ch": {
+    "n": [
+     "TOFU BIO X-FERME 350.00GR",
+     "SOYARIE TOFU EXTRA FERME BIO 12/350G"
+    ]
+   }
+  },
+  {
+   "_id": "h_15r64wr",
+   "nom": "SOYARIE TOFU FERME BIO 12/450G",
+   "ch": {
+    "n": [
+     "TOFU FERME BIO REG 454.00GR",
+     "SOYARIE TOFU FERME BIO 12/450G"
+    ]
+   }
+  },
+  {
+   "_id": "h_w0wkxj",
+   "nom": "SOYARIE TOFU FERME HERBESÉBIO 12/450G",
+   "ch": {
+    "n": [
+     "TOFU BIO FERME HERBS 454.00GR",
+     "SOYARIE TOFU FERME HERBESÉBIO 12/450G"
+    ]
+   }
+  },
+  {
+   "_id": "h_17s5hkp",
+   "nom": "DATTES DEGLET NOUR DENOYAUTEES 24/200G",
+   "ch": {
+    "n": [
+     "DATTES DEGLET NOUR DENOYAUTEES24X200G",
+     "DATTES DEGLET NOUR DENOYAUTEES 24/200G"
+    ]
+   }
+  },
+  {
+   "_id": "p_1403830",
+   "nom": "DATTES DEGLET NOUR EN GRAPPE 12/907G",
+   "ch": {
+    "n": [
+     "DATTES DEGLET NOUR EN GRAPPE 12X907G",
+     "DATTES DEGLET NOUR EN GRAPPE 12/907G"
+    ]
+   }
+  },
+  {
+   "_id": "p_1403625",
+   "nom": "DATTES KHUDRI 12X1KG",
+   "ch": {
+    "n": [
+     "ÉDattes Khudri 12X1KG",
+     "DATTES KHUDRI 12X1KG"
+    ]
+   }
+  },
+  {
+   "_id": "p_1403816",
+   "nom": "DATTES SUKKARI 12/1KG",
+   "ch": {
+    "n": [
+     "Dattes Sukkari 12X1KG",
+     "DATTES SUKKARI 12/1KG"
+    ]
+   }
+  }
+ ],
+ "revenusFusion": [],
+ "aRemettre": [],
+ "absents": [
+  {
+   "_id": "p_340573",
+   "nom": "CANNEBERGES BIO 18/227G",
+   "depuis": "2026-12-31",
+   "nouveau": true
+  },
+  {
+   "_id": "h_zt6bje",
+   "nom": "FRAMBOISES BIO DEMI CHOP 12/170G",
+   "depuis": "2026-12-31",
+   "nouveau": true
+  },
+  {
+   "_id": "h_1qpgwrb",
+   "nom": "MURE BIO 1/2 CHOP 12/170G",
+   "depuis": "2026-12-31",
+   "nouveau": true
+  },
+  {
+   "_id": "p_1365808",
+   "nom": "CHATAIGNES 10X908G",
+   "depuis": "2026-12-31",
+   "nouveau": true
+  },
+  {
+   "_id": "p_936023",
+   "nom": "POMMES SWEETANGO 2LBS 12/907G",
+   "depuis": "2026-12-31",
+   "nouveau": true
+  },
+  {
+   "_id": "h_4nniw",
+   "nom": "Courge Buttercup 1X15.87KG",
+   "depuis": "2026-12-31",
+   "nouveau": true
+  },
+  {
+   "_id": "h_q5ama9",
+   "nom": "CAROTTES EN FEUILLES 24/1UN",
+   "depuis": "2026-12-31",
+   "nouveau": true
+  },
+  {
+   "_id": "h_17vi5be",
+   "nom": "COMP POIVRONS ROUGES 4UN 10/4UN",
+   "depuis": "2026-12-31",
+   "nouveau": true
+  },
+  {
+   "_id": "h_t8416i",
+   "nom": "COMP BIO CAROTTES COUPEES 30/454G",
+   "depuis": "2026-12-31",
+   "nouveau": true
+  },
+  {
+   "_id": "p_1322409",
+   "nom": "ORANGE NAVEL 8LB 3X3.63KG",
+   "depuis": "2026-12-24",
+   "nouveau": false
+  },
+  {
+   "_id": "p_608142",
+   "nom": "DRISC BLEUET SUCRE 8/312G",
+   "depuis": "2026-12-24",
+   "nouveau": false
+  },
+  {
+   "_id": "p_1431341",
+   "nom": "JACQUIER PELE 16X250G",
+   "depuis": "2026-12-24",
+   "nouveau": false
+  },
+  {
+   "_id": "h_1m0jv7u",
+   "nom": "POIRES BARTLETT 12/907G",
+   "depuis": "2026-12-24",
+   "nouveau": false
+  },
+  {
+   "_id": "h_wlq0oq",
+   "nom": "POIRES FORELLE CHEEKY 12.7KG/1KG",
+   "depuis": "2026-12-24",
+   "nouveau": false
+  },
+  {
+   "_id": "p_476047",
+   "nom": "POMME MCINTOSH BIOLOGIQUE 16.33 KG/1KG",
+   "depuis": "2026-12-24",
+   "nouveau": false
+  },
+  {
+   "_id": "p_1546909",
+   "nom": "RAISINS ROUGES S PEPIN BIO 8.16KG/1KG",
+   "depuis": "2026-12-24",
+   "nouveau": false
+  },
+  {
+   "_id": "h_30tpmg",
+   "nom": "CHAMPIGNONS ENOKI 12/100G",
+   "depuis": "2026-12-24",
+   "nouveau": false
+  },
+  {
+   "_id": "p_883754",
+   "nom": "POIVRONS MINI DOUX 12/454G",
+   "depuis": "2026-12-24",
+   "nouveau": false
+  },
+  {
+   "_id": "h_1lu8ey6",
+   "nom": "MINI BABYBEL VEGETAL 8/100G",
+   "depuis": "2026-12-24",
+   "nouveau": false
+  },
+  {
+   "_id": "h_1r4s0y9",
+   "nom": "POMME GRENADE BIO 36/1UN",
+   "depuis": "2026-12-17",
+   "nouveau": false
+  },
+  {
+   "_id": "h_1eqgtd8",
+   "nom": "KIWIS 1LB 12/454G",
+   "depuis": "2026-12-17",
+   "nouveau": false
+  },
+  {
+   "_id": "h_7drmdx",
+   "nom": "POIRE BARTLETT GROSSE BIO 19.95KG/1KG",
+   "depuis": "2026-12-17",
+   "nouveau": false
+  },
+  {
+   "_id": "p_674393",
+   "nom": "POIRES BARTLETT BIO 2LB 12/907G",
+   "depuis": "2026-12-17",
+   "nouveau": false
+  },
+  {
+   "_id": "p_1299410",
+   "nom": "POMME ROSINETTE 110-113 1/18.14KG",
+   "depuis": "2026-12-17",
+   "nouveau": false
+  },
+  {
+   "_id": "h_c3n0vv",
+   "nom": "POMME SPARTAN BIO 35LBS 15.87KG/1KG",
+   "depuis": "2026-12-17",
+   "nouveau": false
+  },
+  {
+   "_id": "h_2zj1lp",
+   "nom": "CHOUX BRUXELLES SUR TIGE 9/1UN",
+   "depuis": "2026-12-17",
+   "nouveau": false
+  },
+  {
+   "_id": "h_1ko0j28",
+   "nom": "BETTERAVES CHIOGGIA 2LBS 12/908G",
+   "depuis": "2026-12-17",
+   "nouveau": false
+  },
+  {
+   "_id": "h_4efb94",
+   "nom": "GENV LAITUE SALANOVA VERTE&RGE 6/2UN",
+   "depuis": "2026-12-17",
+   "nouveau": false
+  },
+  {
+   "_id": "h_1xy8l6q",
+   "nom": "TOMATES RAISINS BIO 6/680G",
+   "depuis": "2026-12-17",
+   "nouveau": false
+  },
+  {
+   "_id": "h_v01aeo",
+   "nom": "FOLIA ENS SALADE BALSAM FRAISE 6/175G",
+   "depuis": "2026-12-17",
+   "nouveau": false
+  },
+  {
+   "_id": "h_lbnhw4",
+   "nom": "FOLIA ENS SALADE SESAME GINGEMBRE 6/175G",
+   "depuis": "2026-12-17",
+   "nouveau": false
+  }
+ ],
+ "lignesNouvelles": [
+  {
+   "cmd": "287692",
+   "nom": "NECTARINES 2LB 10/908G"
+  },
+  {
+   "cmd": "287691",
+   "nom": "PECHES 2LB 10/908G"
+  },
+  {
+   "cmd": "674687",
+   "nom": "POMMES PINKLADY BIO 3BL 9/1.36KG"
+  },
+  {
+   "cmd": "17533",
+   "nom": "PATATES BLANCHES SAC 50LB 1/22.68KG"
+  },
+  {
+   "cmd": "1403980",
+   "nom": "DATTES MEDJOUL RAMADAN CADEAU 2KG 1X1EA"
+  }
+ ],
+ "lignesDisparues": [
+  {
+   "cmd": "340573",
+   "nom": "CANNEBERGES BIO 18/227G",
+   "plu": null,
+   "cup": "08-76558-00016",
+   "dernierCout": 5718,
+   "dernierVendant": 499
+  },
+  {
+   "cmd": "14833",
+   "nom": "FRAMBOISES BIO DEMI CHOP 12/170G",
+   "plu": null,
+   "cup": "07-15756-10004",
+   "dernierCout": 5600,
+   "dernierVendant": 599
+  },
+  {
+   "cmd": "14839",
+   "nom": "MURE BIO 1/2 CHOP 12/170G",
+   "plu": "94239",
+   "cup": "07-15756-10022",
+   "dernierCout": 6720,
+   "dernierVendant": 699
+  },
+  {
+   "cmd": "1365808",
+   "nom": "CHATAIGNES 10X908G",
+   "plu": null,
+   "cup": "08-01994-00315",
+   "dernierCout": 9200,
+   "dernierVendant": 1600
+  },
+  {
+   "cmd": "130979",
+   "nom": "ANANAS DORE 5/1UN",
+   "plu": "4433",
+   "cup": null,
+   "dernierCout": 2747,
+   "dernierVendant": 599
+  },
+  {
+   "cmd": "936023",
+   "nom": "POMMES SWEETANGO 2LBS 12/907G",
+   "plu": null,
+   "cup": "00-61430-88502",
+   "dernierCout": 5090,
+   "dernierVendant": 699
+  },
+  {
+   "cmd": "145348",
+   "nom": "Courge Buttercup 1X15.87KG",
+   "plu": "4758",
+   "cup": null,
+   "dernierCout": 3375,
+   "dernierVendant": 439
+  },
+  {
+   "cmd": "7898",
+   "nom": "CAROTTES EN FEUILLES 24/1UN",
+   "plu": "4094",
+   "cup": null,
+   "dernierCout": 4421,
+   "dernierVendant": 299
+  },
+  {
+   "cmd": "970776",
+   "nom": "COMP POIVRONS ROUGES 4UN 10/4UN",
+   "plu": null,
+   "cup": "00-68820-13600",
+   "dernierCout": 7670,
+   "dernierVendant": 799
+  },
+  {
+   "cmd": "262473",
+   "nom": "COMP BIO CAROTTES COUPEES 30/454G",
+   "plu": null,
+   "cup": "00-55742-50267",
+   "dernierCout": 6600,
+   "dernierVendant": 349
+  }
+ ],
+ "lignesChangees": [
+  {
+   "cmd": "422529",
+   "nom": "BENNE D ORANGES 48/56 1/345KG",
+   "ch": {
+    "nom": [
+     "ORANGE NAVEL GRANDE 48/56 BAC 1/345KG",
+     "BENNE D ORANGES 48/56 1/345KG"
+    ]
+   }
+  },
+  {
+   "cmd": "318361",
+   "nom": "CITRON BIO 16/454G",
+   "ch": {
+    "cout": [
+     3584,
+     4256
+    ],
+    "special": [
+     397,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "201408",
+   "nom": "CLEMENTINE 4LB 1/1UN",
+   "ch": {
+    "cout": [
+     592,
+     590
+    ]
+   }
+  },
+  {
+   "cmd": "17860",
+   "nom": "COMP CITRONS 2LB 14/907G",
+   "ch": {
+    "cout": [
+     4815,
+     5460
+    ],
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "995408",
+   "nom": "COMP ORANGES 3LB 10/1.36KG",
+   "ch": {
+    "cout": [
+     4030,
+     4160
+    ],
+    "special": [
+     599,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "606389",
+   "nom": "LIMETTE BIO 10/454G",
+   "ch": {
+    "special": [
+     397,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1480709",
+   "nom": "ORANGE CARA CARA NAVEL ROUGE 1/18KG",
+   "ch": {
+    "nom": [
+     "Oranges Cara Cara Navel Red 1X18KG",
+     "ORANGE CARA CARA NAVEL ROUGE 1/18KG"
+    ],
+    "format": [
+     "1X18KG",
+     "1/18KG"
+    ]
+   }
+  },
+  {
+   "cmd": "338685",
+   "nom": "ORANGE NAVEL CALIFORNIE 10LBS 1/4.54KG",
+   "ch": {
+    "cout": [
+     1260,
+     1230
+    ]
+   }
+  },
+  {
+   "cmd": "108092",
+   "nom": "ORANGE NAVEL GROSSE 18.14KG/1KG",
+   "ch": {
+    "cout": [
+     6250,
+     6110
+    ],
+    "coutParKg": [
+     345,
+     337
+    ]
+   }
+  },
+  {
+   "cmd": "606451",
+   "nom": "ORANGES 3LB BIO 10/1.36KG",
+   "ch": {
+    "cout": [
+     7056,
+     4230
+    ],
+    "special": [
+     null,
+     597
+    ]
+   }
+  },
+  {
+   "cmd": "997292",
+   "nom": "ORANGES SANGUINES SAC 2LB 15/907G",
+   "ch": {
+    "cout": [
+     7540,
+     6240
+    ]
+   }
+  },
+  {
+   "cmd": "160123",
+   "nom": "BLEUETS 12/170G",
+   "ch": {
+    "cout": [
+     4250,
+     4160
+    ]
+   }
+  },
+  {
+   "cmd": "112324",
+   "nom": "FRAISES 1LB 8/454G",
+   "ch": {
+    "cout": [
+     4350,
+     2330
+    ],
+    "regulier": [
+     799,
+     699
+    ],
+    "special": [
+     699,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "336795",
+   "nom": "FRAISES DE SERRE 10/1UN",
+   "ch": {
+    "cout": [
+     5775,
+     5980
+    ],
+    "special": [
+     699,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "182400",
+   "nom": "FRAMBOISES 6/340G",
+   "ch": {
+    "cout": [
+     4160,
+     4388
+    ],
+    "special": [
+     998,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "7647",
+   "nom": "FRAMBOISES ROUGES DEMI PINTE 12/170G",
+   "ch": {
+    "cout": [
+     4160,
+     4360
+    ]
+   }
+  },
+  {
+   "cmd": "115208",
+   "nom": "MURES 12/170G",
+   "ch": {
+    "cout": [
+     4160,
+     3640
+    ],
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "132992",
+   "nom": "CERISES 1X5KG",
+   "ch": {
+    "cout": [
+     6075,
+     4125
+    ],
+    "coutParKg": [
+     1215,
+     825
+    ],
+    "regulier": [
+     1761,
+     1541
+    ],
+    "special": [
+     1541,
+     1100
+    ]
+   }
+  },
+  {
+   "cmd": "611391",
+   "nom": "CERISE DE TERRE PELEE 9/170G",
+   "ch": {
+    "cout": [
+     3248,
+     3696
+    ],
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1347470",
+   "nom": "CHERIMOLE 1/4KG",
+   "ch": {
+    "cout": [
+     5376,
+     6384
+    ],
+    "coutParKg": [
+     1344,
+     1596
+    ]
+   }
+  },
+  {
+   "cmd": "900219",
+   "nom": "Coffret Cadeau Pomelo 1X1EA",
+   "ch": {
+    "cout": [
+     1000,
+     1120
+    ],
+    "special": [
+     1300,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "162234",
+   "nom": "Dragon Fruit Pitahaya 10-12 10X1EA",
+   "ch": {
+    "cout": [
+     2912,
+     3136
+    ]
+   }
+  },
+  {
+   "cmd": "8517",
+   "nom": "FRUIT DE LA PASSION 39/1UN",
+   "ch": {
+    "cout": [
+     2800,
+     2688
+    ],
+    "special": [
+     null,
+     99
+    ]
+   }
+  },
+  {
+   "cmd": "304178",
+   "nom": "LICHI 12/227G",
+   "ch": {
+    "cout": [
+     5600,
+     6160
+    ]
+   }
+  },
+  {
+   "cmd": "467497",
+   "nom": "LONGAN 4/500G",
+   "ch": {
+    "cout": [
+     1800,
+     1904
+    ],
+    "special": [
+     599,
+     649
+    ]
+   }
+  },
+  {
+   "cmd": "608623",
+   "nom": "PITAHAYA JAUNE (8/10) 8/1UN",
+   "ch": {
+    "cout": [
+     2900,
+     3000
+    ]
+   }
+  },
+  {
+   "cmd": "130489",
+   "nom": "POMELO MIEL 14/1UN",
+   "ch": {
+    "cout": [
+     2600,
+     2688
+    ],
+    "special": [
+     249,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1602837",
+   "nom": "ARILLE DE GRENADE POUR FETES 6/4UN",
+   "ch": {
+    "cout": [
+     6900,
+     7392
+    ],
+    "special": [
+     1400,
+     1500
+    ]
+   }
+  },
+  {
+   "cmd": "1353879",
+   "nom": "ARILS DE GRENADE 6/113G",
+   "ch": {
+    "cout": [
+     2156,
+     1900
+    ],
+    "special": [
+     449,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "240395",
+   "nom": "GRENADE 9/11 10/1UN",
+   "ch": {
+    "cout": [
+     1624,
+     1568
+    ],
+    "special": [
+     250,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "611606",
+   "nom": "ANANAS BIO 6-8 7/1UN",
+   "ch": {
+    "special": [
+     null,
+     497
+    ]
+   }
+  },
+  {
+   "cmd": "240471",
+   "nom": "AVOCAT LARGE PEAU VERTE 24/1UN",
+   "ch": {
+    "special": [
+     349,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "611589",
+   "nom": "KIWIS GR 27 84/1UN",
+   "ch": {
+    "cout": [
+     5720,
+     5675
+    ],
+    "special": [
+     null,
+     99
+    ]
+   }
+  },
+  {
+   "cmd": "588509",
+   "nom": "KIWIS VERT BIO 12/454G",
+   "ch": {
+    "cout": [
+     4256,
+     5376
+    ],
+    "special": [
+     497,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "235269",
+   "nom": "MANGUES BIOLOGIQUE 10/1UN",
+   "ch": {
+    "special": [
+     null,
+     247
+    ]
+   }
+  },
+  {
+   "cmd": "724050",
+   "nom": "CANTALOUP GROS 9/1UN",
+   "ch": {
+    "cout": [
+     3770,
+     4290
+    ]
+   }
+  },
+  {
+   "cmd": "169694",
+   "nom": "MELON D'EAU MINI SANS PEPIN 8/1UN",
+   "ch": {
+    "cout": [
+     4290,
+     3450
+    ],
+    "special": [
+     null,
+     599
+    ]
+   }
+  },
+  {
+   "cmd": "1431338",
+   "nom": "MELON MIEL 1X13KG",
+   "ch": {
+    "cout": [
+     3180,
+     3030
+    ],
+    "coutParKg": [
+     245,
+     233
+    ]
+   }
+  },
+  {
+   "cmd": "1383902",
+   "nom": "MELON PICASSO DINO 1X10KG",
+   "ch": {
+    "cout": [
+     2700,
+     2400
+    ],
+    "coutParKg": [
+     270,
+     240
+    ],
+    "special": [
+     373,
+     328
+    ]
+   }
+  },
+  {
+   "cmd": "1366322",
+   "nom": "MELON SANTA CLAUS 1X10KG",
+   "ch": {
+    "cout": [
+     2600,
+     2300
+    ],
+    "coutParKg": [
+     260,
+     230
+    ],
+    "special": [
+     373,
+     328
+    ]
+   }
+  },
+  {
+   "cmd": "1358719",
+   "nom": "MELONS CANARI 1X10KG",
+   "ch": {
+    "cout": [
+     2600,
+     2300
+    ],
+    "coutParKg": [
+     260,
+     230
+    ],
+    "special": [
+     373,
+     328
+    ]
+   }
+  },
+  {
+   "cmd": "7741",
+   "nom": "POIRE BOSC 18.14KG/1KG",
+   "ch": {
+    "cout": [
+     9045,
+     9585
+    ],
+    "coutParKg": [
+     499,
+     528
+    ]
+   }
+  },
+  {
+   "cmd": "167219",
+   "nom": "POIRE ROUGE CRIMSON 9.75KG/1KG",
+   "ch": {
+    "cout": [
+     5164,
+     5434
+    ],
+    "coutParKg": [
+     530,
+     557
+    ]
+   }
+  },
+  {
+   "cmd": "674329",
+   "nom": "POIRES ANJOU BIO 2LB 12/907G",
+   "ch": {
+    "cout": [
+     5488,
+     5200
+    ],
+    "special": [
+     null,
+     599
+    ]
+   }
+  },
+  {
+   "cmd": "676678",
+   "nom": "POIRES BOSC BIO 2LB 12/907G",
+   "ch": {
+    "cout": [
+     5824,
+     5200
+    ],
+    "special": [
+     null,
+     599
+    ]
+   }
+  },
+  {
+   "cmd": "676679",
+   "nom": "POIRES ROUGES BIO 12/907G",
+   "ch": {
+    "cout": [
+     5488,
+     5200
+    ],
+    "special": [
+     null,
+     599
+    ]
+   }
+  },
+  {
+   "cmd": "16737",
+   "nom": "COMP POMMES CORTLAND 4LB 10X1.81KG",
+   "ch": {
+    "cout": [
+     4550,
+     3600
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "16738",
+   "nom": "COMP POMMES EMPIRE 4LB 10/1.81KG",
+   "ch": {
+    "cout": [
+     4550,
+     3600
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "16739",
+   "nom": "COMP POMMES MACINTOSH 4LB 10/1.81KG",
+   "ch": {
+    "cout": [
+     4550,
+     3600
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "16731",
+   "nom": "COMP POMMES SPARTAN 4LB 10/1.81KG",
+   "ch": {
+    "cout": [
+     4550,
+     3600
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "716207",
+   "nom": "CROQUANTES EMPIRE SUCREES 2LBS 16/907G",
+   "ch": {
+    "special": [
+     399,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "716210",
+   "nom": "CROQUANTES MACINTOSH ACIDU 2LBS 16/907G",
+   "ch": {
+    "special": [
+     399,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "716205",
+   "nom": "CROQUANTES PETITES MIX 2LBS 16/907G",
+   "ch": {
+    "cout": [
+     4680,
+     4940
+    ],
+    "special": [
+     399,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "716206",
+   "nom": "CROQUANTES SPARTAN AROMA 2LBS 16/907G",
+   "ch": {
+    "special": [
+     399,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "7543",
+   "nom": "POMME CORTLAND PETITE18.14KG/1KG",
+   "ch": {
+    "cout": [
+     5980,
+     6110
+    ],
+    "coutParKg": [
+     330,
+     337
+    ]
+   }
+  },
+  {
+   "cmd": "7557",
+   "nom": "POMME EMPIRE PETITE 18.14KG/1KG",
+   "ch": {
+    "cout": [
+     5980,
+     6110
+    ],
+    "coutParKg": [
+     330,
+     337
+    ]
+   }
+  },
+  {
+   "cmd": "1484779",
+   "nom": "POMME GRAN SMITH GROSSE BIO 18.14KG/1KG",
+   "ch": {
+    "cout": [
+     10400,
+     9490
+    ],
+    "coutParKg": [
+     573,
+     523
+    ]
+   }
+  },
+  {
+   "cmd": "74202",
+   "nom": "POMME GRANNY SMITH PETITE O 18.14KG/1KG",
+   "ch": {
+    "cout": [
+     7410,
+     7930
+    ],
+    "coutParKg": [
+     408,
+     437
+    ]
+   }
+  },
+  {
+   "cmd": "7610",
+   "nom": "POMME JAUNE DELICIEUSE 18.14KG/1KG",
+   "ch": {
+    "cout": [
+     9490,
+     9555
+    ],
+    "coutParKg": [
+     523,
+     527
+    ]
+   }
+  },
+  {
+   "cmd": "160128",
+   "nom": "POMME ROYAL GALA BIO 18.14KG/1KG",
+   "ch": {
+    "cout": [
+     8288,
+     8960
+    ],
+    "coutParKg": [
+     457,
+     494
+    ]
+   }
+  },
+  {
+   "cmd": "9483",
+   "nom": "POMME SPARTAN PETITE 18.14KG/1KG",
+   "ch": {
+    "cout": [
+     5980,
+     6110
+    ],
+    "coutParKg": [
+     330,
+     337
+    ]
+   }
+  },
+  {
+   "cmd": "1308894",
+   "nom": "POMMES CORTLAND 8LB 5/1UN",
+   "ch": {
+    "cout": [
+     3100,
+     3965
+    ],
+    "special": [
+     800,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "961702",
+   "nom": "POMMES COSMIC CRISP EX FANCY 1/18.14KG",
+   "ch": {
+    "cout": [
+     10530,
+     10790
+    ],
+    "coutParKg": [
+     580,
+     595
+    ]
+   }
+  },
+  {
+   "cmd": "674671",
+   "nom": "POMMES GALA BIO 3LB 9/1.36KG",
+   "ch": {
+    "cout": [
+     5824,
+     6278
+    ]
+   }
+  },
+  {
+   "cmd": "674678",
+   "nom": "POMMES GRANNY ORG 3LB 9/1.36KG",
+   "ch": {
+    "cout": [
+     5040,
+     6384
+    ]
+   }
+  },
+  {
+   "cmd": "955452",
+   "nom": "POMMES HONEYCRISP BIO 2LB 12/907G",
+   "ch": {
+    "cout": [
+     8400,
+     9240
+    ]
+   }
+  },
+  {
+   "cmd": "1316702",
+   "nom": "RAISIN SHINE MUSCAT 9/450G",
+   "ch": {
+    "cout": [
+     8275,
+     6525
+    ],
+    "special": [
+     1099,
+     999
+    ]
+   }
+  },
+  {
+   "cmd": "73805",
+   "nom": "RAISINS ROUGE SANS PEPINS 8.17KG/1KG",
+   "ch": {
+    "cout": [
+     6525,
+     8450
+    ],
+    "coutParKg": [
+     798,
+     1034
+    ],
+    "special": [
+     1100,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "304555",
+   "nom": "RAISINS VERTS COTTON CANDY 10/454G",
+   "ch": {
+    "regulier": [
+     799,
+     899
+    ]
+   }
+  },
+  {
+   "cmd": "77251",
+   "nom": "RAISINS VERTS SANS PEPINS 8.16KG/1KG",
+   "ch": {
+    "cout": [
+     4975,
+     7085
+    ],
+    "coutParKg": [
+     610,
+     868
+    ],
+    "special": [
+     611,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "182639",
+   "nom": "CHAMPIGNONS BLANCS ENTIERS 6/454G",
+   "ch": {
+    "special": [
+     500,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "452220",
+   "nom": "COMP CHAMPIGNONS BLANCS 8OZ 12/227G",
+   "ch": {
+    "special": [
+     null,
+     249
+    ]
+   }
+  },
+  {
+   "cmd": "452211",
+   "nom": "COMP CHAMPIGNONS TRANCHES BLANC 12/227G",
+   "ch": {
+    "special": [
+     null,
+     249
+    ]
+   }
+  },
+  {
+   "cmd": "8280",
+   "nom": "CONCOMBRES ANGLAIS SANS PEPIN 12/1UN",
+   "ch": {
+    "cout": [
+     2080,
+     1550
+    ],
+    "special": [
+     null,
+     129
+    ]
+   }
+  },
+  {
+   "cmd": "440549",
+   "nom": "MINIS CONCOMBRES 12/6UN",
+   "ch": {
+    "cout": [
+     3380,
+     3640
+    ]
+   }
+  },
+  {
+   "cmd": "312179",
+   "nom": "MINIS CONCOMBRES 8/908G",
+   "ch": {
+    "cout": [
+     2665,
+     2860
+    ],
+    "special": [
+     400,
+     600
+    ]
+   }
+  },
+  {
+   "cmd": "971612",
+   "nom": "CHOU ROUGE 18.14KG/1KG",
+   "ch": {
+    "cout": [
+     2700,
+     2835
+    ],
+    "coutParKg": [
+     149,
+     156
+    ]
+   }
+  },
+  {
+   "cmd": "611115",
+   "nom": "CHOU VERT 18.144KG/1KG",
+   "ch": {
+    "cout": [
+     2430,
+     2700
+    ],
+    "coutParKg": [
+     134,
+     149
+    ]
+   }
+  },
+  {
+   "cmd": "7933",
+   "nom": "CHOUX SAVOIE 15.88KG/1KG",
+   "ch": {
+    "cout": [
+     2700,
+     2835
+    ],
+    "coutParKg": [
+     170,
+     179
+    ],
+    "regulier": [
+     284,
+     328
+    ]
+   }
+  },
+  {
+   "cmd": "8118",
+   "nom": "COURGE ZUCCHINI 9.07KG/1KG",
+   "ch": {
+    "cout": [
+     3308,
+     3510
+    ],
+    "coutParKg": [
+     365,
+     387
+    ],
+    "regulier": [
+     659,
+     769
+    ]
+   }
+  },
+  {
+   "cmd": "967523",
+   "nom": "Zucchini Squash Organic 12X2EA",
+   "ch": {
+    "cout": [
+     2856,
+     2968
+    ]
+   }
+  },
+  {
+   "cmd": "9505",
+   "nom": "ZUCCHINI VERT BIO 9KG/1KG",
+   "ch": {
+    "cout": [
+     3304,
+     3696
+    ],
+    "coutParKg": [
+     367,
+     411
+    ],
+    "regulier": [
+     659,
+     769
+    ]
+   }
+  },
+  {
+   "cmd": "415936",
+   "nom": "ANDYBOY RAPPINI 26/1UN",
+   "ch": {
+    "cout": [
+     7150,
+     6500
+    ]
+   }
+  },
+  {
+   "cmd": "765470",
+   "nom": "BETTE A CARDE ARC-EN-CIEL 12/1UN",
+   "ch": {
+    "cout": [
+     3283,
+     3705
+    ]
+   }
+  },
+  {
+   "cmd": "8725",
+   "nom": "BETTE CARDE VERTE 12/1UN",
+   "ch": {
+    "cout": [
+     3640,
+     3705
+    ]
+   }
+  },
+  {
+   "cmd": "315922",
+   "nom": "BROCOLI COURONNES EMBALLES 26-30 28/1UN",
+   "ch": {
+    "cout": [
+     4810,
+     4875
+    ],
+    "special": [
+     250,
+     249
+    ]
+   }
+  },
+  {
+   "cmd": "7950",
+   "nom": "CHOU-FLEUR PETIT 12/1UN",
+   "ch": {
+    "cout": [
+     4559,
+     5558
+    ]
+   }
+  },
+  {
+   "cmd": "8402",
+   "nom": "FENOUIL ANIS 24/1UN",
+   "ch": {
+    "cout": [
+     5200,
+     5298
+    ]
+   }
+  },
+  {
+   "cmd": "1325268",
+   "nom": "AIL QUEBEC 12/350G",
+   "ch": {
+    "cout": [
+     7056,
+     6608
+    ],
+    "special": [
+     null,
+     799
+    ]
+   }
+  },
+  {
+   "cmd": "228845",
+   "nom": "BOK CHOY TIP 4.536KG/1KG",
+   "ch": {
+    "cout": [
+     2576,
+     2688
+    ],
+    "coutParKg": [
+     568,
+     593
+    ]
+   }
+  },
+  {
+   "cmd": "1476629",
+   "nom": "PIM FORT THAI ROUGE 6/75G",
+   "ch": {
+    "cout": [
+     1850,
+     1950
+    ]
+   }
+  },
+  {
+   "cmd": "1476209",
+   "nom": "PIM FORT THAI VERT 6/75G",
+   "ch": {
+    "cout": [
+     1850,
+     1950
+    ]
+   }
+  },
+  {
+   "cmd": "73913",
+   "nom": "POIS MANGE TOUT 4.54KG/1KG",
+   "ch": {
+    "cout": [
+     4144,
+     5040
+    ],
+    "coutParKg": [
+     913,
+     1110
+    ],
+    "special": [
+     1541,
+     1762
+    ]
+   }
+  },
+  {
+   "cmd": "175827",
+   "nom": "POIS MANGE-TOUT 20/200G",
+   "ch": {
+    "cout": [
+     4760,
+     5600
+    ],
+    "special": [
+     350,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "175831",
+   "nom": "POIS SUCRE 20/200G",
+   "ch": {
+    "cout": [
+     4760,
+     5600
+    ],
+    "special": [
+     350,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "2410",
+   "nom": "POIS SUCRES 4.54KG/1KG",
+   "ch": {
+    "cout": [
+     4144,
+     5040
+    ],
+    "coutParKg": [
+     913,
+     1110
+    ],
+    "special": [
+     1541,
+     1762
+    ]
+   }
+  },
+  {
+   "cmd": "694832",
+   "nom": "SUCRE DE CANNE NOIR 10/1UN",
+   "ch": {
+    "cout": [
+     3200,
+     3584
+    ],
+    "special": [
+     399,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "900481",
+   "nom": "ATTITUDE FR ECHALOTE FRANCAISE 6/750G",
+   "ch": {
+    "cout": [
+     2830,
+     3100
+    ]
+   }
+  },
+  {
+   "cmd": "611088",
+   "nom": "BETTRAVES FEUILLES PAQUET 12/1UN",
+   "ch": {
+    "cout": [
+     4725,
+     4961
+    ]
+   }
+  },
+  {
+   "cmd": "5513",
+   "nom": "BETTRAVES SAC 5LB QUE 10/2.27KG",
+   "ch": {
+    "cout": [
+     2835,
+     2430
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "611108",
+   "nom": "CAROTTES NANTAISES QUEBEC 4.54/1KG",
+   "ch": {
+    "cout": [
+     1485,
+     1755
+    ],
+    "coutParKg": [
+     327,
+     387
+    ]
+   }
+  },
+  {
+   "cmd": "618278",
+   "nom": "CAROTTES SAC 5LB 10/2.27KG",
+   "ch": {
+    "cout": [
+     2600,
+     2700
+    ]
+   }
+  },
+  {
+   "cmd": "615484",
+   "nom": "COMP OIGN. JAUNES SAC 5LB 10/2.27KG",
+   "ch": {
+    "cout": [
+     2835,
+     2700
+    ]
+   }
+  },
+  {
+   "cmd": "299535",
+   "nom": "OIGNONS 3 COULEURS 2LB 10/908G",
+   "ch": {
+    "cout": [
+     2430,
+     2365
+    ]
+   }
+  },
+  {
+   "cmd": "3425",
+   "nom": "COEURS DE ROMAINE 12/3UN",
+   "ch": {
+    "cout": [
+     4875,
+     4940
+    ],
+    "special": [
+     599,
+     497
+    ]
+   }
+  },
+  {
+   "cmd": "8416",
+   "nom": "ENDIVE 4.54KG/1KG",
+   "ch": {
+    "cout": [
+     5400,
+     5501
+    ],
+    "coutParKg": [
+     1189,
+     1212
+    ]
+   }
+  },
+  {
+   "cmd": "2111",
+   "nom": "GENV LAITUE BOSTON VIVANTE 12/1UN",
+   "ch": {
+    "special": [
+     299,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "8463",
+   "nom": "LAITUE FEUILLE ROUGE 24/1UN",
+   "ch": {
+    "cout": [
+     4320,
+     4725
+    ],
+    "regulier": [
+     299,
+     349
+    ]
+   }
+  },
+  {
+   "cmd": "8468",
+   "nom": "LAITUE FEUILLE VERTE 24/1UN",
+   "ch": {
+    "cout": [
+     4320,
+     4725
+    ],
+    "regulier": [
+     299,
+     349
+    ]
+   }
+  },
+  {
+   "cmd": "750521",
+   "nom": "LAITUE ICEBERG 24/1UN",
+   "ch": {
+    "cout": [
+     5400,
+     5670
+    ]
+   }
+  },
+  {
+   "cmd": "112780",
+   "nom": "LAITUE ICEBERG BIO 12/1UN",
+   "ch": {
+    "cout": [
+     2485,
+     5600
+    ],
+    "special": [
+     297,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1475355",
+   "nom": "RADIS 3 COULEURS TOPSEALED 6/680G",
+   "ch": {
+    "cout": [
+     2160,
+     2340
+    ],
+    "special": [
+     400,
+     600
+    ]
+   }
+  },
+  {
+   "cmd": "8093",
+   "nom": "RADIS ROUGE 1LB 14/454G",
+   "ch": {
+    "cout": [
+     3105,
+     3915
+    ],
+    "regulier": [
+     399,
+     499
+    ]
+   }
+  },
+  {
+   "cmd": "1411030",
+   "nom": "RADIS ROUGE TOPSEALED 6/680G",
+   "ch": {
+    "cout": [
+     2160,
+     2340
+    ],
+    "special": [
+     400,
+     600
+    ]
+   }
+  },
+  {
+   "cmd": "1475359",
+   "nom": "PIM FORT SRIRACHA 6/227G",
+   "ch": {
+    "cout": [
+     1850,
+     1950
+    ]
+   }
+  },
+  {
+   "cmd": "184418",
+   "nom": "PIM FORT FRESNO 6/227G",
+   "ch": {
+    "cout": [
+     1850,
+     1950
+    ]
+   }
+  },
+  {
+   "cmd": "1475572",
+   "nom": "PIM FORT GHOST 6/75G",
+   "ch": {
+    "cout": [
+     1850,
+     1950
+    ]
+   }
+  },
+  {
+   "cmd": "184415",
+   "nom": "PIM FORT HABANERO 6/75G",
+   "ch": {
+    "cout": [
+     1850,
+     1950
+    ]
+   }
+  },
+  {
+   "cmd": "184414",
+   "nom": "PIM FORT JALAPENO 6/227G",
+   "ch": {
+    "cout": [
+     1850,
+     1950
+    ]
+   }
+  },
+  {
+   "cmd": "1475358",
+   "nom": "PIM FORT MELANGE 6/227G",
+   "ch": {
+    "cout": [
+     1850,
+     1950
+    ]
+   }
+  },
+  {
+   "cmd": "1475540",
+   "nom": "PIM FORT SCOTCH BONNET 6/75G",
+   "ch": {
+    "cout": [
+     1850,
+     1950
+    ]
+   }
+  },
+  {
+   "cmd": "184411",
+   "nom": "PIM FORT SERRANO 6/75G",
+   "ch": {
+    "cout": [
+     1850,
+     1950
+    ]
+   }
+  },
+  {
+   "cmd": "145150",
+   "nom": "POIVRON VERT DOUX 1/11.34KG",
+   "ch": {
+    "cout": [
+     7020,
+     6240
+    ],
+    "coutParKg": [
+     619,
+     550
+    ],
+    "regulier": [
+     1100,
+     990
+    ]
+   }
+  },
+  {
+   "cmd": "1313962",
+   "nom": "POIVRONS COULEURS 4UN 12/4UN",
+   "ch": {
+    "cout": [
+     6630,
+     6760
+    ]
+   }
+  },
+  {
+   "cmd": "469627",
+   "nom": "POIVRONS JAUNES BIO 1/5KG",
+   "ch": {
+    "cout": [
+     6160,
+     7224
+    ],
+    "coutParKg": [
+     1232,
+     1445
+    ]
+   }
+  },
+  {
+   "cmd": "470153",
+   "nom": "POIVRONS ORANGES BIO 1/5KG",
+   "ch": {
+    "cout": [
+     6160,
+     7224
+    ],
+    "coutParKg": [
+     1232,
+     1445
+    ]
+   }
+  },
+  {
+   "cmd": "469631",
+   "nom": "POIVRONS ROUGES BIO 1/5KG",
+   "ch": {
+    "cout": [
+     6160,
+     7224
+    ],
+    "coutParKg": [
+     1232,
+     1445
+    ]
+   }
+  },
+  {
+   "cmd": "130444",
+   "nom": "PATATES SUCREES 18.14KG/1KG",
+   "ch": {
+    "cout": [
+     5330,
+     5590
+    ],
+    "coutParKg": [
+     294,
+     308
+    ]
+   }
+  },
+  {
+   "cmd": "1358964",
+   "nom": "POTATOCO PTITE JAUNE BIO 8/680G",
+   "ch": {
+    "cout": [
+     2805,
+     2635
+    ],
+    "special": [
+     null,
+     499
+    ]
+   }
+  },
+  {
+   "cmd": "660532",
+   "nom": "POTATOCO PTITES JAUNES 8/1.36KG",
+   "ch": {
+    "special": [
+     699,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "660952",
+   "nom": "POTATOCO TRIO PTITES PATATES 8/1.36KG",
+   "ch": {
+    "special": [
+     699,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1478824",
+   "nom": "SAVOURA LA CERISE TOMATE 14/454G",
+   "ch": {
+    "cout": [
+     6988,
+     7800
+    ]
+   }
+  },
+  {
+   "cmd": "1479972",
+   "nom": "SAVOURA LA COLOREE TOMATE 14/454G",
+   "ch": {
+    "cout": [
+     6988,
+     7800
+    ]
+   }
+  },
+  {
+   "cmd": "1362270",
+   "nom": "SAVOURA MINI APERO BIO 12/150G",
+   "ch": {
+    "cout": [
+     3335,
+     4290
+    ],
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "600226",
+   "nom": "SAVOURA TOMATES DE SERRE 1/6.80KG",
+   "ch": {
+    "cout": [
+     4125,
+     6240
+    ],
+    "coutParKg": [
+     607,
+     918
+    ],
+    "special": [
+     880,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "600232",
+   "nom": "SAVOURA TOMATES ROUGES GRAPPE 1/5KG",
+   "ch": {
+    "cout": [
+     3185,
+     3900
+    ],
+    "coutParKg": [
+     637,
+     780
+    ],
+    "special": [
+     880,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "301722",
+   "nom": "TOMATES CERISES BIO 12/1UN",
+   "ch": {
+    "cout": [
+     4835,
+     5850
+    ],
+    "special": [
+     599,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1454691",
+   "nom": "TOMATES GOURMET MELANGE 12X1EA",
+   "ch": {
+    "cout": [
+     5200,
+     4940
+    ]
+   }
+  },
+  {
+   "cmd": "8130",
+   "nom": "TOMATES ITALIENNES ROMA 1/11.34KG",
+   "ch": {
+    "cout": [
+     11180,
+     11700
+    ],
+    "coutParKg": [
+     986,
+     1032
+    ]
+   }
+  },
+  {
+   "cmd": "144769",
+   "nom": "TOMATES ROUGES EN GRAPPE 5KG/1KG",
+   "ch": {
+    "cout": [
+     5200,
+     4160
+    ],
+    "coutParKg": [
+     1040,
+     832
+    ]
+   }
+  },
+  {
+   "cmd": "492880",
+   "nom": "BETTRAVE RGE CUITE SOUS VID BIO 12/500G",
+   "ch": {
+    "nom": [
+     "BETTRAVE RGE CUITE SOUS VID BIO 12/398ML",
+     "BETTRAVE RGE CUITE SOUS VID BIO 12/500G"
+    ],
+    "format": [
+     "12/398ML",
+     "12/500G"
+    ]
+   }
+  },
+  {
+   "cmd": "442504",
+   "nom": "CAROTTES PETITES B.H. 12/340G",
+   "ch": {
+    "cout": [
+     3036,
+     3498
+    ],
+    "regulier": [
+     349,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "32534",
+   "nom": "CARROTES COUPE FRANCAIS 24X284G",
+   "ch": {
+    "cout": [
+     3762,
+     4290
+    ],
+    "regulier": [
+     249,
+     299
+    ]
+   }
+  },
+  {
+   "cmd": "1319146",
+   "nom": "EP PUREE PDT GRAS CANARD 6/680G",
+   "ch": {
+    "special": [
+     null,
+     749
+    ]
+   }
+  },
+  {
+   "cmd": "1006281",
+   "nom": "PUREE DE POMME DE TERRE 6/680G",
+   "ch": {
+    "cout": [
+     3659,
+     3359
+    ],
+    "special": [
+     null,
+     749
+    ]
+   }
+  },
+  {
+   "cmd": "982818",
+   "nom": "HERITA77 JUS DE POMM/FRAM/FRAIS 6/1.75L",
+   "ch": {
+    "special": [
+     449,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "982819",
+   "nom": "HERITA77 JUS POMME ROSE DU VERGER 6/1.75",
+   "ch": {
+    "special": [
+     449,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "982820",
+   "nom": "HERITA77 THE VERT DE LERABLIERE 6/1.75L",
+   "ch": {
+    "special": [
+     449,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "12425",
+   "nom": "HERITAGE 77 JUS DE POMME 6/1.75L",
+   "ch": {
+    "special": [
+     449,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1305975",
+   "nom": "HERITAGE 77 JUS LIMONADE FRAMBOI 6/1.75L",
+   "ch": {
+    "special": [
+     449,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1305977",
+   "nom": "HERITAGE 77 JUS POMME POIRE 6/1.75L",
+   "ch": {
+    "special": [
+     449,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "12427",
+   "nom": "HERITAGE 77 LIMONADE DU VERGER 6/1.75L",
+   "ch": {
+    "special": [
+     449,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1305976",
+   "nom": "HERITAGE 77 LIMONADE THE GLACEE 6/1.75L",
+   "ch": {
+    "special": [
+     449,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "574992",
+   "nom": "JUS TRADITION PETILLANT POMMES 6/750 ML",
+   "ch": {
+    "cout": [
+     2799,
+     2443
+    ]
+   }
+  },
+  {
+   "cmd": "870008",
+   "nom": "LE GREC TREMPETTE EPINARD 8/280G",
+   "ch": {
+    "cout": [
+     2652,
+     2802
+    ],
+    "special": [
+     449,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "586090",
+   "nom": "LEGREC TREMPETTE CAMPAGNARDE 8/280G",
+   "ch": {
+    "cout": [
+     2652,
+     2802
+    ],
+    "special": [
+     449,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1399777",
+   "nom": "LEGREC TREMPETTE CORNICHON 8/280G",
+   "ch": {
+    "cout": [
+     2652,
+     2802
+    ],
+    "special": [
+     449,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1354652",
+   "nom": "LEGREC TREMPETTE OIGNONS 8/280G",
+   "ch": {
+    "cout": [
+     2652,
+     2802
+    ],
+    "special": [
+     449,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "586086",
+   "nom": "LEGREC TREMPETTE ORIGINALE 8/280G",
+   "ch": {
+    "cout": [
+     2652,
+     2802
+    ],
+    "special": [
+     449,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "586089",
+   "nom": "LEGREC TREMPETTE STYLE MAISON 8/280G",
+   "ch": {
+    "cout": [
+     2652,
+     2802
+    ],
+    "special": [
+     449,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1331766",
+   "nom": "LOOP BRAIN FUEL INFUS JUS PRESS 6X4/60ML",
+   "ch": {
+    "special": [
+     null,
+     899
+    ]
+   }
+  },
+  {
+   "cmd": "865422",
+   "nom": "LOOP JUS PRES FROID BOOST SHOT 6X4/60ML",
+   "ch": {
+    "special": [
+     null,
+     899
+    ]
+   }
+  },
+  {
+   "cmd": "865421",
+   "nom": "LOOP JUS PRES FROID RECOV SHOT 6X4/60ML",
+   "ch": {
+    "special": [
+     null,
+     899
+    ]
+   }
+  },
+  {
+   "cmd": "1464732",
+   "nom": "MAG VINAIG CESAR 12/360ML",
+   "ch": {
+    "cout": [
+     5544,
+     5109
+    ],
+    "special": [
+     null,
+     599
+    ]
+   }
+  },
+  {
+   "cmd": "1464993",
+   "nom": "MAG VINAIG CESAR 12/650ML",
+   "ch": {
+    "cout": [
+     8910,
+     7910
+    ],
+    "special": [
+     null,
+     899
+    ]
+   }
+  },
+  {
+   "cmd": "1465003",
+   "nom": "MAG VINAIG CESAR LEGER 12/360ML",
+   "ch": {
+    "cout": [
+     5544,
+     5109
+    ],
+    "special": [
+     null,
+     599
+    ]
+   }
+  },
+  {
+   "cmd": "1464219",
+   "nom": "MAG VINAIG CESAR LEGER 12/650ML",
+   "ch": {
+    "cout": [
+     8910,
+     7910
+    ],
+    "special": [
+     null,
+     899
+    ]
+   }
+  },
+  {
+   "cmd": "1464974",
+   "nom": "MAG VINAIG GREC 12/360ML",
+   "ch": {
+    "cout": [
+     5544,
+     5109
+    ],
+    "special": [
+     null,
+     599
+    ]
+   }
+  },
+  {
+   "cmd": "1464862",
+   "nom": "MAG VINAIG GREC 12/650ML",
+   "ch": {
+    "cout": [
+     8910,
+     7910
+    ],
+    "special": [
+     null,
+     899
+    ]
+   }
+  },
+  {
+   "cmd": "1464829",
+   "nom": "MAG VINAIG RANCH 12/360ML",
+   "ch": {
+    "cout": [
+     5544,
+     5109
+    ],
+    "special": [
+     null,
+     599
+    ]
+   }
+  },
+  {
+   "cmd": "1464861",
+   "nom": "MAG VINAIG RANCH 12/650ML",
+   "ch": {
+    "cout": [
+     8910,
+     8060
+    ],
+    "special": [
+     null,
+     899
+    ]
+   }
+  },
+  {
+   "cmd": "1453074",
+   "nom": "MARZETTI TREMPETTE EPINARD 6/340G",
+   "ch": {
+    "nom": [
+     "Marzetti Dip Spinach Veggie 6X340G",
+     "MARZETTI TREMPETTE EPINARD 6/340G"
+    ],
+    "format": [
+     "6X340G",
+     "6/340G"
+    ]
+   }
+  },
+  {
+   "cmd": "14956",
+   "nom": "TRAD JUS DE POMME 9/1.5L",
+   "ch": {
+    "cout": [
+     2833,
+     2613
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "15001",
+   "nom": "TRAD JUS POMME ET FRAMBOISE 9/1.5L",
+   "ch": {
+    "cout": [
+     2833,
+     2613
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "574993",
+   "nom": "TRAD PETILL BIO POM POIRE CANNEB 6/750ML",
+   "ch": {
+    "cout": [
+     2799,
+     2443
+    ]
+   }
+  },
+  {
+   "cmd": "12983",
+   "nom": "TRADITIN JUS COLLECTION 9/1.5L",
+   "ch": {
+    "cout": [
+     2833,
+     2613
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "14913",
+   "nom": "TRADITIN LIMONADE PETILLANTE BIO 6/750ML",
+   "ch": {
+    "cout": [
+     2487,
+     2387
+    ]
+   }
+  },
+  {
+   "cmd": "15241",
+   "nom": "TRADITION JUS LE MATINAL 9/1.5L",
+   "ch": {
+    "cout": [
+     3082,
+     2662
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "12931",
+   "nom": "TRADITION LIMONADE CLEMENTINE 9/1.5L",
+   "ch": {
+    "cout": [
+     2471,
+     2271
+    ],
+    "special": [
+     null,
+     349
+    ]
+   }
+  },
+  {
+   "cmd": "14950",
+   "nom": "TRADITION COCKT POMME CANNEBERGE 9/1.5L",
+   "ch": {
+    "cout": [
+     2833,
+     2613
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "12922",
+   "nom": "TRADITION JUS POMME ET PECHE 9/1.5L",
+   "ch": {
+    "cout": [
+     2833,
+     2613
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "239210",
+   "nom": "TRADITION JUS DE POMME CERISE BIO 6/750M",
+   "ch": {
+    "cout": [
+     2799,
+     2443
+    ]
+   }
+  },
+  {
+   "cmd": "15279",
+   "nom": "TRADITION JUS EXOTIQUE 9/1.5L",
+   "ch": {
+    "cout": [
+     3082,
+     2662
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "14958",
+   "nom": "TRADITION JUS LIMONADE FRAICHE 9/1.5L",
+   "ch": {
+    "cout": [
+     2471,
+     2271
+    ],
+    "special": [
+     null,
+     349
+    ]
+   }
+  },
+  {
+   "cmd": "378528",
+   "nom": "TRADITION JUS POMME ET BAIES 9/1.5L",
+   "ch": {
+    "cout": [
+     2833,
+     2613
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "14952",
+   "nom": "TRADITION JUS POMME ET POIRE 9/1.5L",
+   "ch": {
+    "cout": [
+     2833,
+     2613
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "12981",
+   "nom": "TRADITION JUS POMME MANGUE 9/1.5L",
+   "ch": {
+    "cout": [
+     2833,
+     2613
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "378810",
+   "nom": "TRADITION LIMONADE MELON DEAU 9/1.5L",
+   "ch": {
+    "cout": [
+     2471,
+     2271
+    ],
+    "special": [
+     null,
+     349
+    ]
+   }
+  },
+  {
+   "cmd": "9760",
+   "nom": "TRADITION POMME GRENADE 9/1.5L",
+   "ch": {
+    "cout": [
+     2833,
+     2613
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "14996",
+   "nom": "TRADITON JUS POMME ET RAISIN 9/1.5L",
+   "ch": {
+    "cout": [
+     2833,
+     2613
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "38034",
+   "nom": "GOODLEAF MEL PRINTANIER CROQUANT 8X113G",
+   "ch": {
+    "cout": [
+     2772,
+     2336
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "669611",
+   "nom": "ATTITUDE ENS FAMILIAL SUD OUEST 6/402G",
+   "ch": {
+    "cout": [
+     3300,
+     3895
+    ],
+    "special": [
+     699,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "669144",
+   "nom": "ATTITUDE JEUNES EPINARDS BIO 8/142G",
+   "ch": {
+    "special": [
+     null,
+     499
+    ]
+   }
+  },
+  {
+   "cmd": "668945",
+   "nom": "ATTITUDE MELANGE PRINTANIER BIO 8/142G",
+   "ch": {
+    "special": [
+     null,
+     499
+    ]
+   }
+  },
+  {
+   "cmd": "668946",
+   "nom": "ATTITUDE ROQUETTE BIO 8/142G",
+   "ch": {
+    "special": [
+     null,
+     499
+    ]
+   }
+  },
+  {
+   "cmd": "223291",
+   "nom": "ATTITUDE SALADE CESAR FRAICHE 6/413G",
+   "ch": {
+    "special": [
+     699,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1376066",
+   "nom": "FRSHATTD ENS SAL FAM MEL PRINT 6/318G",
+   "ch": {
+    "special": [
+     699,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "38004",
+   "nom": "GoodLeaf Laitue Croquante 8X113G",
+   "ch": {
+    "cout": [
+     2772,
+     2422
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "1447343",
+   "nom": "GOODLEAF POUSSES MEL ARC EN CIEL 8/50G",
+   "ch": {
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "37996",
+   "nom": "GOODLEAF QUATRE SAISONS MIX 8/113G",
+   "ch": {
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "1367895",
+   "nom": "GOODLEAF SALADE MEL NORDIQUE 8X113G",
+   "ch": {
+    "cout": [
+     2772,
+     2336
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "38030",
+   "nom": "GOODLEAF SALADE MEL SUCRE EPICE 8X113G",
+   "ch": {
+    "cout": [
+     2772,
+     2336
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "1470980",
+   "nom": "Goodleaf Super Brocolis 6X50G",
+   "ch": {
+    "cout": [
+     1650,
+     1558
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "1471279",
+   "nom": "GOODLRAF ARUGULAS MICRO 6/50G",
+   "ch": {
+    "cout": [
+     1650,
+     1558
+    ],
+    "special": [
+     null,
+     399
+    ]
+   }
+  },
+  {
+   "cmd": "417423",
+   "nom": "TAILFARM ENS SALAD ASIATIQUE 6/368G",
+   "ch": {
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "417510",
+   "nom": "TAILFARM ENS SALAD BBQ RANCH 6/377G",
+   "ch": {
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "973867",
+   "nom": "TAILFARM ENS SALAD BROCOLI CROQ 6/360G",
+   "ch": {
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "417502",
+   "nom": "TAILFARM ENS SALAD CAESAR 6/316G",
+   "ch": {
+    "cout": [
+     2300,
+     2587
+    ],
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "595811",
+   "nom": "TAILFARM ENS SALAD CORNICH ANETH 6/333G",
+   "ch": {
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "25948",
+   "nom": "TAILFARM ENS SALAD MEDIT CROQ 6/312G",
+   "ch": {
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "25668",
+   "nom": "TAILFARM ENS SALAD MEXICAINE MAIS 6/329G",
+   "ch": {
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "997949",
+   "nom": "TAILFARM ENS SALAD SUCRE KALE 6/340G",
+   "ch": {
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "417509",
+   "nom": "TAILFARM ENS SALAD SUD OUEST 6/357G",
+   "ch": {
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1448960",
+   "nom": "TAYLFARM ENS SALADE BLEUETS PAVOT 6/248G",
+   "ch": {
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1449156",
+   "nom": "TAYLFARM ENS SALADE NASHVILLE PIQ 6/319G",
+   "ch": {
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "1517357",
+   "nom": "Taylor Farms Zero au Parmesan VieilleKit",
+   "ch": {
+    "cout": [
+     2300,
+     2587
+    ],
+    "special": [
+     499,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "601074",
+   "nom": "SOYARIE TOFU EXTRA FERME BIO 12/350G",
+   "ch": {
+    "nom": [
+     "TOFU BIO X-FERME 350.00GR",
+     "SOYARIE TOFU EXTRA FERME BIO 12/350G"
+    ],
+    "format": [
+     "350.00GR",
+     "12/350G"
+    ]
+   }
+  },
+  {
+   "cmd": "601061",
+   "nom": "SOYARIE TOFU FERME BIO 12/450G",
+   "ch": {
+    "nom": [
+     "TOFU FERME BIO REG 454.00GR",
+     "SOYARIE TOFU FERME BIO 12/450G"
+    ],
+    "format": [
+     "454.00GR",
+     "12/450G"
+    ]
+   }
+  },
+  {
+   "cmd": "601063",
+   "nom": "SOYARIE TOFU FERME HERBES�BIO 12/450G",
+   "ch": {
+    "nom": [
+     "TOFU BIO FERME HERBS 454.00GR",
+     "SOYARIE TOFU FERME HERBES�BIO 12/450G"
+    ],
+    "format": [
+     "454.00GR",
+     "12/450G"
+    ]
+   }
+  },
+  {
+   "cmd": "626431",
+   "nom": "FIGUES SECHEES GREC 24/284G",
+   "ch": {
+    "cout": [
+     13000,
+     13134
+    ],
+    "special": [
+     699,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "8251",
+   "nom": "NOIX DE GRENOBLE 22.7KG/1KG",
+   "ch": {
+    "cout": [
+     12200,
+     13200
+    ],
+    "coutParKg": [
+     537,
+     581
+    ],
+    "special": [
+     659,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "264187",
+   "nom": "WODERFUL PISTACHES SALE POIVRE 12/200G",
+   "ch": {
+    "cout": [
+     7920,
+     7135
+    ]
+   }
+  },
+  {
+   "cmd": "344121",
+   "nom": "WOND PISTACHE GRIL ROTI SALE 10/170G",
+   "ch": {
+    "cout": [
+     9636,
+     11880
+    ]
+   }
+  },
+  {
+   "cmd": "530022",
+   "nom": "WONDER PIST ECAL ROTI SAL LEG-SAL 72/1UN",
+   "ch": {
+    "cout": [
+     52900,
+     68194
+    ]
+   }
+  },
+  {
+   "cmd": "763822",
+   "nom": "WONDER PIST ECAL ROTI SALEES 72/1UN",
+   "ch": {
+    "cout": [
+     52900,
+     68194
+    ]
+   }
+  },
+  {
+   "cmd": "353497",
+   "nom": "WONDER PISTACHES GRILLEES SALEES 20/450G",
+   "ch": {
+    "cout": [
+     26400,
+     31230
+    ]
+   }
+  },
+  {
+   "cmd": "681919",
+   "nom": "WONDERFL PISTACH LEG SALEES 20X450G",
+   "ch": {
+    "cout": [
+     24816,
+     31230
+    ]
+   }
+  },
+  {
+   "cmd": "330606",
+   "nom": "WONDERFL PISTACHE JAL/LIME S/ECL 10/155G",
+   "ch": {
+    "cout": [
+     9636,
+     11880
+    ]
+   }
+  },
+  {
+   "cmd": "12275",
+   "nom": "WONDERFL PISTACHE SEL&P S/ECAL 10/155G",
+   "ch": {
+    "cout": [
+     9636,
+     11880
+    ]
+   }
+  },
+  {
+   "cmd": "1322087",
+   "nom": "WONDERFL PISTACHE SSEL&SECALE 10/170G",
+   "ch": {
+    "cout": [
+     9636,
+     11880
+    ]
+   }
+  },
+  {
+   "cmd": "311231",
+   "nom": "WONDERFL PISTACHES ROTIES N-SALE 24/225G",
+   "ch": {
+    "cout": [
+     15840,
+     14412
+    ]
+   }
+  },
+  {
+   "cmd": "262183",
+   "nom": "Wonderfl Pistachios Rstd Salted 24X225G",
+   "ch": {
+    "cout": [
+     15840,
+     14412
+    ]
+   }
+  },
+  {
+   "cmd": "661785",
+   "nom": "WONDERFUL PIST SEL&VINAI S.ECAL 10/155G",
+   "ch": {
+    "cout": [
+     8176,
+     10080
+    ]
+   }
+  },
+  {
+   "cmd": "382428",
+   "nom": "WONDERFUL PISTACHE CHILI PRES244/1UN",
+   "ch": {
+    "cout": [
+     120750,
+     152899
+    ]
+   }
+  },
+  {
+   "cmd": "360607",
+   "nom": "WONDERFUL PISTACHE SAL-SSEL PRES340/1UN",
+   "ch": {
+    "cout": [
+     166175,
+     220939
+    ]
+   }
+  },
+  {
+   "cmd": "342122",
+   "nom": "WONDERFUL PISTACHES CHILI DOUX 12/200G",
+   "ch": {
+    "cout": [
+     7920,
+     9057
+    ]
+   }
+  },
+  {
+   "cmd": "506046",
+   "nom": "WONDERFUL PISTACHES CHILI 10/155G",
+   "ch": {
+    "cout": [
+     9636,
+     11880
+    ]
+   }
+  },
+  {
+   "cmd": "506047",
+   "nom": "WONDERFUL PISTACHES MIEL 10/155G",
+   "ch": {
+    "cout": [
+     9636,
+     11880
+    ]
+   }
+  },
+  {
+   "cmd": "506057",
+   "nom": "WONDERFUL PISTACHES SALEE LEGER 10/170G",
+   "ch": {
+    "cout": [
+     9636,
+     11880
+    ]
+   }
+  },
+  {
+   "cmd": "1328467",
+   "nom": "DATES MEDJOUL 8/1KG",
+   "ch": {
+    "cout": [
+     11088,
+     10500
+    ],
+    "special": [
+     null,
+     1800
+    ]
+   }
+  },
+  {
+   "cmd": "1403834",
+   "nom": "DATTES DEGLET NOUR DENOYAUTEES 24/200G",
+   "ch": {
+    "nom": [
+     "DATTES DEGLET NOUR DENOYAUTEES24X200G",
+     "DATTES DEGLET NOUR DENOYAUTEES 24/200G"
+    ],
+    "format": [
+     "24X200G",
+     "24/200G"
+    ],
+    "special": [
+     null,
+     199
+    ]
+   }
+  },
+  {
+   "cmd": "1403830",
+   "nom": "DATTES DEGLET NOUR EN GRAPPE 12/907G",
+   "ch": {
+    "nom": [
+     "DATTES DEGLET NOUR EN GRAPPE 12X907G",
+     "DATTES DEGLET NOUR EN GRAPPE 12/907G"
+    ],
+    "format": [
+     "12X907G",
+     "12/907G"
+    ],
+    "special": [
+     null,
+     899
+    ]
+   }
+  },
+  {
+   "cmd": "1403625",
+   "nom": "DATTES KHUDRI 12X1KG",
+   "ch": {
+    "nom": [
+     "�Dattes Khudri 12X1KG",
+     "DATTES KHUDRI 12X1KG"
+    ],
+    "special": [
+     null,
+     899
+    ]
+   }
+  },
+  {
+   "cmd": "287312",
+   "nom": "DATTES MEDJOOL 2LB 12/907G",
+   "ch": {
+    "cout": [
+     15000,
+     15456
+    ],
+    "special": [
+     1500,
+     null
+    ]
+   }
+  },
+  {
+   "cmd": "827863",
+   "nom": "DATTES MEDJOOL BIO 12/340G",
+   "ch": {
+    "cout": [
+     7688,
+     8400
+    ]
+   }
+  },
+  {
+   "cmd": "314539",
+   "nom": "DATTES MEDJOOL DENOYAUTE 12/340G",
+   "ch": {
+    "cout": [
+     8920,
+     9520
+    ]
+   }
+  },
+  {
+   "cmd": "1403816",
+   "nom": "DATTES SUKKARI 12/1KG",
+   "ch": {
+    "nom": [
+     "Dattes Sukkari 12X1KG",
+     "DATTES SUKKARI 12/1KG"
+    ],
+    "format": [
+     "12X1KG",
+     "12/1KG"
+    ],
+    "special": [
+     null,
+     899
+    ]
+   }
+  }
+ ],
+ "resume": {
+  "produitsAvant": 1170,
+  "produitsApres": 1175,
+  "nouveaux": 5,
+  "disparus": 9,
+  "fusionnes": 0,
+  "revenus": 10,
+  "modifies": 11,
+  "lusDansPdf": 1144,
+  "absents": 31,
+  "revenusFusionnes": 0,
+  "aRemettre": 0,
+  "lignesNouvelles": 5,
+  "lignesDisparues": 10,
+  "lignesChangees": 247,
+  "prixChanges": 12,
+  "notesMigrees": 0,
+  "notesActives": 0,
+  "notesOrphelines": 0,
+  "photosGardees": 465,
+  "photosAvant": 465,
+  "comparaisonPrix": true
+ }
+}

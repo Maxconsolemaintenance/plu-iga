@@ -6838,5 +6838,14 @@
     "2026-12-25T22:01:37.592Z"
    ]
   }
+ },
+ {
+  "id": "j_my8t2nc1_1ezk8h",
+  "d": "2026-12-29T14:32:51.361Z",
+  "u": "Max",
+  "a": "import",
+  "f": "plu_data.json",
+  "t": "produits",
+  "r": "Import bottin du 31/12/2026 : 1175 produits, 12 prix changés"
  }
 ]

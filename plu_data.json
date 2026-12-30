@@ -4730,7 +4730,11 @@
         "10/14G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1j4n6bc.jpg",
+      "v": 1798629497971
+    }
   },
   {
     "n": "MORILLE QC MEL CHAMP ECONO 10/14G",

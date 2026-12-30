@@ -4636,7 +4636,11 @@
         "12/227G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_daw8bs.jpg",
+      "v": 1798596944406
+    }
   },
   {
     "n": "MORILLE QC CHAMP MEL ECONOMIQUE 6/95G",

@@ -856,7 +856,11 @@
         "10/1UN"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/p_336795.jpg",
+      "v": 1798596051614
+    }
   },
   {
     "n": "FRAMBOISES 6/340G",

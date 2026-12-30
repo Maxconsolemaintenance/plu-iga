@@ -9284,5 +9284,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9i55j4_dm8ki7",
+  "d": "2026-12-30T02:14:38.656Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1otnuck",
+  "plu": "",
+  "n": "COMP CHAMPIGNONS TRANCHES BLANC 12/227G",
+  "r": "COMP CHAMPIGNONS TRANCHES BLANC 12/227G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1otnuck.jpg",
+     "v": 1798596878656
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

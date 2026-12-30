@@ -2147,7 +2147,11 @@
         "48/1UN"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_172i4bp.jpg",
+      "v": 1798643088012
+    }
   },
   {
     "n": "AVOCAT LARGE PEAU VERTE 24/1UN",

@@ -8368,5 +8368,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9h5n7k_ithtvq",
+  "d": "2026-12-30T01:47:01.952Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_610185",
+  "plu": "",
+  "n": "ORANGES CARA CARA SAC 2LB CAL 15/907G",
+  "r": "ORANGES CARA CARA SAC 2LB CAL 15/907G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_610185.jpg",
+     "v": 1798595221951
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

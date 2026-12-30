@@ -13109,7 +13109,11 @@
         "6/680G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_4qasvl.jpg",
+      "v": 1798630785947
+    }
   },
   {
     "n": "POIS MANGE-TOUT 6/170G",

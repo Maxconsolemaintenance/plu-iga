@@ -7267,5 +7267,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fg1r8_epbrsk",
+  "d": "2026-12-30T00:59:08.132Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_rzv66a",
+  "plu": "4583",
+  "n": "CELERI CELLO 24/1UN",
+  "r": "CELERI CELLO 24/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_rzv66a.jpg",
+     "v": 1798592348132
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

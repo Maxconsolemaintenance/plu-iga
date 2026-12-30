@@ -8645,7 +8645,11 @@
         "10/2.27KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_sfftby.jpg",
+      "v": 1798631465943
+    }
   },
   {
     "n": "CAROTTES VRAC 50LB 1/22.7KG",

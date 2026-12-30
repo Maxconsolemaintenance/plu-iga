@@ -7700,5 +7700,36 @@
     "1798592562218"
    ]
   }
+ },
+ {
+  "id": "j_my9fkzxx_sjjaau",
+  "d": "2026-12-30T01:02:59.061Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_w2ho2d",
+  "plu": "4084",
+  "n": "ARTICHAUT GROS 24/1UN",
+  "r": "ARTICHAUT GROS 24/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_w2ho2d.jpg",
+     "v": 1798592579060
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

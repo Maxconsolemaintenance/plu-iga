@@ -655,7 +655,11 @@
         "18/454G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1pue771.jpg",
+      "v": 1798595254653
+    }
   },
   {
     "n": "BLEUETS 12/170G",

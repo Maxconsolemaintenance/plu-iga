@@ -8637,7 +8637,11 @@
         "22.68KG/1KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_3ko8c8.jpg",
+      "v": 1798592454956
+    }
   },
   {
     "n": "OIGNON ROUGE 11.35KG/1KG",

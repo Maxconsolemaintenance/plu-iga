@@ -10244,5 +10244,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2cntt_s82oea",
+  "d": "2026-12-30T11:40:21.281Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_1375605",
+  "plu": "",
+  "n": "TOUTPRET PATATE DOUCE MORCEAUX 6/624g",
+  "r": "TOUTPRET PATATE DOUCE MORCEAUX 6/624g : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_1375605.jpg",
+     "v": 1798630821280
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

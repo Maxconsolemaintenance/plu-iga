@@ -1951,7 +1951,11 @@
         "6/1UN"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_e3tfsz.jpg",
+      "v": 1798592525257
+    }
   },
   {
     "n": "AVOCAT BIO 8/3UN",

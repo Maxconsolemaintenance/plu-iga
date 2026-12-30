@@ -10337,5 +10337,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2icz3_vpjmrb",
+  "d": "2026-12-30T11:44:47.151Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_946231",
+  "plu": "",
+  "n": "CROC BIO CAROTTE NANTAISE BIO 15/454G",
+  "r": "CROC BIO CAROTTE NANTAISE BIO 15/454G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_946231.jpg",
+     "v": 1798631087150
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -594,7 +594,11 @@
         "6/1.36KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/p_469668.jpg",
+      "v": 1798595244941
+    }
   },
   {
     "n": "PAMPLEMOUSSE ROUGE 32/1UN",

@@ -8554,5 +8554,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9hg9k6_o292n2",
+  "d": "2026-12-30T01:55:17.478Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1qpgwrb",
+  "plu": "94239",
+  "n": "MURE BIO 1/2 CHOP 12/170G",
+  "r": "MURE BIO 1/2 CHOP 12/170G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1qpgwrb.jpg",
+     "v": 1798595717477
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -10089,5 +10089,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2b76w_n6ylnw",
+  "d": "2026-12-30T11:39:13.064Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1ex4to2",
+  "plu": "",
+  "n": "TOUTPRET CAROTTES RAPEES 6/340g",
+  "r": "TOUTPRET CAROTTES RAPEES 6/340g : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1ex4to2.jpg",
+     "v": 1798630753063
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

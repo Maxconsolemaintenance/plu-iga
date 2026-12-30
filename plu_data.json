@@ -13079,7 +13079,11 @@
         "6/340G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_7m95j1.jpg",
+      "v": 1798630298949
+    }
   },
   {
     "n": "EP PUREE PDT GRAS CANARD 6/680G",

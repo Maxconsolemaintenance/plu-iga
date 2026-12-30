@@ -2079,7 +2079,11 @@
         "17/5UN"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/p_1287981.jpg",
+      "v": 1798592101030
+    }
   },
   {
     "n": "KIWI 10/600G",

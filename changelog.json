@@ -10894,5 +10894,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya9nkwe_11y75z",
+  "d": "2026-12-30T15:04:48.014Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_172i4bp",
+  "plu": "4225",
+  "n": "AVOCAT HASS MURI 48/1UN",
+  "r": "AVOCAT HASS MURI 48/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_172i4bp.jpg",
+     "v": 1798643088012
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

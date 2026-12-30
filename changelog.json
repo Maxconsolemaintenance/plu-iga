@@ -9779,5 +9779,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya1us0n_djtlak",
+  "d": "2026-12-30T11:26:26.903Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_1348983",
+  "plu": "",
+  "n": "BEBE CAROTTES 15/907G",
+  "r": "BEBE CAROTTES 15/907G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_1348983.jpg",
+     "v": 1798629986902
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

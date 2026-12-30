@@ -13136,7 +13136,11 @@
         "6/170G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_8nf4jg.jpg",
+      "v": 1798630504275
+    }
   },
   {
     "n": "POIS SUCRES 14/227G",

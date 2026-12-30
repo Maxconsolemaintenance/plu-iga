@@ -10554,5 +10554,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2skda_12gfofl",
+  "d": "2026-12-30T11:52:43.294Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_448398",
+  "plu": "",
+  "n": "LACROCHE CAROTTES BIO 24/907G",
+  "r": "LACROCHE CAROTTES BIO 24/907G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_448398.jpg",
+     "v": 1798631563293
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

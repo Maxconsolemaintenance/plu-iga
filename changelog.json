@@ -10708,5 +10708,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2zycu_5t67d2",
+  "d": "2026-12-30T11:58:28.014Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_10pr1vp",
+  "plu": "",
+  "n": "GERME DE LUZERNE CAROTTE BIOLOGIQU 6/75G",
+  "r": "GERME DE LUZERNE CAROTTE BIOLOGIQU 6/75G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_10pr1vp.jpg",
+     "v": 1798631908012
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

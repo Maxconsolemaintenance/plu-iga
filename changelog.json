@@ -8461,5 +8461,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9h6cfy_lsoeyc",
+  "d": "2026-12-30T01:47:34.654Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1pue771",
+  "plu": "",
+  "n": "SAC DE LIMES 18/454G",
+  "r": "SAC DE LIMES 18/454G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1pue771.jpg",
+     "v": 1798595254653
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

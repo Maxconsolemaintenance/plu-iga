@@ -6598,7 +6598,11 @@
         "24/1UN"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_w2ho2d.jpg",
+      "v": 1798592579060
+    }
   },
   {
     "n": "ASPERGES 15/325G",

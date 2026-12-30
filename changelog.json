@@ -10151,5 +10151,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2bwkc_pkuhyp",
+  "d": "2026-12-30T11:39:45.948Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_4qasvl",
+  "plu": "",
+  "n": "EP PUREE PDT GRAS CANARD 6/680G",
+  "r": "EP PUREE PDT GRAS CANARD 6/680G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_4qasvl.jpg",
+     "v": 1798630785947
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

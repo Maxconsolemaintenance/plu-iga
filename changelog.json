@@ -10832,5 +10832,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya4uw7o_3ecopv",
+  "d": "2026-12-30T12:50:31.188Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_14kme47",
+  "plu": "",
+  "n": "FEVES GERMEES ORIENTALES BIO 10/370G",
+  "r": "FEVES GERMEES ORIENTALES BIO 10/370G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_14kme47.jpg",
+     "v": 1798635031187
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

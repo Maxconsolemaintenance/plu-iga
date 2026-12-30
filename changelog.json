@@ -8523,5 +8523,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9hdamt_nuha3b",
+  "d": "2026-12-30T01:52:58.901Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1hevbkx",
+  "plu": "4054",
+  "n": "FRAMBOISES ROUGES DEMI PINTE 12/170G",
+  "r": "FRAMBOISES ROUGES DEMI PINTE 12/170G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1hevbkx.jpg",
+     "v": 1798595578901
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

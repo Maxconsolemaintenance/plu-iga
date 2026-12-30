@@ -10461,5 +10461,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2q7ex_zs8yrc",
+  "d": "2026-12-30T11:50:53.193Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_618244",
+  "plu": "",
+  "n": "CAROTTES SAC 3LB 16/1.36KG",
+  "r": "CAROTTES SAC 3LB 16/1.36KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_618244.jpg",
+     "v": 1798631453191
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

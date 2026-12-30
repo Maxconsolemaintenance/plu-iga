@@ -4487,7 +4487,11 @@
         "6/170G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_11x1338.jpg",
+      "v": 1798597049468
+    }
   },
   {
     "n": "COMP BIO CHAMPIGN CREMINI TR LAVE 6/227G",

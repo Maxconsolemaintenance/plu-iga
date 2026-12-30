@@ -7073,5 +7073,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fde5u_8e6xpd",
+  "d": "2026-12-30T00:57:04.242Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1rxs3aa",
+  "plu": "94061",
+  "n": "LAITUE ICEBERG BIO 12/1UN",
+  "r": "LAITUE ICEBERG BIO 12/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1rxs3aa.jpg",
+     "v": 1798592224241
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

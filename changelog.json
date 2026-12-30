@@ -9810,5 +9810,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya1uxjn_e3csja",
+  "d": "2026-12-30T11:26:34.067Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_1349027",
+  "plu": "",
+  "n": "BEBE CAROTTES 40/340G",
+  "r": "BEBE CAROTTES 40/340G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_1349027.jpg",
+     "v": 1798629994067
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

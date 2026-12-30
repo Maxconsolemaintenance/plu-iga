@@ -8059,5 +8059,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9gvc6l_8bvyfa",
+  "d": "2026-12-30T01:39:01.101Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_178ow2f",
+  "plu": "49500",
+  "n": "COMP CITRONS 2LB 14/907G",
+  "r": "COMP CITRONS 2LB 14/907G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_178ow2f.jpg",
+     "v": 1798594741101
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

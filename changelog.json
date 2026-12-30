@@ -7639,5 +7639,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fkc8e_qrwc0s",
+  "d": "2026-12-30T01:02:28.334Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_qyf8ed",
+  "plu": "3315",
+  "n": "Apples Envy 1X18.14KG",
+  "r": "Apples Envy 1X18.14KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_qyf8ed.jpg",
+     "v": 1798592548333
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

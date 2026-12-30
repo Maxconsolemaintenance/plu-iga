@@ -9130,5 +9130,35 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9i3n7r_81wof3",
+  "d": "2026-12-30T02:13:28.263Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_30tpmg",
+  "plu": "",
+  "n": "CHAMPIGNONS ENOKI 12/100G",
+  "r": "CHAMPIGNONS ENOKI 12/100G : Photo › v",
+  "det": [
+   {
+    "c": [
+     "photo",
+     "v"
+    ],
+    "k": "~",
+    "o": 1798596779592,
+    "n": 1798596808261,
+    "l": "Photo › v"
+   }
+  ],
+  "ch": {
+   "Photo › v": [
+    "1798596779592",
+    "1798596808261"
+   ]
+  }
  }
 ]

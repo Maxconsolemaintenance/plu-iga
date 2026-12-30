@@ -9439,5 +9439,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya1j083_26uriy",
+  "d": "2026-12-30T11:17:17.667Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_9mr37g",
+  "plu": "",
+  "n": "MORILLE QC CHAMP.BOLETS SECHES 10/14G",
+  "r": "MORILLE QC CHAMP.BOLETS SECHES 10/14G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_9mr37g.jpg",
+     "v": 1798629437666
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

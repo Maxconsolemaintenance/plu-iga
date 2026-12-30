@@ -8749,5 +8749,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9hnfdr_upo23y",
+  "d": "2026-12-30T02:00:51.615Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_336795",
+  "plu": "",
+  "n": "FRAISES DE SERRE 10/1UN",
+  "r": "FRAISES DE SERRE 10/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_336795.jpg",
+     "v": 1798596051614
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -7864,5 +7864,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9gt97k_2ux9vu",
+  "d": "2026-12-30T01:37:23.936Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1l2jtms",
+  "plu": "4012",
+  "n": "ORANGE NAVEL GROSSE 18.14KG/1KG",
+  "r": "ORANGE NAVEL GROSSE 18.14KG/1KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1l2jtms.jpg",
+     "v": 1798594643934
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

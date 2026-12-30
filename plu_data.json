@@ -563,7 +563,11 @@
         "15/907G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/p_997292.jpg",
+      "v": 1798595232240
+    }
   },
   {
     "n": "PAMPLEMOUSSE BIO 6/1.36KG",

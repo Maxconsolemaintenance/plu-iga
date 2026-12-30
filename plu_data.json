@@ -4574,7 +4574,11 @@
         "12/227G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_p1y2dr.jpg",
+      "v": 1798596870078
+    }
   },
   {
     "n": "COMP CHAMPIGNONS TRANCHES BLANC 12/227G",

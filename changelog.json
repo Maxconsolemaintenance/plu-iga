@@ -8399,5 +8399,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9h5v5d_j3vnjm",
+  "d": "2026-12-30T01:47:12.241Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_997292",
+  "plu": "",
+  "n": "ORANGES SANGUINES SAC 2LB 15/907G",
+  "r": "ORANGES SANGUINES SAC 2LB 15/907G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_997292.jpg",
+     "v": 1798595232240
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

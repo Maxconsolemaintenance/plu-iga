@@ -732,7 +732,11 @@
         "12/170G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1t4qn2f.jpg",
+      "v": 1798595737696
+    }
   },
   {
     "n": "CANNEBERGES 24/340G",

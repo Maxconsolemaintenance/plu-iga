@@ -9160,5 +9160,36 @@
     "1798596808261"
    ]
   }
+ },
+ {
+  "id": "j_my9i3tn0_9i2tbv",
+  "d": "2026-12-30T02:13:36.588Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_mp1qc1",
+  "plu": "",
+  "n": "CHAMPIGNONS SHITAKE 12/125G",
+  "r": "CHAMPIGNONS SHITAKE 12/125G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_mp1qc1.jpg",
+     "v": 1798596816586
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

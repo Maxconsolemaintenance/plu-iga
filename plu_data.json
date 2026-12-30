@@ -101,7 +101,11 @@
         "16/454G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_16yme5a.jpg",
+      "v": 1798594822689
+    }
   },
   {
     "n": "CITRONS MEYER 18/454G",

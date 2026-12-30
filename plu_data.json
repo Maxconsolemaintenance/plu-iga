@@ -982,7 +982,11 @@
         "6.35KG/1KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/p_130975.jpg",
+      "v": 1798592499705
+    }
   },
   {
     "n": "BACS D'AFFICHAGE FRUIT A NOYAU 1X1EA",

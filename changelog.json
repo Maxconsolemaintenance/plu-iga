@@ -8337,5 +8337,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9h5dm9_ho2rtl",
+  "d": "2026-12-30T01:46:49.521Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_4c1bd2",
+  "plu": "",
+  "n": "ORANGES 3LB BIO 10/1.36KG",
+  "r": "ORANGES 3LB BIO 10/1.36KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_4c1bd2.jpg",
+     "v": 1798595209520
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -9006,5 +9006,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9i2jry_4yw0ah",
+  "d": "2026-12-30T02:12:37.150Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_brj153",
+  "plu": "",
+  "n": "CHAMPIGNON PLEUROTE ROYAL 6/200G",
+  "r": "CHAMPIGNON PLEUROTE ROYAL 6/200G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_brj153.jpg",
+     "v": 1798596757147
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -10616,5 +10616,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2xjwh_2e9jdt",
+  "d": "2026-12-30T11:56:35.969Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_1422556",
+  "plu": "4466",
+  "n": "CAROTTES COULEUR 4.54KG/1KG",
+  "r": "CAROTTES COULEUR 4.54KG/1KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_1422556.jpg",
+     "v": 1798631795968
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

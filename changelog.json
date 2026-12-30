@@ -7670,5 +7670,35 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fkmy3_rnj9ua",
+  "d": "2026-12-30T01:02:42.219Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1ifodg5",
+  "plu": "4547",
+  "n": "ANDYBOY RAPPINI 26/1UN",
+  "r": "ANDYBOY RAPPINI 26/1UN : Photo › v",
+  "det": [
+   {
+    "c": [
+     "photo",
+     "v"
+    ],
+    "k": "~",
+    "o": 1792720842891,
+    "n": 1798592562218,
+    "l": "Photo › v"
+   }
+  ],
+  "ch": {
+   "Photo › v": [
+    "1792720842891",
+    "1798592562218"
+   ]
+  }
  }
 ]

@@ -2152,7 +2152,11 @@
         "10/600G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/p_395917.jpg",
+      "v": 1798592331736
+    }
   },
   {
     "n": "KIWI DORE BIOLOGIQUE 8/1UN",

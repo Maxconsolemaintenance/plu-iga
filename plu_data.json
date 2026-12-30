@@ -6780,7 +6780,11 @@
         "12/1UN"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_q0d60s.jpg",
+      "v": 1798592384767
+    }
   },
   {
     "n": "CHOU FRISE VERT BIO 12/1UN",

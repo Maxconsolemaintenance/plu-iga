@@ -7104,5 +7104,35 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fdzat_9lnang",
+  "d": "2026-12-30T00:57:31.637Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_15yuna8",
+  "plu": "4554",
+  "n": "CHOU ROUGE 18.14KG/1KG",
+  "r": "CHOU ROUGE 18.14KG/1KG : Photo › v",
+  "det": [
+   {
+    "c": [
+     "photo",
+     "v"
+    ],
+    "k": "~",
+    "o": 1792775634826,
+    "n": 1798592251636,
+    "l": "Photo › v"
+   }
+  ],
+  "ch": {
+   "Photo › v": [
+    "1792775634826",
+    "1798592251636"
+   ]
+  }
  }
 ]

@@ -348,7 +348,11 @@
         "8/1.36KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1gk5gr.jpg",
+      "v": 1798595165820
+    }
   },
   {
     "n": "LIME 48-54 MEX 48/1UN",

@@ -7360,5 +7360,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fhbg8_hlwk6n",
+  "d": "2026-12-30T01:00:07.352Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_8dp4fr",
+  "plu": "4608",
+  "n": "Ail Local Vrac 1X13.61KG",
+  "r": "Ail Local Vrac 1X13.61KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_8dp4fr.jpg",
+     "v": 1798592407351
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

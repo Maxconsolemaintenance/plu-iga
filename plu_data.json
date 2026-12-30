@@ -4820,7 +4820,11 @@
         "10/14G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1868vg0.jpg",
+      "v": 1798629586339
+    }
   },
   {
     "n": "PLEUROTES MIXTES 6X200G",

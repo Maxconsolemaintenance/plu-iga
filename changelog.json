@@ -9377,5 +9377,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9i8tbw_gkrucu",
+  "d": "2026-12-30T02:17:29.468Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_11x1338",
+  "plu": "",
+  "n": "COMP BIO CHAMP PORTOBELLA CAPUCH 6/170G",
+  "r": "COMP BIO CHAMP PORTOBELLA CAPUCH 6/170G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_11x1338.jpg",
+     "v": 1798597049468
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

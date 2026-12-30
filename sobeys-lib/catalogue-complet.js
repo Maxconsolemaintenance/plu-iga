@@ -824,7 +824,7 @@
       '<div class="cc-badges cc-badges-fiche">' +
         (x.fournisseur ? '<span class="cc-badge cc-fourn">🚚 ' + esc(x.fournisseur) + '</span>' : '<span class="cc-badge cc-sec">' + esc(sectionLabel(x)) + '</span>') +
         ' <span class="cc-badge cc-cat">' + esc(categorieLisible(x)) + '</span>' +
-        ' <span class="cc-badge cc-date">📅 Liste ' + esc(dateCourte(dateIso)) + '</span>' +
+        (function(){var auj=aujourdhuiIso();var d10=String(dateIso||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d10))return '';if(d10>auj)return ' <span class="v132-statut-pill v132-statut-futur">📅 À venir jeudi '+esc(dateCourte(d10))+'</span>';if(sem&&auj<=sem.fin)return ' <span class="v132-statut-pill v132-statut-vigueur">🟢 En vigueur · '+esc(dateCourte(d10))+'</span>';return ' <span class="v132-statut-pill v132-statut-passe">⏳ Semaine passée · '+esc(dateCourte(d10))+'</span>';})() +
       '</div>' +
       '<div id="ccPhoto" style="margin:8px 0 10px;text-align:center"></div>' +
       '<div class="dname cc-nom">' + esc(x.nom) + '</div>' +

@@ -229,7 +229,7 @@
       taille: 'Petite',
       type: 'Régulier',
       label: 'Petite · Régulier',
-      note: 'Changement de prix régulier',
+      note: mode === 'fins' ? 'Fin de spécial → retour au régulier' : 'Changement de prix régulier',
       classe: 'petite-reg'
     };
   }
@@ -312,7 +312,7 @@
     var lists = window.__v12Lists || {};
     var items = [];
     var weekKey = (lists.meta && lists.meta.dateEffective) || lists.prixDate || 'courant';
-    var titre = mode === 'prix' ? 'Prix changés' : (mode === 'speciaux' ? 'Spéciaux' : 'Tags étiquettes');
+    var titre = mode === 'fins' ? 'Fins de spéciaux' : (mode === 'prix' ? 'Prix changés' : (mode === 'speciaux' ? 'Spéciaux' : 'Tags étiquettes'));
 
     if (mode === 'prix') {
       var estSpec = (window.SobeysUI && typeof window.SobeysUI.estEnSpecialActifPrix === 'function') ? window.SobeysUI.estEnSpecialActifPrix : null;
@@ -333,6 +333,27 @@
           prixAncien: reg.avant != null ? argentCents(reg.avant, unite) : '',
           prixReg: reg.apres != null ? argentCents(reg.apres, unite) : '',
           prixSpe: (x.special && x.special.apres != null) ? argentCents(x.special.apres, x.special.unite || unite) : ''
+        });
+      });
+    } else if (mode === 'fins') {
+      (lists.fins || []).forEach(function (x, i) {
+        var prod = trouverProduitP(x.plu, x.cup, x.nom);
+        var regAp = x.regApres || {};
+        var regAv = x.regAvant || {};
+        var spAv = x.specialAvant || {};
+        items.push({
+          key: x.key || ('fin_' + (x.plu || x.cup || x.cmd || i)),
+          nom: x.nom || (prod && prod.n) || 'Produit',
+          cat: x.cat || (prod && prod.cat) || '',
+          sousCategorie: x.catCode || x.sousCategorie || '',
+          plu: x.plu || (prod && prod.p) || '',
+          cup: x.cup || (prod && prod.c) || '',
+          format: (x.format && x.format.brut) || (typeof x.format === 'string' ? x.format : ''),
+          special: false,
+          ancienSpecial: spAv.val != null ? argentCents(spAv.val, spAv.unite || '') : (x.specialAvantTxt || ''),
+          prixAncien: (x.regChanged && regAv.val != null) ? argentCents(regAv.val, regAv.unite || '') : '',
+          prixReg: regAp.val != null ? argentCents(regAp.val, regAp.unite || '') : (x.regApresTxt || ''),
+          prixSpe: ''
         });
       });
     } else if (mode === 'speciaux') {
@@ -403,6 +424,9 @@
     try {
       var st = store();
       if (st) st.setItem(cleStorage(state.mode, state.weekKey), JSON.stringify(state.faits));
+      if (state.mode === 'fins' && window.SobeysUI && typeof window.SobeysUI.renderPrixChanges === 'function') {
+        window.SobeysUI.renderPrixChanges();
+      }
     } catch (e) {}
   }
   function vibrer() {
@@ -612,6 +636,9 @@
     var estF = !!state.faits[it.key];
 
     var prixHtml = '';
+    if (it.ancienSpecial) {
+      prixHtml += '<div class="v12-t-exspe">Ex-spécial : <s>' + esc(it.ancienSpecial) + '</s> → retour au régulier</div>';
+    }
     if (it.prixSpe) {
       prixHtml += '<div class="v12-t-prix-spe">🔥 Spécial : <b>' + esc(it.prixSpe) + '</b>' + (it.instore ? ' <span class="v12-t-instore">IN-STORE*</span>' : '') + '</div>';
     }
@@ -684,7 +711,11 @@
       wrap.className = 'v12-t-launch-wrap';
       wrap.innerHTML = '<button type="button" class="v12-t-launch" id="' + cfg.btnId + '">🏷️ Tournée 1 par 1</button>';
       anchor.insertAdjacentElement('afterend', wrap);
-      $(cfg.btnId).addEventListener('click', function () { ouvrirTournee(cfg.mode); });
+      $(cfg.btnId).addEventListener('click', function () {
+        var m = cfg.mode;
+        if (m === 'prix' && window.__v12Lists && window.__v12Lists.prixMode === 'fins') m = 'fins';
+        ouvrirTournee(m);
+      });
     });
   }
 
@@ -729,15 +760,28 @@
     var catMatch = p ? CC.trouverDansCatalogue(p) : null;
 
     var html = '';
+    var stFn = (window.SobeysUI && typeof window.SobeysUI.statutDateEffective === 'function') ? window.SobeysUI.statutDateEffective : null;
     if (bottinDate) {
+      var stB = stFn ? stFn(bottinDate) : null;
       var sem = CC.semaineSobeys(bottinDate);
       var semTxt = sem ? (' · sem. ' + CC.dateCourte(sem.debut) + '–' + CC.dateCourte(sem.fin)) : '';
-      html += '<span class="v12-date-badge">📅 Liste ' + esc(CC.dateCourte(bottinDate)) + esc(semTxt) + '</span>';
+      if (stB) {
+        html += '<span class="v132-statut-pill ' + esc(stB.cls) + '">' + esc(stB.txt) + '</span> ';
+      }
+      html += '<span class="v12-date-badge">📅 Bottin ' + esc(CC.dateCourte(bottinDate)) + esc(semTxt) + '</span>';
     }
-    if (catMatch && catDate && bottinDate && CC.comparerDates(catDate, bottinDate) > 0) {
-      html += '<div class="v12-newer-box">🆕 <b>Prix plus récent</b> (Catalogue ' + esc(CC.dateCourte(catDate)) + ') : ' +
-        '<b>' + esc(catMatch.vendantTexte || argentDollars(catMatch.vendant)) + '</b>' +
-        (catMatch.coutCaisse ? ' · Coûtant ' + esc(argentDollars(catMatch.coutCaisse)) : '') + '</div>';
+    if (catMatch && catDate && bottinDate) {
+      var stCat = stFn ? stFn(catDate) : null;
+      var stBot = stFn ? stFn(bottinDate) : null;
+      if (stBot && stBot.etat === 'futur' && stCat && stCat.etat === 'vigueur') {
+        html += '<div class="v12-newer-box">🟢 <b>En vigueur aujourd\'hui</b> (Catalogue ' + esc(CC.dateCourte(catDate)) + ') : ' +
+          '<b>' + esc(catMatch.vendantTexte || argentDollars(catMatch.vendant)) + '</b>' +
+          (catMatch.coutCaisse ? ' · Coûtant ' + esc(argentDollars(catMatch.coutCaisse)) : '') + '</div>';
+      } else if (CC.comparerDates(catDate, bottinDate) > 0) {
+        html += '<div class="v12-newer-box">🆕 <b>Prix plus récent</b> (Catalogue ' + esc(CC.dateCourte(catDate)) + ') : ' +
+          '<b>' + esc(catMatch.vendantTexte || argentDollars(catMatch.vendant)) + '</b>' +
+          (catMatch.coutCaisse ? ' · Coûtant ' + esc(argentDollars(catMatch.coutCaisse)) : '') + '</div>';
+      }
     }
     if (html) {
       var wrap = document.createElement('div');
@@ -816,7 +860,18 @@
       '.v12-plant-btn{display:inline-block;background:#2e7d32;color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px}' +
       '.v12-date-wrap{margin:4px 0 8px;text-align:center}' +
       '.v12-date-badge{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:rgba(120,144,156,.16);border:1px solid #546e7a;color:#cfd8dc}' +
-      '.v12-newer-box{margin-top:6px;padding:8px 10px;border-radius:8px;background:#1b2e1b;border:1px solid #66bb6a;color:#c8e6c9;font-size:12.5px;text-align:left}';
+      '.v12-newer-box{margin-top:6px;padding:8px 10px;border-radius:8px;background:#1b2e1b;border:1px solid #66bb6a;color:#c8e6c9;font-size:12.5px;text-align:left}' +
+      '.v132-statut-pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;line-height:1.35;vertical-align:middle;white-space:nowrap}' +
+      '.v132-statut-vigueur{background:rgba(102,187,106,.18);border:1px solid #66bb6a;color:#c8e6c9}' +
+      '.v132-statut-futur{background:rgba(255,183,77,.18);border:1px solid #ffb74d;color:#ffe0b2}' +
+      '.v132-statut-passe{background:rgba(144,164,174,.16);border:1px solid #78909c;color:#cfd8dc}' +
+      '#sobSemStatut{margin-top:3px;font-size:11px;padding:1px 7px}' +
+      '.sob-prix-mode-bar{display:flex;gap:8px;padding:8px 10px 4px;flex-wrap:nowrap}' +
+      '.sob-prix-mode-btn{flex:1;padding:9px 10px;border-radius:10px;border:1px solid #3c4650;background:#1b2128;color:#cfd8dc;font-size:13px;font-weight:700;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.sob-prix-mode-btn.on{background:#1565c0;border-color:#42a5f5;color:#fff}' +
+      '.sob-fin-badge{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(66,165,245,.18);border:1px solid #42a5f5;color:#bbdefb;vertical-align:middle}' +
+      '.sob-fin-regchg{margin-top:5px;padding:5px 8px;border-radius:7px;background:rgba(255,183,77,.14);border:1px solid #ffb74d;color:#ffe0b2;font-size:12.5px;font-weight:600}' +
+      '.v12-t-exspe{font-size:13px;color:#ffb74d;margin-bottom:4px;font-weight:600}';
     var st = document.createElement('style');
     st.id = 'v12TourneeCss';
     st.textContent = css;

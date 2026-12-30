@@ -501,7 +501,11 @@
         "10/1.36KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_4c1bd2.jpg",
+      "v": 1798595209520
+    }
   },
   {
     "n": "ORANGES CARA CARA SAC 2LB CAL 15/907G",

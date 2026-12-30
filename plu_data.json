@@ -887,7 +887,11 @@
         "6/340G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_gqnek8.jpg",
+      "v": 1798596067812
+    }
   },
   {
     "n": "FRAMBOISES ROUGES DEMI PINTE 12/170G",

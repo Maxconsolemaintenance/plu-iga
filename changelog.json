@@ -8718,5 +8718,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9hlrhw_t1znue",
+  "d": "2026-12-30T01:59:34.004Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_102682",
+  "plu": "",
+  "n": "DRISC FRAISE SB 8/397G",
+  "r": "DRISC FRAISE SB 8/397G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_102682.jpg",
+     "v": 1798595974003
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -9346,5 +9346,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9i724u_fu4j9o",
+  "d": "2026-12-30T02:16:07.566Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_51jwza",
+  "plu": "",
+  "n": "PLEUROTES MIXTES 6X200G",
+  "r": "PLEUROTES MIXTES 6X200G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_51jwza.jpg",
+     "v": 1798596967564
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

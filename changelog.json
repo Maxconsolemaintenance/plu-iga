@@ -8090,5 +8090,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9gw2we_9o9gsu",
+  "d": "2026-12-30T01:39:35.726Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_12m1tb9",
+  "plu": "4048",
+  "n": "LIME 48-54 MEX 48/1UN",
+  "r": "LIME 48-54 MEX 48/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_12m1tb9.jpg",
+     "v": 1798594775725
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

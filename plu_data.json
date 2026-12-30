@@ -5093,7 +5093,11 @@
         "12/1UN"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_6n45sm.jpg",
+      "v": 1798635284732
+    }
   },
   {
     "n": "AROMATE ANETH 6/115gr",

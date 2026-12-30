@@ -7174,5 +7174,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fezam_bokhw3",
+  "d": "2026-12-30T00:58:18.286Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_bwro5c",
+  "plu": "4069",
+  "n": "CHOU VERT 18.144KG/1KG",
+  "r": "CHOU VERT 18.144KG/1KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_bwro5c.jpg",
+     "v": 1798592298285
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -1400,7 +1400,11 @@
         "18/1UN"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_ub9oj.jpg",
+      "v": 1798592317519
+    }
   },
   {
     "n": "LICHI 12/227G",

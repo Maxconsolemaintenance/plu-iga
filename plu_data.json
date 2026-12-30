@@ -13311,7 +13311,11 @@
         "6/340g"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1ex4to2.jpg",
+      "v": 1798630753063
+    }
   },
   {
     "n": "TOUTPRET LEGUMES SAUCE SPAGHETTI 6/624g",

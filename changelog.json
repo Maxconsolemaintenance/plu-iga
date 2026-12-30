@@ -9501,5 +9501,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya1kar8_4rhg9x",
+  "d": "2026-12-30T11:18:17.972Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1j4n6bc",
+  "plu": "",
+  "n": "MORILLE QC CHAMP.SHITAKES 10/14G",
+  "r": "MORILLE QC CHAMP.SHITAKES 10/14G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1j4n6bc.jpg",
+     "v": 1798629497971
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

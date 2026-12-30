@@ -963,7 +963,11 @@
         "12/170G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_xl024t.jpg",
+      "v": 1798596114428
+    }
   },
   {
     "n": "BANANE 18.14KG/1KG",

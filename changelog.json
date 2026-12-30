@@ -7236,5 +7236,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9ffp3t_d02tig",
+  "d": "2026-12-30T00:58:51.737Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_395917",
+  "plu": "72715",
+  "n": "KIWI 10/600G",
+  "r": "KIWI 10/600G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_395917.jpg",
+     "v": 1798592331736
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

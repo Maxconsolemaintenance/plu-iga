@@ -7957,5 +7957,45 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9guaky_5viju5",
+  "d": "2026-12-30T01:38:12.370Z",
+  "u": "Max",
+  "a": "ajout",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "id_my9guakw_zdsewe",
+  "plu": "49500",
+  "n": "COMP CITRONS 2LB 14/907G",
+  "r": "COMP CITRONS 2LB 14/907G : ",
+  "det": [
+   {
+    "c": [],
+    "k": "+",
+    "n": {
+     "n": "COMP CITRONS 2LB 14/907G",
+     "p": "49500",
+     "c": "02-49500-00000",
+     "cat": "Agrumes",
+     "tags": [],
+     "notes": "",
+     "img": "",
+     "_id": "id_my9guakw_zdsewe",
+     "stock": "utilise",
+     "photo": {
+      "path": "images/id_my9guakw_zdsewe.jpg",
+      "v": 1798594692369
+     }
+    },
+    "l": ""
+   }
+  ],
+  "ch": {
+   "": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

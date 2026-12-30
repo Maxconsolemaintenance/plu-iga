@@ -302,7 +302,11 @@
         "10/1.36KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1n1cujl.jpg",
+      "v": 1798594727377
+    }
   },
   {
     "n": "COMP PAMPLEMOUSSE RGE 3LB 8/1.36KG",

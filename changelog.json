@@ -10801,5 +10801,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya4tk9f_2st6qt",
+  "d": "2026-12-30T12:49:29.043Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1wui07n",
+  "plu": "",
+  "n": "GERME DE TREFLE BIOLOGIQUE 6/75G",
+  "r": "GERME DE TREFLE BIOLOGIQUE 6/75G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1wui07n.jpg",
+     "v": 1798634969043
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

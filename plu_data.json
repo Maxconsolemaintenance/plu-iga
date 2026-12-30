@@ -13053,7 +13053,11 @@
         "12/1UN"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_7sl4gr.jpg",
+      "v": 1798631011314
+    }
   },
   {
     "n": "CHOU-FLEUR FLEURETTES 6/340G",

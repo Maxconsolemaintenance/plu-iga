@@ -4822,7 +4822,11 @@
         "6X200G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_51jwza.jpg",
+      "v": 1798596967564
+    }
   },
   {
     "n": "CONCOMBRES ANGLAIS BIO 12/1UN",

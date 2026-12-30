@@ -9470,5 +9470,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya1k1zq_37lx9v",
+  "d": "2026-12-30T11:18:06.614Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_okmmes",
+  "plu": "",
+  "n": "MORILLE QC MORILLE SECHEES 10/12G",
+  "r": "MORILLE QC MORILLE SECHEES 10/12G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_okmmes.jpg",
+     "v": 1798629486613
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

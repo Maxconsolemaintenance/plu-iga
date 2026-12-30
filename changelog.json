@@ -9872,5 +9872,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya1w819_ghvbcs",
+  "d": "2026-12-30T11:27:34.317Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_yii7d8",
+  "plu": "",
+  "n": "ROCAL BETTERAVES RGE EPLUCHES 12/398ML",
+  "r": "ROCAL BETTERAVES RGE EPLUCHES 12/398ML : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_yii7d8.jpg",
+     "v": 1798630054315
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

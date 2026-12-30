@@ -8478,7 +8478,11 @@
         "4.54KG/1KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/p_1422556.jpg",
+      "v": 1798631795968
+    }
   },
   {
     "n": "CAROTTES NANTAISES 1LB IMP 15/454G",

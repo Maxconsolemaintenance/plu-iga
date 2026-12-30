@@ -978,7 +978,11 @@
         "18.14KG/1KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1q7uux6.jpg",
+      "v": 1798596470137
+    }
   },
   {
     "n": "BANANE PLANTAIN 22.68KG/1KG",

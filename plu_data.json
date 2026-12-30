@@ -6095,7 +6095,11 @@
         "10KG/1KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1aimd8c.jpg",
+      "v": 1798592995404
+    }
   },
   {
     "n": "CHOU ROUGE 18.14KG/1KG",

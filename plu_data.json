@@ -6126,7 +6126,11 @@
         "18.144KG/1KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_bwro5c.jpg",
+      "v": 1798592298285
+    }
   },
   {
     "n": "CHOUX SAVOIE 15.88KG/1KG",

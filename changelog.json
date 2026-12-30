@@ -6909,5 +6909,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fb85j_3v234n",
+  "d": "2026-12-30T00:55:23.143Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_338685",
+  "plu": "58695",
+  "n": "ORANGE NAVEL CALIFORNIE 10LBS 1/4.54KG",
+  "r": "ORANGE NAVEL CALIFORNIE 10LBS 1/4.54KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_338685.jpg",
+     "v": 1798592123142
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

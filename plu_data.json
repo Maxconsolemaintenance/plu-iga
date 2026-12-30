@@ -171,7 +171,11 @@
         "1/7KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_se5smp.jpg",
+      "v": 1798594677462
+    }
   },
   {
     "n": "CLEMENTINE BIO 2LB 15/907G",

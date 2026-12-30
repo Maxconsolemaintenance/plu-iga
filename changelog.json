@@ -7833,5 +7833,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fvuhi_14e13y",
+  "d": "2026-12-30T01:11:25.206Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1bqqtuu",
+  "plu": "4053",
+  "n": "CITRON 75-88 75/1UN",
+  "r": "CITRON 75-88 75/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1bqqtuu.jpg",
+     "v": 1798593085203
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

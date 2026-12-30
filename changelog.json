@@ -8944,5 +8944,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9hwebe_2fbt82",
+  "d": "2026-12-30T02:07:50.138Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1q7uux6",
+  "plu": "94011",
+  "n": "BANANE BIO 18.14KG/1KG",
+  "r": "BANANE BIO 18.14KG/1KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1q7uux6.jpg",
+     "v": 1798596470137
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

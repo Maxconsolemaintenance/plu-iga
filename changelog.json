@@ -8656,5 +8656,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9hjm0g_r8ke5z",
+  "d": "2026-12-30T01:57:53.584Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_340573",
+  "plu": "",
+  "n": "CANNEBERGES BIO 18/227G",
+  "r": "CANNEBERGES BIO 18/227G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_340573.jpg",
+     "v": 1798595873583
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

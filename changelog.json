@@ -10275,5 +10275,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2e4ty_t2flyn",
+  "d": "2026-12-30T11:41:29.974Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_ipjsne",
+  "plu": "",
+  "n": "SUNDIA PAMPLEMOUSSE 4/946ML",
+  "r": "SUNDIA PAMPLEMOUSSE 4/946ML : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_ipjsne.jpg",
+     "v": 1798630889973
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

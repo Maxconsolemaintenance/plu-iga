@@ -6878,5 +6878,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9far3b_2nw6xt",
+  "d": "2026-12-30T00:55:01.031Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_1287981",
+  "plu": "89140",
+  "n": "HASS AVOCAT 17/5UN",
+  "r": "HASS AVOCAT 17/5UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_1287981.jpg",
+     "v": 1798592101030
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

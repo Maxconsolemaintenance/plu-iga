@@ -8615,7 +8615,11 @@
         "16/1.36KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/p_618244.jpg",
+      "v": 1798631453191
+    }
   },
   {
     "n": "CAROTTES SAC 5LB 10/2.27KG",

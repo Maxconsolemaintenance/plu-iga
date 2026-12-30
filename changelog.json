@@ -7002,5 +7002,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fcjm3_6ucoom",
+  "d": "2026-12-30T00:56:24.651Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_12g1ioq",
+  "plu": "94017",
+  "n": "POMME GRAN SMITH GROSSE BIO 18.14KG/1KG",
+  "r": "POMME GRAN SMITH GROSSE BIO 18.14KG/1KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_12g1ioq.jpg",
+     "v": 1798592184650
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -6629,7 +6629,11 @@
         "15/325G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_15dvb17.jpg",
+      "v": 1798592590635
+    }
   },
   {
     "n": "BETTE A CARDE ARC-EN-CIEL 12/1UN",

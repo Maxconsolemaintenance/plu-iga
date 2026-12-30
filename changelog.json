@@ -8306,5 +8306,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9h4fwd_guzi3y",
+  "d": "2026-12-30T01:46:05.821Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1gk5gr",
+  "plu": "",
+  "n": "COMP PAMPLEMOUSSE RGE 3LB 8/1.36KG",
+  "r": "COMP PAMPLEMOUSSE RGE 3LB 8/1.36KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1gk5gr.jpg",
+     "v": 1798595165820
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

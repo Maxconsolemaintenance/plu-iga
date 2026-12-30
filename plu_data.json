@@ -887,7 +887,11 @@
         "12/170G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1hevbkx.jpg",
+      "v": 1798595578901
+    }
   },
   {
     "n": "MURES 12/170G",

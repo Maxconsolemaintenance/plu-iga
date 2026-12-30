@@ -10368,5 +10368,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2j0tr_wymwge",
+  "d": "2026-12-30T11:45:18.063Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_t8416i",
+  "plu": "",
+  "n": "COMP BIO CAROTTES COUPEES 30/454G",
+  "r": "COMP BIO CAROTTES COUPEES 30/454G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_t8416i.jpg",
+     "v": 1798631118062
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

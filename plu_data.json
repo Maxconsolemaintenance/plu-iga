@@ -12935,7 +12935,11 @@
         "12/500G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1b9rjhl.jpg",
+      "v": 1798630036879
+    }
   },
   {
     "n": "BROCOLI FLEURETTES 6/340G",

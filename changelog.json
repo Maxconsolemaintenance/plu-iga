@@ -10739,5 +10739,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya30oqb_6t9h8v",
+  "d": "2026-12-30T11:59:02.195Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1jw04ez",
+  "plu": "",
+  "n": "GERMES DE LUZERNE 6/75G",
+  "r": "GERMES DE LUZERNE 6/75G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1jw04ez.jpg",
+     "v": 1798631942194
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

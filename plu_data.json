@@ -686,7 +686,11 @@
         "12/170G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1qn53rb.jpg",
+      "v": 1798595402140
+    }
   },
   {
     "n": "BLEUETS BIO 12/170G",

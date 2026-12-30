@@ -4396,7 +4396,11 @@
         "6/454G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_eyipw.jpg",
+      "v": 1798596768215
+    }
   },
   {
     "n": "CHAMPIGNONS PLEUROTE GRIS 6/200G",

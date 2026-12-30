@@ -9965,5 +9965,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya21gsm_jv9vgj",
+  "d": "2026-12-30T11:31:38.950Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_7m95j1",
+  "plu": "",
+  "n": "CHOU-FLEUR FLEURETTES 6/340G",
+  "r": "CHOU-FLEUR FLEURETTES 6/340G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_7m95j1.jpg",
+     "v": 1798630298949
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

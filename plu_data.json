@@ -8732,7 +8732,11 @@
         "1/4.54KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/p_456658.jpg",
+      "v": 1798592163316
+    }
   },
   {
     "n": "OIGNONS ROSE 2LB 10/908G",

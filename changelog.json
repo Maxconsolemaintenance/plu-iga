@@ -10585,5 +10585,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2wmsb_18vsay",
+  "d": "2026-12-30T11:55:53.051Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_265610",
+  "plu": "",
+  "n": "CAROTTES NANTAISES COUL 1LB 15/454G",
+  "r": "CAROTTES NANTAISES COUL 1LB 15/454G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_265610.jpg",
+     "v": 1798631753050
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

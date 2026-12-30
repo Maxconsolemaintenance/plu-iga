@@ -4365,7 +4365,11 @@
         "6/200G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_brj153.jpg",
+      "v": 1798596757147
+    }
   },
   {
     "n": "CHAMPIGNONS BLANCS ENTIERS 6/454G",

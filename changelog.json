@@ -10523,5 +10523,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2qpme_111w5w8",
+  "d": "2026-12-30T11:51:16.790Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1da4ger",
+  "plu": "",
+  "n": "CAROTTES BIO 2LB 24/908G",
+  "r": "CAROTTES BIO 2LB 24/908G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1da4ger.jpg",
+     "v": 1798631476789
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

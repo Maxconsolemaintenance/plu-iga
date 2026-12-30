@@ -4457,7 +4457,11 @@
         "12/125G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_mp1qc1.jpg",
+      "v": 1798596816586
+    }
   },
   {
     "n": "COMP BIO CHAMP PORTOBELLA CAPUCH 6/170G",

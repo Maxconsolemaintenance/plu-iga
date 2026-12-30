@@ -10770,5 +10770,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya4s49s_1bmvyv",
+  "d": "2026-12-30T12:48:21.664Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_eav2vu",
+  "plu": "4536",
+  "n": "FEVES GERMEES VRAC 6.349KG/1KG",
+  "r": "FEVES GERMEES VRAC 6.349KG/1KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_eav2vu.jpg",
+     "v": 1798634901663
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

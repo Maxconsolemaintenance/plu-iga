@@ -7842,7 +7842,11 @@
         "10/370G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_14kme47.jpg",
+      "v": 1798635031187
+    }
   },
   {
     "n": "GINGEMBRE 13.6KG/1KG",

@@ -6847,5 +6847,36 @@
   "f": "plu_data.json",
   "t": "produits",
   "r": "Import bottin du 31/12/2026 : 1175 produits, 12 prix changés"
+ },
+ {
+  "id": "j_my9faf6x_16fsv0",
+  "d": "2026-12-30T00:54:45.609Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_u198hc",
+  "plu": "4257",
+  "n": "CHERIMOLE 1/4KG",
+  "r": "CHERIMOLE 1/4KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_u198hc.jpg",
+     "v": 1798592085606
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

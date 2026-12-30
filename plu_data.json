@@ -4670,7 +4670,11 @@
         "6/95G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_11vj19h.jpg",
+      "v": 1798629426271
+    }
   },
   {
     "n": "MORILLE QC CHAMP.BOLETS SECHES 10/14G",

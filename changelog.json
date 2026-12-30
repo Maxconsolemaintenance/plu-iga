@@ -9099,5 +9099,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9i38mi_7rc6jj",
+  "d": "2026-12-30T02:13:09.354Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_14bwhqf",
+  "plu": "",
+  "n": "CHAMPIGNONS PLEUROTE GRIS 6/200G",
+  "r": "CHAMPIGNONS PLEUROTE GRIS 6/200G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_14bwhqf.jpg",
+     "v": 1798596789353
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

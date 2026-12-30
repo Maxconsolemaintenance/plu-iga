@@ -3100,7 +3100,11 @@
         "1X18.14KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_qyf8ed.jpg",
+      "v": 1798592548333
+    }
   },
   {
     "n": "BACS D'AFFICHAGE POMMES 1X1EA",

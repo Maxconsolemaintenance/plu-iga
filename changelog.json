@@ -9655,5 +9655,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya1prnc_9mn3bv",
+  "d": "2026-12-30T11:22:33.144Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1g7przf",
+  "plu": "4062",
+  "n": "CONCOMBRES GREEN RIDGE 24/1UN",
+  "r": "CONCOMBRES GREEN RIDGE 24/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1g7przf.jpg",
+     "v": 1798629753142
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

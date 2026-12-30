@@ -9624,5 +9624,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya1ogec_8iprzv",
+  "d": "2026-12-30T11:21:31.908Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_3vb7x8",
+  "plu": "94593",
+  "n": "CONCOMBRES ANGLAIS BIO 12/1UN",
+  "r": "CONCOMBRES ANGLAIS BIO 12/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_3vb7x8.jpg",
+     "v": 1798629691907
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

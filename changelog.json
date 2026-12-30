@@ -9222,5 +9222,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9i4mvg_br91vw",
+  "d": "2026-12-30T02:14:14.476Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_120byvo",
+  "plu": "",
+  "n": "COMP BIO CHAMPIGNON BLANC ENTIER 12/227G",
+  "r": "COMP BIO CHAMPIGNON BLANC ENTIER 12/227G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_120byvo.jpg",
+     "v": 1798596854474
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

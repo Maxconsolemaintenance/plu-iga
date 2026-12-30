@@ -8585,7 +8585,11 @@
         "1/4.54KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/p_139327.jpg",
+      "v": 1798631443686
+    }
   },
   {
     "n": "CAROTTES SAC 3LB 16/1.36KG",

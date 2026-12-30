@@ -952,7 +952,11 @@
         "1X5KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/p_132992.jpg",
+      "v": 1798592435705
+    }
   },
   {
     "n": "ABRICOT 6.35KG/1KG",

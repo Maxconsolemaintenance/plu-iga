@@ -7134,5 +7134,45 @@
     "1798592251636"
    ]
   }
+ },
+ {
+  "id": "j_my9fegeb_aqu37p",
+  "d": "2026-12-30T00:57:53.795Z",
+  "u": "Max",
+  "a": "ajout",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "id_my9fegea_z6fhzx",
+  "plu": "4069",
+  "n": "CHOU VERT 18.144KG/1KG",
+  "r": "CHOU VERT 18.144KG/1KG : ",
+  "det": [
+   {
+    "c": [],
+    "k": "+",
+    "n": {
+     "n": "CHOU VERT 18.144KG/1KG",
+     "p": "4069",
+     "c": "02-04069-00000",
+     "cat": "Légumes Champ",
+     "tags": [],
+     "notes": "",
+     "img": "",
+     "_id": "id_my9fegea_z6fhzx",
+     "stock": "utilise",
+     "photo": {
+      "path": "images/id_my9fegea_z6fhzx.jpg",
+      "v": 1798592273794
+     }
+    },
+    "l": ""
+   }
+  ],
+  "ch": {
+   "": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

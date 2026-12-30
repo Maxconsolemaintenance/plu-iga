@@ -7546,5 +7546,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fjapm_ncreoq",
+  "d": "2026-12-30T01:01:39.706Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_130975",
+  "plu": "4218",
+  "n": "ABRICOT 6.35KG/1KG",
+  "r": "ABRICOT 6.35KG/1KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_130975.jpg",
+     "v": 1798592499705
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

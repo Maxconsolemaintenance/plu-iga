@@ -8121,5 +8121,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9gweh0_aknn77",
+  "d": "2026-12-30T01:39:50.724Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1ern99l",
+  "plu": "4288",
+  "n": "PAMPLEMOUSSE ROUGE 32/1UN",
+  "r": "PAMPLEMOUSSE ROUGE 32/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1ern99l.jpg",
+     "v": 1798594790723
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

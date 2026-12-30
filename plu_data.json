@@ -362,7 +362,11 @@
         "48/1UN"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_12m1tb9.jpg",
+      "v": 1798594775725
+    }
   },
   {
     "n": "LIMETTE BIO 10/454G",

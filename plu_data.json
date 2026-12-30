@@ -393,7 +393,11 @@
         "10/454G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_poinlf.jpg",
+      "v": 1798594808862
+    }
   },
   {
     "n": "ORANGE CARA CARA NAVEL ROUGE 1/18KG",

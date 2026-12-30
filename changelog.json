@@ -9562,5 +9562,36 @@
     "1798629553175"
    ]
   }
+ },
+ {
+  "id": "j_mya1lrcw_6y773z",
+  "d": "2026-12-30T11:19:26.144Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1xh37mq",
+  "plu": "",
+  "n": "MORILLE QC MEL CHAMP ECONO 10/14G",
+  "r": "MORILLE QC MEL CHAMP ECONO 10/14G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1xh37mq.jpg",
+     "v": 1798629566143
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

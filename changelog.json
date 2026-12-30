@@ -8913,5 +8913,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9hw60i_11obj1",
+  "d": "2026-12-30T02:07:39.378Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_ifgh0b",
+  "plu": "4011",
+  "n": "BANANE 18.14KG/1KG",
+  "r": "BANANE 18.14KG/1KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_ifgh0b.jpg",
+     "v": 1798596459376
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

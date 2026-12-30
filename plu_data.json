@@ -4544,7 +4544,11 @@
         "12/227G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_120byvo.jpg",
+      "v": 1798596854474
+    }
   },
   {
     "n": "COMP CHAMPIGNONS BLANCS 8OZ 12/227G",

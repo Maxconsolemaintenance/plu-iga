@@ -4760,7 +4760,11 @@
         "10/14G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1xh37mq.jpg",
+      "v": 1798629566143
+    }
   },
   {
     "n": "MORILLE QC MORILLE SECHEES 10/12G",

@@ -4782,7 +4782,11 @@
         "10/12G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_okmmes.jpg",
+      "v": 1798629486613
+    }
   },
   {
     "n": "MORILQUE MORILLE QC PLEUROTES 10/14G",

@@ -8183,5 +8183,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9gx34y_c8nvzb",
+  "d": "2026-12-30T01:40:22.690Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_16yme5a",
+  "plu": "",
+  "n": "CITRON BIO 16/454G",
+  "r": "CITRON BIO 16/454G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_16yme5a.jpg",
+     "v": 1798594822689
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

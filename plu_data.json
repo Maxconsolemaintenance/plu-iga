@@ -2177,7 +2177,11 @@
         "24/1UN"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_10bn1fa.jpg",
+      "v": 1798643147998
+    }
   },
   {
     "n": "DEL MONTE ANANAS MIEL GLOW 6/1UN",

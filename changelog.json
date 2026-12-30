@@ -10399,5 +10399,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2k68x_xubh05",
+  "d": "2026-12-30T11:46:11.745Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_5vk29i",
+  "plu": "",
+  "n": "CAROTTES VRAC 50LB 1/22.7KG",
+  "r": "CAROTTES VRAC 50LB 1/22.7KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_5vk29i.jpg",
+     "v": 1798631171744
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

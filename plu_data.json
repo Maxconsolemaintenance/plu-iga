@@ -1,50 +1,5 @@
 [
   {
-    "n": "FRAMBOISES BIO DEMI CHOP 12/170G",
-    "p": "",
-    "c": "00-32601-60110",
-    "cat": "Baies",
-    "tags": [],
-    "notes": "",
-    "img": "",
-    "_id": "id_my9ho1x9_oz60a9",
-    "stock": "utilise",
-    "photo": {
-      "path": "images/id_my9ho1x9_oz60a9.jpg",
-      "v": 1798596080830
-    }
-  },
-  {
-    "n": "MURES 12/170G",
-    "p": "4239",
-    "c": "02-04239-00000",
-    "cat": "Baies",
-    "tags": [],
-    "notes": "",
-    "img": "",
-    "_id": "id_my9hgh4m_72x7nw",
-    "stock": "utilise",
-    "photo": {
-      "path": "images/id_my9hgh4m_72x7nw.jpg",
-      "v": 1798595727287
-    }
-  },
-  {
-    "n": "COMP CITRONS 2LB 14/907G",
-    "p": "49500",
-    "c": "02-49500-00000",
-    "cat": "Agrumes",
-    "tags": [],
-    "notes": "",
-    "img": "",
-    "_id": "id_my9guakw_zdsewe",
-    "stock": "utilise",
-    "photo": {
-      "path": "images/id_my9guakw_zdsewe.jpg",
-      "v": 1798594692369
-    }
-  },
-  {
     "n": "ORANGE NAVEL GROSSE 18.14KG/1KG",
     "p": "4012",
     "c": "02-03154-00000",
@@ -993,7 +948,11 @@
         "18.14KG/1KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_ifgh0b.jpg",
+      "v": 1798596459376
+    }
   },
   {
     "n": "BANANE BIO 18.14KG/1KG",

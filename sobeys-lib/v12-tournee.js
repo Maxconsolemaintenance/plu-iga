@@ -180,23 +180,25 @@
     var nomF = fold((item.nom || '') + ' ' + (item.format || ''));
     var catF = fold(item.cat || '');
     if (FRIGO_4C_RE.test(nomF)) return true;
-    if (catF.indexOf('jus') >= 0 || catF.indexOf('trempette') >= 0 || catF.indexOf('vinaigrette') >= 0 || catF.indexOf('salades emballees') >= 0 || catF.indexOf('4 c') >= 0 || catF.indexOf('4°c') >= 0) return true;
+    if (catF.indexOf('jus') >= 0 || catF.indexOf('trempette') >= 0 || catF.indexOf('vinaigrette') >= 0 || catF.indexOf('4 c') >= 0 || catF.indexOf('4°c') >= 0) return true;
     return false;
   }
 
   function calculerEtiquette(item, mode) {
     var plante = estPlanteItem(item.nom, item.cat, item.sousCategorie);
-    var estSpe = mode === 'speciaux' || !!item.special || (item.tagSousType && fold(item.tagSousType).indexOf('special') >= 0);
+    var tagTypeChoisi = item.tagType ? (fold(item.tagType).indexOf('special') >= 0 ? 'Spécial' : (fold(item.tagType).indexOf('regulier') >= 0 ? 'Régulier' : '')) : '';
+    var estSpe = tagTypeChoisi ? (tagTypeChoisi === 'Spécial') : (mode === 'speciaux' || !!item.special || (item.tagSousType && fold(item.tagSousType).indexOf('special') >= 0));
 
     if (mode === 'tags' && item.tagTaille) {
       var t = fold(item.tagTaille).indexOf('grosse') >= 0 ? 'Grosse' : 'Petite';
-      var ty = estSpe ? 'Spécial' : 'Régulier';
+      var ty = tagTypeChoisi || (estSpe ? 'Spécial' : 'Régulier');
+      var isSp = ty === 'Spécial';
       return {
         taille: t,
         type: ty,
         label: t + ' · ' + ty,
         note: 'Selon le tag étiquette',
-        classe: t === 'Grosse' ? (estSpe ? 'grosse-spe' : 'grosse-reg') : (estSpe ? 'petite-spe' : 'petite-reg')
+        classe: t === 'Grosse' ? (isSp ? 'grosse-spe' : 'grosse-reg') : (isSp ? 'petite-spe' : 'petite-reg')
       };
     }
 
@@ -322,7 +324,9 @@
         var reg = x.regulier || {};
         var unite = reg.unite || '';
         items.push({
-          key: 'prix_' + (x.plu || x.cup || x.cmd || i),
+          key: x.signature || ('prix_' + (x.plu || x.cup || x.cmd || i)),
+          signature: x.signature || '',
+          cmd: x.cmd || '',
           nom: x.nom || (prod && prod.n) || 'Produit',
           cat: x.cat || (prod && prod.cat) || '',
           sousCategorie: x.catCode || x.sousCategorie || '',
@@ -380,21 +384,32 @@
       });
     } else if (mode === 'tags') {
       (lists.tags || []).forEach(function (x, i) {
+        if (x.permanent || x.info) return;
         var p = x.produit || trouverProduitP(x.plu, x.cup, x.nom);
         var sous = String(x.sous || x.sousType || x.libelleSous || '');
-        var tagNom = String(x.tagNom || x.tagId || '');
+        var tailleRaw = String(x.taille || '').toLowerCase();
+        var typeRaw = String(x.type || '').toLowerCase();
+        var tagTaille = tailleRaw === 'grosse' ? 'Grosse' : (tailleRaw === 'petite' ? 'Petite' : (/grosse/i.test(sous) ? 'Grosse' : (/petite/i.test(sous) ? 'Petite' : '')));
+        var tagType = typeRaw === 'special' ? 'Spécial' : (typeRaw === 'regulier' ? 'Régulier' : (/special|spécial/i.test(sous) ? 'Spécial' : (/regulier|régulier/i.test(sous) ? 'Régulier' : '')));
+        var tagNom = String((x.def && x.def.nom) || x.tagNom || '');
         var bp = prixBottinPourProduit(p);
+        var formatChip = (x.tagId === 'etiquette') ? '' : tagNom;
         items.push({
-          key: 'tag_' + (x.cle || x.plu || x.cup || i) + '_' + (x.tagId || ''),
+          key: 'tag_' + (x._id || '') + '_' + (x.cle || x.plu || x.cup || i),
+          _id: x._id || '',
+          cle: x.cle || '',
+          tagId: x.tagId || '',
+          note: x.note || '',
           nom: x.nom || (p && p.n) || 'Produit',
           cat: (p && p.cat) || x.cat || '',
           sousCategorie: '',
           plu: (p && p.p) || x.plu || '',
           cup: (p && p.c) || x.cup || '',
-          format: tagNom + (sous ? ' · ' + sous : ''),
-          special: /special|spécial|instore|in-store/i.test(sous + ' ' + tagNom) || !!bp.spe,
-          tagTaille: /grosse/i.test(sous) ? 'Grosse' : (/petite/i.test(sous) ? 'Petite' : ''),
-          tagSousType: sous,
+          format: formatChip,
+          special: tagType ? (tagType === 'Spécial') : (/special|spécial|instore|in-store/i.test(sous + ' ' + tagNom) || !!bp.spe),
+          tagTaille: tagTaille,
+          tagType: tagType,
+          tagSousType: tagType || sous,
           prixReg: bp.reg,
           prixSpe: bp.spe,
           prixAncien: ''
@@ -433,9 +448,36 @@
     try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(25); } catch (e) {}
   }
 
+  function estModePartage(mode) {
+    return mode === 'tags' || mode === 'prix';
+  }
+  function estLectureSeule() {
+    if (state.mode === 'prix' && window.SobeysUI && typeof window.SobeysUI.estLectureSeulePrix === 'function') {
+      return !!window.SobeysUI.estLectureSeulePrix();
+    }
+    return false;
+  }
+  function estItemFait(it) {
+    if (!it) return false;
+    if (state.mode === 'tags' && window.SobeysUI && typeof window.SobeysUI.estFaitTag === 'function') {
+      return !!window.SobeysUI.estFaitTag(it._id, it.cle);
+    }
+    if (state.mode === 'prix' && window.SobeysUI && typeof window.SobeysUI.estFaitPrix === 'function') {
+      return !!window.SobeysUI.estFaitPrix(it.signature || it.cmd);
+    }
+    return !!state.faits[it.key];
+  }
+  function rafraichirListeSousJacente(mode) {
+    try {
+      if (!window.SobeysUI) return;
+      if (mode === 'tags' && typeof window.SobeysUI.renderTags === 'function') window.SobeysUI.renderTags();
+      else if ((mode === 'prix' || mode === 'fins') && typeof window.SobeysUI.renderPrixChanges === 'function') window.SobeysUI.renderPrixChanges();
+    } catch (e) {}
+  }
+
   function listeFiltree() {
     return state.items.filter(function (it) {
-      var f = !!state.faits[it.key];
+      var f = estItemFait(it);
       if (state.filtre === 'afaire') return !f;
       if (state.filtre === 'faits') return f;
       return true;
@@ -453,7 +495,7 @@
     state.titre = data.titre;
     state.weekKey = data.weekKey;
     state.items = data.items;
-    state.faits = chargerFaits(data.mode, data.weekKey);
+    state.faits = estModePartage(data.mode) ? {} : chargerFaits(data.mode, data.weekKey);
     state.filtre = 'afaire';
     if (!listeFiltree().length) state.filtre = 'tous';
     state.index = 0;
@@ -463,26 +505,41 @@
   }
 
   function fermerTournee() {
+    var prevMode = state.mode;
     state.ouvert = false;
     var ov = $('v12TourneeOverlay');
     if (ov) ov.hidden = true;
     document.body.classList.remove('v12-t-open');
+    rafraichirListeSousJacente(prevMode);
   }
 
   function marquerFaitEtSuivant() {
+    if (estLectureSeule()) {
+      try { if (typeof window.toast === 'function') window.toast('Consultation seule : les cases se cochent sur le bottin actif.'); } catch (e) {}
+      return;
+    }
     var L = listeFiltree();
     if (!L.length) return;
     var it = L[Math.min(state.index, L.length - 1)];
     if (!it) return;
-    if (state.filtre === 'faits') delete state.faits[it.key];
-    else state.faits[it.key] = Date.now();
-    sauverFaits();
+    var dejaFait = estItemFait(it);
+    var nouveauFait = !dejaFait;
+
+    if (state.mode === 'tags' && window.SobeysUI && typeof window.SobeysUI.cocherFaitTagTournee === 'function') {
+      window.SobeysUI.cocherFaitTagTournee(it._id, it.cle, nouveauFait);
+    } else if (state.mode === 'prix' && window.SobeysUI && typeof window.SobeysUI.cocherFaitPrixTournee === 'function') {
+      window.SobeysUI.cocherFaitPrixTournee(it.signature || it.cmd, nouveauFait);
+    } else {
+      if (nouveauFait) state.faits[it.key] = Date.now();
+      else delete state.faits[it.key];
+      sauverFaits();
+    }
     vibrer();
     var L2 = listeFiltree();
     if (state.filtre === 'afaire' || state.filtre === 'faits') {
       if (state.index >= L2.length) state.index = Math.max(0, L2.length - 1);
     } else {
-      if (state.index < L2.length - 1) state.index++;
+      if (nouveauFait && state.index < L2.length - 1) state.index++;
     }
     rendreTournee();
   }
@@ -490,8 +547,24 @@
   function precedent() { if (state.index > 0) { state.index--; rendreTournee(); } }
   function passer() { var L = listeFiltree(); if (state.index < L.length - 1) { state.index++; rendreTournee(); } }
   function reinitialiserFaits() {
-    state.faits = {};
-    sauverFaits();
+    if (estLectureSeule()) {
+      try { if (typeof window.toast === 'function') window.toast('Consultation seule : impossible de réinitialiser une autre semaine.'); } catch (e) {}
+      return;
+    }
+    var nFaits = state.items.filter(estItemFait).length;
+    if (!nFaits) return;
+    var msg = estModePartage(state.mode)
+      ? 'Remettre ' + nFaits + ' étiquette' + (nFaits > 1 ? 's' : '') + ' à faire ? Cela se synchronisera aussi avec tes collègues.'
+      : 'Remettre ' + nFaits + ' étiquette' + (nFaits > 1 ? 's' : '') + ' à faire dans cette tournée ?';
+    if (typeof window.confirm === 'function' && !window.confirm(msg)) return;
+    if (state.mode === 'tags' && window.SobeysUI && typeof window.SobeysUI.reinitialiserFaitsTagsTournee === 'function') {
+      window.SobeysUI.reinitialiserFaitsTagsTournee(state.items);
+    } else if (state.mode === 'prix' && window.SobeysUI && typeof window.SobeysUI.reinitialiserFaitsPrixTournee === 'function') {
+      window.SobeysUI.reinitialiserFaitsPrixTournee(state.items.map(function (it) { return it.signature || it.cmd; }));
+    } else {
+      state.faits = {};
+      sauverFaits();
+    }
     state.filtre = 'afaire';
     state.index = 0;
     rendreTournee();
@@ -568,7 +641,7 @@
       if (!tracking) return;
       tracking = false;
       var card = stage.querySelector('.v12-t-card');
-      if (dx <= -70) {
+      if (dx <= -70 && !estLectureSeule()) {
         if (card) {
           card.style.transition = 'transform .16s ease, opacity .16s ease';
           card.style.transform = 'translateX(-110%)';
@@ -589,6 +662,9 @@
       else if (e.key === 'ArrowRight') passer();
       else if (e.key === 'ArrowLeft') precedent();
     });
+    window.addEventListener('popstate', function () {
+      if (state.ouvert) fermerTournee();
+    });
     return ov;
   }
 
@@ -598,7 +674,8 @@
     document.body.classList.add('v12-t-open');
 
     var total = state.items.length;
-    var nFaits = state.items.filter(function (it) { return !!state.faits[it.key]; }).length;
+    var nFaits = state.items.filter(estItemFait).length;
+    var lectureSeule = estLectureSeule();
     var nAfaire = total - nFaits;
     var L = listeFiltree();
     if (state.index >= L.length) state.index = Math.max(0, L.length - 1);
@@ -616,6 +693,8 @@
     var doneBtn = $('v12TDone');
     var prevBtn = $('v12TPrev');
     var skipBtn = $('v12TSkip');
+    var resetBtn = $('v12TReset');
+    if (resetBtn) resetBtn.disabled = lectureSeule || nFaits === 0;
 
     if (!L.length) {
       stage.innerHTML =
@@ -633,7 +712,7 @@
     var it = L[state.index];
     var etiq = calculerEtiquette(it, state.mode);
     var codes = codesBarresItem(it);
-    var estF = !!state.faits[it.key];
+    var estF = estItemFait(it);
 
     var prixHtml = '';
     if (it.ancienSpecial) {
@@ -670,6 +749,7 @@
           (it.format ? '<span class="v12-t-chip">' + esc(it.format) + '</span>' : '') +
           (it.plu ? '<span class="v12-t-chip v12-t-plu">PLU ' + esc(it.plu) + '</span>' : '') +
         '</div>' +
+        (it.note ? '<div class="v12-t-note">📝 ' + esc(it.note) + '</div>' : '') +
         (prixHtml ? '<div class="v12-t-prix">' + prixHtml + '</div>' : '') +
         '<div class="v12-t-codes">' + codesHtml + '</div>' +
         '<div class="v12-t-hint">← Glisse vers la gauche ou touche le bouton du bas</div>' +
@@ -685,8 +765,8 @@
       } catch (e) { console.warn('V12 Tournee barcode', e); }
     });
 
-    doneBtn.disabled = false;
-    doneBtn.textContent = state.filtre === 'faits' ? '↩ Remettre à faire' : '✓ Fait → Suivant';
+    doneBtn.disabled = lectureSeule;
+    doneBtn.textContent = lectureSeule ? '🔒 Consultation seule' : (estF ? '↩ Remettre à faire' : '✓ Fait → Suivant');
     prevBtn.disabled = state.index <= 0;
     skipBtn.disabled = state.index >= L.length - 1;
     stage.scrollTop = 0;
@@ -707,10 +787,11 @@
       if (!scr) return;
       var anchor = $(cfg.anchor) || scr.querySelector('.header');
       if (!anchor) return;
+      var target = (anchor.closest && anchor.closest('.sob-tags-ligne')) || anchor;
       var wrap = document.createElement('div');
       wrap.className = 'v12-t-launch-wrap';
       wrap.innerHTML = '<button type="button" class="v12-t-launch" id="' + cfg.btnId + '">🏷️ Tournée 1 par 1</button>';
-      anchor.insertAdjacentElement('afterend', wrap);
+      target.insertAdjacentElement('afterend', wrap);
       $(cfg.btnId).addEventListener('click', function () {
         var m = cfg.mode;
         if (m === 'prix' && window.__v12Lists && window.__v12Lists.prixMode === 'fins') m = 'fins';
@@ -806,8 +887,11 @@
   function injecterStyles() {
     if ($('v12TourneeCss')) return;
     var css =
-      '.v12-t-launch-wrap{padding:4px 10px 6px;display:flex;justify-content:flex-end}' +
-      '.v12-t-launch{width:100%;background:linear-gradient(135deg,#1e6f5c,#289672);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,.35)}' +
+      '.sob-tags-ligne{flex-wrap:wrap;row-gap:6px}' +
+      '.v12-t-launch-wrap{padding:4px 10px 6px;display:flex;justify-content:flex-start;flex-shrink:0}' +
+      '.v12-t-launch{width:100%;background:linear-gradient(135deg,#1e6f5c,#289672);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,.35)}' +
+      '.v12-t-reset:disabled{opacity:.38;cursor:not-allowed}' +
+      '.v12-t-note{font-size:13px;color:#cfd8dc;text-align:center;margin-bottom:8px;padding:4px 8px;background:#222;border-radius:8px}' +
       '.v12-t-launch:active{transform:scale(.98)}' +
       '.v12-t-ov{position:fixed;inset:0;background:#0e0e0e;color:#f1f1f1;z-index:10200;display:flex;flex-direction:column;overflow:hidden;touch-action:pan-y;padding-top:env(safe-area-inset-top,0px)}' +
       '.v12-t-ov[hidden]{display:none}' +

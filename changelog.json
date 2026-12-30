@@ -7577,5 +7577,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fjlrt_osp4na",
+  "d": "2026-12-30T01:01:54.041Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1ipvyob",
+  "plu": "94433",
+  "n": "ANANAS BIO 6-8 7/1UN",
+  "r": "ANANAS BIO 6-8 7/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1ipvyob.jpg",
+     "v": 1798592514040
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

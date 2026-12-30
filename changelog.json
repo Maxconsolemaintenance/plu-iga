@@ -8492,5 +8492,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9h9i8s_mrnxcz",
+  "d": "2026-12-30T01:50:02.140Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1qn53rb",
+  "plu": "4240",
+  "n": "BLEUETS 12/170G",
+  "r": "BLEUETS 12/170G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1qn53rb.jpg",
+     "v": 1798595402140
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

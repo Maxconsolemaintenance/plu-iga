@@ -8663,7 +8663,11 @@
         "1/22.7KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_5vk29i.jpg",
+      "v": 1798631171744
+    }
   },
   {
     "n": "CELERI-RAVE LOCAL 10-13/1UN",

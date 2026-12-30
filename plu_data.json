@@ -4700,7 +4700,11 @@
         "10/14G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_9mr37g.jpg",
+      "v": 1798629437666
+    }
   },
   {
     "n": "MORILLE QC CHAMP.SHITAKES 10/14G",

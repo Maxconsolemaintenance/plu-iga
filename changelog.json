@@ -10182,5 +10182,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2c6to_qp980p",
+  "d": "2026-12-30T11:39:59.244Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_11cywos",
+  "plu": "",
+  "n": "TOUTPRET LEGUMES SAUCE SPAGHETTI 6/624g",
+  "r": "TOUTPRET LEGUMES SAUCE SPAGHETTI 6/624g : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_11cywos.jpg",
+     "v": 1798630799242
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

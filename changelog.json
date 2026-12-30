@@ -8975,5 +8975,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9hwkgo_39pbs3",
+  "d": "2026-12-30T02:07:58.104Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_wsrrox",
+  "plu": "4235",
+  "n": "BANANE PLANTAIN 22.68KG/1KG",
+  "r": "BANANE PLANTAIN 22.68KG/1KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_wsrrox.jpg",
+     "v": 1798596478103
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

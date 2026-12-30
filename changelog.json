@@ -10492,5 +10492,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2qh93_10pkifb",
+  "d": "2026-12-30T11:51:05.943Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_sfftby",
+  "plu": "",
+  "n": "CAROTTES SAC 5LB 10/2.27KG",
+  "r": "CAROTTES SAC 5LB 10/2.27KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_sfftby.jpg",
+     "v": 1798631465943
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -7166,7 +7166,11 @@
         "1X13.61KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_8dp4fr.jpg",
+      "v": 1798592407351
+    }
   },
   {
     "n": "AIL QUEBEC 12/350G",

@@ -9996,5 +9996,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya25v84_kkbfkm",
+  "d": "2026-12-30T11:35:04.276Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_8nf4jg",
+  "plu": "",
+  "n": "POIS MANGE-TOUT 6/170G",
+  "r": "POIS MANGE-TOUT 6/170G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_8nf4jg.jpg",
+     "v": 1798630504275
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

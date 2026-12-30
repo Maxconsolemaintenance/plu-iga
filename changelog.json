@@ -8245,5 +8245,35 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9h2e1o_esz8oj",
+  "d": "2026-12-30T01:44:30.108Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_275620",
+  "plu": "",
+  "n": "CITRONS MEYER 18/454G",
+  "r": "CITRONS MEYER 18/454G : Photo › v",
+  "det": [
+   {
+    "c": [
+     "photo",
+     "v"
+    ],
+    "k": "~",
+    "o": 1798594860752,
+    "n": 1798595070107,
+    "l": "Photo › v"
+   }
+  ],
+  "ch": {
+   "Photo › v": [
+    "1798594860752",
+    "1798595070107"
+   ]
+  }
  }
 ]

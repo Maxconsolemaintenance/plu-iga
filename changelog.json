@@ -7422,5 +7422,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fhxbu_jhz6ta",
+  "d": "2026-12-30T01:00:35.706Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_132992",
+  "plu": "4045",
+  "n": "CERISES 1X5KG",
+  "r": "CERISES 1X5KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_132992.jpg",
+     "v": 1798592435705
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -532,7 +532,11 @@
         "15/907G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/p_610185.jpg",
+      "v": 1798595221951
+    }
   },
   {
     "n": "ORANGES SANGUINES SAC 2LB 15/907G",

@@ -4426,7 +4426,11 @@
         "6/200G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_14bwhqf.jpg",
+      "v": 1798596789353
+    }
   },
   {
     "n": "CHAMPIGNONS SHITAKE 12/125G",

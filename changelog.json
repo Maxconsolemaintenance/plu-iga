@@ -8430,5 +8430,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9h64y6_kfxh26",
+  "d": "2026-12-30T01:47:24.942Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_469668",
+  "plu": "",
+  "n": "PAMPLEMOUSSE BIO 6/1.36KG",
+  "r": "PAMPLEMOUSSE BIO 6/1.36KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_469668.jpg",
+     "v": 1798595244941
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -9841,5 +9841,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya1vukw_f84c35",
+  "d": "2026-12-30T11:27:16.880Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1b9rjhl",
+  "plu": "",
+  "n": "BETTRAVE RGE CUITE SOUS VID BIO 12/500G",
+  "r": "BETTRAVE RGE CUITE SOUS VID BIO 12/500G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1b9rjhl.jpg",
+     "v": 1798630036879
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

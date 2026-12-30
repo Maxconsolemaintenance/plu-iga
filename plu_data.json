@@ -4605,7 +4605,11 @@
         "12/227G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1otnuck.jpg",
+      "v": 1798596878656
+    }
   },
   {
     "n": "COMPORD CHAMPIGNON CREMINI ENT 12/227G",

@@ -7453,5 +7453,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fic6k_khrf2x",
+  "d": "2026-12-30T01:00:54.956Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_3ko8c8",
+  "plu": "4093",
+  "n": "OIGNON ESPAGNOL GROS 22.68KG/1KG",
+  "r": "OIGNON ESPAGNOL GROS 22.68KG/1KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_3ko8c8.jpg",
+     "v": 1798592454956
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

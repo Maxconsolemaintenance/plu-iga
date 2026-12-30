@@ -9049,7 +9049,11 @@
         "24/1UN"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_rzv66a.jpg",
+      "v": 1798592348132
+    }
   },
   {
     "n": "CELERIS BIO (30) 1.00UN",

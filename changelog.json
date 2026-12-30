@@ -9903,5 +9903,67 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya1xwas_h24tiy",
+  "d": "2026-12-30T11:28:52.420Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_gfvhnw",
+  "plu": "",
+  "n": "BROCOLI FLEURETTES 6/340G",
+  "r": "BROCOLI FLEURETTES 6/340G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_gfvhnw.jpg",
+     "v": 1798630132419
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
+ },
+ {
+  "id": "j_mya1z5at_iqb6mf",
+  "d": "2026-12-30T11:29:50.741Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_18l3e4a",
+  "plu": "",
+  "n": "CAROTTES PETITES B.H. 12/340G",
+  "r": "CAROTTES PETITES B.H. 12/340G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_18l3e4a.jpg",
+     "v": 1798630190740
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -3490,7 +3490,11 @@
         "18.14KG/1KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_12g1ioq.jpg",
+      "v": 1798592184650
+    }
   },
   {
     "n": "POMME GRANNY GROSSE 18.14KG/1KG",

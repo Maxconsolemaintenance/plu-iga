@@ -8811,5 +8811,45 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9ho1xa_wp5ly0",
+  "d": "2026-12-30T02:01:20.830Z",
+  "u": "Max",
+  "a": "ajout",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "id_my9ho1x9_oz60a9",
+  "plu": "",
+  "n": "FRAMBOISES BIO DEMI CHOP 12/170G",
+  "r": "FRAMBOISES BIO DEMI CHOP 12/170G : ",
+  "det": [
+   {
+    "c": [],
+    "k": "+",
+    "n": {
+     "n": "FRAMBOISES BIO DEMI CHOP 12/170G",
+     "p": "",
+     "c": "00-32601-60110",
+     "cat": "Baies",
+     "tags": [],
+     "notes": "",
+     "img": "",
+     "_id": "id_my9ho1x9_oz60a9",
+     "stock": "utilise",
+     "photo": {
+      "path": "images/id_my9ho1x9_oz60a9.jpg",
+      "v": 1798596080830
+     }
+    },
+    "l": ""
+   }
+  ],
+  "ch": {
+   "": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -10306,5 +10306,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2gqgk_usud3e",
+  "d": "2026-12-30T11:43:31.316Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_7sl4gr",
+  "plu": "",
+  "n": "CESARES AIL PELEE 12/1UN",
+  "r": "CESARES AIL PELEE 12/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_7sl4gr.jpg",
+     "v": 1798631011314
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

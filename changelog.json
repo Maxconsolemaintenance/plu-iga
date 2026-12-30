@@ -7033,5 +7033,45 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fcv1g_7w7fri",
+  "d": "2026-12-30T00:56:39.460Z",
+  "u": "Max",
+  "a": "ajout",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "id_my9fcv1f_os0b0g",
+  "plu": "94061",
+  "n": "LAITUE ICEBERG BIO 12/1UN",
+  "r": "LAITUE ICEBERG BIO 12/1UN : ",
+  "det": [
+   {
+    "c": [],
+    "k": "+",
+    "n": {
+     "n": "LAITUE ICEBERG BIO 12/1UN",
+     "p": "94061",
+     "c": "02-94061-00000",
+     "cat": "Légumes Salade",
+     "tags": [],
+     "notes": "",
+     "img": "",
+     "_id": "id_my9fcv1f_os0b0g",
+     "stock": "utilise",
+     "photo": {
+      "path": "images/id_my9fcv1f_os0b0g.jpg",
+      "v": 1798592199459
+     }
+    },
+    "l": ""
+   }
+  ],
+  "ch": {
+   "": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

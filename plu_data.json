@@ -1008,7 +1008,11 @@
         "22.68KG/1KG"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_wsrrox.jpg",
+      "v": 1798596478103
+    }
   },
   {
     "n": "CERISES 1X5KG",

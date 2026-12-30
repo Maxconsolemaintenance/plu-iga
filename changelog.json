@@ -7926,5 +7926,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9gtz2v_4i2ez7",
+  "d": "2026-12-30T01:37:57.463Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_se5smp",
+  "plu": "3386",
+  "n": "CLEMENTINE AVEC FEUILLE 1/7KG",
+  "r": "CLEMENTINE AVEC FEUILLE 1/7KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_se5smp.jpg",
+     "v": 1798594677462
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

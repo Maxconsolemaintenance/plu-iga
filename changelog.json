@@ -9408,5 +9408,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya1irfk_1g3o0w",
+  "d": "2026-12-30T11:17:06.272Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_11vj19h",
+  "plu": "",
+  "n": "MORILLE QC CHAMP MEL ECONOMIQUE 6/95G",
+  "r": "MORILLE QC CHAMP MEL ECONOMIQUE 6/95G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_11vj19h.jpg",
+     "v": 1798629426271
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

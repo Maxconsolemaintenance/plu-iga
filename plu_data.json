@@ -12996,7 +12996,11 @@
         "12/340G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_18l3e4a.jpg",
+      "v": 1798630190740
+    }
   },
   {
     "n": "CARROTES COUPE FRANCAIS 24X284G",

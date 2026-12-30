@@ -649,7 +649,11 @@
         "24/340G"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_1ccsyox.jpg",
+      "v": 1798592140797
+    }
   },
   {
     "n": "DRISC FRAISE SB 8/397G",

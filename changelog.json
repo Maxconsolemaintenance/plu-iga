@@ -7298,5 +7298,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fgf6c_fxbinr",
+  "d": "2026-12-30T00:59:25.524Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1qo4utp",
+  "plu": "4515",
+  "n": "FENOUIL ANIS 24/1UN",
+  "r": "FENOUIL ANIS 24/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1qo4utp.jpg",
+     "v": 1798592365523
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

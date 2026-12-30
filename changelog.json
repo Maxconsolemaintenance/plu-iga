@@ -10430,5 +10430,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya2q02v_y7nko3",
+  "d": "2026-12-30T11:50:43.687Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "p_139327",
+  "plu": "",
+  "n": "CAROTTES SAC 10LB 1/4.54KG",
+  "r": "CAROTTES SAC 10LB 1/4.54KG : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/p_139327.jpg",
+     "v": 1798631443686
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

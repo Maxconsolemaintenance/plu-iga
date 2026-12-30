@@ -10027,5 +10027,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mya261ba_ltd62k",
+  "d": "2026-12-30T11:35:12.166Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_r6kzgj",
+  "plu": "",
+  "n": "POIS SUCRES 14/227G",
+  "r": "POIS SUCRES 14/227G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_r6kzgj.jpg",
+     "v": 1798630512164
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

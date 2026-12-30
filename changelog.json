@@ -7515,5 +7515,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fizgo_mtg2vs",
+  "d": "2026-12-30T01:01:25.128Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_ya3wqx",
+  "plu": "4587",
+  "n": "BETTE A CARDE ROUGE 12/1UN",
+  "r": "BETTE A CARDE ROUGE 12/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_ya3wqx.jpg",
+     "v": 1798592485128
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

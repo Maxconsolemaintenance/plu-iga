@@ -7731,5 +7731,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fl8vg_txy8uo",
+  "d": "2026-12-30T01:03:10.636Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_15dvb17",
+  "plu": "4526",
+  "n": "ASPERGES 15/325G",
+  "r": "ASPERGES 15/325G : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_15dvb17.jpg",
+     "v": 1798592590635
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

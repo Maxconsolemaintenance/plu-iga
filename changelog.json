@@ -7484,5 +7484,36 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_my9fiorl_lnu75o",
+  "d": "2026-12-30T01:01:11.265Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_1ic4ggq",
+  "plu": "4899",
+  "n": "PERSIL FRISE 60/1UN",
+  "r": "PERSIL FRISE 60/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_1ic4ggq.jpg",
+     "v": 1798592471264
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

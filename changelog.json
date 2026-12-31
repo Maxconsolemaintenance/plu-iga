@@ -11432,5 +11432,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mybl07uu_8041fe",
+  "d": "2026-12-31T13:10:19.590Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé CHOUX SAVOIE 15.88KG/1KG",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-31|7933|c:2700>2835|r:284>328|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-31T13:10:19.583Z",
+     "auteur": "Max",
+     "cmd": "7933",
+     "_id": "h_1oh11em",
+     "importId": "2026-12-29T08:15:45-08296"
+    },
+    "l": "Prix changé CHOUX SAVOIE 15.88KG/1KG"
+   }
+  ],
+  "ch": {
+   "Prix changé CHOUX SAVOIE 15.88KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

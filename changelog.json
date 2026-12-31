@@ -11399,5 +11399,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mybkzics_71txlb",
+  "d": "2026-12-31T13:09:46.540Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé LAITUE FEUILLE VERTE 24/1UN",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-31|8468|c:4320>4725|r:299>349|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-31T13:09:46.534Z",
+     "auteur": "Max",
+     "cmd": "8468",
+     "_id": "h_omtr8e",
+     "importId": "2026-12-29T08:15:45-08296"
+    },
+    "l": "Prix changé LAITUE FEUILLE VERTE 24/1UN"
+   }
+  ],
+  "ch": {
+   "Prix changé LAITUE FEUILLE VERTE 24/1UN": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -11300,5 +11300,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mybkx57x_4dnatv",
+  "d": "2026-12-31T13:07:56.205Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé RADIS ROUGE 1LB 14/454G",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-31|8093|c:3105>3915|r:399>499|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-31T13:07:56.201Z",
+     "auteur": "Max",
+     "cmd": "8093",
+     "_id": "h_iivvpa",
+     "importId": "2026-12-29T08:15:45-08296"
+    },
+    "l": "Prix changé RADIS ROUGE 1LB 14/454G"
+   }
+  ],
+  "ch": {
+   "Prix changé RADIS ROUGE 1LB 14/454G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

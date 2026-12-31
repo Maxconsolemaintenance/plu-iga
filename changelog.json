@@ -11267,5 +11267,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mybkx1xf_3jmx08",
+  "d": "2026-12-31T13:07:51.939Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé POIVRON VERT DOUX 1/11.34KG",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-31|145150|c:7020>6240|r:1100>990|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-31T13:07:51.934Z",
+     "auteur": "Max",
+     "cmd": "145150",
+     "_id": "h_j9kg2i",
+     "importId": "2026-12-29T08:15:45-08296"
+    },
+    "l": "Prix changé POIVRON VERT DOUX 1/11.34KG"
+   }
+  ],
+  "ch": {
+   "Prix changé POIVRON VERT DOUX 1/11.34KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -1,0 +1,399 @@
+{
+ "version": 1,
+ "seedFait": true,
+ "seedLe": "2026-12-31T18:45:54.390Z",
+ "seedCount": 55,
+ "items": {
+  "plu:4067": {
+   "reg": "grosse",
+   "regLe": "2026-12-12T19:20:52.392Z",
+   "regPar": "Nathan",
+   "majLe": "2026-12-12T19:20:52.392Z",
+   "auteur": "Nathan"
+  },
+  "plu:41333": {
+   "reg": "petite",
+   "regLe": "2026-12-10T15:38:38.991Z",
+   "regPar": "Nathan",
+   "majLe": "2026-12-10T15:38:38.991Z",
+   "auteur": "Nathan"
+  },
+  "plu:4240": {
+   "spe": "grosse",
+   "speLe": "2026-12-11T20:31:30.112Z",
+   "spePar": "Max",
+   "majLe": "2026-12-11T20:31:30.112Z",
+   "auteur": "Max"
+  },
+  "plu:4547": {
+   "reg": "grosse",
+   "regLe": "2026-12-11T20:30:38.098Z",
+   "regPar": "Max",
+   "majLe": "2026-12-11T20:30:38.098Z",
+   "auteur": "Max"
+  },
+  "cup:088804830041": {
+   "reg": "petite",
+   "regLe": "2026-12-18T14:15:05.968Z",
+   "regPar": "Max",
+   "majLe": "2026-12-18T14:15:05.968Z",
+   "auteur": "Max"
+  },
+  "cup:088804830042": {
+   "reg": "petite",
+   "regLe": "2026-12-13T19:15:37.714Z",
+   "regPar": "Max",
+   "majLe": "2026-12-13T19:15:37.714Z",
+   "auteur": "Max"
+  },
+  "plu:40630": {
+   "reg": "petite",
+   "regLe": "2026-12-13T19:15:59.376Z",
+   "regPar": "Max",
+   "majLe": "2026-12-13T19:15:59.376Z",
+   "auteur": "Max"
+  },
+  "cup:062806936008": {
+   "spe": "grosse",
+   "speLe": "2026-12-13T19:14:46.483Z",
+   "spePar": "Max",
+   "majLe": "2026-12-13T19:14:46.483Z",
+   "auteur": "Max"
+  },
+  "cup:006285900021": {
+   "reg": "petite",
+   "regLe": "2026-12-17T13:12:35.401Z",
+   "regPar": "Max",
+   "majLe": "2026-12-17T13:12:35.401Z",
+   "auteur": "Max"
+  },
+  "cup:082415070416": {
+   "reg": "petite",
+   "regLe": "2026-12-17T13:12:22.590Z",
+   "regPar": "Max",
+   "majLe": "2026-12-17T13:12:22.590Z",
+   "auteur": "Max"
+  },
+  "cup:082415070516": {
+   "reg": "petite",
+   "regLe": "2026-12-17T13:12:28.051Z",
+   "regPar": "Max",
+   "majLe": "2026-12-17T13:12:28.051Z",
+   "auteur": "Max"
+  },
+  "cup:006285900015": {
+   "reg": "petite",
+   "regLe": "2026-12-17T13:12:31.766Z",
+   "regPar": "Max",
+   "majLe": "2026-12-17T13:12:31.766Z",
+   "auteur": "Max"
+  },
+  "cup:082415040148": {
+   "reg": "petite",
+   "regLe": "2026-12-17T13:12:29.517Z",
+   "regPar": "Max",
+   "majLe": "2026-12-17T13:12:29.517Z",
+   "auteur": "Max"
+  },
+  "plu:49500": {
+   "spe": "grosse",
+   "speLe": "2026-12-18T14:15:05.305Z",
+   "spePar": "Max",
+   "majLe": "2026-12-18T14:15:05.305Z",
+   "auteur": "Max"
+  },
+  "plu:58695": {
+   "spe": "grosse",
+   "speLe": "2026-12-24T13:38:09.764Z",
+   "spePar": "Max",
+   "majLe": "2026-12-24T13:38:09.764Z",
+   "auteur": "Max"
+  },
+  "cup:078735910185": {
+   "reg": "petite",
+   "regLe": "2026-12-18T14:15:07.587Z",
+   "regPar": "Max",
+   "majLe": "2026-12-18T14:15:07.587Z",
+   "auteur": "Max"
+  },
+  "cup:078735910142": {
+   "reg": "petite",
+   "regLe": "2026-12-18T14:15:07.085Z",
+   "regPar": "Max",
+   "majLe": "2026-12-18T14:15:07.085Z",
+   "auteur": "Max"
+  },
+  "cup:078735917557": {
+   "reg": "petite",
+   "regLe": "2026-12-18T14:15:06.454Z",
+   "regPar": "Max",
+   "majLe": "2026-12-18T14:15:06.454Z",
+   "auteur": "Max"
+  },
+  "cup:066199900250": {
+   "spe": "grosse",
+   "speLe": "2026-12-31T18:33:39.393Z",
+   "spePar": "Max",
+   "majLe": "2026-12-31T18:33:39.393Z",
+   "auteur": "Max"
+  },
+  "plu:4053": {
+   "reg": "grosse",
+   "regLe": "2026-12-17T18:27:31.415Z",
+   "regPar": "Nathan",
+   "majLe": "2026-12-17T18:27:31.415Z",
+   "auteur": "Nathan"
+  },
+  "cup:002113120360": {
+   "reg": "petite",
+   "regLe": "2026-12-10T15:38:54.569Z",
+   "regPar": "Nathan",
+   "majLe": "2026-12-10T18:39:19.623Z",
+   "auteur": "Max",
+   "spe": "grosse",
+   "speLe": "2026-12-10T18:39:19.623Z",
+   "spePar": "Max"
+  },
+  "cup:005671910020": {
+   "spe": "grosse",
+   "speLe": "2026-12-18T14:15:08.242Z",
+   "spePar": "Max",
+   "majLe": "2026-12-18T14:15:08.242Z",
+   "auteur": "Max"
+  },
+  "cup:001284230000": {
+   "spe": "grosse",
+   "speLe": "2026-12-10T18:51:31.363Z",
+   "spePar": "Max",
+   "majLe": "2026-12-10T18:51:31.363Z",
+   "auteur": "Max"
+  },
+  "cup:062798768317": {
+   "reg": "petite",
+   "regLe": "2026-12-10T15:36:54.255Z",
+   "regPar": "Nathan",
+   "majLe": "2026-12-10T15:36:54.255Z",
+   "auteur": "Nathan"
+  },
+  "cup:033383004471": {
+   "reg": "petite",
+   "regLe": "2026-12-10T15:37:26.429Z",
+   "regPar": "Nathan",
+   "majLe": "2026-12-10T15:37:26.429Z",
+   "auteur": "Nathan"
+  },
+  "plu:94060": {
+   "reg": "petite",
+   "regLe": "2026-12-10T15:37:13.347Z",
+   "regPar": "Nathan",
+   "majLe": "2026-12-10T15:37:13.347Z",
+   "auteur": "Nathan"
+  },
+  "cup:081004178227": {
+   "spe": "grosse",
+   "speLe": "2026-12-10T15:38:21.603Z",
+   "spePar": "Nathan",
+   "majLe": "2026-12-10T15:38:21.603Z",
+   "auteur": "Nathan"
+  },
+  "plu:94578": {
+   "reg": "petite",
+   "regLe": "2026-12-17T22:38:31.942Z",
+   "regPar": "Nathan",
+   "majLe": "2026-12-17T22:38:31.942Z",
+   "auteur": "Nathan"
+  },
+  "plu:4959": {
+   "reg": "petite",
+   "regLe": "2026-12-18T14:15:08.799Z",
+   "regPar": "Max",
+   "majLe": "2026-12-18T14:15:08.799Z",
+   "auteur": "Max"
+  },
+  "plu:94046": {
+   "reg": "petite",
+   "regLe": "2026-12-10T20:50:01.433Z",
+   "regPar": "Nathan",
+   "majLe": "2026-12-10T20:50:01.433Z",
+   "auteur": "Nathan"
+  },
+  "cup:081159400021": {
+   "reg": "petite",
+   "regLe": "2026-12-23T18:55:00.597Z",
+   "regPar": "Max",
+   "majLe": "2026-12-23T18:55:00.597Z",
+   "auteur": "Max"
+  },
+  "plu:4093": {
+   "reg": "grosse",
+   "regLe": "2026-12-22T16:33:31.753Z",
+   "regPar": "Max",
+   "majLe": "2026-12-22T16:33:31.753Z",
+   "auteur": "Max"
+  },
+  "plu:41335": {
+   "reg": "grosse",
+   "regLe": "2026-12-22T16:33:47.273Z",
+   "regPar": "Max",
+   "majLe": "2026-12-22T16:33:47.273Z",
+   "auteur": "Max"
+  },
+  "plu:54662": {
+   "reg": "grosse",
+   "regLe": "2026-12-24T13:32:17.855Z",
+   "regPar": "Max",
+   "majLe": "2026-12-24T13:32:17.855Z",
+   "auteur": "Max"
+  },
+  "cup:062824217014": {
+   "reg": "petite",
+   "regLe": "2026-12-31T10:46:13.120Z",
+   "regPar": "Max",
+   "majLe": "2026-12-31T10:46:13.120Z",
+   "auteur": "Max"
+  },
+  "cup:005671910032": {
+   "spe": "grosse",
+   "speLe": "2026-12-24T13:37:14.665Z",
+   "spePar": "Max",
+   "majLe": "2026-12-31T16:30:06.181Z",
+   "auteur": "Max",
+   "reg": "petite",
+   "regLe": "2026-12-31T16:30:06.181Z",
+   "regPar": "Max"
+  },
+  "cup:003338314100": {
+   "spe": "grosse",
+   "speLe": "2026-12-24T13:37:57.193Z",
+   "spePar": "Max",
+   "majLe": "2026-12-24T13:37:57.193Z",
+   "auteur": "Max"
+  },
+  "plu:94061": {
+   "spe": "grosse",
+   "speLe": "2026-12-24T13:37:51.777Z",
+   "spePar": "Max",
+   "majLe": "2026-12-24T13:37:51.777Z",
+   "auteur": "Max"
+  },
+  "cup:077546291001": {
+   "reg": "grosse",
+   "regLe": "2026-12-24T13:38:30.253Z",
+   "regPar": "Max",
+   "majLe": "2026-12-24T13:38:30.253Z",
+   "auteur": "Max"
+  },
+  "cup:088804800083": {
+   "spe": "grosse",
+   "speLe": "2026-12-31T10:46:13.119Z",
+   "spePar": "Max",
+   "majLe": "2026-12-31T10:46:13.119Z",
+   "auteur": "Max"
+  },
+  "cup:088804800084": {
+   "spe": "grosse",
+   "speLe": "2026-12-31T10:46:13.120Z",
+   "spePar": "Max",
+   "majLe": "2026-12-31T10:46:13.120Z",
+   "auteur": "Max"
+  },
+  "cup:088804800057": {
+   "spe": "grosse",
+   "speLe": "2026-12-31T10:46:13.118Z",
+   "spePar": "Max",
+   "majLe": "2026-12-31T10:46:13.118Z",
+   "auteur": "Max"
+  },
+  "plu:4062": {
+   "reg": "grosse",
+   "regLe": "2026-12-31T10:46:13.119Z",
+   "regPar": "Max",
+   "majLe": "2026-12-31T10:46:13.119Z",
+   "auteur": "Max"
+  },
+  "cup:003338310402": {
+   "spe": "grosse",
+   "speLe": "2026-12-31T18:31:15.659Z",
+   "spePar": "Max",
+   "majLe": "2026-12-31T18:31:15.659Z",
+   "auteur": "Max"
+  },
+  "plu:94433": {
+   "spe": "grosse",
+   "speLe": "2026-12-31T18:31:26.490Z",
+   "spePar": "Max",
+   "majLe": "2026-12-31T18:31:26.490Z",
+   "auteur": "Max"
+  },
+  "plu:94959": {
+   "spe": "grosse",
+   "speLe": "2026-12-31T18:31:34.688Z",
+   "spePar": "Max",
+   "majLe": "2026-12-31T18:31:34.688Z",
+   "auteur": "Max"
+  },
+  "cup:003338310876": {
+   "reg": "petite",
+   "regLe": "2026-12-31T18:33:00.753Z",
+   "regPar": "Max",
+   "majLe": "2026-12-31T18:33:00.753Z",
+   "auteur": "Max"
+  },
+  "cup:008186400145": {
+   "reg": "grosse",
+   "regLe": "2026-12-04T16:07:25.344Z",
+   "regPar": "Max",
+   "majLe": "2026-12-04T16:07:25.344Z",
+   "auteur": "Max"
+  },
+  "cup:008186400144": {
+   "reg": "grosse",
+   "regLe": "2026-12-04T16:07:42.128Z",
+   "regPar": "Max",
+   "majLe": "2026-12-04T16:07:42.128Z",
+   "auteur": "Max"
+  },
+  "plu:4445": {
+   "spe": "grosse",
+   "speLe": "2026-12-04T16:50:42.844Z",
+   "spePar": "Max",
+   "majLe": "2026-12-04T16:50:42.844Z",
+   "auteur": "Max"
+  },
+  "cup:062755700017": {
+   "spe": "grosse",
+   "speLe": "2026-12-10T18:52:33.917Z",
+   "spePar": "Max",
+   "majLe": "2026-12-10T18:52:33.917Z",
+   "auteur": "Max"
+  },
+  "plu:71355": {
+   "reg": "petite",
+   "regLe": "2026-12-15T16:58:32.445Z",
+   "regPar": "Max",
+   "majLe": "2026-12-15T16:58:32.445Z",
+   "auteur": "Max"
+  },
+  "plu:4224": {
+   "spe": "grosse",
+   "speLe": "2026-12-15T17:01:08.202Z",
+   "spePar": "Max",
+   "majLe": "2026-12-15T17:01:08.202Z",
+   "auteur": "Max"
+  },
+  "plu:4045": {
+   "spe": "grosse",
+   "speLe": "2026-12-16T17:02:23.727Z",
+   "spePar": "Max",
+   "majLe": "2026-12-16T17:02:23.727Z",
+   "auteur": "Max"
+  },
+  "plu:94079": {
+   "reg": "petite",
+   "regLe": "2026-12-16T17:29:24.270Z",
+   "regPar": "Max",
+   "majLe": "2026-12-16T17:29:24.270Z",
+   "auteur": "Max"
+  }
+ }
+}

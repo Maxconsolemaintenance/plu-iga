@@ -233,67 +233,45 @@
   }
 
   /* =====================================================================
-     2. RÈGLE DE TAILLE D'ÉTIQUETTE (AUTO BANNER)
+     2. RÈGLE DE TAILLE D'ÉTIQUETTE (V13.7 — MÉMOIRE PARTAGÉE PAR PRODUIT)
      ===================================================================== */
-  var FRIGO_4C_RE = /\b(trempette|trempettes|hummus|houmous|guacamole|salsa|jus|smoothie|kombucha|cidre|vinaigrette|vinaigrettes|pesto|tofu|tempeh|kimchi|choucroute|soupe|potage|bol|parfait|yogourt|boisson|shot|elixir|limonade|the glace|tisane)\b/i;
-
-  function estException4C(item) {
-    var nomF = fold((item.nom || '') + ' ' + (item.format || ''));
-    var catF = fold(item.cat || '');
-    if (FRIGO_4C_RE.test(nomF)) return true;
-    if (catF.indexOf('jus') >= 0 || catF.indexOf('trempette') >= 0 || catF.indexOf('vinaigrette') >= 0 || catF.indexOf('4 c') >= 0 || catF.indexOf('4°c') >= 0) return true;
-    return false;
-  }
-
   function calculerEtiquette(item, mode) {
-    var plante = estPlanteItem(item.nom, item.cat, item.sousCategorie);
     var tagTypeChoisi = item.tagType ? (fold(item.tagType).indexOf('special') >= 0 ? 'Spécial' : (fold(item.tagType).indexOf('regulier') >= 0 ? 'Régulier' : '')) : '';
     var estSpe = tagTypeChoisi ? (tagTypeChoisi === 'Spécial') : (mode === 'speciaux' || !!item.special || (item.tagSousType && fold(item.tagSousType).indexOf('special') >= 0));
-
-    if (mode === 'tags' && item.tagTaille) {
-      var t = fold(item.tagTaille).indexOf('grosse') >= 0 ? 'Grosse' : 'Petite';
-      var ty = tagTypeChoisi || (estSpe ? 'Spécial' : 'Régulier');
-      var isSp = ty === 'Spécial';
-      return {
-        taille: t,
-        type: ty,
-        label: t + ' · ' + ty,
-        note: 'Selon le tag étiquette',
-        classe: t === 'Grosse' ? (isSp ? 'grosse-spe' : 'grosse-reg') : (isSp ? 'petite-spe' : 'petite-reg')
-      };
-    }
-
-    if (plante) {
-      return estSpe
-        ? { taille: 'Grosse', type: 'Spécial', label: 'Grosse · Spécial', note: 'Plantes & fleurs (toujours grosse étiquette)', classe: 'grosse-spe' }
-        : { taille: 'Grosse', type: 'Régulier', label: 'Grosse · Régulier', note: 'Plantes & fleurs (toujours grosse étiquette)', classe: 'grosse-reg' };
-    }
-
-    if (estSpe) {
-      if (estException4C(item)) {
-        return {
-          taille: 'Petite',
-          type: 'Spécial (4 °C)',
-          label: 'Petite · Spécial (4 °C)',
-          note: 'Exception frigo 4 °C (étalage serré)',
-          classe: 'petite-spe'
-        };
+    var typeKey = estSpe ? 'special' : 'regulier';
+    var res = null;
+    try {
+      if (window.SobeysUI && typeof window.SobeysUI.tailleEtiquette === 'function') {
+        res = window.SobeysUI.tailleEtiquette(item, typeKey);
       }
-      return {
-        taille: 'Grosse',
-        type: 'Spécial',
-        label: 'Grosse · Spécial',
-        note: 'Spécial de la semaine',
-        classe: 'grosse-spe'
-      };
+    } catch (e) {}
+    var tailleKey, source;
+    if (res && (res.taille === 'grosse' || res.taille === 'petite')) {
+      tailleKey = res.taille;
+      source = res.source || 'defaut';
+    } else {
+      var plante = estPlanteItem(item.nom, item.cat, item.sousCategorie);
+      tailleKey = plante ? 'grosse' : (estSpe ? 'grosse' : 'petite');
+      source = plante ? 'plante' : 'defaut';
     }
-
+    var t = tailleKey === 'grosse' ? 'Grosse' : 'Petite';
+    var ty = estSpe ? 'Spécial' : 'Régulier';
+    var note = source === 'memoire'
+      ? 'Taille mémorisée pour ce produit'
+      : (source === 'plante'
+        ? 'Plantes & fleurs (grosse par défaut)'
+        : (estSpe
+          ? 'Spécial de la semaine'
+          : (mode === 'fins' ? 'Fin de spécial → retour au régulier' : 'Changement de prix régulier')));
     return {
-      taille: 'Petite',
-      type: 'Régulier',
-      label: 'Petite · Régulier',
-      note: mode === 'fins' ? 'Fin de spécial → retour au régulier' : 'Changement de prix régulier',
-      classe: 'petite-reg'
+      taille: t,
+      tailleKey: tailleKey,
+      type: ty,
+      typeKey: typeKey,
+      source: source,
+      label: t + ' · ' + ty,
+      note: note,
+      classe: t === 'Grosse' ? (estSpe ? 'grosse-spe' : 'grosse-reg') : (estSpe ? 'petite-spe' : 'petite-reg')
     };
   }
 
@@ -795,6 +773,7 @@
 
     var it = L[state.index];
     var etiq = calculerEtiquette(it, state.mode);
+    var peutChangerTaille = !lectureSeule && (!window.SobeysUI || typeof window.SobeysUI.peutModifierTailleEtiquette !== "function" || window.SobeysUI.peutModifierTailleEtiquette(state.mode));
     var codes = codesBarresItem(it);
     var estF = estItemFait(it);
 
@@ -823,9 +802,9 @@
 
     stage.innerHTML =
       '<div class="v12-t-card' + (estF ? ' fait' : '') + '">' +
-        '<div class="v12-t-banner ' + etiq.classe + '" id="v12TBanner">' +
-          '<div class="v12-t-blab">🏷️ ' + esc(etiq.label) + '</div>' +
-          '<div class="v12-t-bnote">' + esc(etiq.note) + '</div>' +
+        '<div class="v12-t-banner ' + etiq.classe + (peutChangerTaille ? ' v12-t-banner-edit' : '') + '" id="v12TBanner"' + (peutChangerTaille ? ' role="button" tabindex="0" title="Toucher pour basculer Petite / Grosse"' : '') + '>' +
+          '<div class="v12-t-blab">🏷️ ' + esc(etiq.label) + (peutChangerTaille ? ' <span class="v12-t-bsw">⇄</span>' : '') + '</div>' +
+          '<div class="v12-t-bnote">' + esc(etiq.note) + (peutChangerTaille ? ' · Touche pour changer' : '') + '</div>' +
         '</div>' +
         '<div class="v12-t-nom">' + esc(it.nom) + '</div>' +
         '<div class="v12-t-meta">' +
@@ -839,6 +818,16 @@
         '<div class="v12-t-hint">← Glisse vers la gauche ou touche le bouton du bas</div>' +
       '</div>';
 
+    var bannerEl = $('v12TBanner');
+    if (bannerEl && peutChangerTaille) {
+      bannerEl.addEventListener('click', function () {
+        if (window.SobeysUI && typeof window.SobeysUI.changerTailleEtiquette === 'function') {
+          window.SobeysUI.changerTailleEtiquette(it, etiq.typeKey, null, { mode: state.mode }).then(function () {
+            rendreTournee();
+          });
+        }
+      });
+    }
     codes.forEach(function (c, i) {
       var svg = $('v12TBc' + i);
       if (!svg || !window.JsBarcode) return;
@@ -991,7 +980,7 @@
       '.v12-t-card{width:100%;max-width:460px;background:#1a1a1a;border:1px solid #303030;border-radius:14px;padding:12px 14px;box-shadow:0 4px 18px rgba(0,0,0,.45)}' +
       '.v12-t-card.fait{opacity:.78;border-color:#2e7d32}' +
       '.v12-t-banner{border-radius:10px;padding:9px 12px;margin-bottom:10px;text-align:center}' +
-      '.v12-t-banner.grosse-spe{background:linear-gradient(135deg,#b71c1c,#e53935);color:#fff;border:1px solid #ff8a80}' +
+      '.v12-t-banner-edit{cursor:pointer;user-select:none}.v12-t-banner-edit:active{transform:scale(.99)}.v12-t-bsw{font-size:.82em;opacity:.85} .v12-t-banner.grosse-spe{background:linear-gradient(135deg,#b71c1c,#e53935);color:#fff;border:1px solid #ff8a80}' +
       '.v12-t-banner.petite-spe{background:linear-gradient(135deg,#e65100,#f57c00);color:#fff;border:1px solid #ffcc80}' +
       '.v12-t-banner.petite-reg{background:linear-gradient(135deg,#1565c0,#1976d2);color:#fff;border:1px solid #90caf9}' +
       '.v12-t-banner.grosse-reg{background:linear-gradient(135deg,#2e7d32,#388e3c);color:#fff;border:1px solid #a5d6a7}' +
@@ -1057,7 +1046,6 @@
     fermer: fermerTournee,
     calculerEtiquette: calculerEtiquette,
     estPlante: estPlanteItem,
-    estException4C: estException4C,
     injecterPhotoPlante: injecterPhotoPlante,
     codesBarres: codesBarresItem,
     argentCents: argentCents,

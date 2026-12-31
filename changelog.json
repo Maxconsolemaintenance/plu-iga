@@ -11234,5 +11234,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mybkwstl_2u8qmp",
+  "d": "2026-12-31T13:07:40.137Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé ZUCCHINI VERT BIO 9KG/1KG",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-31|9505|c:3304>3696|r:659>769|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-31T13:07:40.133Z",
+     "auteur": "Max",
+     "cmd": "9505",
+     "_id": "h_13frb4v",
+     "importId": "2026-12-29T08:15:45-08296"
+    },
+    "l": "Prix changé ZUCCHINI VERT BIO 9KG/1KG"
+   }
+  ],
+  "ch": {
+   "Prix changé ZUCCHINI VERT BIO 9KG/1KG": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

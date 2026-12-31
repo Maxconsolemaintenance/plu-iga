@@ -11498,5 +11498,94 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mybs54rv_168w5x",
+  "d": "2026-12-31T16:30:06.187Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur KIWIS VERT BIO 12/454G ; Étiquette par défaut du produit CUP 005671910032 : dernier type ; Étiquette par défaut du produit CUP 005671910032 : date (+1)",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1e399po",
+     "tags",
+     "[instanceId=a_20261231163006fitt]"
+    ],
+    "k": "+",
+    "n": {
+     "tagId": "etiquette",
+     "taille": "petite",
+     "type": "regulier",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-31T16:30:06.181Z",
+     "cleProduit": "cup:005671910032",
+     "instanceId": "a_20261231163006fitt",
+     "creePar": "Max"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur KIWIS VERT BIO 12/454G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:005671910032",
+     "dernierType"
+    ],
+    "k": "~",
+    "o": "special",
+    "n": "regulier",
+    "l": "Étiquette par défaut du produit CUP 005671910032 : dernier type"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:005671910032",
+     "le"
+    ],
+    "k": "~",
+    "o": "2026-12-24T13:07:56.826Z",
+    "n": "2026-12-31T16:30:06.181Z",
+    "l": "Étiquette par défaut du produit CUP 005671910032 : date"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:005671910032",
+     "regulier"
+    ],
+    "k": "+",
+    "n": {
+     "taille": "petite",
+     "par": "Max",
+     "le": "2026-12-31T16:30:06.181Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 005671910032 : régulier"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Petite · Régulier) » sur KIWIS VERT BIO 12/454G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 005671910032 : dernier type": [
+    "special",
+    "regulier"
+   ],
+   "Étiquette par défaut du produit CUP 005671910032 : date": [
+    "2026-12-24T13:07:56.826Z",
+    "2026-12-31T16:30:06.181Z"
+   ],
+   "Étiquette par défaut du produit CUP 005671910032 : régulier": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -1,15 +1,15 @@
 {
-  "version": "13.5",
-  "build": 47,
-  "publishedAt": "2026-12-31T10:53:41.727Z",
+  "version": "13.6",
+  "build": 48,
+  "publishedAt": "2026-12-31T14:36:05.068Z",
   "files": {
-    "IGA_PLU.html": "8c1ddebb91aacd08194b293cd1dca980aa421fbe23b11e0ec14893505ad0be47",
-    "sobeys-lib/sobeys-ui.js": "6fb8ee69dee09c25a69984dd50ad6f59603c093b7af9714e4345b7eaf1f63f46",
+    "IGA_PLU.html": "5dff5f19c03d8eb5a08b26f669e3ba1123ac6c8154cf6323a2610594468daa02",
+    "sobeys-lib/sobeys-ui.js": "eba82e2a1ae27a92e696575fdcb569549474763cd6bb904dc0afadee5f18324b",
     "sobeys-lib/bottin-tags.js": "4e87601cd8f47f684f15c5836bc93f90796a9a1474ddcf44fb6136056f0fadb3",
     "sobeys-lib/plu-v10-core.js": "8e2ea233d53c45e035fb322e88b7c3ac2ac7d94c6ea3cc118aeac052cbfcec2c",
-    "test-sobeys/index.html": "219ba57b4ec105818c3ff566dd575ea29b97ed3f0f8fd9545525e1fe9c99fd38",
+    "test-sobeys/index.html": "de6878dfd906e8a13337b95a6cb4ef527266eb794ade901487d4cd30b9f4789d",
     "sobeys-lib/catalogue-complet.js": "77647fb86c418f470c08286471a5af9d0db42aa4294227abd7ffb651c3a8a405",
-    "sobeys-lib/v12-tournee.js": "4b55b077f713c1b9645981356d14cc828ebba7e1e03ffe693b1ad1e964cd4509",
+    "sobeys-lib/v12-tournee.js": "15b4049bd36412ce1c325d2ff4ece317555407d36823791f36c80ea2f726969c",
     "sobeys-lib/v13-pdf-catalogue.js": "3474236570fcff7032c2b29dc2fb484cca9c00a1305311b8610a2817fcd16d32",
     "sobeys-lib/bottin-import.js": "261173da9402b32bbc34bf09e4d725427a7c9caf83d3359d21fdfb26a8e480f6",
     "sobeys/catalogue-complet.json": "c34efd65222599049437f5723171e71cc259443368a8e8954a0daef0fc141670"

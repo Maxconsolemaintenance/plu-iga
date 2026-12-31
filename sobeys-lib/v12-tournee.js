@@ -42,6 +42,67 @@
     }
     return String((10 - t % 10) % 10);
   }
+  /* V13.6 : conversion CUP Sobeys -> code tapé par le scanneur, identique à la fiche.
+     Utilise la fonction de la fiche (sobeys-ui.js) ; copie de secours identique si indisponible. */
+  function codeUniteFiche(cup) {
+    try {
+      if (window.SobeysUI && typeof window.SobeysUI.codeUnite === 'function') return window.SobeysUI.codeUnite(cup);
+    } catch (e) {}
+    var d = digits(cup);
+    if (d.length !== 12) return null;
+    function ctrl(corps) {
+      var s = 0;
+      for (var i = 0; i < corps.length; i++) s += Number(corps[corps.length - 1 - i]) * (i % 2 === 0 ? 3 : 1);
+      return String((10 - s % 10) % 10);
+    }
+    if (d[0] === '0') { var u = d.slice(1); return { scan: u + ctrl(u), type: 'UPC-A', format: 'UPC' }; }
+    return { scan: d + ctrl(d), type: 'EAN-13', format: 'EAN13' };
+  }
+  /* V13.6 : même choix du CUP balance PLU que la fiche (htmlCodesOfficiels de sobeys-ui.js). */
+  function estCupBalancePlu(c) {
+    var d = digits(c);
+    return d.length === 12 && d.slice(0, 2) === '02' && d.slice(-5) === '00000';
+  }
+  function cupBalanceFiche(item, plu) {
+    var cupPlu = null;
+    try {
+      var P = (0, eval)('typeof P !== "undefined" && Array.isArray(P) ? P : []');
+      var prod = trouverProduitP(item.plu, item.cup, item.nom);
+      var L = [];
+      if (prod && window.SobeysUI && typeof window.SobeysUI.lignesDe === 'function') L = window.SobeysUI.lignesDe(prod) || [];
+      for (var i = 0; i < L.length && !cupPlu; i++) {
+        var x = L[i] || {}, v = x.vente || {};
+        if (v.pluCup) cupPlu = v.pluCup;
+        if (!cupPlu) {
+          var cs = [x.cup, x.cupAlt];
+          for (var j = 0; j < cs.length; j++) if (cs[j] && estCupBalancePlu(cs[j])) { cupPlu = cs[j]; break; }
+        }
+      }
+      if (!cupPlu && prod && prod.c && estCupBalancePlu(prod.c)) cupPlu = prod.c;
+    } catch (e) {}
+    if (!cupPlu && item.cup && estCupBalancePlu(item.cup)) cupPlu = item.cup;
+    return cupPlu || ('02-' + String(plu).padStart(5, '0') + '-00000');
+  }
+  function lignesFicheProduit(item) {
+    try {
+      var prod = trouverProduitP(item.plu, item.cup, item.nom);
+      if (prod && window.SobeysUI && typeof window.SobeysUI.lignesDe === 'function') return { prod: prod, L: window.SobeysUI.lignesDe(prod) || [] };
+      return { prod: prod, L: [] };
+    } catch (e) { return { prod: null, L: [] }; }
+  }
+  function cupEmballageFiche(item) {
+    var upcBrut = null;
+    var f = lignesFicheProduit(item);
+    for (var i = 0; i < f.L.length; i++) {
+      var x = f.L[i] || {}, v = x.vente || {};
+      var cs = [v.upc, x.cup, x.cupAlt];
+      for (var j = 0; j < cs.length; j++) if (cs[j] && !estCupBalancePlu(cs[j])) { upcBrut = cs[j]; break; }
+      if (upcBrut) break;
+    }
+    if (!upcBrut && f.prod && f.prod.c && !estCupBalancePlu(f.prod.c)) upcBrut = f.prod.c;
+    if (!upcBrut && item.cup && !estCupBalancePlu(item.cup) && !f.L.length) upcBrut = item.cup;
+    return upcBrut || '';
+  }
   function pluDeCode(code) {
     var s = String(code == null ? '' : code).trim();
     var m = /^(\d\d)-(\d{5})-(\d{5})$/.exec(s);
@@ -246,23 +307,46 @@
       vus[o.valeur] = 1;
       out.push(o);
     }
-    var cupRaw = item.cup || '';
+    /* V13.6 : même CUP d'emballage que la fiche (vente.upc, cup, cupAlt non balance), même si
+       l'article de la tournée ne porte que le CUP balance 02-XXXXX-00000. */
+    var cupRaw = cupEmballageFiche(item);
     var cupD = digits(cupRaw);
     var cupEstPlu = !!pluDeCode(cupRaw);
     if (cupD && !cupEstPlu) {
-      var d = cupD;
-      if (d.length === 14 && d[0] === '0') d = d.slice(1);
-      if (d.length === 13 && d[0] === '0') ajout({ type: 'cup', titre: '🏷️ CUP unitaire (UPC-A)', valeur: d.slice(1), format: 'UPC', texte: d.slice(1) });
-      else if (d.length === 13) ajout({ type: 'cup', titre: '🏷️ CUP unitaire (EAN-13)', valeur: d, format: 'EAN13', texte: d });
-      else if (d.length === 12) ajout({ type: 'cup', titre: '🏷️ CUP unitaire (UPC-A)', valeur: d, format: 'UPC', texte: d });
-      else if (d.length === 8) ajout({ type: 'cup', titre: '🏷️ CUP unitaire (EAN-8)', valeur: d, format: 'EAN8', texte: d });
-      else if (d.length >= 6) ajout({ type: 'cup', titre: '🏷️ CUP unitaire', valeur: d, format: 'CODE128', texte: d });
+      /* V13.6 : même conversion que la fiche produit (SobeysUI.codeUnite), pour que le
+         scanneur tape exactement le même code dans la tournée et dans la fiche. */
+      var u = codeUniteFiche(cupRaw);
+      if (u && u.scan) {
+        if (u.format === 'EAN13') ajout({ type: 'cup', titre: '🏷️ CUP unitaire (EAN-13)', valeur: u.scan, format: 'EAN13', texte: u.scan });
+        else ajout({ type: 'cup', titre: '🏷️ CUP unitaire (UPC-A)', valeur: u.scan, format: 'UPC', texte: u.scan });
+      } else if (cupD.length >= 6) {
+        ajout({ type: 'cup', titre: '🏷️ CUP unitaire', valeur: cupD, format: 'CODE128', texte: cupD });
+      }
     }
-    var plu = String(item.plu || pluDeCode(cupRaw) || '').trim().replace(/^0+/, '');
+    var plu = String(item.plu || '').trim();
+    if (!plu) {
+      /* V13.6 : même PLU que la fiche (vente.plu / plu de la ligne du bottin), sinon celui du CUP balance. */
+      var fPlu = lignesFicheProduit(item);
+      for (var ip = 0; ip < fPlu.L.length && !plu; ip++) {
+        var xp = fPlu.L[ip] || {}, vp = xp.vente || {};
+        if (vp.plu || xp.plu) plu = String(vp.plu || xp.plu).trim();
+      }
+      if (!plu && fPlu.prod && fPlu.prod.p) plu = String(fPlu.prod.p).trim();
+    }
+    if (!plu) plu = String(pluDeCode(item.cup) || pluDeCode(cupRaw) || '').trim();
+    plu = plu.replace(/^0+/, '');
     if (plu && /^\d{4,5}$/.test(plu)) {
-      var corps = '02' + plu.padStart(5, '0') + '00000';
-      var upc = corps + controleUpc(corps);
-      ajout({ type: 'plu-upc', titre: '🍋 Code PLU UPC-A', valeur: upc, format: 'UPC', texte: upc, sous: '02-' + plu.padStart(5, '0') + '-00000' });
+      /* V13.6 : le code PLU UPC-A vient du CUP balance officiel (vente.pluCup / cup 02-XXXXX-00000),
+         comme sur la fiche ; le PLU de caisse peut être différent (ex. PLU 4012, CUP 02-03154-00000). */
+      var cp = cupBalanceFiche(item, plu);
+      var uPlu = codeUniteFiche(cp);
+      var sous = cp;
+      if (!uPlu) {
+        var corps = '02' + plu.padStart(5, '0') + '00000';
+        uPlu = { scan: corps + controleUpc(corps), format: 'UPC' };
+        sous = '02-' + plu.padStart(5, '0') + '-00000';
+      }
+      ajout({ type: 'plu-upc', titre: '🍋 Code PLU UPC-A', valeur: uPlu.scan, format: uPlu.format || 'UPC', texte: uPlu.scan, sous: sous });
       ajout({ type: 'plu', titre: 'PLU', valeur: 'PLU:' + plu, barcode: plu, format: 'CODE128', texte: plu });
     }
     return out.slice(0, 3);

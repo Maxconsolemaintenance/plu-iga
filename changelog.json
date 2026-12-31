@@ -11333,5 +11333,38 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mybkyakn_5i91lf",
+  "d": "2026-12-31T13:08:49.799Z",
+  "u": "Max",
+  "a": "prix",
+  "f": "sobeys/prix-changes.json",
+  "t": "prix",
+  "r": "Prix changé CARROTES COUPE FRANCAIS 24X284G",
+  "det": [
+   {
+    "c": [
+     "faits",
+     "2026-12-31|32534|c:3762>4290|r:249>299|s:"
+    ],
+    "k": "+",
+    "n": {
+     "fait": true,
+     "faitLe": "2026-12-31T13:08:49.789Z",
+     "auteur": "Max",
+     "cmd": "32534",
+     "_id": "h_if2sj1",
+     "importId": "2026-12-29T08:15:45-08296"
+    },
+    "l": "Prix changé CARROTES COUPE FRANCAIS 24X284G"
+   }
+  ],
+  "ch": {
+   "Prix changé CARROTES COUPE FRANCAIS 24X284G": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

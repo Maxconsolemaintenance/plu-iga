@@ -11788,5 +11788,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mybwj26s_4rm3fu",
+  "d": "2026-12-31T18:32:54.484Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur PAMPLEMOUSSE BIO 6/1.36KG ; Étiquette par défaut du produit CUP 003338310876",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_469668"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_469668",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "regulier",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-31T18:32:54.481Z",
+       "cleProduit": "cup:003338310876",
+       "instanceId": "a_20261231183254yjuu",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-31T18:32:54.481Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur PAMPLEMOUSSE BIO 6/1.36KG"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:003338310876"
+    ],
+    "k": "+",
+    "n": {
+     "regulier": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-31T18:32:54.481Z"
+     },
+     "dernierType": "regulier",
+     "par": "Max",
+     "le": "2026-12-31T18:32:54.481Z"
+    },
+    "l": "Étiquette par défaut du produit CUP 003338310876"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Régulier) » sur PAMPLEMOUSSE BIO 6/1.36KG": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 003338310876": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

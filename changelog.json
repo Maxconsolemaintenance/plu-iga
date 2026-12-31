@@ -11654,5 +11654,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mybwh6am_247ej3",
+  "d": "2026-12-31T18:31:26.494Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur ANANAS BIO 6-8 7/1UN ; Étiquette par défaut du produit PLU 94433",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_1ipvyob"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "h_1ipvyob",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-31T18:31:26.490Z",
+       "cleProduit": "plu:94433",
+       "instanceId": "a_20261231183126uy8b",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-31T18:31:26.490Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur ANANAS BIO 6-8 7/1UN"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:94433"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-31T18:31:26.490Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-31T18:31:26.490Z"
+    },
+    "l": "Étiquette par défaut du produit PLU 94433"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur ANANAS BIO 6-8 7/1UN": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit PLU 94433": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

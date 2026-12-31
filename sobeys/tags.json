@@ -1084,9 +1084,23 @@
      "cleProduit": "cup:066199900250",
      "instanceId": "a_2026121714331459m9",
      "creePar": "Max"
+    },
+    {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-31T18:33:39.393Z",
+     "cleProduit": "cup:066199900250",
+     "instanceId": "a_20261231183339bkmf",
+     "creePar": "Max"
     }
    ],
-   "majLe": "2026-12-18T14:15:11.029Z"
+   "majLe": "2026-12-31T18:33:39.393Z"
   },
   "h_1bqqtuu": {
    "_id": "h_1bqqtuu",
@@ -3208,13 +3222,13 @@
   },
   "cup:066199900250": {
    "special": {
-    "taille": "petite",
+    "taille": "grosse",
     "par": "Max",
-    "le": "2026-12-17T14:33:14.213Z"
+    "le": "2026-12-31T18:33:39.393Z"
    },
    "dernierType": "special",
    "par": "Max",
-   "le": "2026-12-17T14:33:14.213Z"
+   "le": "2026-12-31T18:33:39.393Z"
   },
   "plu:4053": {
    "regulier": {

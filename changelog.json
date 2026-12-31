@@ -11960,5 +11960,93 @@
     "2026-12-31T18:33:00.753Z"
    ]
   }
+ },
+ {
+  "id": "j_mybwk0ue_66zyvy",
+  "d": "2026-12-31T18:33:39.398Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur POIREAUX HACHES 12/250G ; Étiquette par défaut du produit CUP 066199900250 : spécial › taille ; Étiquette par défaut du produit CUP 066199900250 : spécial › date (+1)",
+  "det": [
+   {
+    "c": [
+     "items",
+     "h_11l767",
+     "tags",
+     "[instanceId=a_20261231183339bkmf]"
+    ],
+    "k": "+",
+    "n": {
+     "tagId": "etiquette",
+     "taille": "grosse",
+     "type": "special",
+     "note": "",
+     "fait": false,
+     "faitLe": null,
+     "retire": false,
+     "auteur": "Max",
+     "majLe": "2026-12-31T18:33:39.393Z",
+     "cleProduit": "cup:066199900250",
+     "instanceId": "a_20261231183339bkmf",
+     "creePar": "Max"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur POIREAUX HACHES 12/250G"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:066199900250",
+     "special",
+     "taille"
+    ],
+    "k": "~",
+    "o": "petite",
+    "n": "grosse",
+    "l": "Étiquette par défaut du produit CUP 066199900250 : spécial › taille"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:066199900250",
+     "special",
+     "le"
+    ],
+    "k": "~",
+    "o": "2026-12-17T14:33:14.213Z",
+    "n": "2026-12-31T18:33:39.393Z",
+    "l": "Étiquette par défaut du produit CUP 066199900250 : spécial › date"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "cup:066199900250",
+     "le"
+    ],
+    "k": "~",
+    "o": "2026-12-17T14:33:14.213Z",
+    "n": "2026-12-31T18:33:39.393Z",
+    "l": "Étiquette par défaut du produit CUP 066199900250 : date"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur POIREAUX HACHES 12/250G": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit CUP 066199900250 : spécial › taille": [
+    "petite",
+    "grosse"
+   ],
+   "Étiquette par défaut du produit CUP 066199900250 : spécial › date": [
+    "2026-12-17T14:33:14.213Z",
+    "2026-12-31T18:33:39.393Z"
+   ],
+   "Étiquette par défaut du produit CUP 066199900250 : date": [
+    "2026-12-17T14:33:14.213Z",
+    "2026-12-31T18:33:39.393Z"
+   ]
+  }
  }
 ]

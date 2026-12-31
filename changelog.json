@@ -11721,5 +11721,72 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_mybwhcmb_3n67n2",
+  "d": "2026-12-31T18:31:34.691Z",
+  "u": "Max",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur MANGUES BIOLOGIQUE 10/1UN ; Étiquette par défaut du produit PLU 94959",
+  "det": [
+   {
+    "c": [
+     "items",
+     "p_235269"
+    ],
+    "k": "+",
+    "n": {
+     "_id": "p_235269",
+     "tags": [
+      {
+       "tagId": "etiquette",
+       "taille": "grosse",
+       "type": "special",
+       "note": "",
+       "fait": false,
+       "faitLe": null,
+       "retire": false,
+       "auteur": "Max",
+       "majLe": "2026-12-31T18:31:34.688Z",
+       "cleProduit": "plu:94959",
+       "instanceId": "a_20261231183134qozt",
+       "creePar": "Max"
+      }
+     ],
+     "majLe": "2026-12-31T18:31:34.688Z"
+    },
+    "l": "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur MANGUES BIOLOGIQUE 10/1UN"
+   },
+   {
+    "c": [
+     "defautsEtiquette",
+     "plu:94959"
+    ],
+    "k": "+",
+    "n": {
+     "special": {
+      "taille": "grosse",
+      "par": "Max",
+      "le": "2026-12-31T18:31:34.688Z"
+     },
+     "dernierType": "special",
+     "par": "Max",
+     "le": "2026-12-31T18:31:34.688Z"
+    },
+    "l": "Étiquette par défaut du produit PLU 94959"
+   }
+  ],
+  "ch": {
+   "Tag « 🏷️ Étiquette à remplacer (Grosse · Spécial) » sur MANGUES BIOLOGIQUE 10/1UN": [
+    "∅",
+    "(ajouté)"
+   ],
+   "Étiquette par défaut du produit PLU 94959": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

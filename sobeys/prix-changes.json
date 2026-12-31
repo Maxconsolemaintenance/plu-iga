@@ -522,7 +522,16 @@
   "hausseVendant": 9,
   "baisseVendant": 3
  },
- "faits": {},
+ "faits": {
+  "2026-12-31|8118|c:3308>3510|r:659>769|s:": {
+   "fait": true,
+   "faitLe": "2026-12-31T13:07:24.940Z",
+   "auteur": "Max",
+   "cmd": "8118",
+   "_id": "h_1hj3idt",
+   "importId": "2026-12-29T08:15:45-08296"
+  }
+ },
  "vide": false,
  "raison": "compare"
 }

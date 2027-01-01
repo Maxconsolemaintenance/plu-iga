@@ -113,8 +113,8 @@ async function openPage(ctx, pagePath = 'IGA_PLU.html') {
 
   // Verify version string 13.7
   const title = await page.title();
-  assert.ok(title.includes('13.7'), 'Title should be 13.7, got: ' + title);
-  ok('Version 13.7 in title');
+  assert.ok(title.includes('13.8'), 'Title should be 13.7, got: ' + title);
+  ok('Version 13.8 in title');
 
   // Test defaults & rules via real app functions + UI
   const defaults = await page.evaluate(() => {

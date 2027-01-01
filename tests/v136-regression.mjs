@@ -137,9 +137,9 @@ for (const pagePath of ['IGA_PLU.html', 'test-sobeys/index.html']) {
     const { ctx, page, errors } = await open(pagePath, width);
     const label = `${pagePath} ${width}px`;
     const ver = await page.evaluate(() => ({ t: document.title, v: document.querySelector('#v113Ver')?.textContent }));
-    assert.match(ver.t, /Version 13\.7/);
-    assert.equal(ver.v, 'v13.7');
-    ok(label + ' version 13.7');
+    assert.match(ver.t, /Version 13\.8/);
+    assert.equal(ver.v, 'v13.8');
+    ok(label + ' version 13.8');
     await check669611(page, label);
     if (width === 390) await compareAllCodes(page, label);
     await openPrix(page);

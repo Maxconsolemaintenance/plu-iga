@@ -954,7 +954,7 @@
       var codeEl = document.getElementById('sobAssocCode');
       var code = codeEl ? codeEl.value : '';
       var hits = resultatsCode(code);
-      if (!hits.length) return;
+      if (!hits.length) { m.dataset.ccTraite = '1'; return; }
       m.dataset.ccTraite = '1';
       var fermer = document.getElementById('sobAssocFermerB');
       if (fermer) fermer.click(); else m.hidden = true;

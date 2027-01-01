@@ -1,18 +1,19 @@
 {
-  "version": "13.8",
-  "build": 50,
-  "publishedAt": "2027-01-01T20:11:57.539Z",
+  "version": "14.0",
+  "build": 51,
+  "publishedAt": "2027-01-01T23:44:48.047Z",
   "files": {
-    "IGA_PLU.html": "64f9394c042782fed257c2a8793cde791c9e29633649f0ccebd25089fbf51337",
-    "sobeys-lib/sobeys-ui.js": "c30f99da5399c170d33e02026b1f641c5e43aa1c8c993d42012a4d4a4a1665ab",
+    "IGA_PLU.html": "75f0dd63ca4645128d867064a0cfd3f0bb90f6e216b30e8df09d74a5f0cfa5a7",
+    "sobeys-lib/sobeys-ui.js": "671ebc4a0d5ee3e041999b7f7ee04256205ad1f763986d2ef42e897c8068afa1",
     "sobeys-lib/bottin-tags.js": "4e87601cd8f47f684f15c5836bc93f90796a9a1474ddcf44fb6136056f0fadb3",
     "sobeys-lib/plu-v10-core.js": "8e2ea233d53c45e035fb322e88b7c3ac2ac7d94c6ea3cc118aeac052cbfcec2c",
-    "test-sobeys/index.html": "c9f72cba9f3f87e55fbe50beb38cac55e6cffdbda4669b1df15d1bba458f3504",
-    "sobeys-lib/catalogue-complet.js": "87305f236fdaf9df9102b55dc13b6a5c997094ed95f0fe19bab433a2d251e419",
-    "sobeys-lib/v12-tournee.js": "fa00adf6bdf98a25ef2c27ecd181fa0b02798d4de07e33008aa43bea658f5769",
-    "sobeys-lib/v13-pdf-catalogue.js": "3474236570fcff7032c2b29dc2fb484cca9c00a1305311b8610a2817fcd16d32",
+    "test-sobeys/index.html": "40a168e177cf65927882a947a1e01ad4507f004c9ce6517884767ebcd239a871",
+    "sobeys-lib/catalogue-complet.js": "54c946622e10debbebe3ffb0b60a5a05cb5147acd96529072e5658f400a2d0b1",
+    "sobeys-lib/v12-tournee.js": "e62c05bf39168a801269f8c3c093a2e7320df076d13a6b6e8d3cfa524d13344c",
+    "sobeys-lib/v13-pdf-catalogue.js": "1206ec1b752b56381e7525720b9023e02f7ecfabf0caa76061cc8388e3e20e45",
     "sobeys-lib/bottin-import.js": "261173da9402b32bbc34bf09e4d725427a7c9caf83d3359d21fdfb26a8e480f6",
     "sobeys/catalogue-complet.json": "c34efd65222599049437f5723171e71cc259443368a8e8954a0daef0fc141670",
-    "sobeys-lib/bottin-partage.js": "7bf8985800d37b53749adbd3a5845d0bfe940c817396e04f20580ea82c4e80f2"
+    "sobeys-lib/bottin-partage.js": "7bf8985800d37b53749adbd3a5845d0bfe940c817396e04f20580ea82c4e80f2",
+    "sobeys-lib/v14-ui.js": "711b7ef3e66bdb6310587189dfec939bf3ef3e9d506b00d3312bc52e3304ae74"
   }
 }

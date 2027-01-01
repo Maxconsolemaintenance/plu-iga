@@ -113,8 +113,8 @@ async function openPage(ctx, pagePath = 'IGA_PLU.html') {
 
   // Verify version string 13.7
   const title = await page.title();
-  assert.ok(title.includes('13.8'), 'Title should be 13.7, got: ' + title);
-  ok('Version 13.8 in title');
+  assert.ok(title.includes('14.0'), 'Title should be 13.7, got: ' + title);
+  ok('Version 14.0 in title');
 
   // Test defaults & rules via real app functions + UI
   const defaults = await page.evaluate(() => {
@@ -325,9 +325,9 @@ for (const width of [360, 412]) {
   const { page, errors } = await openPage(ctx, 'IGA_PLU.html');
 
   // 1) Prix changés
-  await page.click('.screen.active .mode-tab[data-mode="prix"]');
+  await page.click('#v14Nav .v14-tab[data-v14="etiquettes"]');
   await page.waitForSelector('#sobprix.active');
-  await page.click('#sobPrixModeReg');
+  await page.click('.screen.active .v14-etq-tab[data-sub="reg"]');
   await page.evaluate(() => { const v = document.getElementById('sobPrixVue'); if (v) { v.value = 'tous'; v.dispatchEvent(new Event('change')); } });
   await page.waitForSelector('#sobPrixList [data-etq-toggle]');
   const prixPillBefore = await page.locator('#sobPrixList [data-etq-toggle]').first().textContent();
@@ -338,7 +338,7 @@ for (const width of [360, 412]) {
   ok('UI tap-to-toggle in Prix changés card verified (' + prixPillBefore.trim() + ' -> ' + prixPillAfter.trim() + ')');
 
   // 2) Fins de spéciaux
-  await page.click('#sobPrixModeFin');
+  await page.click('.screen.active .v14-etq-tab[data-sub="fins"]');
   await page.waitForSelector('#sobPrixList [data-etq-toggle]');
   const fBefore = await page.locator('#sobPrixList [data-etq-toggle]').first().textContent();
   await page.locator('#sobPrixList [data-etq-toggle]').first().click();
@@ -348,7 +348,7 @@ for (const width of [360, 412]) {
   ok('UI tap-to-toggle in Fins de spéciaux card verified (' + fBefore.trim() + ' -> ' + fAfter.trim() + ')');
 
   // 3) Spéciaux
-  await page.click('.screen.active .mode-tab[data-mode="speciaux"]');
+  await page.click('.screen.active .v14-etq-tab[data-sub="speciaux"]');
   await page.waitForSelector('#sobspe.active');
   await page.waitForSelector('#sobSpeList [data-etq-toggle]');
   const sBefore = await page.locator('#sobSpeList [data-etq-toggle]').first().textContent();
@@ -359,7 +359,7 @@ for (const width of [360, 412]) {
   ok('UI tap-to-toggle in Spéciaux card verified (' + sBefore.trim() + ' -> ' + sAfter.trim() + ')');
 
   // 4) Tags
-  await page.click('.screen.active .mode-tab[data-mode="tags"]');
+  await page.click('.screen.active .v14-etq-tab[data-sub="tags"]');
   await page.waitForSelector('#sobtags.active');
   await page.evaluate(() => { const v = document.getElementById('sobTagsVue'); if (v) { v.value = 'tous'; v.dispatchEvent(new Event('change')); } });
   await page.waitForSelector('#sobTagsList [data-etq-toggle]');
@@ -371,7 +371,7 @@ for (const width of [360, 412]) {
   ok('UI tap-to-toggle in Tags list verified (' + tBefore.trim() + ' -> ' + tAfter.trim() + ')');
 
   // 5) Consultation-only past week
-  await page.click('.screen.active .mode-tab[data-mode="prix"]');
+  await page.click('#v14Nav .v14-tab[data-v14="etiquettes"]');
   await page.waitForSelector('#sobprix.active');
   await page.evaluate(() => window.SobeysUI.choisirSemaine('2026-12-24'));
   await page.waitForTimeout(2500);

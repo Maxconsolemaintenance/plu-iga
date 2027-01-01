@@ -1,0 +1,704 @@
+/* PLU IGA V14.0 — Refonte visuelle 5 onglets, 8 correctifs, clavier uniforme */
+(function () {
+  'use strict';
+  if (window.__v14UiLoaded) return;
+  window.__v14UiLoaded = true;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var lastEtiqSub = 'fins'; // 'fins' | 'reg' | 'speciaux' | 'tags'
+  var kbdOpen = false;
+  var kbdTimer = null;
+
+  /* =========================================================================
+     1. DESIGN SYSTEM CSS V14.0 (pro, léger, contrasté, zones >= 44px)
+     ========================================================================= */
+  var css = [
+    ':root{--v14-bg:#0d1117;--v14-card:#151b23;--v14-card2:#1b222c;--v14-border:#26303d;--v14-text:#f0f6fc;--v14-muted:#8b949e;--v14-green:#22c55e;--v14-green-dk:#16a34a;--v14-blue:#2563eb;--v14-amber:#f59e0b;--v14-red:#ef4444;--v113h:48px;--v14-navh:62px;--v14-vh:100dvh}',
+    'html,body{background:var(--v14-bg)!important;color:var(--v14-text)!important;-webkit-tap-highlight-color:transparent;overflow-x:hidden;max-width:100vw}',
+    'body{padding-top:var(--v113h)!important;padding-bottom:calc(var(--v14-navh) + env(safe-area-inset-bottom,0px))!important;transition:padding-bottom .15s ease}',
+    'body.v14-kbd-open{padding-bottom:0!important}',
+    '.screen{min-height:calc(var(--v14-vh) - var(--v113h) - var(--v14-navh))!important;background:var(--v14-bg)!important}',
+    '.screen.active{animation:v14Fade .14s ease-out}',
+    '@keyframes v14Fade{from{opacity:.65}to{opacity:1}}',
+    '.sob-flex.screen.active{height:calc(var(--v14-vh) - var(--v113h) - var(--v14-navh) - env(safe-area-inset-bottom,0px))!important;max-height:calc(var(--v14-vh) - var(--v113h) - var(--v14-navh) - env(safe-area-inset-bottom,0px))!important}',
+    'body.v14-kbd-open .sob-flex.screen.active{height:calc(var(--v14-vh) - var(--v113h))!important;max-height:calc(var(--v14-vh) - var(--v113h))!important}',
+
+    /* Cacher les anciens éléments redondants / flottants */
+    '#micBar,.v112-fab,#v112Ov,#sobSem,.screen > .mode-tabs,#s .home-sticky > .mode-tabs,#s #setB,.sob-scan-aide{display:none!important}',
+    '#s .results,#perte.screen.active{padding-bottom:20px!important}',
+    '.sob-scroll{padding-bottom:24px!important}',
+    '.btn{min-height:44px;border-radius:10px;font-weight:600;transition:transform .08s ease,background-color .12s ease,opacity .12s ease}',
+    '.btn:active{transform:scale(.97);opacity:.9}',
+    'input,textarea,select{scroll-margin-top:68px}',
+
+    /* Barre du haut fixe + pilule de semaine fixe à droite */
+    '#v113Top{height:var(--v113h)!important;background:#0f141a!important;border-bottom:1px solid var(--v14-border)!important;padding:0 12px!important;gap:8px!important}',
+    '#v113Nom{font-size:17px!important;font-weight:700!important;letter-spacing:-.01em!important;color:#fff!important}',
+    '#v113Ver{font-size:11px!important;font-weight:600!important;color:#93c5fd!important;background:#172554;border:1px solid #1e3a8a;padding:2px 7px;border-radius:999px;margin-left:6px!important}',
+    '#v14SemPill{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border-radius:999px;border:1px solid #1f4d2e;background:#102618;color:#bbf7d0;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis;transition:transform .08s ease,background .15s ease}',
+    '#v14SemPill:active{transform:scale(.96)}',
+    '#v14SemPill.autre{background:#3b2606;border-color:#b45309;color:#fde68a}',
+    '#v14SemPill .v14-dot{width:8px;height:8px;border-radius:50%;background:var(--v14-green);flex-shrink:0}',
+    '#v14SemPill.autre .v14-dot{background:var(--v14-amber)}',
+    '#sobSemListe{position:fixed!important;top:var(--v113h)!important;left:10px!important;right:10px!important;z-index:10030!important;background:#151b23!important;border:1px solid var(--v14-border)!important;border-radius:14px!important;box-shadow:0 12px 32px rgba(0,0,0,.65)!important;padding:8px!important;max-height:65vh;overflow-y:auto}',
+
+    /* Barre de navigation basse à 5 onglets nommés */
+    '#v14Nav{position:fixed;left:0;right:0;bottom:0;z-index:10020;display:grid;grid-template-columns:repeat(5,1fr);height:calc(var(--v14-navh) + env(safe-area-inset-bottom,0px));padding:4px 4px env(safe-area-inset-bottom,0px);background:rgba(15,20,26,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--v14-border);transition:transform .16s ease,opacity .16s ease}',
+    'body.v14-kbd-open #v14Nav{transform:translateY(100%);opacity:0;pointer-events:none}',
+    '.v14-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;border:none;background:transparent;color:var(--v14-muted);font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;padding:4px 2px;border-radius:10px;transition:color .12s ease,background .12s ease,transform .08s ease}',
+    '.v14-tab:active{transform:scale(.94);background:rgba(255,255,255,.05)}',
+    '.v14-tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
+    '.v14-tab.on{color:var(--v14-green)}',
+    '.v14-tab.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:2.5px;border-radius:2px;background:var(--v14-green)}',
+    '#v14EtiqBadge{position:absolute;top:2px;right:calc(50% - 22px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--v14-red);color:#fff;font-size:10px;font-weight:800;line-height:18px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.45)}',
+    '#v14EtiqBadge:empty,#v14EtiqBadge[hidden]{display:none!important}',
+
+    /* Barre de recherche unifiée (partagée Aujourd'hui + Chercher) */
+    '#v14SearchSlot{padding:10px 12px 6px;background:var(--v14-bg)}',
+    '#s .home-sticky{background:var(--v14-bg)!important;border-bottom:1px solid var(--v14-border)}',
+    '#s .home-sticky .header{display:flex!important;align-items:center!important;gap:6px!important;padding:8px 12px!important;background:var(--v14-bg)!important;border-bottom:none!important;flex-wrap:nowrap!important}',
+    '#q{flex:1 1 auto!important;min-width:0!important;min-height:44px!important;padding:10px 12px!important;border-radius:12px!important;border:1px solid var(--v14-border)!important;background:var(--v14-card)!important;color:var(--v14-text)!important;font-size:15.5px!important}',
+    '#q:focus{outline:none;border-color:var(--v14-green)!important;box-shadow:0 0 0 2px rgba(34,197,94,.2)}',
+    '#scanB,#v14MicBtn{flex:0 0 auto!important;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:12px!important;font-size:19px!important}',
+    '#scanB{background:var(--v14-card2)!important;border:1px solid var(--v14-border)!important}',
+    '#v14MicBtn{background:var(--v14-blue)!important;border:none!important;color:#fff!important}',
+    '#v14MicBtn.listening{background:#dc2626!important}',
+    '#sobFiltresBtn,#s #addB{min-height:44px!important;border-radius:12px!important}',
+
+    /* Tiroir Filtres compact dans Chercher */
+    '#s .sob-filtres-panel,#s .filters{background:var(--v14-card)!important;border:1px solid var(--v14-border)!important;border-radius:12px!important;margin:0 12px 8px!important;padding:8px!important;gap:6px!important}',
+    '#s .sob-filtres-panel #scanB,#s .sob-filtres-panel #setB{display:none!important}',
+
+    /* Onglet 1 : Aujourd'hui (#sobprop) */
+    '#sobprop{overflow-y:auto!important;-webkit-overflow-scrolling:touch}',
+    '#v14TodayHeader{padding:10px 12px 0;display:flex;flex-direction:column;gap:10px}',
+    '#v14TodaySearchFake{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:14px;border:1px solid var(--v14-border);background:var(--v14-card);min-height:52px}',
+    '#v14TodaySearchFake input{flex:1;min-width:0;border:none;background:transparent;color:var(--v14-text);font-size:15.5px;outline:none;padding:6px 0}',
+    '#v14TodaySearchFake input::placeholder{color:var(--v14-muted)}',
+    '.v14-ico-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--v14-border);background:var(--v14-card2);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0}',
+    '.v14-ico-btn.mic{background:var(--v14-blue);border-color:transparent}',
+    '.v14-ico-btn:active{transform:scale(.95)}',
+    '#v14InvAlert{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#2b1b06;border:1px solid #92400e;color:#fde68a;font-size:13px;line-height:1.35}',
+    '#v14InvAlert[hidden]{display:none!important}',
+    '#v14InvAlert .v14-imp-b{flex-shrink:0;min-height:36px;padding:6px 12px;border-radius:9px;border:none;background:#d97706;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer}',
+    '.v14-card{background:var(--v14-card);border:1px solid var(--v14-border);border-radius:14px;padding:12px}',
+    '.v14-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}',
+    '.v14-card-title{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--v14-muted);display:flex;align-items:center;gap:6px}',
+    '.v14-card-stat{font-size:12px;font-weight:800;color:var(--v14-amber)}',
+    '.v14-card-stat.ok{color:var(--v14-green)}',
+    '.v14-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}',
+    '.v14-stat-box{background:var(--v14-bg);border:1px solid var(--v14-border);border-radius:11px;padding:10px 6px;text-align:center;cursor:pointer;min-height:66px;display:flex;flex-direction:column;justify-content:center;gap:3px;transition:transform .08s ease,border-color .12s ease}',
+    '.v14-stat-box:active{transform:scale(.96);border-color:var(--v14-green)}',
+    '.v14-stat-n{font-size:21px;font-weight:800;color:#fff;line-height:1.1}',
+    '.v14-stat-n.warn{color:var(--v14-amber)}',
+    '.v14-stat-n.ok{color:var(--v14-green)}',
+    '.v14-stat-l{font-size:11.5px;color:var(--v14-muted);font-weight:600}',
+    '.v14-cta-green{width:100%;min-height:46px;border:none;border-radius:12px;background:var(--v14-green-dk);color:#fff;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s ease,background .12s ease}',
+    '.v14-cta-green:active{transform:scale(.98);background:#15803d}',
+
+    /* Checklist Commandes 7 étapes dans Aujourd'hui */
+    '#sobPropBody .v10-cmd-wrap{padding:10px 12px 24px!important}',
+    '#sobPropBody .v10-cmd-head{background:var(--v14-card)!important;border:1px solid var(--v14-border)!important;border-radius:14px!important;padding:12px!important;margin-bottom:10px!important}',
+    '#sobPropBody .v10-step{background:var(--v14-card)!important;border:1px solid var(--v14-border)!important;border-radius:12px!important;padding:10px 12px!important;margin-bottom:8px!important}',
+    '#sobPropBody .v10-step-lbl{min-height:40px}',
+
+    /* Onglet 2 : Fiche produit (#d) compacte & lisible */
+    '#d{padding-bottom:24px!important}',
+    '#d .d-topbar{display:flex!important;align-items:center!important;gap:8px!important;padding:10px 12px 6px!important;background:var(--v14-bg)!important}',
+    '#d .d-topbar .back{margin:0!important;background:var(--v14-card2)!important;border:1px solid var(--v14-border)!important;padding:0 14px!important}',
+    '#v14FicheSearchB,#v14FicheMicB{margin-left:auto;min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--v14-border);background:var(--v14-card2);color:#fff;font-size:15px;font-weight:600;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}',
+    '#v14FicheMicB{margin-left:0;background:var(--v14-blue);border-color:transparent}',
+    '#d .detail{padding:6px 12px 24px!important;gap:8px}',
+    '#d .dname{font-size:19px!important;font-weight:800!important;line-height:1.2!important;margin:2px 0!important;text-align:center}',
+    '#d #dPrix{margin:2px 0 4px!important}',
+    '#d #dCodes{display:flex;flex-direction:column;gap:8px;margin:2px 0 6px!important}',
+    '#d .sob-code{background:#fff!important;color:#111!important;border-radius:14px!important;padding:10px 12px!important;margin:0!important;box-shadow:0 2px 10px rgba(0,0,0,.28)}',
+    '#d .sob-code-t{font-size:11.5px!important;font-weight:800!important;letter-spacing:.03em;text-transform:uppercase;color:#475569!important;margin-bottom:4px!important}',
+    '#d .sob-scan{font-size:13px!important;color:#0f172a!important;margin-top:2px!important}',
+    '#d .sob-code .sob-muted{font-size:11px!important;color:#64748b!important}',
+    '#d #pluBox{background:#fff!important;border-radius:12px!important;padding:6px 10px!important;margin:0 auto!important;max-width:260px}',
+    '#d .plubig{font-size:26px!important;margin:0!important;line-height:1.1!important}',
+    '#d .sob-fiche{background:var(--v14-card)!important;border:1px solid var(--v14-border)!important;border-radius:14px!important;padding:10px 12px!important;margin-top:4px!important}',
+    '#d .sob-t td{padding:6px 4px!important;border-bottom:1px solid rgba(255,255,255,.06)!important;font-size:13.5px!important}',
+
+    /* Onglet 3 : Étiquettes (#sobprix, #sobspe, #sobtags) */
+    '.v14-etq-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;margin:8px 10px 6px;background:var(--v14-card);border:1px solid var(--v14-border);border-radius:12px}',
+    '.v14-etq-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;padding:6px 4px;border:none;border-radius:9px;background:transparent;color:var(--v14-muted);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .12s ease,color .12s ease}',
+    '.v14-etq-tab.on{background:var(--v14-blue);color:#fff}',
+    '.v14-etq-tab .v14-etq-c{font-size:13px;font-weight:800;line-height:1}',
+    '#sobprix .sob-prix-modes,#sobprix .sob-prix-mode-bar{display:none!important}',
+    '#sobTagsInfo{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.4!important;padding:6px 12px!important}',
+    '.sob-card{background:var(--v14-card)!important;border:1px solid var(--v14-border)!important;border-radius:14px!important;padding:12px!important;margin:6px 10px!important}',
+    '#res .item{background:var(--v14-card)!important;border:1px solid var(--v14-border)!important;border-radius:12px!important;margin:6px 10px!important;padding:10px!important}',
+    '.sob-etq-pill{min-height:36px!important;padding:5px 12px!important;border-radius:999px!important;font-weight:700!important}',
+
+    /* Onglet 4 : Inventaire (#sobinv) */
+    '#sobinv .sob-inv-c{background:var(--v14-card)!important;border:1px solid var(--v14-border)!important;border-radius:14px!important;margin:6px 10px!important}',
+    '#v14InvEmptyBox{margin:12px;padding:16px;border-radius:14px;background:var(--v14-card);border:1px solid var(--v14-border);text-align:center}',
+    '#v14InvEmptyBox p{color:var(--v14-muted);font-size:14px;line-height:1.45;margin:0 0 12px}',
+
+    /* Onglet 5 : Plus (#set) — fini le grand vide noir ! */
+    '#set{min-height:auto!important;height:auto!important}',
+    '#set > #setBackB{display:none!important}',
+    '#set .setp{padding:12px 12px 28px!important;display:flex;flex-direction:column;gap:8px;max-width:680px;width:100%;margin:0 auto}',
+    '#set .setp h3{margin:12px 0 4px!important;padding-top:10px;border-top:1px solid var(--v14-border);font-size:13px!important;font-weight:800!important;letter-spacing:.04em;text-transform:uppercase;color:var(--v14-muted)!important}',
+    '#set .setp h3:first-of-type{margin-top:0!important;padding-top:0;border-top:none}',
+    '#set .setp .btn{width:100%;justify-content:center;text-align:center;margin:0!important}',
+    '#set .setp input[type="text"]{min-height:44px;border-radius:10px;border:1px solid var(--v14-border);background:var(--v14-card);color:#fff;padding:10px 12px;font-size:15px}',
+    '#v13PdfCard{margin:6px 0!important;background:var(--v14-card)!important;border:1px solid var(--v14-border)!important;border-radius:14px!important;padding:12px!important}',
+    '#v14SyncBox{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--v14-card);border:1px solid var(--v14-border);font-size:12.5px;color:var(--v14-muted);display:flex;align-items:center;justify-content:space-between;gap:8px}',
+
+    /* Tournée 1 par 1 polie */
+    '#v12TourneeOverlay{background:var(--v14-bg)!important}',
+    '#v12TourneeOverlay .v12-t-card{background:var(--v14-card)!important;border:1px solid var(--v14-border)!important;border-radius:18px!important}',
+    '#v12TourneeOverlay .v12-t-code{background:#fff!important;border-radius:14px!important;padding:10px!important}',
+    '#v14TourProg{height:3px;width:100%;background:#1e293b;overflow:hidden}',
+    '#v14TourProg > i{display:block;height:100%;background:var(--v14-green);transition:width .2s ease}'
+  ].join('\n');
+
+  var stEl = document.createElement('style');
+  stEl.id = 'v14UiCss';
+  stEl.textContent = css;
+  document.head.appendChild(stEl);
+
+  /* =========================================================================
+     2. BARRE BASSE 5 ONGLETS + PILULE SEMAINE FIXE EN HAUT À DROITE
+     ========================================================================= */
+  var NAV_ICONS = {
+    today: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>',
+    etiquettes: '<svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg>',
+    inventaire: '<svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>',
+    plus: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
+  };
+
+  function construireNavBasse() {
+    if ($('v14Nav')) return;
+    var nav = document.createElement('nav');
+    nav.id = 'v14Nav';
+    nav.setAttribute('aria-label', 'Navigation principale');
+    nav.innerHTML =
+      '<button type="button" class="v14-tab" data-v14="today" data-mode="prop">' + NAV_ICONS.today + '<span>Aujourd\'hui</span></button>' +
+      '<button type="button" class="v14-tab" data-v14="search" data-mode="search">' + NAV_ICONS.search + '<span>Chercher</span></button>' +
+      '<button type="button" class="v14-tab" data-v14="etiquettes" data-mode="prix">' + NAV_ICONS.etiquettes + '<span id="v14EtiqBadge" hidden></span><span>Étiquettes</span></button>' +
+      '<button type="button" class="v14-tab" data-v14="inventaire" data-mode="inventaire">' + NAV_ICONS.inventaire + '<span>Inventaire</span></button>' +
+      '<button type="button" class="v14-tab" data-v14="plus" data-mode="plus">' + NAV_ICONS.plus + '<span>Plus</span></button>';
+    document.body.appendChild(nav);
+
+    nav.addEventListener('click', function (e) {
+      var b = e.target.closest('.v14-tab');
+      if (!b) return;
+      ouvrirOngletV14(b.dataset.v14);
+    });
+  }
+
+  function cliquerModeAncien(mode) {
+    var b = document.querySelector('#s .mode-tab[data-mode="' + mode + '"]') || document.querySelector('.mode-tab[data-mode="' + mode + '"]');
+    if (b) b.click();
+  }
+
+  function ouvrirOngletV14(tab, sub) {
+    if (tab === 'today') {
+      cliquerModeAncien('prop');
+      window.scrollTo(0, 0);
+    } else if (tab === 'search') {
+      if (typeof window.goRecherche === 'function') window.goRecherche();
+      else if (typeof window.resetToRoot === 'function') window.resetToRoot();
+      else cliquerModeAncien('search');
+      window.scrollTo(0, 0);
+    } else if (tab === 'etiquettes') {
+      var target = sub || lastEtiqSub || 'fins';
+      lastEtiqSub = target;
+      if (target === 'speciaux') {
+        cliquerModeAncien('speciaux');
+      } else if (target === 'tags') {
+        cliquerModeAncien('tags');
+      } else {
+        if (!$('sobprix') || !$('sobprix').classList.contains('active')) cliquerModeAncien('prix');
+        var btn = $(target === 'reg' ? 'sobPrixModeReg' : 'sobPrixModeFin');
+        if (btn) btn.click();
+        majBarreEtiquettes();
+      }
+    } else if (tab === 'inventaire') {
+      cliquerModeAncien('inventaire');
+    } else if (tab === 'plus') {
+      var setB = $('setB');
+      if (setB) setB.click();
+      else if (typeof window.pushNav === 'function') window.pushNav({ screen: 'set' });
+      window.scrollTo(0, 0);
+    }
+    setTimeout(majEtatV14, 40);
+  }
+  window.V14UI = { ouvrir: ouvrirOngletV14 };
+
+  function construirePiluleSemaine() {
+    var droite = $('v113Droite');
+    if (!droite || $('v14SemPill')) return;
+    // Déplacer #v63Sync dans Plus (#set) pour alléger la barre du haut
+    var sync = $('v63Sync');
+    var setp = document.querySelector('#set .setp');
+    if (sync && setp && !$('v14SyncBox')) {
+      var box = document.createElement('div');
+      box.id = 'v14SyncBox';
+      box.innerHTML = '<span>Synchronisation</span>';
+      box.appendChild(sync);
+      setp.appendChild(box);
+    }
+    var pill = document.createElement('button');
+    pill.type = 'button';
+    pill.id = 'v14SemPill';
+    pill.setAttribute('aria-label', 'Semaine affichée');
+    pill.innerHTML = '<span class="v14-dot"></span><span id="v14SemTxt">Cette sem.</span><span aria-hidden="true">▾</span>';
+    pill.onclick = function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var bar = $('sobSem');
+      if (bar) bar.click();
+      var liste = $('sobSemListe');
+      if (liste && liste.parentNode !== document.body) document.body.appendChild(liste);
+    };
+    droite.appendChild(pill);
+    majPiluleSemaine();
+  }
+
+  function deplacerSyncDansPlus() {
+    var sync = $('v63Sync'), setp = document.querySelector('#set .setp');
+    if (!sync || !setp) return;
+    var box = $('v14SyncBox');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'v14SyncBox';
+      box.innerHTML = '<span>Synchronisation</span>';
+      setp.appendChild(box);
+    }
+    if (sync.parentNode !== box) box.appendChild(sync);
+  }
+  function majPiluleSemaine() { deplacerSyncDansPlus();
+    var pill = $('v14SemPill'), txt = $('v14SemTxt');
+    if (!pill || !txt) return;
+    var bar = $('sobSem');
+    var autre = !!(bar && bar.classList.contains('sob-sem-autre'));
+    pill.classList.toggle('autre', autre);
+    var st = $('sobSemStatut');
+    var lib = $('sobSemLib');
+    var label = '';
+    if (st && st.textContent) {
+      var m = st.textContent.match(/(\d{1,2}\s+[a-zéûîôàç]+\.?)/i);
+      if (m) label = m[1];
+    }
+    if (!label && lib && lib.textContent) label = lib.textContent.replace(/^Semaine du\s+/i, '');
+    txt.textContent = label || 'Cette sem.';
+  }
+
+  /* =========================================================================
+     3. BARRE DE RECHERCHE UNIFIÉE (Chercher + Aujourd'hui + Fiche)
+     ========================================================================= */
+  function brancherRechercheUnifiee() {
+    var header = document.querySelector('#s .home-sticky .header');
+    if (header && !$('v14MicBtn')) {
+      var mic = document.createElement('button');
+      mic.type = 'button';
+      mic.id = 'v14MicBtn';
+      mic.className = 'btn';
+      mic.setAttribute('aria-label', 'Recherche vocale');
+      mic.title = 'Recherche vocale';
+      mic.textContent = '🎤';
+      mic.onclick = function (e) {
+        if (typeof window.handleMicClick === 'function') window.handleMicClick(e);
+      };
+      var scan = $('scanB');
+      if (scan && scan.nextSibling) header.insertBefore(mic, scan.nextSibling);
+      else header.appendChild(mic);
+    }
+
+    // Fiche produit : boutons Chercher + Micro propres dans la barre du haut (sans boutons flottants)
+    var topBar = $('dTopBar');
+    if (topBar && !$('v14FicheSearchB')) {
+      var sb = document.createElement('button');
+      sb.type = 'button';
+      sb.id = 'v14FicheSearchB';
+      sb.innerHTML = '🔍 Chercher';
+      sb.onclick = function () {
+        ouvrirOngletV14('search');
+        setTimeout(function () {
+          var qEl = $('q');
+          if (qEl) { qEl.focus(); if (qEl.value) try { qEl.select(); qEl.setSelectionRange(0, qEl.value.length); } catch (e) {} }
+        }, 60);
+      };
+      var mb = document.createElement('button');
+      mb.type = 'button';
+      mb.id = 'v14FicheMicB';
+      mb.setAttribute('aria-label', 'Recherche vocale');
+      mb.textContent = '🎤';
+      mb.onclick = function (e) {
+        ouvrirOngletV14('search');
+        setTimeout(function () {
+          if (typeof window.handleMicClick === 'function') window.handleMicClick(e);
+        }, 80);
+      };
+      topBar.appendChild(sb);
+      topBar.appendChild(mb);
+    }
+  }
+
+  /* =========================================================================
+     4. ONGLET AUJOURD'HUI (#sobprop) — HUB CONSOLIDÉ
+     ========================================================================= */
+  function lireCompteursEtiquettes() {
+    var fins = 0, reg = 0, spe = 0, tags = 0;
+    try {
+      var mFin = ($('sobPrixModeFin') && $('sobPrixModeFin').textContent || '').match(/\((\d+)\)/);
+      if (mFin) fins = Number(mFin[1]) || 0;
+      var mReg = ($('sobPrixModeReg') && $('sobPrixModeReg').textContent || '').match(/\((\d+)\)/);
+      if (mReg) reg = Number(mReg[1]) || 0;
+      var mSpe = ($('sobSpeInfo') && $('sobSpeInfo').textContent || '').match(/^(\d+)/);
+      if (mSpe) spe = Number(mSpe[1]) || 0;
+      var mTag = ($('sobTagsInfo') && $('sobTagsInfo').textContent || '').match(/(\d+)\s+à faire/);
+      if (mTag) tags = Number(mTag[1]) || 0;
+    } catch (e) {}
+    return { fins: fins, reg: reg, spe: spe, tags: tags, total: fins + tags };
+  }
+
+  function construireAujourdHui() {
+    var prop = $('sobprop');
+    var body = $('sobPropBody');
+    if (!prop || !body || $('v14TodayHeader')) return;
+
+    var head = document.createElement('div');
+    head.id = 'v14TodayHeader';
+    head.innerHTML =
+      '<div id="v14TodaySearchFake">' +
+        '<span aria-hidden="true">🔍</span>' +
+        '<input type="text" id="v14TodayQ" placeholder="Nom, PLU, CUP ou # commande…" enterkeyhint="search">' +
+        '<button type="button" class="v14-ico-btn" id="v14TodayScanB" aria-label="Scanner">📷</button>' +
+        '<button type="button" class="v14-ico-btn mic" id="v14TodayMicB" aria-label="Recherche vocale">🎤</button>' +
+      '</div>' +
+      '<div id="v14InvAlert" hidden>' +
+        '<span id="v14InvAlertTxt">⚠️ Inventaire vide — négatifs à 0</span>' +
+        '<button type="button" class="v14-imp-b" id="v14InvImpB">Importer PDF</button>' +
+      '</div>' +
+      '<div class="v14-card" id="v14EtiqSummary">' +
+        '<div class="v14-card-head">' +
+          '<span class="v14-card-title">🏷️ Étiquettes à faire</span>' +
+          '<span class="v14-card-stat" id="v14EtiqRest">—</span>' +
+        '</div>' +
+        '<div class="v14-stats-grid">' +
+          '<button type="button" class="v14-stat-box" data-go-etq="fins"><span class="v14-stat-n warn" id="v14CntFins">—</span><span class="v14-stat-l">Fins spéciaux</span></button>' +
+          '<button type="button" class="v14-stat-box" data-go-etq="reg"><span class="v14-stat-n ok" id="v14CntReg">—</span><span class="v14-stat-l">Prix rég.</span></button>' +
+          '<button type="button" class="v14-stat-box" data-go-etq="tags"><span class="v14-stat-n" id="v14CntTags">—</span><span class="v14-stat-l">Tags à faire</span></button>' +
+        '</div>' +
+        '<button type="button" class="v14-cta-green" id="v14LaunchTourB">▶ Lancer la tournée 1 par 1</button>' +
+      '</div>';
+
+    prop.insertBefore(head, body);
+
+    var tq = $('v14TodayQ');
+    if (tq) {
+      tq.addEventListener('input', function () {
+        var v = tq.value;
+        tq.value = '';
+        ouvrirOngletV14('search');
+        var qEl = $('q');
+        if (qEl) {
+          qEl.value = v;
+          qEl.dispatchEvent(new Event('input', { bubbles: true }));
+          qEl.focus();
+        }
+      });
+      tq.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          ouvrirOngletV14('search');
+          var qEl = $('q');
+          if (qEl) qEl.focus();
+        }
+      });
+    }
+    $('v14TodayScanB').onclick = function () {
+      if (window.SobeysUI && typeof SobeysUI.ouvrirScanneur === 'function') SobeysUI.ouvrirScanneur();
+      else { var sb = $('scanB'); if (sb) sb.click(); }
+    };
+    $('v14TodayMicB').onclick = function (e) {
+      ouvrirOngletV14('search');
+      setTimeout(function () { if (typeof window.handleMicClick === 'function') window.handleMicClick(e); }, 80);
+    };
+    $('v14InvImpB').onclick = function () {
+      if (window.SobeysUI && typeof SobeysUI.demanderImportInventaire === 'function') SobeysUI.demanderImportInventaire();
+      else { var ib = $('sobInvImportB'); if (ib) ib.click(); }
+    };
+    head.querySelectorAll('[data-go-etq]').forEach(function (b) {
+      b.onclick = function () { ouvrirOngletV14('etiquettes', b.dataset.goEtq); };
+    });
+    $('v14LaunchTourB').onclick = function () {
+      var c = lireCompteursEtiquettes();
+      var mode = c.fins > 0 ? 'fins' : (c.tags > 0 ? 'tags' : (c.reg > 0 ? 'prix' : 'speciaux'));
+      if (window.V12Tournee && typeof V12Tournee.ouvrir === 'function') V12Tournee.ouvrir(mode);
+      else ouvrirOngletV14('etiquettes', 'fins');
+    };
+  }
+
+  /* =========================================================================
+     5. SOUS-ONGLETS UNIFIÉS ÉTIQUETTES (#sobprix, #sobspe, #sobtags)
+     ========================================================================= */
+  function construireBarresEtiquettes() {
+    ['sobprix', 'sobspe', 'sobtags'].forEach(function (sid) {
+      var scr = $(sid);
+      if (!scr || scr.querySelector('.v14-etq-bar')) return;
+      var bar = document.createElement('div');
+      bar.className = 'v14-etq-bar';
+      bar.setAttribute('role', 'tablist');
+      bar.innerHTML =
+        '<button type="button" class="v14-etq-tab mode-tab" data-sub="fins" data-mode="prix"><span>Fins spéc.</span><span class="v14-etq-c" data-c="fins">—</span></button>' +
+        '<button type="button" class="v14-etq-tab mode-tab" data-sub="reg" data-mode="prix"><span>Prix rég.</span><span class="v14-etq-c" data-c="reg">—</span></button>' +
+        '<button type="button" class="v14-etq-tab mode-tab" data-sub="speciaux" data-mode="speciaux"><span>Spéciaux</span><span class="v14-etq-c" data-c="spe">—</span></button>' +
+        '<button type="button" class="v14-etq-tab mode-tab" data-sub="tags" data-mode="tags"><span>Tags</span><span class="v14-etq-c" data-c="tags">—</span></button>';
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest('.v14-etq-tab');
+        if (!b) return;
+        e.preventDefault();
+        e.stopPropagation();
+        ouvrirOngletV14('etiquettes', b.dataset.sub);
+      });
+      scr.insertBefore(bar, scr.firstChild);
+    });
+  }
+
+  function majBarreEtiquettes() {
+    var c = lireCompteursEtiquettes();
+    // Mettre à jour badge rouge sur onglet Étiquettes
+    var badge = $('v14EtiqBadge');
+    if (badge) {
+      if (c.total > 0) { badge.textContent = String(c.total); badge.hidden = false; }
+      else { badge.textContent = ''; badge.hidden = true; }
+    }
+    // Mettre à jour tuiles Aujourd'hui
+    if ($('v14CntFins')) $('v14CntFins').textContent = String(c.fins);
+    if ($('v14CntReg')) $('v14CntReg').textContent = String(c.reg);
+    if ($('v14CntTags')) $('v14CntTags').textContent = String(c.tags);
+    if ($('v14EtiqRest')) {
+      $('v14EtiqRest').textContent = c.total > 0 ? (c.total + ' RESTANTES') : 'TOUT FAIT ✓';
+      $('v14EtiqRest').classList.toggle('ok', c.total === 0);
+    }
+    // Mettre à jour alerte inventaire vide
+    var invRes = $('sobInvResume');
+    var alertBox = $('v14InvAlert');
+    if (alertBox && invRes) {
+      var t = (invRes.textContent || '').trim();
+      var vide = /supprimé|aucun PDF|Aucun inventaire/i.test(t) || !document.querySelector('#sobInvList .sob-inv-c');
+      alertBox.hidden = !vide;
+      if (vide && $('v14InvAlertTxt')) {
+        var m = t.match(/le\s+(\d{4}-\d{2}-\d{2})/);
+        $('v14InvAlertTxt').textContent = m ? ('⚠️ Inventaire vidé le ' + m[1] + ' — négatifs à 0') : '⚠️ Aucun PDF d\'inventaire chargé — négatifs à 0';
+      }
+    }
+    // Mettre à jour sous-onglets actifs + compteurs
+    var actif = document.querySelector('.screen.active');
+    var curSub = lastEtiqSub;
+    if (actif) {
+      if (actif.id === 'sobspe') curSub = 'speciaux';
+      else if (actif.id === 'sobtags') curSub = 'tags';
+      else if (actif.id === 'sobprix') {
+        var finBtn = $('sobPrixModeFin');
+        curSub = (finBtn && finBtn.classList.contains('on')) ? 'fins' : 'reg';
+      }
+    }
+    document.querySelectorAll('.v14-etq-bar').forEach(function (bar) {
+      bar.querySelectorAll('.v14-etq-tab').forEach(function (b) {
+        b.classList.toggle('on', b.dataset.sub === curSub);
+      });
+      var cf = bar.querySelector('[data-c="fins"]'); if (cf) cf.textContent = String(c.fins);
+      var cr = bar.querySelector('[data-c="reg"]'); if (cr) cr.textContent = String(c.reg);
+      var cs = bar.querySelector('[data-c="spe"]'); if (cs) cs.textContent = c.spe ? String(c.spe) : '—';
+      var ct = bar.querySelector('[data-c="tags"]'); if (ct) ct.textContent = String(c.tags);
+    });
+  }
+
+  function majEtatV14() {
+    var actif = document.querySelector('.screen.active');
+    var id = actif ? actif.id : 's';
+    var map = {
+      sobprop: 'today',
+      perte: 'today',
+      s: 'search',
+      d: 'search',
+      f: 'search',
+      sobprix: 'etiquettes',
+      sobspe: 'etiquettes',
+      sobtags: 'etiquettes',
+      sobinv: 'inventaire',
+      inv: 'inventaire',
+      set: 'plus',
+      logs: 'plus',
+      sobhist: 'plus',
+      sobrap: 'plus'
+    };
+    var tab = map[id] || 'search';
+    document.querySelectorAll('#v14Nav .v14-tab').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.v14 === tab);
+    });
+    majPiluleSemaine();
+    majBarreEtiquettes();
+    // État vide clair dans Inventaire
+    if (id === 'sobinv') {
+      var list = $('sobInvList');
+      if (list && !list.querySelector('.sob-inv-c') && !list.querySelector('#v14InvEmptyBox') && !($('sobInvQ') && $('sobInvQ').value.trim())) {
+        var box = document.createElement('div');
+        box.id = 'v14InvEmptyBox';
+        box.innerHTML = '<p>Aucun article d\'inventaire chargé pour le moment. Importe un PDF d\'inventaire Sobeys pour voir les négatifs et faire le décompte.</p><button type="button" class="v14-cta-green" id="v14InvEmptyBtn">📥 Importer un PDF d\'inventaire</button>';
+        list.innerHTML = '';
+        list.appendChild(box);
+        $('v14InvEmptyBtn').onclick = function () {
+          if (window.SobeysUI && typeof SobeysUI.demanderImportInventaire === 'function') SobeysUI.demanderImportInventaire();
+        };
+      }
+    }
+  }
+
+  /* =========================================================================
+     6. CLAVIER UNIFORME DANS TOUS LES CHAMPS DE SAISIE
+     ========================================================================= */
+  function estChampTexte(el) {
+    if (!el || el.disabled || el.readOnly) return false;
+    if (el.tagName === 'TEXTAREA') return true;
+    if (el.tagName !== 'INPUT') return false;
+    var t = (el.type || 'text').toLowerCase();
+    return /^(text|search|number|tel|url|email)$/.test(t);
+  }
+
+  function selectionnerTout(el) {
+    if (!estChampTexte(el) || !el.value) return;
+    try {
+      el.select();
+      if (typeof el.setSelectionRange === 'function') el.setSelectionRange(0, el.value.length);
+    } catch (e) {}
+  }
+
+  function amenerChampEnHaut(el) {
+    if (!estChampTexte(el)) return;
+    try {
+      var rect = el.getBoundingClientRect();
+      var topBarH = 56;
+      // Chercher un conteneur .sob-scroll parent si présent
+      var scroller = el.closest('.sob-scroll');
+      if (scroller && scroller.scrollHeight > scroller.clientHeight + 4) {
+        var sr = scroller.getBoundingClientRect();
+        var delta = rect.top - sr.top - 12;
+        if (Math.abs(delta) > 8) scroller.scrollBy({ top: delta, behavior: 'smooth' });
+      } else {
+        // Pour #f (Modifier) et les écrans plein document : faire défiler la page sans détacher le champ
+        var targetY = Math.max(0, window.scrollY + rect.top - topBarH - 8);
+        if (Math.abs(window.scrollY - targetY) > 10 && rect.top > 120) {
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }
+      }
+    } catch (e) {}
+  }
+
+  function majViewportClavier() {
+    var vv = window.visualViewport;
+    var h = vv ? vv.height : window.innerHeight;
+    document.documentElement.style.setProperty('--v14-vh', Math.round(h) + 'px');
+    var activeText = estChampTexte(document.activeElement);
+    var shrink = vv ? (vv.height < window.innerHeight - 120) : false;
+    var open = activeText || shrink;
+    if (open !== kbdOpen) {
+      kbdOpen = open;
+      document.body.classList.toggle('v14-kbd-open', open);
+    }
+    if (open && activeText) {
+      clearTimeout(kbdTimer);
+      kbdTimer = setTimeout(function () { amenerChampEnHaut(document.activeElement); }, 80);
+    }
+  }
+
+  function installerClavierUniforme() {
+    var tapFlags = new WeakMap();
+    document.addEventListener('focusin', function (e) {
+      var el = e.target;
+      if (!estChampTexte(el)) return;
+      if (el.value) {
+        tapFlags.set(el, true);
+        selectionnerTout(el);
+        setTimeout(function () { selectionnerTout(el); }, 0);
+      }
+      majViewportClavier();
+      setTimeout(function () { amenerChampEnHaut(el); }, 60);
+    }, true);
+
+    document.addEventListener('pointerdown', function (e) {
+      var el = e.target;
+      if (estChampTexte(el) && document.activeElement !== el && el.value) tapFlags.set(el, true);
+    }, true);
+
+    document.addEventListener('mouseup', function (e) {
+      var el = e.target;
+      if (estChampTexte(el) && tapFlags.get(el)) {
+        e.preventDefault();
+        selectionnerTout(el);
+        tapFlags.set(el, false);
+      }
+    }, true);
+
+    document.addEventListener('touchend', function (e) {
+      var el = e.target;
+      if (estChampTexte(el) && tapFlags.get(el)) {
+        setTimeout(function () { selectionnerTout(el); tapFlags.set(el, false); }, 0);
+      }
+    }, true);
+
+    document.addEventListener('focusout', function (e) {
+      if (estChampTexte(e.target)) tapFlags.set(e.target, false);
+      setTimeout(majViewportClavier, 90);
+    }, true);
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', majViewportClavier);
+      window.visualViewport.addEventListener('scroll', majViewportClavier);
+    }
+    window.addEventListener('resize', majViewportClavier);
+    majViewportClavier();
+  }
+
+  /* =========================================================================
+     7. INITIALISATION & OBSERVATION LÉGÈRE
+     ========================================================================= */
+  function initV14() {
+    construireNavBasse();
+    construirePiluleSemaine();
+    brancherRechercheUnifiee();
+    construireAujourdHui();
+    construireBarresEtiquettes();
+    installerClavierUniforme();
+
+    // Observer les changements d'écran et de compteurs (léger, debounced)
+    var tMaj = null;
+    var planifierMaj = function () {
+      if (tMaj) return;
+      tMaj = setTimeout(function () { tMaj = null; majEtatV14(); }, 60);
+    };
+    if (window.MutationObserver) {
+      document.querySelectorAll('.screen').forEach(function (scr) {
+        new MutationObserver(planifierMaj).observe(scr, { attributes: true, attributeFilter: ['class'] });
+      });
+      ['sobSem', 'sobPrixModeFin', 'sobPrixModeReg', 'sobSpeInfo', 'sobTagsInfo', 'sobInvResume'].forEach(function (id) {
+        var el = $(id);
+        if (el) new MutationObserver(planifierMaj).observe(el, { childList: true, subtree: true, characterData: true, attributes: true });
+      });
+    }
+    document.addEventListener('click', function () { setTimeout(planifierMaj, 50); }, true);
+    window.addEventListener('popstate', planifierMaj);
+
+    // Pré-charger les compteurs en arrière-plan pour Aujourd'hui & badge Étiquettes
+    setTimeout(function () {
+      try { if (window.SobeysUI && typeof SobeysUI.renderPrixChanges === 'function') SobeysUI.renderPrixChanges(); } catch (e) {}
+      try { if (window.SobeysUI && typeof SobeysUI.renderTags === 'function') SobeysUI.renderTags(); } catch (e) {}
+      majEtatV14();
+    }, 350);
+
+    majEtatV14();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV14);
+  else initV14();
+  window.addEventListener('load', function () { setTimeout(initV14, 50); });
+})();

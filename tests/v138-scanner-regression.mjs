@@ -1,4 +1,4 @@
-// V13.8 — scanneur : relance automatique si la caméra s'arrête, jeton d'ouverture, garde anti double ouverture.
+// V14.0 — scanneur : relance automatique si la caméra s'arrête, jeton d'ouverture, garde anti double ouverture.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -115,8 +115,8 @@ async function suite(pagePath, width) {
   const label = pagePath + ' ' + width + 'px';
   const { ctx, page } = await open(pagePath, width, width < 500 ? 844 : 390);
   const title = await page.title();
-  assert.match(title, /Version 13\.8/, label + ' titre ' + title);
-  ok(label + ' version 13.8');
+  assert.match(title, /Version 14\.0/, label + ' titre ' + title);
+  ok(label + ' version 14.0');
 
   // 1. piste coupée pendant le scan → relance automatique, aperçu vivant
   await page.click('#scanB'); await wait(page, 1500);
@@ -272,6 +272,6 @@ for (const pagePath of ['IGA_PLU.html', 'test-sobeys/index.html']) {
 }
 assert.equal(jsErrors.length, 0, 'erreurs JS : ' + jsErrors.join(' | '));
 ok('0 erreur JS');
-console.log('ALL V13.8 CHECKS PASSED (' + passed + ')');
+console.log('ALL V14.0 CHECKS PASSED (' + passed + ')');
 await browser.close();
 server.close();

@@ -34,29 +34,9 @@
     if (v.parLb != null) return argentCents(v.parLb, 'lb');
     return '';
   }
-  function controleUpc(d11) {
-    var t = 0;
-    for (var i = 0; i < d11.length; i++) {
-      var v = Number(d11[d11.length - 1 - i]);
-      t += (i % 2 === 0) ? v * 3 : v;
-    }
-    return String((10 - t % 10) % 10);
-  }
-  /* V13.6 : conversion CUP Sobeys -> code tapé par le scanneur, identique à la fiche.
-     Utilise la fonction de la fiche (sobeys-ui.js) ; copie de secours identique si indisponible. */
+  /* V14.0 : conversion centralisée via SobeysUI.codeUnite (module unique) */
   function codeUniteFiche(cup) {
-    try {
-      if (window.SobeysUI && typeof window.SobeysUI.codeUnite === 'function') return window.SobeysUI.codeUnite(cup);
-    } catch (e) {}
-    var d = digits(cup);
-    if (d.length !== 12) return null;
-    function ctrl(corps) {
-      var s = 0;
-      for (var i = 0; i < corps.length; i++) s += Number(corps[corps.length - 1 - i]) * (i % 2 === 0 ? 3 : 1);
-      return String((10 - s % 10) % 10);
-    }
-    if (d[0] === '0') { var u = d.slice(1); return { scan: u + ctrl(u), type: 'UPC-A', format: 'UPC' }; }
-    return { scan: d + ctrl(d), type: 'EAN-13', format: 'EAN13' };
+    return (window.SobeysUI && typeof window.SobeysUI.codeUnite === 'function') ? window.SobeysUI.codeUnite(cup) : null;
   }
   /* V13.6 : même choix du CUP balance PLU que la fiche (htmlCodesOfficiels de sobeys-ui.js). */
   function estCupBalancePlu(c) {
@@ -320,9 +300,8 @@
       var uPlu = codeUniteFiche(cp);
       var sous = cp;
       if (!uPlu) {
-        var corps = '02' + plu.padStart(5, '0') + '00000';
-        uPlu = { scan: corps + controleUpc(corps), format: 'UPC' };
         sous = '02-' + plu.padStart(5, '0') + '-00000';
+        uPlu = codeUniteFiche(sous);
       }
       ajout({ type: 'plu-upc', titre: '🍋 Code PLU UPC-A', valeur: uPlu.scan, format: uPlu.format || 'UPC', texte: uPlu.scan, sous: sous });
       ajout({ type: 'plu', titre: 'PLU', valeur: 'PLU:' + plu, barcode: plu, format: 'CODE128', texte: plu });
@@ -642,6 +621,7 @@
     ov.setAttribute('aria-label', 'Tournée d\'étiquettes 1 par 1');
     ov.hidden = true;
     ov.innerHTML =
+      '<div id="v14TourProg"><i id="v14TourProgBar" style="width:0%"></i></div>' +
       '<div class="v12-t-top">' +
         '<button type="button" class="v12-t-close" id="v12TClose">← Retour</button>' +
         '<div class="v12-t-title" id="v12TTitle"></div>' +
@@ -744,6 +724,7 @@
 
     $('v12TTitle').textContent = '🏷️ ' + state.titre;
     $('v12TProg').textContent = L.length ? ((state.index + 1) + ' / ' + L.length) : (nFaits + ' / ' + total);
+    var pb = $('v14TourProgBar'); if (pb) pb.style.width = (L.length ? Math.round(((state.index + 1) / L.length) * 100) : 100) + '%';
     $('v12TabAfaire').textContent = 'À faire (' + nAfaire + ')';
     $('v12TabFaits').textContent = 'Faits (' + nFaits + ')';
     $('v12TabTous').textContent = 'Tous (' + total + ')';
@@ -831,11 +812,9 @@
     codes.forEach(function (c, i) {
       var svg = $('v12TBc' + i);
       if (!svg || !window.JsBarcode) return;
-      try {
-        var val = c.barcode || ((c.format === 'UPC' || c.format === 'EAN13' || c.format === 'EAN8') ? c.valeur.slice(0, -1) : c.valeur);
-        if (c.format === 'UPC' && val.length === 12 && val[0] === '0') val = val.slice(1);
-        JsBarcode(svg, val, { format: c.format, width: 2, height: 50, displayValue: true, fontSize: 15, margin: 6, background: '#fff' });
-      } catch (e) { console.warn('V12 Tournee barcode', e); }
+      if (window.SobeysUI && typeof window.SobeysUI.dessinerBarcode === 'function') {
+        window.SobeysUI.dessinerBarcode(svg, c.barcode || c.valeur, c.format, { height: 52, fontSize: 15 });
+      }
     });
 
     doneBtn.disabled = lectureSeule;

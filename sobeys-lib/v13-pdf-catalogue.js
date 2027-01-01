@@ -898,13 +898,13 @@
       '</div>' +
       '<p>Convertit le PDF Sobeys de 200 pages en texte/catalogue recherchable, met à jour les prix &amp; nouveaux produits et synchronise sur GitHub.</p>' +
       '<button type="button" class="btn p" id="v13PdfOpenBtn">🔒 Ouvrir le module PDF 200 pages</button>';
-    // Insérer juste sous la barre Nom / Déverrouiller (NIP) dans Paramètres (bien visible au-dessus de Recherche vocale)
-    var nameBtn = setScreen.querySelector('#saveNameB, button');
-    var rowParent = nameBtn && nameBtn.parentNode;
-    if (rowParent && rowParent.parentNode && rowParent !== setScreen) {
-      rowParent.parentNode.insertBefore(card, rowParent.nextSibling);
+    // V14.0 : insérer proprement dans .setp (section Bottin & PDF, sans vide noir)
+    var setp = setScreen.querySelector('.setp') || setScreen;
+    var anchor = setp.querySelector('#sobRapB') || setp.querySelector('#sobImportB');
+    if (anchor && anchor.parentNode === setp) {
+      setp.insertBefore(card, anchor.nextSibling);
     } else {
-      setScreen.appendChild(card);
+      setp.appendChild(card);
     }
 
     $('v13PdfOpenBtn').onclick = function () { ouvrir(); };

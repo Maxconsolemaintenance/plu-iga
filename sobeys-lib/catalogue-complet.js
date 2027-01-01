@@ -604,6 +604,9 @@
     if (ck) {
       var a = ck.replace(/^0+/, '');
       if (a === s) return true;
+      var c12 = (ck.length === 13 && ck[0] === '0') ? ck.slice(1) : ck;
+      var u = c12.length === 12 ? codeUniteCentral(c12) : null;
+      if (u && u.scan && u.scan.replace(/^0+/, '') === s) return true;
       if (d.length >= 8 && ck.length >= 8 && (a === s.slice(0, -1) || a.slice(0, -1) === s)) return true;
     }
     var dd = d.length === 11 ? '0' + d : d;
@@ -750,14 +753,22 @@
     } catch (e) {}
   }
 
-  /* ---------- Codes-barres (max 3 uniques : CUP unitaire, UPC-A PLU 02-XXXXX-00000, PLU simple) ---------- */
+  /* ---------- Codes-barres unifiés V14.0 (via SobeysUI.codeUnite) ---------- */
   function controle(d12ouMoins) {
+    if (window.SobeysUI && typeof window.SobeysUI.gtinControle === 'function') return window.SobeysUI.gtinControle(d12ouMoins);
     var t = 0;
     for (var i = 0; i < d12ouMoins.length; i++) {
       var v = Number(d12ouMoins[d12ouMoins.length - 1 - i]);
       t += (i % 2 === 0) ? v * 3 : v;
     }
     return String((10 - t % 10) % 10);
+  }
+  function codeUniteCentral(cup12) {
+    if (window.SobeysUI && typeof window.SobeysUI.codeUnite === 'function') return window.SobeysUI.codeUnite(cup12);
+    var d = digits(cup12);
+    if (d.length !== 12) return null;
+    if (d[0] === '0') { var u = d.slice(1); return { scan: u + controle(u), type: 'UPC-A', format: 'UPC' }; }
+    return { scan: d + controle(d), type: 'EAN-13', format: 'EAN13' };
   }
   function codesBarres(x) {
     var out = [], vus = {};
@@ -767,11 +778,14 @@
     if (cup && !cupEstPlu) {
       var d = cup;
       if (d.length === 14 && d[0] === '0') d = d.slice(1);
-      if (d.length === 13) {
-        if (d[0] === '0') ajout({ type: 'cup', titre: '🏷️ CUP unitaire (UPC-A)', valeur: d.slice(1), format: 'UPC', texte: d.slice(1) });
-        else ajout({ type: 'cup', titre: '🏷️ CUP unitaire (EAN-13)', valeur: d, format: 'EAN13', texte: d });
-      } else if (d.length === 12) {
-        ajout({ type: 'cup', titre: '🏷️ CUP unitaire (UPC-A)', valeur: d, format: 'UPC', texte: d });
+      if (d.length === 13 && d[0] === '0') d = d.slice(1);
+      var u = d.length === 12 ? codeUniteCentral(d) : null;
+      if (u && u.scan) {
+        ajout({ type: 'cup', titre: '🏷️ CUP unitaire (' + u.type + ')', valeur: u.scan, format: u.format, texte: u.scan });
+      } else if (d.length === 13) {
+        var u13 = codeUniteCentral(d.slice(0, 12));
+        var v13 = (u13 && u13.scan) ? u13.scan : d;
+        ajout({ type: 'cup', titre: '🏷️ CUP unitaire (EAN-13)', valeur: v13, format: 'EAN13', texte: v13 });
       } else if (d.length === 8) {
         ajout({ type: 'cup', titre: '🏷️ CUP unitaire (EAN-8)', valeur: d, format: 'EAN8', texte: d });
       } else if (d.length >= 6) {
@@ -780,9 +794,13 @@
     }
     var plu = pluAffiche(x);
     if (plu && /^\d{4,5}$/.test(plu)) {
-      var corps = '02' + plu.padStart(5, '0') + '00000';
-      var upc = corps + controle(corps);
-      ajout({ type: 'plu-upc', titre: '🍋 Code PLU UPC-A', valeur: upc, format: 'UPC', texte: upc, sous: '02-' + plu.padStart(5, '0') + '-00000' });
+      var cp = (window.SobeysUI && typeof window.SobeysUI.cupBalancePourPlu === 'function')
+        ? window.SobeysUI.cupBalancePourPlu(plu)
+        : ('02-' + plu.padStart(5, '0') + '-00000');
+      var uPlu = codeUniteCentral(cp);
+      if (uPlu && uPlu.scan) {
+        ajout({ type: 'plu-upc', titre: '🍋 Code PLU UPC-A', valeur: uPlu.scan, format: uPlu.format, texte: uPlu.scan, sous: cp });
+      }
       ajout({ type: 'plu', titre: 'PLU', valeur: 'PLU:' + plu, format: 'CODE128', barcode: plu, texte: plu });
     }
     return out.slice(0, 3);
@@ -853,11 +871,14 @@
     codesBarres(x).forEach(function (c, i) {
       var svg = document.getElementById('ccBc' + i);
       if (!svg || !window.JsBarcode) return;
-      try {
-        var val = c.barcode || ((c.format === 'UPC' || c.format === 'EAN13' || c.format === 'EAN8') ? c.valeur.slice(0, -1) : c.valeur);
-        if (c.format === 'UPC' && val.length === 12 && val[0] === '0') val = val.slice(1);
-        JsBarcode(svg, val, { format: c.format, width: 2, height: 50, displayValue: true, fontSize: 14, margin: 8, background: '#fff' });
-      } catch (e) { console.warn('code-barres catalogue', e); }
+      if (window.SobeysUI && typeof window.SobeysUI.dessinerBarcode === 'function') {
+        window.SobeysUI.dessinerBarcode(svg, c.barcode || c.valeur, c.format, { height: 44 });
+      } else {
+        try {
+          var val = c.barcode || ((c.format === 'UPC' || c.format === 'EAN13' || c.format === 'EAN8') ? c.valeur.slice(0, -1) : c.valeur);
+          JsBarcode(svg, val, { format: c.format, width: 2, height: 44, displayValue: true, fontSize: 14, margin: 6, background: '#fff', flat: true });
+        } catch (e) { console.warn('code-barres catalogue', e); }
+      }
     });
     var ccPhotoEl = document.getElementById('ccPhoto');
     if (ccPhotoEl && x.photo && typeof window.loadPhoto === 'function') {

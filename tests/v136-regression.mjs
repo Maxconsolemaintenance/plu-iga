@@ -126,7 +126,7 @@ const lists = () => ({
 async function openPrix(page) {
   await page.evaluate(() => { nav = [{ screen: 's' }]; applyNav(nav[0]); });
   await page.waitForTimeout(300);
-  await page.click('.screen.active .mode-tab[data-mode="prix"]');
+  await page.click('#v14Nav .v14-tab[data-v14="etiquettes"]');
   await page.waitForSelector('#sobprix.active');
   await page.waitForTimeout(3500);
 }
@@ -137,9 +137,9 @@ for (const pagePath of ['IGA_PLU.html', 'test-sobeys/index.html']) {
     const { ctx, page, errors } = await open(pagePath, width);
     const label = `${pagePath} ${width}px`;
     const ver = await page.evaluate(() => ({ t: document.title, v: document.querySelector('#v113Ver')?.textContent }));
-    assert.match(ver.t, /Version 13\.8/);
-    assert.equal(ver.v, 'v13.8');
-    ok(label + ' version 13.8');
+    assert.match(ver.t, /Version 14\.0/);
+    assert.equal(ver.v, 'v14.0');
+    ok(label + ' version 14.0');
     await check669611(page, label);
     if (width === 390) await compareAllCodes(page, label);
     await openPrix(page);
@@ -148,7 +148,7 @@ for (const pagePath of ['IGA_PLU.html', 'test-sobeys/index.html']) {
     assert.match(reg.fins, /Fins de spéciaux \(61\)/);
     assert.equal(reg.mC, 0);
     assert.doesNotMatch(reg.info, /spécial au catalogue/);
-    await page.click('#sobPrixModeFin');
+    await page.click('.screen.active .v14-etq-tab[data-sub="fins"]');
     await page.waitForTimeout(1200);
     const fin = await page.evaluate(lists);
     assert.equal(fin.finsL.length, 61);
@@ -156,9 +156,9 @@ for (const pagePath of ['IGA_PLU.html', 'test-sobeys/index.html']) {
     ok(label + ' semaine 31/12 : catalogue du 24/12→30/12 non appliqué (0 caché), badges 9 / 61');
     // Tournées
     for (const [mode, tab] of [['prix', 'prix'], ['speciaux', 'speciaux'], ['tags', 'tags']]) {
-      await page.click(`.screen.active .mode-tab[data-mode="${tab}"]`);
+      await page.click(tab === 'prix' ? '#v14Nav .v14-tab[data-v14="etiquettes"]' : `.screen.active .v14-etq-tab[data-sub="${tab}"]`);
       await page.waitForTimeout(800);
-      if (mode === 'prix') { await page.click('#sobPrixModeReg'); await page.waitForTimeout(500); }
+      if (mode === 'prix') { await page.click('.screen.active .v14-etq-tab[data-sub="reg"]'); await page.waitForTimeout(500); }
       const opened = await page.evaluate(m => window.V12Tournee.ouvrir(m), mode);
       if (opened) {
         const n = await page.evaluate(() => document.querySelectorAll('#v12TourneeOverlay svg.v12-t-bc').length);
@@ -181,7 +181,7 @@ for (const pagePath of ['IGA_PLU.html', 'test-sobeys/index.html']) {
   const reg = await page.evaluate(lists);
   assert.match(reg.reg, /Prix réguliers \(30\)/);
   assert.equal(reg.mC, 0);
-  await page.click('#sobPrixModeFin');
+  await page.click('.screen.active .v14-etq-tab[data-sub="fins"]');
   await page.waitForTimeout(1200);
   const fin = await page.evaluate(lists);
   assert.equal(fin.finsL.length, 84);
@@ -189,7 +189,7 @@ for (const pagePath of ['IGA_PLU.html', 'test-sobeys/index.html']) {
   ok('semaine 24/12 (catalogue correspondant) : aucun faux positif, badges 30 / 84');
   await page.evaluate(() => window.SobeysUI.choisirSemaine('2026-12-17'));
   await page.waitForTimeout(4000);
-  await page.click('#sobPrixModeReg');
+  await page.click('.screen.active .v14-etq-tab[data-sub="reg"]');
   await page.waitForTimeout(800);
   const old = await page.evaluate(lists);
   assert.equal(old.mC, 0);
@@ -209,6 +209,8 @@ for (const pagePath of ['IGA_PLU.html', 'test-sobeys/index.html']) {
   assert.ok(setPrice('8463', '1 / 3.49 $') >= 1);   // LAITUE FEUILLE ROUGE : même prix, pas un spécial
   const { ctx, page, errors } = await open('IGA_PLU.html', 390, cc);
   await openPrix(page);
+  await page.click('#sobprix .v14-etq-tab[data-sub="reg"]');
+  await page.waitForTimeout(400);
   const reg = await page.evaluate(lists);
   // Le catalogue du 29/12 contient les spéciaux de la semaine du 24/12 : daté de la semaine du 31/12,
   // il fait aussi ressortir ces prix plus bas (7 au total dans Prix réguliers, les 61 fins de spéciaux).
@@ -217,7 +219,7 @@ for (const pagePath of ['IGA_PLU.html', 'test-sobeys/index.html']) {
   assert.match(reg.info, /7 cachés : spécial au catalogue/);
   const voir = page.locator('#sobPrixVoirSpecBtn');
   ok('catalogue simulé semaine 31/12 : Prix réguliers cache RADIS ROUGE (3,99 $ < 4,99 $) et 6 autres, badge 2, note affichée');
-  await page.click('#sobPrixModeFin');
+  await page.click('.screen.active .v14-etq-tab[data-sub="fins"]');
   await page.waitForTimeout(1200);
   const fin = await page.evaluate(lists);
   assert.equal(fin.fC, 61, JSON.stringify({ fC: fin.fC, n: fin.finsL.length }));

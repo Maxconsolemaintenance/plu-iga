@@ -372,6 +372,7 @@ for (const width of [360, 412]) {
 
   // 5) Consultation-only past week
   await page.click('#v14Nav .v14-tab[data-v14="etiquettes"]');
+  await page.click('.screen.active .v14-etq-tab[data-sub="reg"]');
   await page.waitForSelector('#sobprix.active');
   await page.evaluate(() => window.SobeysUI.choisirSemaine('2026-12-24'));
   await page.waitForTimeout(2500);

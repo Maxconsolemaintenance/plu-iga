@@ -153,7 +153,103 @@
     '#v12TourneeOverlay .v12-t-card{background:var(--v14-card)!important;border:1px solid var(--v14-border)!important;border-radius:18px!important}',
     '#v12TourneeOverlay .v12-t-code{background:#fff!important;border-radius:14px!important;padding:10px!important}',
     '#v14TourProg{height:3px;width:100%;background:#1e293b;overflow:hidden}',
-    '#v14TourProg > i{display:block;height:100%;background:var(--v14-green);transition:width .2s ease}'
+    '#v14TourProg > i{display:block;height:100%;background:var(--v14-green);transition:width .2s ease}',
+    "/* Finition V14.0 build 52 */",
+    ":root{--v14-muted:#a3adba}",
+    "#v14TourProg{flex-shrink:0}",
+    "#v12TourneeOverlay .v12-t-stage{flex:0 1 auto!important;min-height:0!important;margin-top:auto;padding:12px 12px 0!important;justify-content:flex-start;overscroll-behavior:contain}",
+    "#v12TourneeOverlay .v12-t-stage>.v12-t-card,#v12TourneeOverlay .v12-t-stage>.v12-t-empty{flex-shrink:0}",
+    "#v12TourneeOverlay .v12-t-card{border-color:var(--v14-border)!important;box-shadow:0 4px 16px rgba(0,0,0,.2);overflow-wrap:anywhere}",
+    "#v12TourneeOverlay .v12-t-foot{flex:0 0 auto!important;width:100%;max-width:484px;align-self:center;box-sizing:border-box;margin:0 0 auto!important;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px))!important;background:transparent!important;border:0!important;gap:8px!important}",
+    "#v12TourneeOverlay .v12-t-top{background:var(--v14-bg)!important;border-bottom:0!important;padding:8px 12px 4px!important}",
+    "#v12TourneeOverlay .v12-t-tabs{background:var(--v14-bg)!important;border-bottom:1px solid var(--v14-border)!important;padding:4px 12px 8px!important}",
+    "#v12TourneeOverlay .v12-t-close,#v12TourneeOverlay .v12-t-tab,#v12TourneeOverlay .v12-t-reset{min-height:44px;min-width:44px}",
+    "#v12TourneeOverlay .v12-t-close{background:var(--v14-card2);border-color:var(--v14-border);border-radius:10px;padding:0 12px}",
+    "#v12TourneeOverlay .v12-t-tab{background:var(--v14-card)!important;border-color:var(--v14-border)!important;color:var(--v14-muted)!important;border-radius:10px;padding:6px 4px}",
+    "#v12TourneeOverlay .v12-t-tab.on{background:#193326!important;border-color:#2d6043!important;color:#bbf7d0!important}",
+    "#v12TourneeOverlay .v12-t-prog{background:var(--v14-card2);color:#d1d5db;border-color:var(--v14-border)}",
+    "#v12TourneeOverlay .v12-t-reset{background:var(--v14-card);border-color:var(--v14-border);padding:0 10px}",
+    "#v12TourneeOverlay .v12-t-banner{margin-bottom:8px;padding:8px 12px;border-color:transparent;min-height:44px}",
+    "#v12TourneeOverlay .v12-t-blab{font-size:17px}",
+    "#v12TourneeOverlay .v12-t-nom{margin-bottom:6px;font-size:19px}",
+    "#v12TourneeOverlay .v12-t-meta{margin-bottom:8px}",
+    "#v12TourneeOverlay .v12-t-prix{margin-bottom:8px;background:var(--v14-bg);border-color:var(--v14-border)}",
+    "#v12TourneeOverlay .v12-t-hint{color:var(--v14-muted);font-size:12px;margin-top:8px}",
+    "#v12TourneeOverlay .v12-t-sec{min-height:44px;padding:8px;background:var(--v14-card2);border-color:var(--v14-border);color:var(--v14-text)}",
+    "#v12TourneeOverlay .v12-t-done{min-height:48px;background:var(--v14-green-dk);box-shadow:none;font-size:16px}",
+    "#v12TourneeOverlay button:active:not(:disabled){opacity:.82}",
+    "@media(max-height:700px){#v12TourneeOverlay .v12-t-stage{padding-top:8px!important}#v12TourneeOverlay .v12-t-foot{gap:6px!important;padding-top:8px!important}#v12TourneeOverlay .v12-t-hint{margin-top:6px}}",
+    ".v14-etq-bar{margin:8px 12px 6px!important;padding:4px!important;gap:3px;border-color:transparent!important;flex-shrink:0}",
+    ".v14-etq-tab{color:var(--v14-muted)!important;font-size:12px!important;white-space:nowrap;min-width:0;padding:5px 2px!important;font-variant-numeric:tabular-nums}",
+    ".v14-etq-tab.on{background:#1e3a5f!important;color:#fff!important;box-shadow:inset 0 0 0 1px #365f91}",
+    ".v14-etq-c{min-height:13px;line-height:13px!important}",
+    "#sobprix .header,#sobspe .header,#sobtags .header,#sobinv .header{background:var(--v14-bg)!important;border:0!important;padding:8px 12px!important;gap:6px}",
+    "#sobprix .header input[type=text],#sobprix .header input[type=search],#sobspe .header input[type=text],#sobspe .header input[type=search],#sobtags .header input[type=text],#sobtags .header input[type=search],#sobinv .header input[type=text],#sobinv .header input[type=search]{min-height:44px;min-width:0;border-radius:12px;background:var(--v14-card)!important;border:1px solid var(--v14-border)!important;color:var(--v14-text)!important;font-size:16px!important}",
+    "#sobprix .header .btn,#sobspe .header .btn,#sobtags .header .btn,#sobinv .header .btn{min-height:44px;min-width:44px}",
+    "#sobPrixInfo,#sobSpeInfo,#sobInvResume{padding:4px 12px 6px!important;margin:0!important;color:#b0bac6!important;font-size:13px!important;line-height:1.55!important}",
+    "#sobPrixSpecInfo{display:inline!important;color:#e8c78e!important}",
+    "#sobPrixVoirSpecBtn{display:inline-flex!important;align-items:center;justify-content:center;vertical-align:middle;margin:2px 0 2px 6px!important;min-height:44px!important;padding:6px 12px!important}",
+    ".v12-t-launch-wrap{padding:4px 12px 8px!important}",
+    ".v12-t-launch{min-height:44px!important;background:#172b22!important;border:1px solid #2c503d!important;color:#bbf7d0!important;box-shadow:none!important;border-radius:12px!important}",
+    "#sobtags .sob-tags-ligne{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;padding:2px 12px 8px!important}",
+    "#sobtags #sobTagsInfo{flex:1 0 100%!important;padding:0!important;color:#b0bac6!important;font-size:13px!important}",
+    "#sobtags #sobTagsAideB{width:44px!important;height:44px!important;flex:0 0 44px}",
+    "#sobtags #sobTagsGererB,#sobtags #sobTagsCopierB{flex:1 1 0!important;min-width:0;min-height:44px!important;white-space:nowrap}",
+    ".sob-card{margin:6px 12px!important;border-color:transparent!important;padding:12px!important;overflow-wrap:anywhere}",
+    ".sob-card h4{font-size:15px!important;line-height:1.35!important;margin:0 0 5px!important;color:var(--v14-text)!important}",
+    ".sob-card .sob-muted,#sobPrixList .sob-muted,#sobTagsList .sob-muted{color:#aab4c0!important;font-size:12.5px!important;line-height:1.4}",
+    ".sob-card .sob-prod-actions,.sob-card .sob-etq-row{margin-top:6px}",
+    ".sob-etq-pill,[data-etq-toggle]{min-height:44px!important}",
+    "#sobTagsList label{min-height:44px}",
+    "#sobTagsList label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px}",
+    "#res .item{margin:6px 12px!important;border-color:transparent!important;padding:12px!important}",
+    "#res .item:active,.sob-card:active{background:var(--v14-card2)!important}",
+    "#res .item .meta{font-size:12.5px!important;color:#aab4c0!important}",
+    "#res .item .info{min-width:0;overflow-wrap:anywhere}",
+    ".v14-ico-btn{width:44px!important;height:44px!important}",
+    "#v14MicBtn,#v14FicheMicB,.v14-ico-btn.mic{background:var(--v14-card2)!important;border:1px solid var(--v14-border)!important}",
+    "#v14MicBtn.listening{background:#b91c1c!important}",
+    "#v14TodaySearchFake input,#q,#sobprix input::placeholder{font-size:16px!important}",
+    "#v14TodaySearchFake{padding:5px 5px 5px 12px}",
+    "#v14SemPill{min-height:44px;border-color:transparent!important;background:var(--v14-card2)!important;color:#dbe5df!important}",
+    "#v14SemPill.autre{background:#3b2606!important;color:#fde68a!important;border-color:#92400e!important}",
+    "#v113Ver{background:transparent!important;border:0!important;color:var(--v14-muted)!important;padding:2px 0!important}",
+    "#v14InvAlert{background:#211d15;border-color:#4b3c24;color:#e8d5b0;padding:8px 10px 8px 12px;gap:10px}",
+    "#v14InvAlertTxt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}",
+    "#v14InvAlertTxt strong{font-size:13.5px;font-weight:700;color:#f3dfb8}",
+    "#v14InvAlertTxt small{font-size:12px;line-height:1.35;color:#c9b99e}",
+    "#v14InvAlert .v14-imp-b{min-height:44px;background:#3d3020;color:#fde8c2;padding:6px 10px;font-family:inherit}",
+    "#v14TodayHeader,#sobprop{box-sizing:border-box}",
+    ".v14-card-title{font-size:15px;letter-spacing:0;text-transform:none;color:var(--v14-text);font-weight:700}",
+    ".v14-card-stat{font-weight:600;font-size:12px}",
+    ".v14-stat-box{border-color:transparent;background:var(--v14-bg)}",
+    ".v14-stat-l{font-size:12px;color:var(--v14-muted)}",
+    "#sobPropBody .v10-cmd-head,#sobPropBody .v10-step{border-color:transparent!important}",
+    "#v14InvEmptyBox,.v14-empty-prix{margin:12px;padding:24px 16px;border-radius:14px;background:var(--v14-card);border:0;text-align:center}",
+    "#v14InvEmptyBox h3,.v14-empty-prix strong{display:block;margin:0 0 8px;font-size:17px;line-height:1.35;color:var(--v14-text)}",
+    ".v14-empty-prix p{font-size:14px;line-height:1.5;color:var(--v14-muted);margin:0 0 16px}",
+    ".v14-empty-check{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#193326;color:#86efac;font-size:23px;margin:0 auto 12px}",
+    "#sobinv .sob-inv-c{margin:6px 12px!important}",
+    "#set .setp{gap:10px!important;padding-top:16px!important}",
+    "#set .setp h3:first-of-type{font-size:20px!important;text-transform:none!important;letter-spacing:0!important;color:var(--v14-text)!important;margin-bottom:8px!important}",
+    "#set .setp .btn{min-height:46px;background:var(--v14-card)!important;border:1px solid var(--v14-border);color:var(--v14-text)}",
+    "#set .setp .btn.p{background:var(--v14-green-dk)!important;border-color:transparent!important;color:#fff}",
+    "#set .setp label{font-size:14px;color:#d1d8e0}",
+    "#setMasquesInfo{font-size:14px;line-height:1.5;color:var(--v14-muted)}",
+    "#v14SyncBox{border-color:transparent!important;padding:12px!important;font-size:14px!important;color:var(--v14-text)!important}",
+    "#v14SyncBox #v63Sync{position:static!important;max-width:65%;white-space:normal!important;text-align:right;color:#b0bac6!important;font-size:12px!important}",
+    "#d .sob-scan{line-height:1.4}",
+    "#d .sob-code .sob-muted{color:#475569!important;font-size:12px!important}",
+    "#d #demoji:empty,#d #dphoto:empty,#d #dt:empty{display:none!important}",
+    "@media(max-width:365px){.v14-etq-tab{font-size:11.5px!important}#v14Nav .v14-tab{font-size:10.5px}#s .home-sticky .header{padding-left:8px!important;padding-right:8px!important;gap:4px!important}}",
+    "@media(prefers-reduced-motion:reduce){.screen.active{animation:none!important}button,body,#v14Nav{transition:none!important}}",
+    ":root{--v113h:48px!important}",
+    "html,body{overflow-x:clip!important;overflow-y:visible!important}",
+    "#s .home-sticky{position:sticky!important;top:var(--v113h)!important;flex-shrink:0}",
+    "#s #res.results{padding-top:2px!important;padding-left:0!important;padding-right:0!important}",
+    "#res .item{margin:6px 12px!important}",
+    "#s #syncStatus{padding:4px 12px!important;font-size:12px!important;color:var(--v14-muted)}",
+    "#sobtags #sobTagsAideB{width:44px!important;height:44px!important;background:var(--v14-card2)!important;border:1px solid var(--v14-border)!important;border-radius:10px!important;color:#d1d8e0!important;font-size:15px}",
   ].join('\n');
 
   var stEl = document.createElement('style');
@@ -344,15 +440,34 @@
   /* =========================================================================
      4. ONGLET AUJOURD'HUI (#sobprop) — HUB CONSOLIDÉ
      ========================================================================= */
+  var speTimer = null;
+  var speEssais = 0;
+  function chargerCompteurSpeciaux() {
+    if (speTimer) return;
+    speTimer = setTimeout(function () {
+      speTimer = null;
+      try {
+        if (window.SobeysUI && typeof SobeysUI.compterSpeciauxV14 === 'function') {
+          var n = SobeysUI.compterSpeciauxV14(true);
+          if (n !== null) { majBarreEtiquettes(); return; }
+        }
+      } catch (e) { console.warn(e); return; }
+      speEssais++;
+      if (speEssais < 12) chargerCompteurSpeciaux();
+    }, speEssais ? 1000 : 900);
+  }
+
   function lireCompteursEtiquettes() {
-    var fins = 0, reg = 0, spe = 0, tags = 0;
+    var fins = 0, reg = 0, spe = null, tags = 0;
     try {
       var mFin = ($('sobPrixModeFin') && $('sobPrixModeFin').textContent || '').match(/\((\d+)\)/);
       if (mFin) fins = Number(mFin[1]) || 0;
       var mReg = ($('sobPrixModeReg') && $('sobPrixModeReg').textContent || '').match(/\((\d+)\)/);
       if (mReg) reg = Number(mReg[1]) || 0;
-      var mSpe = ($('sobSpeInfo') && $('sobSpeInfo').textContent || '').match(/^(\d+)/);
-      if (mSpe) spe = Number(mSpe[1]) || 0;
+      if (window.SobeysUI && typeof SobeysUI.compterSpeciauxV14 === 'function') {
+        var nombreSpe = SobeysUI.compterSpeciauxV14(false);
+        spe = typeof nombreSpe === 'number' ? nombreSpe : null;
+      } else spe = null;
       var mTag = ($('sobTagsInfo') && $('sobTagsInfo').textContent || '').match(/(\d+)\s+à faire/);
       if (mTag) tags = Number(mTag[1]) || 0;
     } catch (e) {}
@@ -448,10 +563,10 @@
       bar.className = 'v14-etq-bar';
       bar.setAttribute('role', 'tablist');
       bar.innerHTML =
-        '<button type="button" class="v14-etq-tab mode-tab" data-sub="fins" data-mode="prix"><span>Fins spéc.</span><span class="v14-etq-c" data-c="fins">—</span></button>' +
-        '<button type="button" class="v14-etq-tab mode-tab" data-sub="reg" data-mode="prix"><span>Prix rég.</span><span class="v14-etq-c" data-c="reg">—</span></button>' +
-        '<button type="button" class="v14-etq-tab mode-tab" data-sub="speciaux" data-mode="speciaux"><span>Spéciaux</span><span class="v14-etq-c" data-c="spe">—</span></button>' +
-        '<button type="button" class="v14-etq-tab mode-tab" data-sub="tags" data-mode="tags"><span>Tags</span><span class="v14-etq-c" data-c="tags">—</span></button>';
+        '<button type="button" class="v14-etq-tab mode-tab" data-sub="fins" data-mode="prix"><span>Fins spéc.</span><span class="v14-etq-c" data-c="fins"></span></button>' +
+        '<button type="button" class="v14-etq-tab mode-tab" data-sub="reg" data-mode="prix"><span>Prix rég.</span><span class="v14-etq-c" data-c="reg"></span></button>' +
+        '<button type="button" class="v14-etq-tab mode-tab" data-sub="speciaux" data-mode="speciaux"><span>Spéciaux</span><span class="v14-etq-c" data-c="spe"></span></button>' +
+        '<button type="button" class="v14-etq-tab mode-tab" data-sub="tags" data-mode="tags"><span>Tags</span><span class="v14-etq-c" data-c="tags"></span></button>';
       bar.addEventListener('click', function (e) {
         var b = e.target.closest('.v14-etq-tab');
         if (!b) return;
@@ -465,6 +580,9 @@
 
   function majBarreEtiquettes() {
     var c = lireCompteursEtiquettes();
+    if (c.spe === null && window.SobeysUI && typeof SobeysUI.compterSpeciauxV14 === 'function') {
+      try { c.spe = SobeysUI.compterSpeciauxV14(true); } catch (e) {}
+    }
     // Mettre à jour badge rouge sur onglet Étiquettes
     var badge = $('v14EtiqBadge');
     if (badge) {
@@ -476,8 +594,10 @@
     if ($('v14CntReg')) $('v14CntReg').textContent = String(c.reg);
     if ($('v14CntTags')) $('v14CntTags').textContent = String(c.tags);
     if ($('v14EtiqRest')) {
-      $('v14EtiqRest').textContent = c.total > 0 ? (c.total + ' RESTANTES') : 'TOUT FAIT ✓';
-      $('v14EtiqRest').classList.toggle('ok', c.total === 0);
+      var prets = !!($('sobPrixModeFin') && /\(\d+\)/.test($('sobPrixModeFin').textContent || '')) &&
+                  !!($('sobTagsInfo') && /\d+\s+à faire/.test($('sobTagsInfo').textContent || ''));
+      $('v14EtiqRest').textContent = !prets && c.total === 0 ? '' : (c.total > 0 ? (c.total + (c.total > 1 ? ' restantes' : ' restante')) : 'Tout est fait ✓');
+      $('v14EtiqRest').classList.toggle('ok', prets && c.total === 0);
     }
     // Mettre à jour alerte inventaire vide
     var invRes = $('sobInvResume');
@@ -488,7 +608,23 @@
       alertBox.hidden = !vide;
       if (vide && $('v14InvAlertTxt')) {
         var m = t.match(/le\s+(\d{4}-\d{2}-\d{2})/);
-        $('v14InvAlertTxt').textContent = m ? ('⚠️ Inventaire vidé le ' + m[1] + ' — négatifs à 0') : '⚠️ Aucun PDF d\'inventaire chargé — négatifs à 0';
+        var detail = 'Les négatifs sont comptés à 0';
+        if (m) {
+          var date = new Date(m[1] + 'T12:00:00');
+          var mois = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juill.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+          detail = 'Supprimé le ' + date.getDate() + ' ' + mois[date.getMonth()] + ' · négatifs à 0';
+        }
+        var invTxt = $('v14InvAlertTxt');
+        if (invTxt.getAttribute('data-detail') !== detail) {
+          invTxt.setAttribute('data-detail', detail);
+          invTxt.textContent = '';
+          var titreInv = document.createElement('strong');
+          titreInv.textContent = 'Aucun inventaire chargé';
+          var sousInv = document.createElement('small');
+          sousInv.textContent = detail;
+          invTxt.appendChild(titreInv);
+          invTxt.appendChild(sousInv);
+        }
       }
     }
     // Mettre à jour sous-onglets actifs + compteurs
@@ -502,13 +638,14 @@
         curSub = (finBtn && finBtn.classList.contains('on')) ? 'fins' : 'reg';
       }
     }
+    if (actif && (actif.id === 'sobspe' || actif.id === 'sobtags' || actif.id === 'sobprix')) lastEtiqSub = curSub;
     document.querySelectorAll('.v14-etq-bar').forEach(function (bar) {
       bar.querySelectorAll('.v14-etq-tab').forEach(function (b) {
         b.classList.toggle('on', b.dataset.sub === curSub);
       });
       var cf = bar.querySelector('[data-c="fins"]'); if (cf) cf.textContent = String(c.fins);
       var cr = bar.querySelector('[data-c="reg"]'); if (cr) cr.textContent = String(c.reg);
-      var cs = bar.querySelector('[data-c="spe"]'); if (cs) cs.textContent = c.spe ? String(c.spe) : '—';
+      var cs = bar.querySelector('[data-c="spe"]'); if (cs) cs.textContent = c.spe === null ? '' : String(c.spe);
       var ct = bar.querySelector('[data-c="tags"]'); if (ct) ct.textContent = String(c.tags);
     });
   }
@@ -544,7 +681,7 @@
       if (list && !list.querySelector('.sob-inv-c') && !list.querySelector('#v14InvEmptyBox') && !($('sobInvQ') && $('sobInvQ').value.trim())) {
         var box = document.createElement('div');
         box.id = 'v14InvEmptyBox';
-        box.innerHTML = '<p>Aucun article d\'inventaire chargé pour le moment. Importe un PDF d\'inventaire Sobeys pour voir les négatifs et faire le décompte.</p><button type="button" class="v14-cta-green" id="v14InvEmptyBtn">📥 Importer un PDF d\'inventaire</button>';
+        box.innerHTML = '<h3>Inventaire vide</h3><p>Importe un PDF d\'inventaire Sobeys pour voir les négatifs et faire le décompte.</p><button type="button" class="v14-cta-green" id="v14InvEmptyBtn">Importer un PDF d\'inventaire</button>';
         list.innerHTML = '';
         list.appendChild(box);
         $('v14InvEmptyBtn').onclick = function () {
@@ -694,6 +831,7 @@
       try { if (window.SobeysUI && typeof SobeysUI.renderTags === 'function') SobeysUI.renderTags(); } catch (e) {}
       majEtatV14();
     }, 350);
+    chargerCompteurSpeciaux();
 
     majEtatV14();
   }

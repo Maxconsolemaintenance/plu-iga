@@ -12079,5 +12079,42 @@
     "(ajouté)"
    ]
   }
+ },
+ {
+  "id": "j_myekrgrw_1qjbun",
+  "d": "2027-01-02T15:26:49.772Z",
+  "u": "Salman",
+  "a": "tags",
+  "f": "sobeys/tags.json",
+  "t": "tags",
+  "r": "Code supplémentaire du produit CUP 001111091629",
+  "det": [
+   {
+    "c": [
+     "codesSupplementaires",
+     "cup:001111091629"
+    ],
+    "k": "+",
+    "n": {
+     "codes": [
+      {
+       "code": "00-72668-60100",
+       "chiffres": "072668601004",
+       "par": "Salman",
+       "le": "2027-01-02T15:26:49.770Z",
+       "retire": false
+      }
+     ],
+     "majLe": "2027-01-02T15:26:49.770Z"
+    },
+    "l": "Code supplémentaire du produit CUP 001111091629"
+   }
+  ],
+  "ch": {
+   "Code supplémentaire du produit CUP 001111091629": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

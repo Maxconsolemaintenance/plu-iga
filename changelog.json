@@ -12048,5 +12048,36 @@
     "2026-12-31T18:33:39.393Z"
    ]
   }
+ },
+ {
+  "id": "j_mydtgawy_1qpo1z",
+  "d": "2027-01-02T02:42:19.330Z",
+  "u": "Max",
+  "a": "modif",
+  "f": "plu_data.json",
+  "t": "produits",
+  "pid": "h_afwvaf",
+  "plu": "4445",
+  "n": "GRENADE 9/11 10/1UN",
+  "r": "GRENADE 9/11 10/1UN : Photo",
+  "det": [
+   {
+    "c": [
+     "photo"
+    ],
+    "k": "+",
+    "n": {
+     "path": "images/h_afwvaf.jpg",
+     "v": 1798857739328
+    },
+    "l": "Photo"
+   }
+  ],
+  "ch": {
+   "photo": [
+    "∅",
+    "(ajouté)"
+   ]
+  }
  }
 ]

@@ -1926,7 +1926,11 @@
         "10/1UN"
       ]
     },
-    "stock": "utilise"
+    "stock": "utilise",
+    "photo": {
+      "path": "images/h_afwvaf.jpg",
+      "v": 1798857739328
+    }
   },
   {
     "n": "KAKIS CAISSE 1/1UN",

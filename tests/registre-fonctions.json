@@ -1,0 +1,612 @@
+{
+  "version": "14.1",
+  "total": 101,
+  "fonctions": [
+    {
+      "id": "nav_today",
+      "nom": "Onglet Aujourd'hui",
+      "onglet": "Partout",
+      "test": "ouvre #sobprop et active l'onglet"
+    },
+    {
+      "id": "nav_search",
+      "nom": "Onglet Chercher",
+      "onglet": "Partout",
+      "test": "ouvre #s et active l'onglet"
+    },
+    {
+      "id": "nav_etiquettes",
+      "nom": "Onglet Étiquettes + badge compteur",
+      "onglet": "Partout",
+      "test": "ouvre #sobprix et affiche le badge total"
+    },
+    {
+      "id": "nav_inventaire",
+      "nom": "Onglet Inventaire",
+      "onglet": "Partout",
+      "test": "ouvre #sobinv et active l'onglet"
+    },
+    {
+      "id": "nav_plus",
+      "nom": "Onglet Plus",
+      "onglet": "Partout",
+      "test": "ouvre #set et active l'onglet"
+    },
+    {
+      "id": "sem_pilule_ouvrir",
+      "nom": "Pilule de semaine — ouverture du menu",
+      "onglet": "Partout",
+      "test": "toucher #v14SemPill ouvre #sobSemListe"
+    },
+    {
+      "id": "sem_choisir_passee",
+      "nom": "Sélecteur de semaine — choisir semaine passée",
+      "onglet": "Partout",
+      "test": "choisir une semaine passée passe en consultation seule et met à jour la pilule"
+    },
+    {
+      "id": "sem_revenir_courante",
+      "nom": "Sélecteur de semaine — revenir à cette semaine",
+      "onglet": "Partout",
+      "test": "revenir sur Cette semaine quitte le mode consultation seule"
+    },
+    {
+      "id": "kbd_nav_hide",
+      "nom": "Clavier — masque la barre basse puis la rend",
+      "onglet": "Partout",
+      "test": "focus sur un champ ajoute v14-kbd-open, blur la retire"
+    },
+    {
+      "id": "version_affichage",
+      "nom": "En-tête — titre et version affichés",
+      "onglet": "Partout",
+      "test": "affiche PLU IGA et le numéro de version courant"
+    },
+    {
+      "id": "today_search",
+      "nom": "Recherche rapide depuis Aujourd'hui",
+      "onglet": "Aujourd'hui",
+      "test": "saisir dans #v14TodayQ ouvre Chercher et filtre les produits"
+    },
+    {
+      "id": "today_scan",
+      "nom": "Bouton Scanner depuis Aujourd'hui",
+      "onglet": "Aujourd'hui",
+      "test": "#v14TodayScanB ouvre le scanneur #sobScan"
+    },
+    {
+      "id": "today_mic",
+      "nom": "Bouton Micro depuis Aujourd'hui",
+      "onglet": "Aujourd'hui",
+      "test": "#v14TodayMicB visible (>=40px) et branché"
+    },
+    {
+      "id": "today_inv_alert",
+      "nom": "Bandeau alerte inventaire vide",
+      "onglet": "Aujourd'hui",
+      "test": "#v14InvAlert affiche l'état inventaire et le bouton Importer PDF"
+    },
+    {
+      "id": "today_inv_imp_btn",
+      "nom": "Bouton Importer PDF depuis Aujourd'hui",
+      "onglet": "Aujourd'hui",
+      "test": "#v14InvImpB ouvre l'import (ou demande le NIP)"
+    },
+    {
+      "id": "today_stat_fins",
+      "nom": "Carte compteur Fins spéciaux",
+      "onglet": "Aujourd'hui",
+      "test": "affiche le compteur et ouvre Étiquettes > Fins spéc."
+    },
+    {
+      "id": "today_stat_reg",
+      "nom": "Carte compteur Prix rég.",
+      "onglet": "Aujourd'hui",
+      "test": "affiche le compteur et ouvre Étiquettes > Prix rég."
+    },
+    {
+      "id": "today_stat_tags",
+      "nom": "Carte compteur Tags à faire",
+      "onglet": "Aujourd'hui",
+      "test": "affiche le compteur et ouvre Étiquettes > Tags"
+    },
+    {
+      "id": "today_launch_tour",
+      "nom": "Bouton Lancer la tournée 1 par 1",
+      "onglet": "Aujourd'hui",
+      "test": "#v14LaunchTourB ouvre #v12TourneeOverlay"
+    },
+    {
+      "id": "today_checklist_toggle",
+      "nom": "Checklist Commandes Sobeys — cocher étape",
+      "onglet": "Aujourd'hui",
+      "test": "cocher une case met à jour le compteur x/7 et sauvegarde localement"
+    },
+    {
+      "id": "today_checklist_neg",
+      "nom": "Lien Voir les articles en négatif",
+      "onglet": "Aujourd'hui",
+      "test": "déplie ou ouvre la vue des négatifs"
+    },
+    {
+      "id": "today_checklist_surv",
+      "nom": "Lien Voir les Items à surveiller",
+      "onglet": "Aujourd'hui",
+      "test": "déplie la liste des items à surveiller"
+    },
+    {
+      "id": "search_query_nom",
+      "nom": "Recherche par nom de produit",
+      "onglet": "Chercher",
+      "test": "taper 'abricot' dans #q filtre #res"
+    },
+    {
+      "id": "search_query_plu",
+      "nom": "Recherche par code PLU",
+      "onglet": "Chercher",
+      "test": "taper '4218' dans #q retourne ABRICOT"
+    },
+    {
+      "id": "search_query_cup",
+      "nom": "Recherche par code CUP / numérique",
+      "onglet": "Chercher",
+      "test": "taper un CUP connu retourne le produit correspondant"
+    },
+    {
+      "id": "search_scan_btn",
+      "nom": "Bouton Scanner dans Chercher",
+      "onglet": "Chercher",
+      "test": "#scanB ouvre #sobScan"
+    },
+    {
+      "id": "search_mic_btn",
+      "nom": "Bouton Micro dans Chercher",
+      "onglet": "Chercher",
+      "test": "#v14MicBtn visible (>=40px) et cliquable"
+    },
+    {
+      "id": "search_filtres_open",
+      "nom": "Bouton Filtres — déplier sans écraser la barre",
+      "onglet": "Chercher",
+      "test": "ouvrir Filtres garde #q >= 60% de sa largeur et Filtres dans l'écran à 360/390/412px et 115-130%"
+    },
+    {
+      "id": "search_filtres_close",
+      "nom": "Bouton Filtres — replier proprement",
+      "onglet": "Chercher",
+      "test": "refermer Filtres recache le tiroir et garde la barre pleine"
+    },
+    {
+      "id": "search_filtre_cat",
+      "nom": "Filtre Catégorie (#catF)",
+      "onglet": "Chercher",
+      "test": "choisir Agrumes filtre la liste et met le compteur Filtres (1)"
+    },
+    {
+      "id": "search_filtre_fourn",
+      "nom": "Filtre Fournisseur (#v12FournF)",
+      "onglet": "Chercher",
+      "test": "menu visible à largeur normale (>=120px) et filtre la liste"
+    },
+    {
+      "id": "search_filtre_tag",
+      "nom": "Filtre Tag (#tagF)",
+      "onglet": "Chercher",
+      "test": "menu visible dans le tiroir à largeur normale"
+    },
+    {
+      "id": "search_filtre_plantes",
+      "nom": "Filtre rapide Plantes (#v12PlantesBtn)",
+      "onglet": "Chercher",
+      "test": "bouton visible dans l'écran, filtre les plantes, puis désactive au second clic"
+    },
+    {
+      "id": "search_filtre_prepares",
+      "nom": "Filtre rapide F&L préparés (#v12PreparesBtn)",
+      "onglet": "Chercher",
+      "test": "bouton visible dans l'écran, filtre F&L préparés, puis désactive"
+    },
+    {
+      "id": "search_filtre_chip_x",
+      "nom": "Puce filtre actif avec ✕ (tiroir replié)",
+      "onglet": "Chercher",
+      "test": "un filtre actif reste affiché en puce avec ✕ même tiroir replié et se retire en un tap"
+    },
+    {
+      "id": "search_filtre_reset",
+      "nom": "Bouton ✕ Effacer les filtres",
+      "onglet": "Chercher",
+      "test": "visible dès qu'un filtre (catégorie, fournisseur, Plantes, préparés) est actif et remet toute la liste"
+    },
+    {
+      "id": "search_scroll_autohide",
+      "nom": "Défilement — masque les filtres vers le bas et réaffiche en remontant",
+      "onglet": "Chercher",
+      "test": "défiler vers le bas cache la zone non essentielle, remonter la réaffiche sans à-coup"
+    },
+    {
+      "id": "search_multi_select",
+      "nom": "Multi-sélection — activer et cocher",
+      "onglet": "Chercher",
+      "test": "#multiB active les cases rondes et la barre de sélection, Terminé ferme"
+    },
+    {
+      "id": "search_add_btn",
+      "nom": "Bouton + Ajouter un produit",
+      "onglet": "Chercher",
+      "test": "#addB ouvre le formulaire #f Nouveau produit"
+    },
+    {
+      "id": "search_github_load",
+      "nom": "Bouton Charger depuis GitHub (#githubLoadB)",
+      "onglet": "Chercher",
+      "test": "accessible dans le tiroir et lance la synchro sans erreur"
+    },
+    {
+      "id": "fiche_ouvrir",
+      "nom": "Ouvrir la fiche produit",
+      "onglet": "Fiche",
+      "test": "cliquer un item ouvre #d avec nom, prix, PLU et codes"
+    },
+    {
+      "id": "fiche_barcode_svg",
+      "nom": "Affichage code-barres PLU / CUP (SVG)",
+      "onglet": "Fiche",
+      "test": "le SVG du code-barres est dessiné avec largeur > 0"
+    },
+    {
+      "id": "fiche_retour",
+      "nom": "Bouton Retour depuis la fiche",
+      "onglet": "Fiche",
+      "test": "#backB revient à la liste Chercher"
+    },
+    {
+      "id": "fiche_loupe",
+      "nom": "Bouton 🔍 Chercher sur la fiche",
+      "onglet": "Fiche",
+      "test": "#v14FicheSearchB ouvre une recherche prête"
+    },
+    {
+      "id": "fiche_micro",
+      "nom": "Bouton 🎤 Micro sur la fiche",
+      "onglet": "Fiche",
+      "test": "#v14FicheMicB visible (>=40px)"
+    },
+    {
+      "id": "fiche_tags_modal",
+      "nom": "Bouton Tags sur la fiche",
+      "onglet": "Fiche",
+      "test": "ouvre la modale #sobTagSel avec les tâches à faire"
+    },
+    {
+      "id": "fiche_edit_open",
+      "nom": "Bouton Modifier — ouvrir le formulaire",
+      "onglet": "Fiche",
+      "test": "#editB ouvre #f avec nom, PLU, CUP, catégorie, tags, notes"
+    },
+    {
+      "id": "edit_fields_all",
+      "nom": "Formulaire édition — champs nom, PLU, CUP, notes, catégorie",
+      "onglet": "Fiche",
+      "test": "tous les champs éditables sont visibles et lisibles"
+    },
+    {
+      "id": "edit_scan_cup",
+      "nom": "Formulaire édition — Scanner CUP (#fscanFcB / #fscanB)",
+      "onglet": "Fiche",
+      "test": "ouvre le scanneur en mode cible champ"
+    },
+    {
+      "id": "edit_photo_btns",
+      "nom": "Formulaire édition — Photo / Retirer la photo",
+      "onglet": "Fiche",
+      "test": "#fphotoB et #fphotoDelB présents et accessibles"
+    },
+    {
+      "id": "edit_prix_manuel_nip",
+      "nom": "Formulaire édition — Déverrouiller prix manuels (NIP)",
+      "onglet": "Fiche",
+      "test": "#fManuelNipB demande le NIP"
+    },
+    {
+      "id": "edit_masquer_btn",
+      "nom": "Formulaire édition — Masquer de la recherche (#fdelB)",
+      "onglet": "Fiche",
+      "test": "bouton présent et visible"
+    },
+    {
+      "id": "edit_retour",
+      "nom": "Formulaire édition — Retour (#fbackB)",
+      "onglet": "Fiche",
+      "test": "#fbackB revient sur la fiche #d"
+    },
+    {
+      "id": "etq_sub_fins",
+      "nom": "Sous-onglet Fins de spéciaux + compteur",
+      "onglet": "Étiquettes",
+      "test": "affiche les 61 fins de spéciaux et compteur exact"
+    },
+    {
+      "id": "etq_sub_reg",
+      "nom": "Sous-onglet Prix réguliers + compteur",
+      "onglet": "Étiquettes",
+      "test": "affiche le compteur (9) et l'état ou les lignes"
+    },
+    {
+      "id": "etq_sub_speciaux",
+      "nom": "Sous-onglet Spéciaux + compteur (jamais —)",
+      "onglet": "Étiquettes",
+      "test": "affiche le compteur réel (179), jamais un tiret"
+    },
+    {
+      "id": "etq_sub_tags",
+      "nom": "Sous-onglet Tags + compteur",
+      "onglet": "Étiquettes",
+      "test": "affiche les tags à faire (43) et l'historique"
+    },
+    {
+      "id": "etq_fins_filtres",
+      "nom": "Filtres Fins de spéciaux — déplier/replier",
+      "onglet": "Étiquettes",
+      "test": "ouvrir Filtres garde #sobPrixQ non écrasé et boutons dans l'écran"
+    },
+    {
+      "id": "etq_fins_case_fait",
+      "nom": "Fins de spéciaux — cocher case Fait",
+      "onglet": "Étiquettes",
+      "test": "cocher une case bascule son état et met à jour le compteur"
+    },
+    {
+      "id": "etq_fins_taille_pill",
+      "nom": "Pastille taille d'étiquette (Petite/Grosse)",
+      "onglet": "Étiquettes",
+      "test": "affiche la taille et respecte le mode lecture seule sans clé"
+    },
+    {
+      "id": "etq_reg_voir_termines",
+      "nom": "Prix rég. — Voir les changements terminés",
+      "onglet": "Étiquettes",
+      "test": "#v14VoirPrixFaits bascule sur Tous et affiche les 9 changements"
+    },
+    {
+      "id": "etq_spe_filtres",
+      "nom": "Filtres Spéciaux — déplier/replier",
+      "onglet": "Étiquettes",
+      "test": "ouvrir Filtres garde #sobSpeQ non écrasé et contrôles dans l'écran"
+    },
+    {
+      "id": "etq_spe_instore",
+      "nom": "Spéciaux — filtre in-store* seulement",
+      "onglet": "Étiquettes",
+      "test": "#sobSpeInStoreB bascule le filtre in-store"
+    },
+    {
+      "id": "etq_tags_filtres",
+      "nom": "Filtres Tags — déplier/replier et puces",
+      "onglet": "Étiquettes",
+      "test": "ouvrir Filtres garde #sobTagsQ non écrasé et puces accessibles"
+    },
+    {
+      "id": "etq_tags_gerer_nip",
+      "nom": "Tags — Gérer les tags (NIP)",
+      "onglet": "Étiquettes",
+      "test": "#sobTagsGererB demande le NIP"
+    },
+    {
+      "id": "etq_tags_aide",
+      "nom": "Tags — Bouton Aide (i)",
+      "onglet": "Étiquettes",
+      "test": "#sobTagsAideB affiche l'aide des tags"
+    },
+    {
+      "id": "etq_tags_copier",
+      "nom": "Tags — Copier la liste",
+      "onglet": "Étiquettes",
+      "test": "#sobTagsCopierB présent et cliquable"
+    },
+    {
+      "id": "etq_tournee_launch",
+      "nom": "Lancer la tournée depuis Étiquettes",
+      "onglet": "Étiquettes",
+      "test": "#v12TourneePrixBtn / Spe / Tags ouvrent la tournée"
+    },
+    {
+      "id": "tour_ouverture",
+      "nom": "Tournée — ouverture et barre de progression",
+      "onglet": "Tournée",
+      "test": "affiche la carte, le compteur 1/N et la barre #v14TourProgBar"
+    },
+    {
+      "id": "tour_passer",
+      "nom": "Tournée — bouton Passer →",
+      "onglet": "Tournée",
+      "test": "#v12TSkip avance à l'article suivant"
+    },
+    {
+      "id": "tour_precedent",
+      "nom": "Tournée — bouton ← Précédent",
+      "onglet": "Tournée",
+      "test": "#v12TPrev revient à l'article précédent"
+    },
+    {
+      "id": "tour_fait",
+      "nom": "Tournée — bouton ✓ Fait → Suivant",
+      "onglet": "Tournée",
+      "test": "#v12TDone marque fait (61→60 à faire, 0→1 fait) et passe au suivant"
+    },
+    {
+      "id": "tour_onglets_filtre",
+      "nom": "Tournée — onglets À faire / Faits / Tous",
+      "onglet": "Tournée",
+      "test": "basculer entre À faire, Faits et Tous met à jour la vue"
+    },
+    {
+      "id": "tour_fermer",
+      "nom": "Tournée — bouton ← Retour",
+      "onglet": "Tournée",
+      "test": "ferme l'overlay et rafraîchit la liste"
+    },
+    {
+      "id": "inv_ecran",
+      "nom": "Écran Inventaire — affichage état vide",
+      "onglet": "Inventaire",
+      "test": "affiche l'état vide clair et le bouton Importer PDF"
+    },
+    {
+      "id": "inv_filtres_open",
+      "nom": "Filtres Inventaire — déplier sans écraser #sobInvQ",
+      "onglet": "Inventaire",
+      "test": "ouvrir Filtres garde #sobInvQ >= 60% de sa largeur et boutons dans l'écran"
+    },
+    {
+      "id": "inv_filtres_close",
+      "nom": "Filtres Inventaire — replier",
+      "onglet": "Inventaire",
+      "test": "refermer Filtres restaure la barre"
+    },
+    {
+      "id": "inv_scan_btn",
+      "nom": "Bouton Scanner dans Inventaire",
+      "onglet": "Inventaire",
+      "test": "#sobInvScanB ouvre #sobScan"
+    },
+    {
+      "id": "inv_import_btn",
+      "nom": "Bouton Importer un PDF d'inventaire",
+      "onglet": "Inventaire",
+      "test": "#v14InvEmptyBtn présent et protégé par NIP"
+    },
+    {
+      "id": "inv_copier_btn",
+      "nom": "Bouton Copier la liste + lien",
+      "onglet": "Inventaire",
+      "test": "#sobInvCopierB accessible dans le tiroir"
+    },
+    {
+      "id": "plus_nom_save",
+      "nom": "Enregistrer le nom d'utilisateur (local)",
+      "onglet": "Plus",
+      "test": "#setNameB enregistre plu_user_name dans localStorage"
+    },
+    {
+      "id": "plus_nip_modal",
+      "nom": "Déverrouiller (NIP) — ouverture modale",
+      "onglet": "Plus",
+      "test": "#sobNipB ouvre la modale NIP #sobDlg"
+    },
+    {
+      "id": "plus_masques_ouvrir",
+      "nom": "Produits masqués — ouvrir et fermer",
+      "onglet": "Plus",
+      "test": "#setMasquesB ouvre #masquesOv et #masquesFermerB le ferme"
+    },
+    {
+      "id": "plus_sync_pastille",
+      "nom": "Pastille Synchronisation dans Plus",
+      "onglet": "Plus",
+      "test": "#v14SyncBox contient #v63Sync, pas de doublon"
+    },
+    {
+      "id": "plus_lien_perso",
+      "nom": "Lien personnel (web) — import hash #cle=&nom=",
+      "onglet": "Plus",
+      "test": "l'ouverture avec #cle=&nom= mémorise la clé et le nom localement"
+    },
+    {
+      "id": "plus_categories_ui",
+      "nom": "Gestion des catégories (ajout/renommer/supprimer)",
+      "onglet": "Plus",
+      "test": "#v10CatAddIn, #v10CatAddB, #v10CatRenB, #v10CatDelB présents"
+    },
+    {
+      "id": "plus_export_import",
+      "nom": "Exporter / Importer JSON",
+      "onglet": "Plus",
+      "test": "#v10ExportB et #v10ImportB présents"
+    },
+    {
+      "id": "plus_pdf_module",
+      "nom": "Module PDF 200 pages (#v13PdfOpenBtn)",
+      "onglet": "Plus",
+      "test": "bouton présent et protégé par NIP"
+    },
+    {
+      "id": "plus_journal_hist",
+      "nom": "Journal, Disparus/historique, Dernier rapport",
+      "onglet": "Plus",
+      "test": "#logB, #sobHistB, #sobRapB présents dans le DOM admin"
+    },
+    {
+      "id": "plus_import_bottin",
+      "nom": "Import nouvelle base PDF Sobeys (#sobImportB)",
+      "onglet": "Plus",
+      "test": "contrôle présent et protégé par NIP"
+    },
+    {
+      "id": "plus_inv_complet",
+      "nom": "Inventaire complet (#invOpenB)",
+      "onglet": "Plus",
+      "test": "bouton présent dans Plus"
+    },
+    {
+      "id": "apk_ota_manifest",
+      "nom": "OTA app-version.json + intégrité fichiers",
+      "onglet": "APK / OTA",
+      "test": "app-version.json valide, hashes SHA-256 exacts et OtaUpdater.java cohérent"
+    },
+    {
+      "id": "scan_ouvrir_fermer",
+      "nom": "Scanneur — ouvrir et annuler",
+      "onglet": "Scanneur",
+      "test": "ouvre #sobScan, affiche boutons et ferme proprement"
+    },
+    {
+      "id": "scan_photo_fallback",
+      "nom": "Scanneur — Choisir une photo à la place",
+      "onglet": "Scanneur",
+      "test": "#sobScanPhotoB présent et accessible"
+    },
+    {
+      "id": "scan_pleine_image",
+      "nom": "Scanneur — alternance cadre central + image complète",
+      "onglet": "Scanneur",
+      "test": "vérifie que la boucle alterne visée centrale et image complète"
+    },
+    {
+      "id": "scan_tous_angles",
+      "nom": "Scanneur — lecture tous les angles (0°, 90°, ±45°)",
+      "onglet": "Scanneur",
+      "test": "décode un code-barres synthétique à 0°, 90° et ±45° et mesure le temps/tour"
+    },
+    {
+      "id": "scan_portrait_lock",
+      "nom": "Scanneur — verrouillage vertical (APK + Web)",
+      "onglet": "Scanneur",
+      "test": "appelle AndroidApp.verrouillerPortrait(true/false) et screen.orientation.lock/unlock"
+    },
+    {
+      "id": "cmd_surveiller_ouvrir",
+      "nom": "Commande — Alerte « À surveiller » (spéciaux + prévoir un peu plus)",
+      "onglet": "Aujourd'hui",
+      "test": "ouvre #v141SurveillerDet, affiche les spéciaux avec format, inventaire et mention prévoir un peu plus"
+    },
+    {
+      "id": "cmd_surveiller_tri",
+      "nom": "Commande — Alerte « À surveiller » tri par catégorie / nom / rabais",
+      "onglet": "Aujourd'hui",
+      "test": "#v141SurvTri trie par catégorie, nom ou rabais sans erreur"
+    },
+    {
+      "id": "cmd_surveiller_filles",
+      "nom": "Commande — Alerte « À surveiller » déclenchement Produits pour les filles",
+      "onglet": "Aujourd'hui",
+      "test": "si un produit F&L préparés est en spécial, ajoute Produits pour les filles avec la note tirer de l'inventaire"
+    },
+    {
+      "id": "cmd_surveiller_vide",
+      "nom": "Commande — Alerte « À surveiller » aucun spécial / inventaire vide / lecture seule",
+      "onglet": "Aujourd'hui",
+      "test": "gère 0 spécial, inventaire non importé et aucune écriture"
+    }
+  ]
+}

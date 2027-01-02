@@ -360,7 +360,9 @@
     var rBtn = document.getElementById('v12ResetF');
     var pBtn = document.getElementById('v12PlantesBtn');
     var prBtn = document.getElementById('v12PreparesBtn');
-    var actif = filtreV12Actif();
+    var catF = document.getElementById('catF');
+    var tagF = document.getElementById('tagF');
+    var actif = filtreV12Actif() || !!(catF && catF.value) || !!(tagF && tagF.value);
     if (rBtn) rBtn.hidden = !actif;
     if (pBtn) {
       pBtn.classList.toggle('on', !!etat.filtrePlantes);
@@ -477,7 +479,9 @@
         etat.filtrePlantes = false;
         var fs = document.getElementById('v12FournF');
         if (fs) fs.value = '';
-        if (catF && catCatalogueSet[catF.value]) catF.value = '';
+        if (catF) catF.value = '';
+        var tf = document.getElementById('tagF');
+        if (tf) tf.value = '';
         majUI();
         if (typeof renderMain === 'function') renderMain();
       });
@@ -486,6 +490,8 @@
     // Unifier #catF avec les catégories du catalogue Sobeys (sans double menu)
     if (!catHooked) {
       catHooked = true;
+      var tagEl = document.getElementById('tagF');
+      if (tagEl) tagEl.addEventListener('change', function () { majUI(); });
       var catEl = document.getElementById('catF');
       if (catEl) {
         catEl.addEventListener('change', function () {

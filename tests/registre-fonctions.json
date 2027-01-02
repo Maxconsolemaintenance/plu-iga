@@ -1,6 +1,6 @@
 {
-  "version": "14.1",
-  "total": 101,
+  "version": "14.2",
+  "total": 105,
   "fonctions": [
     {
       "id": "nav_today",
@@ -607,6 +607,30 @@
       "nom": "Commande — Alerte « À surveiller » aucun spécial / inventaire vide / lecture seule",
       "onglet": "Aujourd'hui",
       "test": "gère 0 spécial, inventaire non importé et aucune écriture"
+    },
+    {
+      "id": "search_filtre_fourn_comptes",
+      "nom": "Filtre fournisseurs — compte = produits distincts du catalogue",
+      "onglet": "Chercher",
+      "test": "pour chaque fournisseur, le compte affiché et la liste correspondent aux produits distincts du catalogue; Robert Charbonneau = 41"
+    },
+    {
+      "id": "kbd_nav_retour_focus",
+      "nom": "Menu du bas — revient quand le clavier se ferme même si le champ garde le focus",
+      "onglet": "Partout",
+      "test": "simule ouverture puis fermeture du clavier par la hauteur du viewport, champ encore focalisé, dans chaque onglet qui a un champ"
+    },
+    {
+      "id": "nav_repli_auto",
+      "nom": "Menu du bas — repli automatique après 5 s",
+      "onglet": "Partout",
+      "test": "après 5 s sans action le menu descend et le chevron reste visible"
+    },
+    {
+      "id": "nav_chevron_ouvrir",
+      "nom": "Chevron — remonte le menu du bas",
+      "onglet": "Partout",
+      "test": "toucher le chevron réaffiche le menu; le chevron ne fait que replier ou déplier"
     }
   ]
 }

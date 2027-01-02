@@ -137,11 +137,49 @@
   function getP() {
     try { return (0, eval)('typeof P !== "undefined" && Array.isArray(P) ? P : []'); } catch (e) { return []; }
   }
+  var idxLignesCache = null;
+  var idxLignesSource = null;
+  function indexDepuisLignes() {
+    if (idxLignesCache && idxLignesSource === etat.lignes) return idxLignesCache;
+    var plu = {}, cup = {}, sap = {};
+    (etat.lignes || []).forEach(function (x) {
+      if (!x) return;
+      plusEffectifs(x).forEach(function (k) { if (k && !plu[k]) plu[k] = x; });
+      var pl = String(x.plu == null ? '' : x.plu).trim().replace(/^0+/, '');
+      if (pl && !plu[pl]) plu[pl] = x;
+      cupKeys(x.cup).forEach(function (k) { if (k && !cup[k]) cup[k] = x; });
+      var sk = sapKey(x.sap);
+      if (sk && !sap[sk]) sap[sk] = x;
+    });
+    idxLignesCache = { plu: plu, cup: cup, sap: sap };
+    idxLignesSource = etat.lignes;
+    return idxLignesCache;
+  }
+  function lignePourProduitP(p) {
+    if (!p || !etat.lignes || !etat.lignes.length) return null;
+    var ix = indexDepuisLignes();
+    var cmds = (p.sobeys && p.sobeys.cmd) || [];
+    for (var j = 0; j < cmds.length; j++) {
+      var sk = sapKey(cmds[j]);
+      if (sk && ix.sap[sk]) return ix.sap[sk];
+    }
+    var pp = String(p.p || '').trim().replace(/^0+/, '');
+    if (pp && ix.plu[pp]) return ix.plu[pp];
+    var cks = cupKeys(p.c);
+    for (var i = 0; i < cks.length; i++) { if (ix.cup[cks[i]]) return ix.cup[cks[i]]; }
+    return null;
+  }
+
   function infoProduitP(p) {
     if (!p) return { fournisseur: '', categorie: '' };
-    var ix = etat.indexProduits;
     var f = '', c = '';
-    if (ix) {
+    var ligne = lignePourProduitP(p);
+    if (ligne) {
+      f = ligne.fournisseur || '';
+      c = categorieLisible(ligne) || '';
+    }
+    var ix = etat.indexProduits;
+    if (!f && ix) {
       var hit = null;
       var pp = String(p.p || '').trim().replace(/^0+/, '');
       if (pp && ix.plu && ix.plu[pp]) hit = ix.plu[pp];
@@ -256,14 +294,18 @@
     var ordre = etat.lignes.map(function (x, i) { return i; }).sort(function (a, b) {
       return rang(etat.lignes[a]) - rang(etat.lignes[b]) || a - b;
     });
-    var vusP = {}, vusC = {}, out = [], bloques = 0, internes = 0;
+    var vusP = {}, vusC = {}, vusId = {}, vusSap = {}, out = [], bloques = 0, internes = 0;
     ordre.forEach(function (i) {
       var x = etat.lignes[i];
       if (doublonExistant(x, ex)) { bloques++; return; }
       var ps = plusEffectifs(x), ck = cupKeys(x.cup);
-      if (ps.some(function (p) { return vusP[p]; }) || ck.some(function (k) { return vusC[k]; })) { internes++; return; }
+      var idk = x.id ? String(x.id) : '';
+      var sapk = sapKey(x.sap);
+      if (ps.some(function (p) { return vusP[p]; }) || ck.some(function (k) { return vusC[k]; }) || (idk && vusId[idk]) || (sapk && vusSap[sapk])) { internes++; return; }
       ps.forEach(function (p) { vusP[p] = 1; });
       ck.forEach(function (k) { vusC[k] = 1; });
+      if (idk) vusId[idk] = 1;
+      if (sapk) vusSap[sapk] = 1;
       out.push(x);
     });
     etat.prets = out;

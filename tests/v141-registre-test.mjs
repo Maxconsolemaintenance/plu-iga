@@ -1145,6 +1145,195 @@ const combinations = [];
     combinations.push({ id: 'comb_surveiller_semaine_ro', nom: 'Alerte À surveiller + changement de semaine + lecture seule', ok: semOk && nCur > 0 && nPast >= 0 && c.writes.length === 0, detail: 'cur=' + nCur + ' past=' + nPast + ' writes=' + c.writes.length });
   }
 
+
+  // V14.2: comptes fournisseurs, clavier fermé avec focus, repli du menu
+  {
+    await p.evaluate(() => V14UI.ouvrir('search'));
+    await p.waitForTimeout(250);
+    await p.evaluate(() => { const b = document.querySelector('#s .v63-filtres-b'); if (b && b.getAttribute('aria-expanded') !== 'true') b.click(); });
+    await p.waitForTimeout(300);
+    const cat = JSON.parse(fs.readFileSync(path.join(REPO, 'sobeys/catalogue-complet.json'), 'utf8'));
+    const distinct = {};
+    for (const x of cat.lignes || []) {
+      const f = x.fournisseur || '';
+      if (!f) continue;
+      if (!distinct[f]) distinct[f] = new Set();
+      const id = String(x.id || x.sap || x.nom || '');
+      distinct[f].add(id);
+    }
+    const opts = await p.evaluate(() => [...document.querySelectorAll('#v12FournF option')].filter(o => o.value).map(o => ({ v: o.value, t: o.textContent })));
+    let mismatch = [];
+    let charb = null;
+    for (const o of opts) {
+      await p.selectOption('#v12FournF', o.v);
+      await p.waitForTimeout(40);
+      const n = await p.evaluate(() => document.querySelectorAll('#res .item').length);
+      const m = /\((\d+)\)\s*$/.exec(o.t);
+      const labelN = m ? Number(m[1]) : -1;
+      const exp = distinct[o.v] ? distinct[o.v].size : -1;
+      if (o.v === 'Robert Charbonneau') charb = { labelN, n, exp };
+      if (labelN !== n || labelN !== exp) mismatch.push(o.v + ':' + labelN + '/' + n + '/' + exp);
+    }
+    const fournOk = mismatch.length === 0 && charb && charb.labelN === 41 && charb.n === 41;
+    const fournVis = await p.evaluate(() => {
+      const sel = document.getElementById('v12FournF');
+      if (!sel) return false;
+      const r = sel.getBoundingClientRect();
+      return r.width >= 120 && r.height >= 32 && r.right <= innerWidth + 2;
+    });
+    record('search_filtre_fourn_comptes', fournOk, fournVis, 'charb=' + JSON.stringify(charb) + ' mismatch=' + mismatch.length + ' ' + mismatch.slice(0, 4).join(','));
+    await p.evaluate(() => { const s = document.getElementById('v12FournF'); if (s) { s.value = ''; s.dispatchEvent(new Event('change', { bubbles: true })); } });
+  }
+
+  {
+    const fields = [
+      ['search', '#q'],
+      ['today', '#v14TodaySearch, #sobPropSearch, input[type=search], input[type=text]'],
+      ['inventaire', '#sobInvQ'],
+      ['etiquettes', '#sobSpeQ, #sobPrixQ, #sobTagsQ, input[type=text]']
+    ];
+    const details = [];
+    let allOk = true;
+    let visOk = true;
+    for (const [tab, sel] of fields) {
+      await p.evaluate((t) => V14UI.ouvrir(t), tab);
+      await p.waitForTimeout(250);
+      const found = await p.evaluate((selector) => {
+        const els = [...document.querySelectorAll(selector)].filter(el => {
+          const r = el.getBoundingClientRect();
+          const cs = getComputedStyle(el);
+          return r.width > 20 && r.height > 10 && cs.display !== 'none' && cs.visibility !== 'hidden';
+        });
+        if (!els.length) return null;
+        els[0].focus();
+        return els[0].id || els[0].tagName;
+      }, sel);
+      if (!found) { details.push(tab + ':no-field'); continue; }
+      await p.waitForTimeout(120);
+      const vp = p.viewportSize();
+      await p.setViewportSize({ width: vp.width, height: 460 });
+      await p.waitForTimeout(180);
+      const hidden = await p.evaluate(() => document.body.classList.contains('v14-kbd-open'));
+      await p.setViewportSize({ width: vp.width, height: vp.height });
+      await p.waitForTimeout(220);
+      const back = await p.evaluate(() => {
+        const nav = document.getElementById('v14Nav');
+        const r = nav.getBoundingClientRect();
+        return {
+          kbd: document.body.classList.contains('v14-kbd-open'),
+          active: document.activeElement && (document.activeElement.id || document.activeElement.tagName),
+          visible: r.top < innerHeight - 8 && getComputedStyle(nav).opacity !== '0' && !document.body.classList.contains('v14-nav-replie')
+        };
+      });
+      const ok = hidden && !back.kbd && back.visible && back.active && back.active !== 'BODY';
+      if (!ok) allOk = false;
+      if (!back.visible) visOk = false;
+      details.push(tab + ':' + found + ' hid=' + hidden + ' back=' + back.visible + ' focus=' + back.active);
+      await p.evaluate(() => document.activeElement && document.activeElement.blur());
+    }
+    record('kbd_nav_retour_focus', allOk, visOk, details.join(' | '));
+  }
+
+  {
+    await p.evaluate(() => { V14UI.ouvrir('search'); if (document.activeElement) document.activeElement.blur(); });
+    await p.waitForTimeout(200);
+    await p.evaluate(() => { if (document.activeElement) document.activeElement.blur(); });
+    await p.waitForTimeout(5300);
+    const collapsed = await p.evaluate(() => {
+      window.__dbg = { active: document.activeElement && (document.activeElement.id || document.activeElement.tagName), kbd: document.body.classList.contains('v14-kbd-open'), vv: visualViewport.height, ih: innerHeight };
+      const h = document.getElementById('v14NavHandle');
+      const r = h ? h.getBoundingClientRect() : null;
+      const nav = document.getElementById('v14Nav').getBoundingClientRect();
+      return {
+        replie: document.body.classList.contains('v14-nav-replie'),
+        handle: !!(h && getComputedStyle(h).display !== 'none' && r.width >= 40 && r.height >= 16 && r.bottom <= innerHeight + 2),
+        navHidden: nav.top >= innerHeight - 4,
+        up: !!(h && /M6 13 L24 4 L42 13/.test(h.innerHTML))
+      };
+    });
+    await p.screenshot({ path: path.join(SHOTS_DIR, 'menu-replie.png') });
+    record('nav_repli_auto', collapsed.replie && collapsed.handle && collapsed.navHidden && collapsed.up, collapsed.handle && collapsed.up, JSON.stringify(collapsed) + ' ' + JSON.stringify(await p.evaluate(() => window.__dbg)));
+    await p.evaluate(() => document.getElementById('v14NavHandle')?.click());
+    await p.waitForTimeout(450);
+    const opened = await p.evaluate(() => {
+      const nav = document.getElementById('v14Nav');
+      const r = nav.getBoundingClientRect();
+      return { replie: document.body.classList.contains('v14-nav-replie'), visible: r.top < innerHeight - 20 && getComputedStyle(nav).opacity !== '0' };
+    });
+    await p.screenshot({ path: path.join(SHOTS_DIR, 'menu-ouvert.png') });
+    record('nav_chevron_ouvrir', opened.visible && !opened.replie, opened.visible, JSON.stringify(opened));
+  }
+
+  // Comb: repli + défilement filtres + changement d'onglet
+  {
+    await p.evaluate(() => { V14UI.ouvrir('search'); if (document.activeElement) document.activeElement.blur(); const b = document.querySelector('#s .v63-filtres-b'); if (b && b.getAttribute('aria-expanded') === 'true') b.click(); window.scrollTo(0, 0); window.dispatchEvent(new Event('scroll')); });
+    await p.waitForTimeout(200);
+    await p.evaluate(() => { if (document.activeElement) document.activeElement.blur(); window.scrollTo(0, 360); window.dispatchEvent(new Event('scroll')); });
+    await p.waitForTimeout(400);
+    const filtHid = await p.evaluate(() => document.body.classList.contains('v14-scroll-hide'));
+    await p.waitForTimeout(5300);
+    const navHid = await p.evaluate(() => document.body.classList.contains('v14-nav-replie'));
+    await p.evaluate(() => V14UI.ouvrir('plus'));
+    await p.waitForTimeout(300);
+    const afterTab = await p.evaluate(() => !document.body.classList.contains('v14-nav-replie') && getComputedStyle(document.getElementById('v14Nav')).opacity !== '0');
+    combinations.push({ id: 'comb_repli_defilement_onglet', nom: 'Repli du menu + masquage des filtres au défilement + changement d\'onglet', ok: filtHid && navHid && afterTab, detail: 'filt=' + filtHid + ' nav=' + navHid + ' tab=' + afterTab });
+  }
+
+  // Comb: repli + clavier fermé en gardant le focus
+  {
+    await p.evaluate(() => V14UI.ouvrir('search'));
+    await p.waitForTimeout(200);
+    await p.focus('#q');
+    const vp = p.viewportSize();
+    await p.setViewportSize({ width: vp.width, height: 460 });
+    await p.waitForTimeout(180);
+    await p.setViewportSize({ width: vp.width, height: vp.height });
+    await p.waitForTimeout(250);
+    const back = await p.evaluate(() => !document.body.classList.contains('v14-kbd-open') && !document.body.classList.contains('v14-nav-replie') && document.activeElement && document.activeElement.id === 'q');
+    await p.evaluate(() => document.activeElement && document.activeElement.blur());
+    combinations.push({ id: 'comb_clavier_focus_menu', nom: 'Clavier fermé, champ encore focalisé, menu revenu', ok: back, detail: 'back=' + back });
+  }
+
+  // Comb: repli + fiche produit + scanneur + fenêtre
+  {
+    async function replier() {
+      await p.evaluate(() => { V14UI.ouvrir('today'); document.activeElement?.blur(); });
+      await p.waitForTimeout(200);
+      await p.evaluate(() => document.activeElement?.blur());
+      try {
+        await p.waitForFunction(() => document.body.classList.contains('v14-nav-replie'), null, { timeout: 7000 });
+      } catch (_) { return false; }
+      return true;
+    }
+    const visible = () => p.evaluate(() => {
+      const n = document.getElementById('v14Nav');
+      return !document.body.classList.contains('v14-nav-replie') && n.getBoundingClientRect().top < innerHeight - 20;
+    });
+    const res = {};
+    res.c1 = await replier();
+    await p.evaluate(() => show((0, eval)('P')[0]));
+    await p.waitForTimeout(450);
+    res.fiche = await visible();
+    await p.evaluate(() => { nav = [{ screen: 's' }]; applyNav(nav[0]); });
+    await p.waitForTimeout(450);
+    res.retour = await visible();
+    res.c2 = await replier();
+    await p.evaluate(() => { document.getElementById('sobScan').hidden = false; });
+    await p.waitForTimeout(450);
+    res.scan = await visible();
+    await p.evaluate(() => { document.getElementById('sobScan').hidden = true; });
+    await p.waitForTimeout(450);
+    res.scanRetour = await visible();
+    res.c3 = await replier();
+    await p.evaluate(() => { document.getElementById('sobDlg').hidden = false; });
+    await p.waitForTimeout(450);
+    res.fenetre = await visible();
+    await p.evaluate(() => { document.getElementById('sobDlg').hidden = true; });
+    await p.waitForTimeout(450);
+    res.fenetreRetour = await visible();
+    combinations.push({ id: 'comb_repli_fiche_scan_fenetre', nom: 'Repli du menu + fiche + scanneur + fenêtre', ok: Object.values(res).every(Boolean), detail: JSON.stringify(res) });
+  }
+
   await c.ctx.close();
 }
 
@@ -1187,3 +1376,4 @@ console.log(JSON.stringify({
   failedRows: rows.filter(r => !r.codeOk || !r.visOk).map(r => r.id + ' (code=' + r.codeOk + ',vis=' + r.visOk + ': ' + r.detail + ')'),
   failedCombs: combinations.filter(c => !c.ok).map(c => c.id + ': ' + c.detail)
 }, null, 2));
+process.exit(summary.problems === 0 && summary.combOk === summary.combTotal && summary.jsErrors === 0 ? 0 : 1);

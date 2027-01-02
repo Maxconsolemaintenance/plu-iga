@@ -45,6 +45,17 @@
     /* Barre de navigation basse à 5 onglets nommés */
     '#v14Nav{position:fixed;left:0;right:0;bottom:0;z-index:10020;display:grid;grid-template-columns:repeat(5,1fr);height:calc(var(--v14-navh) + env(safe-area-inset-bottom,0px));padding:4px 4px env(safe-area-inset-bottom,0px);background:rgba(15,20,26,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--v14-border);transition:transform .16s ease,opacity .16s ease}',
     'body.v14-kbd-open #v14Nav{transform:translateY(100%);opacity:0;pointer-events:none}',
+    '#v14Nav{transition:transform .38s ease,opacity .32s ease}',
+    'body.v14-nav-replie #v14Nav{transform:translateY(110%);opacity:0;pointer-events:none}',
+    'body.v14-nav-replie{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}',
+    'body.v14-nav-replie .sob-flex.screen.active{height:calc(var(--v14-vh) - var(--v113h) - 28px - env(safe-area-inset-bottom,0px))!important;max-height:calc(var(--v14-vh) - var(--v113h) - 28px - env(safe-area-inset-bottom,0px))!important}',
+    '#v14NavHandle{position:fixed;left:50%;bottom:calc(0px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10025;width:72px;height:28px;border:0;background:transparent;display:none;align-items:center;justify-content:center;padding:0;cursor:pointer}',
+    'body.v14-nav-replie #v14NavHandle{display:flex}',
+    'body.v14-nav-replie::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(28px + env(safe-area-inset-bottom,0px));background:#0d1117;z-index:10024;pointer-events:none}',
+    'body.v14-kbd-open::after{display:none!important}',
+    'body.v14-kbd-open #v14NavHandle{display:none!important}',
+    '#v14NavHandle svg{width:46px;height:18px;display:block}',
+    '#v14NavHandle path{fill:none;stroke:#dbe4ee;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}',
     '.v14-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;border:none;background:transparent;color:var(--v14-muted);font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;padding:4px 2px;border-radius:10px;transition:color .12s ease,background .12s ease,transform .08s ease}',
     '.v14-tab:active{transform:scale(.94);background:rgba(255,255,255,.05)}',
     '.v14-tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}',
@@ -325,6 +336,7 @@
   }
 
   function ouvrirOngletV14(tab, sub) {
+    if (typeof montrerMenuBas === 'function') { montrerMenuBas(); relancerDelaiMenuBas(); }
     document.body.classList.remove('v14-scroll-hide'); if (window.__v14ResetScrollY) window.__v14ResetScrollY();
     if (tab === 'today') {
       cliquerModeAncien('prop');
@@ -770,17 +782,49 @@
     } catch (e) {}
   }
 
+  var clavierRefH = 0;
+  var clavierRefW = 0;
+  var clavierAvaitRetreci = false;
+  var clavierFermeGardeFocus = false;
+
+  function hauteurViewport() {
+    var vv = window.visualViewport;
+    return vv ? vv.height : window.innerHeight;
+  }
+
   function majViewportClavier() {
     var vv = window.visualViewport;
-    var h = vv ? vv.height : window.innerHeight;
+    var h = hauteurViewport();
     document.documentElement.style.setProperty('--v14-vh', Math.round(h) + 'px');
     var activeText = estChampTexte(document.activeElement);
-    var shrink = vv ? (vv.height < window.innerHeight - 120) : false;
-    var open = activeText || shrink;
+    var largeur = window.innerWidth;
+    if (clavierRefW && Math.abs(largeur - clavierRefW) > 100) {
+      clavierRefH = h;
+      clavierAvaitRetreci = false;
+    }
+    clavierRefW = largeur;
+    if (!clavierRefH || h > clavierRefH + 2) clavierRefH = h;
+    var shrink = clavierRefH ? (h < clavierRefH - 120) : false;
+    if (shrink) {
+      clavierAvaitRetreci = true;
+      clavierFermeGardeFocus = false;
+    } else if (clavierAvaitRetreci && activeText) {
+      clavierFermeGardeFocus = true;
+      clavierAvaitRetreci = false;
+    }
+    if (!activeText) {
+      clavierAvaitRetreci = false;
+      clavierFermeGardeFocus = false;
+    }
+    var open = shrink || (activeText && !clavierFermeGardeFocus);
     if (open !== kbdOpen) {
       kbdOpen = open;
       document.body.classList.toggle('v14-kbd-open', open);
       if (open) document.body.classList.remove('v14-scroll-hide');
+      if (typeof montrerMenuBas === 'function') {
+        montrerMenuBas();
+        if (!open && typeof relancerDelaiMenuBas === 'function') relancerDelaiMenuBas();
+      }
     }
     if (open && activeText) {
       clearTimeout(kbdTimer);
@@ -798,6 +842,7 @@
         selectionnerTout(el);
         setTimeout(function () { selectionnerTout(el); }, 0);
       }
+      clavierFermeGardeFocus = false;
       majViewportClavier();
       setTimeout(function () { amenerChampEnHaut(el); }, 60);
     }, true);
@@ -888,6 +933,127 @@
     document.addEventListener('scroll', onScroll, { capture: true, passive: true });
   }
 
+  var navRepliTimer = null;
+  var navReplie = false;
+
+  function fenetreNavOuverte(el) {
+    if (!el || el.hidden) return false;
+    var cs = getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden';
+  }
+  function contexteMenuBas() {
+    var actif = document.querySelector('.screen.active');
+    var ouverts = [];
+    document.querySelectorAll('#sobScan, #v12TourneeOverlay, #catPick, #v112Ov, .sob-part, dialog[open], [role="dialog"]').forEach(function (el, i) {
+      if (el.id === 'v112Ov') return;
+      if (el.classList.contains('cat-pick-card')) return;
+      if (fenetreNavOuverte(el)) ouverts.push(el.id || String(i));
+    });
+    return { ecran: actif ? actif.id : '', ouverts: ouverts };
+  }
+  function overlayBloqueNav() {
+    var c = contexteMenuBas();
+    return c.ouverts.length > 0 || c.ecran === 'd' || c.ecran === 'f';
+  }
+
+  function montrerMenuBas() {
+    navReplie = false;
+    document.body.classList.remove('v14-nav-replie');
+    var h = document.getElementById('v14NavHandle');
+    if (h) {
+      h.setAttribute('aria-expanded', 'true');
+      h.setAttribute('aria-label', 'Replier le menu');
+      h.innerHTML = '<svg viewBox="0 0 48 18" aria-hidden="true"><path d="M6 5 L24 14 L42 5"/></svg>';
+    }
+  }
+
+  function replierMenuBas() {
+    if (document.body.classList.contains('v14-kbd-open')) return;
+    if (overlayBloqueNav()) return;
+    navReplie = true;
+    document.body.classList.add('v14-nav-replie');
+    var h = document.getElementById('v14NavHandle');
+    if (h) {
+      h.setAttribute('aria-expanded', 'false');
+      h.setAttribute('aria-label', 'Afficher le menu');
+      h.innerHTML = '<svg viewBox="0 0 48 18" aria-hidden="true"><path d="M6 13 L24 4 L42 13"/></svg>';
+    }
+  }
+
+  function relancerDelaiMenuBas() {
+    clearTimeout(navRepliTimer);
+    if (navReplie) return;
+    navRepliTimer = setTimeout(function () {
+      if (document.body.classList.contains('v14-kbd-open') || overlayBloqueNav()) {
+        relancerDelaiMenuBas();
+        return;
+      }
+      replierMenuBas();
+    }, 5000);
+  }
+
+  function installerRepliMenuBas() {
+    if (document.getElementById('v14NavHandle')) return;
+    var h = document.createElement('button');
+    h.type = 'button';
+    h.id = 'v14NavHandle';
+    h.setAttribute('aria-controls', 'v14Nav');
+    h.setAttribute('aria-expanded', 'true');
+    h.setAttribute('aria-label', 'Replier le menu');
+    h.innerHTML = '<svg viewBox="0 0 48 18" aria-hidden="true"><path d="M6 13 L24 4 L42 13"/></svg>';
+    document.body.appendChild(h);
+    h.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (navReplie) {
+        montrerMenuBas();
+        relancerDelaiMenuBas();
+      } else {
+        replierMenuBas();
+      }
+    });
+    var relancer = function () {
+      if (document.body.classList.contains('v14-kbd-open')) {
+        montrerMenuBas();
+        clearTimeout(navRepliTimer);
+        return;
+      }
+      if (navReplie) return;
+      relancerDelaiMenuBas();
+    };
+    ['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel'].forEach(function (ev) {
+      window.addEventListener(ev, relancer, { passive: true, capture: true });
+    });
+    document.addEventListener('scroll', relancer, { passive: true, capture: true });
+    // Restaurer le menu lors d'un changement d'écran ou de fenêtre, même par le bouton Retour.
+    if (window.MutationObserver) {
+      var precedent = JSON.stringify(contexteMenuBas());
+      var attente = null;
+      var verifierContexte = function () {
+        attente = null;
+        var actuel = JSON.stringify(contexteMenuBas());
+        if (actuel === precedent) return;
+        precedent = actuel;
+        montrerMenuBas();
+        relancerDelaiMenuBas();
+      };
+      new MutationObserver(function (mutations) {
+        if (attente) return;
+        var pertinent = mutations.some(function (m) {
+          if (m.type === 'childList') {
+            return Array.prototype.some.call(m.addedNodes, function (n) { return n.nodeType === 1 && (n.id === 'v12TourneeOverlay' || n.getAttribute('role') === 'dialog' || n.tagName === 'DIALOG'); }) ||
+                   Array.prototype.some.call(m.removedNodes, function (n) { return n.nodeType === 1 && (n.id === 'v12TourneeOverlay' || n.getAttribute('role') === 'dialog' || n.tagName === 'DIALOG'); });
+          }
+          var t = m.target;
+          if (t.nodeType !== 1 || t === document.body || t === h) return false;
+          return t.classList.contains('screen') || t.matches('#sobScan, #v12TourneeOverlay, #catPick, .sob-part, dialog, [role="dialog"]');
+        });
+        if (pertinent) attente = setTimeout(verifierContexte, 30);
+      }).observe(document.body, { attributes: true, subtree: true, childList: true, attributeFilter: ['class', 'hidden', 'style', 'open'] });
+    }
+    relancerDelaiMenuBas();
+  }
+
   function initV14() {
     if (window.__v14InitDone) return;
     window.__v14InitDone = true;
@@ -898,6 +1064,7 @@
     construireBarresEtiquettes();
     installerClavierUniforme();
     installerAutoHideDefilement();
+    installerRepliMenuBas();
 
     // Observer les changements d'écran et de compteurs (léger, debounced)
     var tMaj = null;

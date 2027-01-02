@@ -126,7 +126,8 @@ const lists = () => ({
 async function openPrix(page) {
   await page.evaluate(() => { nav = [{ screen: 's' }]; applyNav(nav[0]); });
   await page.waitForTimeout(300);
-  await page.click('#v14Nav .v14-tab[data-v14="etiquettes"]');
+  await page.evaluate(() => { if (document.body.classList.contains('v14-nav-replie')) document.getElementById('v14NavHandle')?.click(); });
+  await page.evaluate(() => { document.querySelector('#v14Nav .v14-tab[data-v14="etiquettes"]').click(); });
   await page.waitForSelector('#sobprix.active');
   await page.waitForTimeout(3500);
 }
@@ -137,9 +138,9 @@ for (const pagePath of ['IGA_PLU.html', 'test-sobeys/index.html']) {
     const { ctx, page, errors } = await open(pagePath, width);
     const label = `${pagePath} ${width}px`;
     const ver = await page.evaluate(() => ({ t: document.title, v: document.querySelector('#v113Ver')?.textContent }));
-    assert.match(ver.t, /Version 14\.1/);
-    assert.equal(ver.v, 'v14.1');
-    ok(label + ' version 14.1');
+    assert.match(ver.t, /Version 14\.2/);
+    assert.equal(ver.v, 'v14.2');
+    ok(label + ' version 14.2');
     await check669611(page, label);
     if (width === 390) await compareAllCodes(page, label);
     await openPrix(page);
@@ -156,7 +157,8 @@ for (const pagePath of ['IGA_PLU.html', 'test-sobeys/index.html']) {
     ok(label + ' semaine 31/12 : catalogue du 24/12→30/12 non appliqué (0 caché), badges 9 / 61');
     // Tournées
     for (const [mode, tab] of [['prix', 'prix'], ['speciaux', 'speciaux'], ['tags', 'tags']]) {
-      await page.click(tab === 'prix' ? '#v14Nav .v14-tab[data-v14="etiquettes"]' : `.screen.active .v14-etq-tab[data-sub="${tab}"]`);
+      await page.evaluate(() => { if (document.body.classList.contains('v14-nav-replie')) document.getElementById('v14NavHandle')?.click(); });
+      await page.evaluate((tab) => { const el = tab === 'prix' ? document.querySelector('#v14Nav .v14-tab[data-v14="etiquettes"]') : document.querySelector('.screen.active .v14-etq-tab[data-sub="' + tab + '"]'); el.click(); }, tab);
       await page.waitForTimeout(800);
       if (mode === 'prix') { await page.click('.screen.active .v14-etq-tab[data-sub="reg"]'); await page.waitForTimeout(500); }
       const opened = await page.evaluate(m => window.V12Tournee.ouvrir(m), mode);
